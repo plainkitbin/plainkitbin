@@ -30,3 +30,7 @@ secret-scan-cli .
 
 The page is static and contains no application runtime. Built with AI
 assistance and released under human oversight.
+
+## About
+
+Official website: https://plainkitbin.com
