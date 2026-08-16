@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta
+name="viewport"
+content="width=device-width,initial-scale=1"
+>
+<title>PlainKitBin</title>
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#52616b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7f4;
+font:16px/1.6 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:4rem 1.25rem}
+header{margin-bottom:3rem}
+.brand{font-weight:700;letter-spacing:.08em}
+h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1;
+margin:.8rem 0 1rem}
+h2{font-size:1.2rem;margin:2.5rem 0 .5rem}
+p{max-width:42rem;color:var(--muted)}
+nav{display:grid;gap:.8rem;margin-top:2rem}
+a{display:inline-block;color:#075985;font-weight:650;
+padding:.7rem .9rem;border:1px solid #9db8c6;border-radius:.5rem}
+a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">PlainKitBin</div>
+<h1>Small tools for clear context.</h1>
+<p>Offline, standard-library Python tools for everyday developer
+work.</p>
+</header>
+<section aria-labelledby="tools">
+<h2 id="tools">Free tools</h2>
+<p>Turn a directory into Markdown, or inspect a SQLite schema
+locally.</p>
+<nav aria-label="Free tools">
+<a
+data-role="primary"
+href="https://pypi.org/project/plainkitbin-contextpack/"
+>Get ContextPack on PyPI</a>
+<a
+data-role="free"
+href="https://pypi.org/project/plainkitbin-sqlitemd/"
+>Get SQLiteMD on PyPI</a>
+</nav>
+<nav aria-label="Site pages">
+<a href="contextpack.html">ContextPack details</a>
+<a href="sqlitemd.html">SQLiteMD details</a>
+<a href="csv2md.html">CSV2MD details</a>
+<a href="reqextract.html">ReqExtract details</a>
+<a href="secret-scan-cli.html">Secret Scan CLI details</a>
+<a href="dirsnapshot.html">DirSnapshot details</a>
+<a href="LICENSE">License</a>
+</nav>
+</section>
+<section aria-labelledby="more">
+<h2 id="more">More from PlainKitBin</h2>
+<nav aria-label="More from PlainKitBin">
+<a
+data-role="commercial"
+href="https://plainkitbin.gumroad.com"
+>Browse the toolset</a>
+</nav>
+</section>
+<footer>Small, offline utilities. Free and open source.</footer>
+<p>Built with AI assistance and released under human
+oversight.</p>
+</main>
+</body>
+</html>
