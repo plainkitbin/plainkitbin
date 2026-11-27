@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenCitations Citations Scraper | Open Citation DOI Data</title>
+<meta name="description" content="Extract academic citation bibliographic metadata and citation links via OpenCitations REST API as structured JSON dataset rows for scientific literature.">
+<link rel="canonical" href="https://plainkitbin.com/actor-opencitations-citations.html">
+</head>
+<body>
+<h1>OpenCitations REST API Citation Link Scraper</h1>
+<p>Extract academic citation bibliographic metadata and citation links via OpenCitations REST API as structured JSON dataset rows for scientific literature.</p>
+<h2>What it returns</h2>
+<ul>
+<li>Backward citation mapping: retrieve publications cited by the query paper (references).</li>
+<li>Forward citation mapping: retrieve publications that cite the query paper (citations).</li>
+</ul>
+<h2>Input example</h2>
+<pre>{
+  &quot;doi&quot;: &quot;10.1186/1756-8722-6-59&quot;,
+  &quot;operation&quot;: &quot;references&quot;,
+  &quot;max_items&quot;: 5
+}</pre>
+<h2>Output fields</h2>
+<ul>
+<li><code>oci</code></li>
+<li><code>citing</code></li>
+<li><code>cited</code></li>
+<li><code>creation</code></li>
+<li><code>timespan</code></li>
+<li><code>journal_sc</code></li>
+<li><code>author_sc</code></li>
+</ul>
+<h2>Price</h2>
+<ul>
+<li>OpenCitations citation record: $0.005 per event (opencitations-citation)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/opencitations-citations">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>

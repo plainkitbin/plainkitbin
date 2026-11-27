@@ -1,0 +1,11 @@
+{
+  "state": "infrastructure",
+  "durable_value": null,
+  "decided_by": "manual verification (HTTP 200 live check); state corrected 2026-08-21 (redteam_ship_state pull_wake) from the non-enum value 'shipped'. First corrected to 'free_funnel', which broke s1_demand_telemetry.py's discover_pypi_packages() (every free_funnel entry must have a pyproject.toml; this is a static site, not a PyPI package) -- corrected again to the new 'infrastructure' state (redteam_ship_state.py _LEGAL_STATES), the accurate category for the storefront/marketing website itself, which is not a sellable/distributable product.",
+  "decided_utc": "2026-08-19T03:16:30Z",
+  "basis": "Public static landing page live on GitHub Pages / custom domain (DNS 185.199.111.153 -> plainkitbin.com), returning HTTP 200 with all 6 product subpages active and links verified.",
+  "live_url": "https://plainkitbin.com",
+  "live_url_status": "HTTP 200 (Verified on plainkitbin.com)",
+  "url_checked_utc": "2026-08-19T03:16:30Z",
+  "unregistered_reason": null
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CSV to JSON Converter and CSV Validator</title>
+<meta name="description" content="Convert CSV documents to structured JSON with integrity hashes and validation. Parses headers, records, and delimiter formats into clean dataset items.">
+<link rel="canonical" href="https://plainkitbin.com/actor-csv-json-integrity.html">
+</head>
+<body>
+<h1>CSV to JSON Converter and Strict CSV Validator</h1>
+<p>Convert CSV documents to structured JSON with integrity hashes and validation. Parses headers, records, and delimiter formats into clean dataset items.</p>
+<h2>Input example</h2>
+<pre>{
+  &quot;inline_documents&quot;: [
+    {
+      &quot;name&quot;: &quot;sample.csv&quot;,
+      &quot;format&quot;: &quot;csv&quot;,
+      &quot;content&quot;: &quot;id,company,plan,active\n101,Acme Corp,enterprise,true\n102,Globex Inc,pro,true\n103,Initech,starter,false\n&quot;
+    }
+  ]
+}</pre>
+<h2>Output fields</h2>
+<ul>
+<li><code>content_sha256</code></li>
+<li><code>format</code></li>
+<li><code>integrity</code></li>
+<li><code>records</code></li>
+<li><code>source_id</code></li>
+<li><code>source_kind</code></li>
+<li><code>status</code></li>
+<li><code>url</code></li>
+</ul>
+<h2>Price</h2>
+<ul>
+<li>CSV or JSON document parsed: $0.006 per event (csv-json-records)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/csv-json-integrity">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>

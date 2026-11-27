@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inline HTML and Markdown to Clean Markdown</title>
+<meta name="description" content="Convert inline HTML or Markdown text into clean, canonical Markdown with SHA-256 hashes for source and output. Process up to 1,000 documents per execution.">
+<link rel="canonical" href="https://plainkitbin.com/actor-markdown-convert.html">
+</head>
+<body>
+<h1>HTML to Markdown Converter: Inline HTML &amp; Text</h1>
+<p>Convert inline HTML or Markdown text into clean, canonical Markdown with SHA-256 hashes for source and output. Process up to 1,000 documents per execution.</p>
+<h2>Input example</h2>
+<pre>{
+  &quot;documents&quot;: [
+    {
+      &quot;name&quot;: &quot;welcome.html&quot;,
+      &quot;format&quot;: &quot;html&quot;,
+      &quot;content&quot;: &quot;&lt;h1&gt;Hello&lt;/h1&gt;&lt;p&gt;Welcome to Markdown.&lt;/p&gt;&quot;
+    }
+  ]
+}</pre>
+<h2>Output fields</h2>
+<ul>
+<li><code>input_index</code></li>
+<li><code>markdown</code></li>
+<li><code>document_name</code></li>
+<li><code>source_format</code></li>
+<li><code>block_count</code></li>
+<li><code>sha256</code></li>
+</ul>
+<h2>Price</h2>
+<ul>
+<li>Markdown document converted: $0.001 per event (markdown_conversion_document)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/markdown-convert">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>

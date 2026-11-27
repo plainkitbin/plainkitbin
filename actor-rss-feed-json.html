@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RSS Feed to JSON | RSS 2.0, RDF and Atom Parser</title>
+<meta name="description" content="Convert public RSS 2.0, RDF, and Atom feeds to JSON dataset rows with titles, links, ISO dates, summaries, and published_after or keyword filters.">
+<link rel="canonical" href="https://plainkitbin.com/actor-rss-feed-json.html">
+</head>
+<body>
+<h1>RSS Feed to JSON Scraper: Date &amp; Keyword Filter</h1>
+<p>Convert public RSS 2.0, RDF, and Atom feeds to JSON dataset rows with titles, links, ISO dates, summaries, and published_after or keyword filters.</p>
+<h2>Input example</h2>
+<pre>{
+  &quot;feed_urls&quot;: [
+    &quot;https://blog.python.org/feeds/posts/default&quot;
+  ],
+  &quot;max_items&quot;: 100,
+  &quot;max_feeds&quot;: 5
+}</pre>
+<h2>Output fields</h2>
+<ul>
+<li><code>entry_title</code></li>
+<li><code>link</code></li>
+<li><code>published</code></li>
+<li><code>feed_title</code></li>
+<li><code>summary</code></li>
+<li><code>author_name</code></li>
+<li><code>categories</code></li>
+<li><code>updated</code></li>
+<li><code>guid</code></li>
+</ul>
+<h2>Price</h2>
+<ul>
+<li>Feed entry extracted: $0.0003 per event (feed-entry-extracted)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/rss-feed-json">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>

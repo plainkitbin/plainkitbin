@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenAlex Scholarly Works Scraper</title>
+<meta name="description" content="Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.005 per work row.">
+<link rel="canonical" href="https://plainkitbin.com/actor-openalex-works.html">
+</head>
+<body>
+<h1>OpenAlex Works &amp; Scholarly Literature Scraper</h1>
+<p>Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.005 per work row.</p>
+<h2>What it returns</h2>
+<ul>
+<li>**Research tools and literature reviews:** Extract papers matching specific keywords, authors, or research themes.</li>
+<li>**Continuous literature monitoring:** Track new papers in rapidly developing fields like machine learning or biotechnology.</li>
+<li>**Citation dashboards and bibliometrics:** Monitor citation impact and publication velocity across institutions.</li>
+<li>**AI retrieval pipelines:** Feed structured metadata, titles, and open access full-text links into LLM context windows.</li>
+</ul>
+<h2>Input example</h2>
+<pre>{
+  &quot;search&quot;: &quot;graphene&quot;,
+  &quot;max_items&quot;: 5
+}</pre>
+<h2>Output fields</h2>
+<ul>
+<li><code>cited_by_count</code></li>
+<li><code>doi</code></li>
+<li><code>first_author_name</code></li>
+<li><code>id</code></li>
+<li><code>is_oa</code></li>
+<li><code>oa_url</code></li>
+<li><code>publication_date</code></li>
+<li><code>publication_year</code></li>
+<li><code>source_name</code></li>
+<li><code>title</code></li>
+<li><code>type</code></li>
+</ul>
+<h2>Price</h2>
+<ul>
+<li>OpenAlex work record: $0.005 per event (openalex-work)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/openalex-works">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>

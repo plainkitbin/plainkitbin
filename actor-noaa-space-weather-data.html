@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NOAA Space Weather Prediction Center (SWPC) Scraper</title>
+<meta name="description" content="Extract planetary K-index geomagnetic activity observations and space weather data from NOAA SWPC as structured JSON dataset rows for research pipelines.">
+<link rel="canonical" href="https://plainkitbin.com/actor-noaa-space-weather-data.html">
+</head>
+<body>
+<h1>NOAA Space Weather Prediction Center Scraper</h1>
+<p>Extract planetary K-index geomagnetic activity observations and space weather data from NOAA SWPC as structured JSON dataset rows for research pipelines.</p>
+<h2>What it returns</h2>
+<ul>
+<li>Observation timestamp (`time_tag`): ISO formatted UTC observation timestamps.</li>
+<li>Planetary K-index integer level (`kp_index`): Disturbance index rating geomagnetic storm impact.</li>
+<li>Estimated K-index value (`estimated_kp`): Numerical estimate of planetary geomagnetic disturbance.</li>
+<li>Formatted Kp text code (`kp`): Standardized disturbance code representation.</li>
+</ul>
+<h2>Input example</h2>
+<pre>{
+  &quot;max_items&quot;: 5
+}</pre>
+<h2>Output fields</h2>
+<ul>
+<li><code>estimated_kp</code></li>
+<li><code>kp</code></li>
+<li><code>kp_index</code></li>
+<li><code>time_tag</code></li>
+</ul>
+<h2>Price</h2>
+<ul>
+<li>NOAA SWPC space weather record: $0.00125 per event (noaa-space-weather-record)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/noaa-space-weather-data">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>
