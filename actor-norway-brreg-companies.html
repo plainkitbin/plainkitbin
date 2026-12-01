@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Norway Brreg Open Data: Norwegian Company Register</title>
+<meta name="description" content="Get Norway Brreg open data as JSON rows: Norwegian company register facts from Enhetsregisteret by name, industry or municipality, priced per row.">
+<link rel="canonical" href="https://plainkitbin.com/actor-norway-brreg-companies.html">
+</head>
+<body>
+<h1>Norway Brreg Open Data Company Register Scraper</h1>
+<p>Get Norway Brreg open data as JSON rows: Norwegian company register facts from Enhetsregisteret by name, industry or municipality, priced per row.</p>
+<h2>What it returns</h2>
+<ul>
+<li>Build a list of Norwegian limited companies in one industry and municipality, for example all restaurants registered in Oslo.</li>
+<li>Watch newly registered companies by running the Actor with a registration date window.</li>
+<li>Enrich your own customer or supplier list with the organisation number, legal form and industry code.</li>
+<li>Check whether a company is flagged as bankrupt or under winding-up before you sign a contract.</li>
+</ul>
+<h2>Input example</h2>
+<pre>{
+  &quot;search&quot;: &quot;kaffe&quot;,
+  &quot;organisasjonsform&quot;: [
+    &quot;AS&quot;
+  ],
+  &quot;registered_from&quot;: &quot;2024-01-01&quot;,
+  &quot;max_items&quot;: 5
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>Brreg company record: $0.005 per event (brreg-company)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/norway-brreg-companies">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>
