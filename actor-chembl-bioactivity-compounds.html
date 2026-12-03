@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ChEMBL Bioactivity Data: Compounds and Targets</title>
+<meta name="description" content="Get ChEMBL bioactivity and compound data as JSON rows: IC50 and Ki values by target or molecule, SMILES and IDs, with CC BY-SA 3.0 attribution. Priced per row.">
+<link rel="canonical" href="https://plainkitbin.com/actor-chembl-bioactivity-compounds.html">
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Get ChEMBL bioactivity and compound data as JSON rows: IC50 and Ki values by target or molecule, SMILES and IDs, with CC BY-SA 3.0 attribution. Priced per row.", "name": "ChEMBL Bioactivity and Compounds Data Scraper", "offers": {"\u0040type": "Offer", "price": 0.005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/chembl-bioactivity-compounds", "url": "https://plainkitbin.com/actor-chembl-bioactivity-compounds.html"}</script>
+</head>
+<body>
+<h1>ChEMBL Bioactivity and Compounds Data Scraper</h1>
+<p>Get ChEMBL bioactivity and compound data as JSON rows: IC50 and Ki values by target or molecule, SMILES and IDs, with CC BY-SA 3.0 attribution. Priced per row.</p>
+<h2>What it returns</h2>
+<ul>
+<li>`activity`: bioactivity measurements (for example IC50 or Ki values) of one biological target or one compound, with compound ID, target name and organism, assay ID, relation, value, units, pChEMBL value, canonical SMILES and source document.</li>
+<li>`molecule`: compound records found by a name fragment or a ChEMBL ID, with preferred name and canonical SMILES.</li>
+<li>Collect the measured IC50 values of a target to build a training set for a screening model.</li>
+<li>Look up all bioactivities recorded for one compound before you plan an experiment.</li>
+<li>Find compounds by name and get their ChEMBL IDs and SMILES for joins with your own tables.</li>
+<li>Give an AI agent a tool that answers questions about compounds and targets with sourced rows.</li>
+</ul>
+<h2>Input example</h2>
+<pre>{
+  &quot;resource&quot;: &quot;activity&quot;,
+  &quot;target_chembl_id&quot;: &quot;CHEMBL2095173&quot;,
+  &quot;max_items&quot;: 5
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>ChEMBL bioactivity record: $0.005 per event (chembl-bioactivity-record)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/chembl-bioactivity-compounds">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>
