@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FDIC Bank Institutions: BankFind Data as JSON</title>
+<meta name="description" content="Get FDIC bank institutions data as JSON rows: certificate, charter, state, assets, deposits and ROA from the public BankFind API, priced per row.">
+<link rel="canonical" href="https://plainkitbin.com/actor-fdic-bank-institutions.html">
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Get FDIC bank institutions data as JSON rows: certificate, charter, state, assets, deposits and ROA from the public BankFind API, priced per row.", "name": "FDIC Bank Institutions & Financials API Scraper", "offers": {"\u0040type": "Offer", "price": 0.005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/fdic-bank-institutions", "url": "https://plainkitbin.com/actor-fdic-bank-institutions.html"}</script>
+</head>
+<body>
+<h1>FDIC Bank Institutions &amp; Financials API Scraper</h1>
+<p>Get FDIC bank institutions data as JSON rows: certificate, charter, state, assets, deposits and ROA from the public BankFind API, priced per row.</p>
+<h2>What it returns</h2>
+<ul>
+<li>Build a list of the largest banks in one state, sorted by total assets.</li>
+<li>Screen institutions by charter class (national bank, state member bank, savings bank) and a minimum asset size.</li>
+<li>Enrich your own customer, vendor or counterparty list with the FDIC certificate number and headline financials.</li>
+<li>Check whether an institution is still active before you sign a contract.</li>
+</ul>
+<h2>Input example</h2>
+<pre>{
+  &quot;state&quot;: &quot;NY&quot;,
+  &quot;active_only&quot;: true,
+  &quot;max_items&quot;: 5
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>FDIC institution record: $0.005 per event (fdic-institution-record)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/fdic-bank-institutions">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>
