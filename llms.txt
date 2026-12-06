@@ -8,10 +8,10 @@
 - Description: Public B2B data Actors via Apify MCP: AusTender, SEC EDGAR, FDA, Companies House, and ATS jobs.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 - Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/austender-contracts,plainkitbin/sec-edgar-filings,plainkitbin/fda-recalls,plainkitbin/companies-house-basic-company-data,plainkitbin/ats-jobs-scraper
-- Server: `com.plainkitbin/company-and-contract-registers` (version `1.1.0`)
-- Description: Company registers and public contracts via Apify MCP: US, UK, France, Norway, Taiwan, Spain, LEI.
+- Server: `com.plainkitbin/company-and-contract-registers` (version `1.2.0`)
+- Description: Company, school & contract registers via Apify MCP: US, EU, UK, France, Norway, Taiwan, Spain, LEI.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
-- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts,plainkitbin/pd-france-company,plainkitbin/norway-brreg-companies,plainkitbin/taiwan-gcis-companies,plainkitbin/pd-spain-borme,plainkitbin/pd-us-congress,plainkitbin/gleif-lei-company-registry,plainkitbin/fdic-bank-institutions,plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders
+- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts,plainkitbin/pd-france-company,plainkitbin/norway-brreg-companies,plainkitbin/taiwan-gcis-companies,plainkitbin/pd-spain-borme,plainkitbin/pd-us-congress,plainkitbin/gleif-lei-company-registry,plainkitbin/fdic-bank-institutions,plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders,plainkitbin/eu-ted-procurement-tenders,plainkitbin/pd-uk-contracts,plainkitbin/pd-us-education
 - Server: `com.plainkitbin/dev-packages-and-earth-data` (version `1.0.0`)
 - Description: PyPI, RubyGems, England planning, NOAA space weather, USGS, and MODIS fire data via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
@@ -20,10 +20,10 @@
 - Description: Jobs, e-commerce, SEO audits, sitemaps, articles, PDFs, and email validation via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 - Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/greenhouse-jobs-scraper,plainkitbin/shopify-woocommerce-products,plainkitbin/seo-onpage-audit,plainkitbin/sitemap-extract,plainkitbin/article-extract,plainkitbin/markdown-convert,plainkitbin/pdf-extract,plainkitbin/csv-json-integrity,plainkitbin/email-syntax-mx-validator,plainkitbin/rss-feed-json,plainkitbin/career-scraper
-- Server: `com.plainkitbin/pharma-and-research-data` (version `1.1.0`)
+- Server: `com.plainkitbin/pharma-and-research-data` (version `1.2.0`)
 - Description: Recalls, drug data, NPI providers, bioactivity, and scholarly papers via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
-- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry
+- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry,plainkitbin/pubmed-research-articles
 
 ## Live Public Apify Actors
 
@@ -57,7 +57,9 @@
 - [France Company Data Scraper: SIRENE, INSEE & NAF](https://apify.com/plainkitbin/pd-france-company) — [Details](https://plainkitbin.com/actor-pd-france-company.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-france-company) | Price: French company record: $0.001 per event (france-company)
 - [US Gov Contracts Scraper: USAspending Agency Data](https://apify.com/plainkitbin/pd-gov-contracts) — [Details](https://plainkitbin.com/actor-pd-gov-contracts.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts) | Price: USAspending record: $0.003 per event (gov-contract)
 - [Spain BORME Scraper: Registro Mercantil Data](https://apify.com/plainkitbin/pd-spain-borme) — [Details](https://plainkitbin.com/actor-pd-spain-borme.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-spain-borme) | Price: BORME notice record: $0.003 per event (borme-notice)
+- [UK Find a Tender Company & Contracts Scraper](https://apify.com/plainkitbin/pd-uk-contracts) — [Details](https://plainkitbin.com/actor-pd-uk-contracts.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-uk-contracts) | Price: UK tender notice row: $0.004 per event (tender-notice)
 - [US Congress Bills Scraper: GovInfo Bill Status](https://apify.com/plainkitbin/pd-us-congress) — [Details](https://plainkitbin.com/actor-pd-us-congress.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-us-congress) | Price: GovInfo bill record: $0.005 per event (govinfo-bill)
+- [Education Data Portal School Directory Scraper](https://apify.com/plainkitbin/pd-us-education) — [Details](https://plainkitbin.com/actor-pd-us-education.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-us-education) | Price: School directory record: $0.004 per event (school-record)
 - [PDF to Text & PDF Extractor: Markdown & Hashes](https://apify.com/plainkitbin/pdf-extract) — [Details](https://plainkitbin.com/actor-pdf-extract.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pdf-extract) | Price: PDF page processed: $0.002 per event (pdf-page)
 - [PLOS ONE Open Articles Scraper: Search API](https://apify.com/plainkitbin/plos-one-open-articles) — [Details](https://plainkitbin.com/actor-plos-one-open-articles.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/plos-one-open-articles) | Price: PLOS One Open Article Record: $0.00099 per event (plos-one-open-article)
 - [PubMed Research Articles & Biomedical Metadata Scraper](https://apify.com/plainkitbin/pubmed-research-articles) — [Details](https://plainkitbin.com/actor-pubmed-research-articles.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pubmed-research-articles) | Price: PubMed article record: $0.004 per event (pubmed-article-record)
