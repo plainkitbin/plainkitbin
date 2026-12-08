@@ -11,7 +11,7 @@
 - Server: `com.plainkitbin/company-and-contract-registers` (version `1.3.0`)
 - Description: Company, school & contract registers via Apify MCP: US, EU, UK, France, Norway, Taiwan, Spain, LEI.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
-- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts,plainkitbin/pd-france-company,plainkitbin/norway-brreg-companies,plainkitbin/taiwan-gcis-companies,plainkitbin/pd-spain-borme,plainkitbin/pd-us-congress,plainkitbin/gleif-lei-company-registry,plainkitbin/fdic-bank-institutions,plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders,plainkitbin/eu-ted-procurement-tenders,plainkitbin/pd-uk-contracts,plainkitbin/pd-us-education,plainkitbin/pd-uae-business,plainkitbin/pd-ucc-lien
+- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts,plainkitbin/pd-france-company,plainkitbin/norway-brreg-companies,plainkitbin/taiwan-gcis-companies,plainkitbin/pd-spain-borme,plainkitbin/pd-us-congress,plainkitbin/gleif-lei-company-registry,plainkitbin/fdic-bank-institutions,plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders,plainkitbin/eu-ted-procurement-tenders,plainkitbin/pd-uk-contracts,plainkitbin/pd-us-education,plainkitbin/pd-uae-business,plainkitbin/pd-ucc-lien,plainkitbin/pd-company-employee
 - Server: `com.plainkitbin/dev-packages-and-earth-data` (version `1.1.0`)
 - Description: PyPI, RubyGems, England planning, NOAA space weather, USGS, and MODIS fire data via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
@@ -20,10 +20,10 @@
 - Description: Jobs, e-commerce, SEO audits, sitemaps, articles, PDFs, and email validation via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 - Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/greenhouse-jobs-scraper,plainkitbin/shopify-woocommerce-products,plainkitbin/seo-onpage-audit,plainkitbin/sitemap-extract,plainkitbin/article-extract,plainkitbin/markdown-convert,plainkitbin/pdf-extract,plainkitbin/csv-json-integrity,plainkitbin/email-syntax-mx-validator,plainkitbin/rss-feed-json,plainkitbin/career-scraper
-- Server: `com.plainkitbin/pharma-and-research-data` (version `1.2.0`)
+- Server: `com.plainkitbin/pharma-and-research-data` (version `1.3.0`)
 - Description: Recalls, drug data, NPI providers, bioactivity, and scholarly papers via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
-- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry,plainkitbin/pubmed-research-articles
+- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry,plainkitbin/pubmed-research-articles,plainkitbin/pd-ny-nursing
 
 ## Live Public Apify Actors
 
