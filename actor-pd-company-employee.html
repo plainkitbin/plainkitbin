@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clearbit Enrichment Alternative: Company Employee Count</title>
+<meta name="description" content="Clearbit enrichment alternative for company employee count lookup: returns employee numbers and website rows from Wikidata items as JSON dataset records.">
+<link rel="canonical" href="https://plainkitbin.com/actor-pd-company-employee.html">
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Clearbit enrichment alternative for company employee count lookup: returns employee numbers and website rows from Wikidata items as JSON dataset records.", "name": "Company Enrichment: Employee Count & Website", "offers": {"\u0040type": "Offer", "price": 0.005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-company-employee", "url": "https://plainkitbin.com/actor-pd-company-employee.html"}</script>
+</head>
+<body>
+<h1>Company Enrichment: Employee Count &amp; Website</h1>
+<p>Clearbit enrichment alternative for company employee count lookup: returns employee numbers and website rows from Wikidata items as JSON dataset records.</p>
+<h2>What it returns</h2>
+<ul>
+<li>Only items that carry an employee count (property P1128) produce a row. Large and listed companies are covered far better than small firms.</li>
+<li>Wikidata is edited by volunteers. A count can be many years old, so check `employee_count_date` before you rely on it. A date known only to the year looks like `2022-00-00`.</li>
+<li>A name search takes the best-ranked matches that have an employee count. A university or other organisation with the same name can match. Use item IDs when you need an exact entity.</li>
+<li>When an item lists several websites, the one with the shortest path is returned, and among equal paths an English one.</li>
+<li>Items about human beings are skipped.</li>
+</ul>
+<h2>Input example</h2>
+<pre>{
+  &quot;companies&quot;: [
+    &quot;Google&quot;,
+    &quot;Siemens&quot;
+  ],
+  &quot;max_items&quot;: 5
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>Company record: $0.005 per event (company-record)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/pd-company-employee">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>
