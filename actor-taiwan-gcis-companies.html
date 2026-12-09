@@ -18,6 +18,47 @@
   ],
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>business_accounting_numbers</code></td><td>array</td><td>List of 8-digit Taiwan Unified Business Numbers to look up.</td></tr>
+<tr><td><code>search</code></td><td>string</td><td>8-digit Unified Business Number or comma-separated numbers.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of company records to deliver.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>Business_Accounting_NO</code></li>
+<li><code>Capital_Stock_Amount</code></li>
+<li><code>Case_Status</code></li>
+<li><code>Case_Status_Desc</code></li>
+<li><code>Change_Of_Approval_Data</code></li>
+<li><code>Company_Location</code></li>
+<li><code>Company_Name</code></li>
+<li><code>Company_Setup_Date</code></li>
+<li><code>Company_Status_Desc</code></li>
+<li><code>Equity_Amt</code></li>
+<li><code>Paid_In_Capital_Amount</code></li>
+<li><code>Register_Organization_Desc</code></li>
+<li><code>Responsible_Name</code></li>
+<li><code>Revoke_App_Date</code></li>
+<li><code>Share_Val</code></li>
+<li><code>Sus_App_Date</code></li>
+<li><code>Sus_Beg_Date</code></li>
+<li><code>Sus_End_Date</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/taiwan-gcis-companies</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;taiwan-gcis-companies&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/taiwan-gcis-companies&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Taiwan company record: $0.004 per event (company)</li>

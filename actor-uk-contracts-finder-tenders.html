@@ -15,6 +15,78 @@
   &quot;source&quot;: &quot;contracts_finder&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>source</code></td><td>string</td><td>Select which UK government OCDS feed to query: Contracts Finder, Find a Tender (FTS), or both.</td></tr>
+<tr><td><code>published_from</code></td><td>string</td><td>Optional lower date/datetime bound in ISO 8601 format (for example 2026-11-01 or 2026-11-01T00:00:00Z). Defaults to the last 30 days for Contracts Finder when omitted.</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Optional. When set above 0, the lower date bound is now (UTC) minus this many days, so a scheduled run fetches only notices published or updated in that window. When published_from is also given, published_from wins. Leave empty or 0 to use published_from or the 30-day default.</td></tr>
+<tr><td><code>published_to</code></td><td>string</td><td>Optional upper date/datetime bound in ISO 8601 format (for example 2026-12-01 or 2026-12-01T23:59:59Z).</td></tr>
+<tr><td><code>stages</code></td><td>array</td><td>Optional procurement stage filters such as planning, tender, award, or implementation. Leave empty for all stages.</td></tr>
+<tr><td><code>cpv_codes</code></td><td>array</td><td>Optional CPV classification prefix strings (for example 48 or 72000000) filtered client-side against notice item classification IDs.</td></tr>
+<tr><td><code>keyword</code></td><td>string</td><td>Optional case-insensitive substring matched client-side against notice title and description.</td></tr>
+<tr><td><code>only_open</code></td><td>boolean</td><td>When true, keep only notices whose tender closing date (deadline_date) is still in the future (UTC). Notices without a closing date are dropped. Default false keeps all notices.</td></tr>
+<tr><td><code>min_value_gbp</code></td><td>number</td><td>Optional minimum notice value in GBP, compared with value_amount. Notices without a value, or with a non-GBP currency, are dropped when this or max_value_gbp is set.</td></tr>
+<tr><td><code>max_value_gbp</code></td><td>number</td><td>Optional maximum notice value in GBP, compared with value_amount. Notices without a value, or with a non-GBP currency, are dropped when this or min_value_gbp is set.</td></tr>
+<tr><td><code>regions</code></td><td>array</td><td>Optional list of delivery region names (for example &#x27;London&#x27; or &#x27;North West&#x27;). A notice passes when one of its delivery regions equals one of these names, ignoring case. Notices without a delivery region are dropped when this is set.</td></tr>
+<tr><td><code>buyers</code></td><td>array</td><td>Optional list of buyer name fragments. A notice passes when its buyer name contains any fragment, ignoring case.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of tender notice records to output (1 to 500).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>ocid</code></li>
+<li><code>release_id</code></li>
+<li><code>source</code></li>
+<li><code>title</code></li>
+<li><code>buyer_name</code></li>
+<li><code>stage</code></li>
+<li><code>status</code></li>
+<li><code>published_date</code></li>
+<li><code>deadline_date</code></li>
+<li><code>value_amount</code></li>
+<li><code>value_currency</code></li>
+<li><code>cpv_codes</code></li>
+<li><code>notice_url</code></li>
+<li><code>license</code></li>
+</ul>
+<h2>Live sample</h2>
+<p>Last verified: 2026-12-08T10:11:04Z</p>
+<p>A live run with <code>{"source": "contracts_finder", "max_items": 200, "only_open": true}</code> returned 19 notices still open for bids. The first three rows of that run:</p>
+<table>
+<tr><th>Title</th><th>Buyer</th><th>Closes (deadline_date)</th><th>Value (GBP)</th><th>Notice</th></tr>
+<tr><td>Manchester International Airport Phase 2 - Precast Concrete Riser Units</td><td>Kier Transportation - CP7 NWC</td><td>2026-12-21T17:00:00Z</td><td>500000.0</td><td>https://www.contractsfinder.service.gov.uk/Notice/adc17140-5ca7-4d45-99e3-0cfc563422cb</td></tr>
+<tr><td>Resourcing partner for subcontract bids - CRS/PARTNER/2026-01</td><td>CRS Resource Ltd</td><td>2027-03-31T15:05:00+01:00</td><td>250000.0</td><td>https://www.contractsfinder.service.gov.uk/Notice/b8f02bd8-504c-4cbd-ae3d-e71d1f4b56d4</td></tr>
+<tr><td>DSP1 1469 Tree Works - Monkridge Frontage, Crouch End Hill N8</td><td>London Borough of Haringey</td><td>2026-12-13T15:06:40Z</td><td>90000.0</td><td>https://www.contractsfinder.service.gov.uk/Notice/90454d77-5128-43a8-8e53-2a10c727c0df</td></tr>
+</table>
+<h2>Daily monitoring</h2>
+<p>Schedule the Actor once a day with <code>days_back</code> set to <code>1</code> to receive only new and updated notices. Contracts Finder selects notices by publication date and Find a Tender selects them by last update date, so each daily run returns only notices from the last day and does not repeat the 30-day history.</p>
+<pre>{
+  &quot;source&quot;: &quot;both&quot;,
+  &quot;days_back&quot;: 1,
+  &quot;max_items&quot;: 500
+}</pre>
+<h2>Use in n8n (HTTP Request)</h2>
+<p>In n8n, add an HTTP Request node with these settings:</p>
+<ul>
+<li>Method: <code>POST</code></li>
+<li>URL: <code>https://api.apify.com/v2/acts/plainkitbin~uk-contracts-finder-tenders/run-sync-get-dataset-items?token=&lt;YOUR_APIFY_TOKEN&gt;</code></li>
+<li>Send Body: on, Body Content Type: JSON</li>
+<li>Body: <code>{"source": "contracts_finder", "only_open": true, "regions": ["London"], "max_items": 10}</code></li>
+</ul>
+<p>The response is the dataset as a JSON array, one object per notice. Replace <code>&lt;YOUR_APIFY_TOKEN&gt;</code> with your own Apify API token.</p>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/uk-contracts-finder-tenders</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;uk-contracts-finder-tenders&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/uk-contracts-finder-tenders&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>UK tender notice record: $0.0019 per event (uk-tender-notice)</li>

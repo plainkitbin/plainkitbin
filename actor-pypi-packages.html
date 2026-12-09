@@ -19,6 +19,39 @@
   ],
   &quot;max_items&quot;: 3
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>package_names</code></td><td>array</td><td>PyPI project names to look up, for example requests or flask. Up to 100 names; names that do not exist return no row.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of package rows to output (prefilled default 10, hard upper bound 100).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>keywords</code></li>
+<li><code>license</code></li>
+<li><code>license_expression</code></li>
+<li><code>name</code></li>
+<li><code>package_url</code></li>
+<li><code>release_url</code></li>
+<li><code>requires_python</code></li>
+<li><code>summary</code></li>
+<li><code>upload_time</code></li>
+<li><code>version</code></li>
+<li><code>yanked</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pypi-packages</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pypi-packages&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pypi-packages&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>PyPI package record: $0.003 per event (pypi-package)</li>

@@ -15,6 +15,49 @@
   &quot;query&quot;: &quot;oncology clinical trial&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>query</code></td><td>string</td><td>PubMed search query (keywords, MeSH terms, author, or journal filter).</td></tr>
+<tr><td><code>min_date</code></td><td>string</td><td>Earliest publication date in YYYY/MM/DD or YYYY-MM-DD format. Leave empty for no lower bound.</td></tr>
+<tr><td><code>max_date</code></td><td>string</td><td>Latest publication date in YYYY/MM/DD or YYYY-MM-DD format. Leave empty for no upper bound.</td></tr>
+<tr><td><code>sort</code></td><td>string</td><td>Sort order for PubMed search results: relevance or pub_date (newest publication date first).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of PubMed article records to output (1 to 500, default 25).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>pmid</code></li>
+<li><code>title</code></li>
+<li><code>journal</code></li>
+<li><code>full_journal_name</code></li>
+<li><code>pub_date</code></li>
+<li><code>epub_date</code></li>
+<li><code>sort_pub_date</code></li>
+<li><code>volume</code></li>
+<li><code>issue</code></li>
+<li><code>pages</code></li>
+<li><code>pub_types</code></li>
+<li><code>language</code></li>
+<li><code>doi</code></li>
+<li><code>pmc_id</code></li>
+<li><code>issn</code></li>
+<li><code>author_count</code></li>
+<li><code>first_author</code></li>
+<li><code>pubmed_url</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pubmed-research-articles</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pubmed-research-articles&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pubmed-research-articles&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>PubMed article record: $0.004 per event (pubmed-article-record)</li>

@@ -16,6 +16,55 @@
   &quot;lien_status&quot;: &quot;Active&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>search</code></td><td>string</td><td>Case-insensitive keyword matching debtor or secured party business name in data.ct.gov dataset xfev-8smz.</td></tr>
+<tr><td><code>debtor_city</code></td><td>string</td><td>Filter filings by exact debtor city name (for example HARTFORD, WATERFORD, or NEW LONDON). Leave empty for all cities.</td></tr>
+<tr><td><code>lien_status</code></td><td>string</td><td>Filter by lien status: Active, Released, or Terminated. Leave empty for all statuses.</td></tr>
+<tr><td><code>lien_type</code></td><td>string</td><td>Filter by lien type code (tx_lien_descript), such as OFS, MUNICIPAL, IRS, or LABOR. Leave empty for all lien types.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Filter filings with filing date (dt_accept) on or after this date (YYYY-MM-DD).</td></tr>
+<tr><td><code>date_to</code></td><td>string</td><td>Filter filings with filing date (dt_accept) on or before this date (YYYY-MM-DD).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of UCC lien filing rows to output in one run (1 to 1000).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>id_lien_flng_nbr</code></li>
+<li><code>id_ucc_flng_nbr</code></li>
+<li><code>lien_status</code></li>
+<li><code>cd_flng_type</code></li>
+<li><code>tx_lien_descript</code></li>
+<li><code>debtor_nm_bus</code></li>
+<li><code>debtor_ad_str1</code></li>
+<li><code>debtor_ad_str2</code></li>
+<li><code>debtor_ad_city</code></li>
+<li><code>debtor_ad_state</code></li>
+<li><code>debtor_ad_zip</code></li>
+<li><code>sec_party_nm_bus</code></li>
+<li><code>sec_party_ad_str1</code></li>
+<li><code>sec_party_ad_str2</code></li>
+<li><code>sec_party_ad_city</code></li>
+<li><code>sec_party_ad_state</code></li>
+<li><code>sec_party_ad_zip</code></li>
+<li><code>dt_accept</code></li>
+<li><code>dt_lapse</code></li>
+<li><code>cd_volume</code></li>
+<li><code>cd_start_page</code></li>
+<li><code>qt_pages</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-ucc-lien</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-ucc-lien&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-ucc-lien&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Connecticut UCC lien filing row: $0.005 per event (ct-ucc-lien)</li>

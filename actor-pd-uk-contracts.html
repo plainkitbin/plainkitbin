@@ -22,6 +22,48 @@
   &quot;date_to&quot;: &quot;2026-11-26&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>search</code></td><td>string</td><td>Keep only notices whose title, description, buyer name or CPV text contains this text. Leave empty for all notices.</td></tr>
+<tr><td><code>stage</code></td><td>string</td><td>Stage of the contracting process: planning, tender or award. Leave empty for all stages.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Earliest last-updated date of a notice, format YYYY-MM-DD. Leave empty to start 7 days back.</td></tr>
+<tr><td><code>date_to</code></td><td>string</td><td>Latest last-updated date of a notice, format YYYY-MM-DD. Leave empty for no upper date.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of notice rows to output (prefilled default 10).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>release_id</code></li>
+<li><code>ocid</code></li>
+<li><code>published_date</code></li>
+<li><code>stages</code></li>
+<li><code>buyer_name</code></li>
+<li><code>buyer_id</code></li>
+<li><code>tender_title</code></li>
+<li><code>tender_status</code></li>
+<li><code>tender_description</code></li>
+<li><code>procurement_method</code></li>
+<li><code>main_procurement_category</code></li>
+<li><code>value_amount</code></li>
+<li><code>value_currency</code></li>
+<li><code>cpv_code</code></li>
+<li><code>cpv_description</code></li>
+<li><code>tender_end_date</code></li>
+<li><code>notice_url</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-uk-contracts</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-uk-contracts&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-uk-contracts&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>UK tender notice row: $0.004 per event (tender-notice)</li>

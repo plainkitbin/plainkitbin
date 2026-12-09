@@ -23,6 +23,55 @@
   &quot;active_only&quot;: true,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>search</code></td><td>string</td><td>Words searched in the institution name, for example First or Savings. Letters, digits, spaces and &amp; . , &#x27; - only. Leave empty for no name filter.</td></tr>
+<tr><td><code>state</code></td><td>string</td><td>Two-letter US state code of the institution address, for example CA or NY. Leave empty for all states.</td></tr>
+<tr><td><code>active_only</code></td><td>boolean</td><td>Return only institutions that are currently active. Turn off to include closed institutions.</td></tr>
+<tr><td><code>bank_class</code></td><td>string</td><td>FDIC charter class code, for example N (national bank), SM (state member bank), NM (state non-member bank), SB (savings bank) or SA (savings association). Leave empty for all classes.</td></tr>
+<tr><td><code>min_assets_thousands</code></td><td>number</td><td>Only institutions with at least this much total assets, in thousands of US dollars (1000000 means one billion dollars). Leave empty for no minimum.</td></tr>
+<tr><td><code>sort_by</code></td><td>string</td><td>Field the rows are sorted by.</td></tr>
+<tr><td><code>sort_order</code></td><td>string</td><td>DESC puts the largest or last values first, ASC the smallest or first.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of institution rows to output (prefilled default 25).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>cert</code></li>
+<li><code>institution_name</code></li>
+<li><code>active</code></li>
+<li><code>bank_class</code></li>
+<li><code>charter_agent</code></li>
+<li><code>regulator</code></li>
+<li><code>city</code></li>
+<li><code>state</code></li>
+<li><code>zip_code</code></li>
+<li><code>county</code></li>
+<li><code>total_assets_thousands</code></li>
+<li><code>total_deposits_thousands</code></li>
+<li><code>total_equity_thousands</code></li>
+<li><code>net_income_thousands</code></li>
+<li><code>roa</code></li>
+<li><code>roe</code></li>
+<li><code>offices</code></li>
+<li><code>established_date</code></li>
+<li><code>last_updated</code></li>
+<li><code>website</code></li>
+<li><code>fdic_profile_url</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/fdic-bank-institutions</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;fdic-bank-institutions&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/fdic-bank-institutions&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>FDIC institution record: $0.005 per event (fdic-institution-record)</li>

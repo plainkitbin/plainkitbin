@@ -15,6 +15,38 @@
   &quot;search&quot;: &quot;arrow&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>search</code></td><td>string</td><td>Keep only icons whose name, label or search terms contain this text (case-insensitive). Leave empty for all icons.</td></tr>
+<tr><td><code>style</code></td><td>string</td><td>Keep only icons that exist in this style: solid, regular or brands. Leave empty for all styles.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of icon rows to output (prefilled default 10, hard upper bound 2000).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>alias_names</code></li>
+<li><code>changes</code></li>
+<li><code>free_styles</code></li>
+<li><code>label</code></li>
+<li><code>ligatures</code></li>
+<li><code>name</code></li>
+<li><code>search_terms</code></li>
+<li><code>styles</code></li>
+<li><code>unicode</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-icon</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-icon&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-icon&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Icon metadata record: $0.003 per event (icon-record)</li>

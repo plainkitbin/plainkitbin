@@ -21,6 +21,38 @@
   &quot;start_page&quot;: 1,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>start_page</code></td><td>integer</td><td>First API page to read (10 licence records per page). Raise it to continue after the rows of an earlier run.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of licence rows to output (prefilled default 10).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>license_id</code></li>
+<li><code>company_name</code></li>
+<li><code>address</code></li>
+<li><code>website</code></li>
+<li><code>latitude</code></li>
+<li><code>longitude</code></li>
+<li><code>emirate</code></li>
+<li><code>area</code></li>
+<li><code>products</code></li>
+<li><code>activities</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-uae-business</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-uae-business&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-uae-business&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Industrial licence row: $0.005 per event (industrial-license-row)</li>

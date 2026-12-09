@@ -15,6 +15,38 @@
   &quot;query&quot;: &quot;developer tools&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>query</code></td><td>string</td><td>Words to search for in the Actions section of GitHub Marketplace, for example developer tools or docker.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Largest number of action rows to deliver in one run.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>name</code></li>
+<li><code>slug</code></li>
+<li><code>url</code></li>
+<li><code>description</code></li>
+<li><code>action_id</code></li>
+<li><code>type</code></li>
+<li><code>color</code></li>
+<li><code>creator_badge</code></li>
+<li><code>search_query</code></li>
+<li><code>reason_code</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-github-marketplace</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-github-marketplace&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-github-marketplace&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Marketplace action row: $0.00275 per event (marketplace-action)</li>

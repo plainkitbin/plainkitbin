@@ -17,6 +17,48 @@
   &quot;include_status&quot;: true,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>din</code></td><td>string</td><td>Eight-digit Drug Identification Number, for example 00000019. Shorter numbers are padded with leading zeros. Can be combined with brand name and status.</td></tr>
+<tr><td><code>drug_code</code></td><td>string</td><td>Health Canada drug product code (digits), for example 225. Cannot be combined with the other filters. Leave empty when searching by DIN, brand name or status.</td></tr>
+<tr><td><code>brand_name</code></td><td>string</td><td>Text searched anywhere in the brand name (Health Canada parameter brandname), for example placidyl. Leave empty to skip.</td></tr>
+<tr><td><code>status_code</code></td><td>string</td><td>Product status code: 1 Approved, 2 Marketed, 3 Cancelled Pre Market, 4 Cancelled Post Market, 6 Dormant, 9 Cancelled (Unreturned Annual), 10 Cancelled (Safety Issue), 11 Authorized By Interim Order, 12 Authorization By Interim Order Revoked, 13 Restricted Access, 14 Authorization By Interim Order Expired, 15 Cancelled (Transitioned to Biocides). Leave empty to skip.</td></tr>
+<tr><td><code>include_ingredients</code></td><td>boolean</td><td>Add the active ingredient list of each product (one extra API request per product).</td></tr>
+<tr><td><code>include_status</code></td><td>boolean</td><td>Add the current status and its date of each product (one extra API request per product).</td></tr>
+<tr><td><code>lang</code></td><td>string</td><td>Language of class and status texts: en (English) or fr (French).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of drug product rows to output (default 25, at most 200).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>drug_code</code></li>
+<li><code>din</code></li>
+<li><code>brand_name</code></li>
+<li><code>class_name</code></li>
+<li><code>descriptor</code></li>
+<li><code>company_name</code></li>
+<li><code>ai_group_no</code></li>
+<li><code>number_of_ais</code></li>
+<li><code>last_update_date</code></li>
+<li><code>status</code></li>
+<li><code>status_date</code></li>
+<li><code>active_ingredients</code></li>
+<li><code>source_url</code></li>
+<li><code>license</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/canada-health-drug-products</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;canada-health-drug-products&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/canada-health-drug-products&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>DPD drug product record: $0.004 per event (dpd-drug-product)</li>

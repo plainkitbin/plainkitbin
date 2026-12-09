@@ -15,6 +15,41 @@
   &quot;date&quot;: &quot;20261123&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>date</code></td><td>string</td><td>Publication date of the BORME daily summary (YYYY-MM-DD or YYYYMMDD, e.g. 20261123).</td></tr>
+<tr><td><code>section</code></td><td>string</td><td>Filter by BORME section: &#x27;A&#x27; (Actos inscritos), &#x27;B&#x27; (Otros actos publicados), or &#x27;C&#x27; (Anuncios y avisos legales). Leave empty for all sections.</td></tr>
+<tr><td><code>query</code></td><td>string</td><td>Case-insensitive substring filter matching province title (e.g. &#x27;MADRID&#x27;, &#x27;BARCELONA&#x27;) or notice identifier (e.g. &#x27;BORME-A-2026-224-28&#x27;).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of BORME summary notice items to output (1 to 1000).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>diario_numero</code></li>
+<li><code>fecha_publicacion</code></li>
+<li><code>identificador</code></li>
+<li><code>pagina_final</code></li>
+<li><code>pagina_inicial</code></li>
+<li><code>seccion_codigo</code></li>
+<li><code>seccion_nombre</code></li>
+<li><code>sz_bytes</code></li>
+<li><code>titulo</code></li>
+<li><code>url_html</code></li>
+<li><code>url_pdf</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-spain-borme</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-spain-borme&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-spain-borme&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>BORME notice record: $0.003 per event (borme-notice)</li>

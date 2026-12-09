@@ -16,6 +16,11 @@
     &quot;https://www.python.org/about/&quot;
   ]
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>urls</code></td><td>array</td><td>One to 180 public HTTP or HTTPS article page URLs. The Actor does not follow page links.</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>title</code></li>
@@ -29,6 +34,19 @@
 <li><code>word_count</code></li>
 <li><code>content_sha256</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/article-extract</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;article-extract&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/article-extract&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Article extracted: $0.00299 per event (article-extracted)</li>

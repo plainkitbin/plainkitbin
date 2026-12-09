@@ -22,6 +22,46 @@
   &quot;bill_type&quot;: &quot;s&quot;,
   &quot;max_items&quot;: 2
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>congress</code></td><td>integer</td><td>Number of the US Congress to read, for example 119. GovInfo BILLSTATUS files start at Congress 108.</td></tr>
+<tr><td><code>bill_type</code></td><td>string</td><td>Kind of measure: House or Senate bill, joint resolution, concurrent resolution or simple resolution.</td></tr>
+<tr><td><code>search</code></td><td>string</td><td>Optional text that must appear in the bill title (case does not matter). A search reads at most the pages needed for the requested rows plus 200 more bill files.</td></tr>
+<tr><td><code>updated_since</code></td><td>string</td><td>Optional date (YYYY-MM-DD). Only bill files that the GovInfo sitemap marks as modified on or after this date are read.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Highest number of bill rows to deliver, most recently modified files first (default 10).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>bill_id</code></li>
+<li><code>bill_number</code></li>
+<li><code>bill_type</code></li>
+<li><code>committees</code></li>
+<li><code>congress</code></li>
+<li><code>introduced_date</code></li>
+<li><code>latest_action_date</code></li>
+<li><code>latest_action_text</code></li>
+<li><code>origin_chamber</code></li>
+<li><code>policy_area</code></li>
+<li><code>reason_code</code></li>
+<li><code>sitemap_lastmod</code></li>
+<li><code>source_url</code></li>
+<li><code>title</code></li>
+<li><code>update_date</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-us-congress</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-us-congress&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-us-congress&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>GovInfo bill record: $0.005 per event (govinfo-bill)</li>

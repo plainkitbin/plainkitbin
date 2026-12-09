@@ -21,6 +21,13 @@
   &quot;operation&quot;: &quot;references&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>doi</code></td><td>string</td><td>Digital Object Identifier (DOI) of the scholarly publication (e.g. 10.1186/1756-8722-6-59).</td></tr>
+<tr><td><code>operation</code></td><td>string</td><td>Direction to traverse: &#x27;references&#x27; retrieves publications cited by the DOI; &#x27;citations&#x27; retrieves publications citing the DOI.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of citation records to deliver.</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>oci</code></li>
@@ -31,6 +38,19 @@
 <li><code>journal_sc</code></li>
 <li><code>author_sc</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/opencitations-citations</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;opencitations-citations&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/opencitations-citations&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>OpenCitations citation record: $0.005 per event (opencitations-citation)</li>

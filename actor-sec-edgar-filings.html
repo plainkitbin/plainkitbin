@@ -22,6 +22,43 @@
   ],
   &quot;max_items&quot;: 10
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>user_agent</code></td><td>string</td><td>Required by SEC fair-access policy. Format: SampleApp [email address] (buyer supplies own contact information).</td></tr>
+<tr><td><code>tickers</code></td><td>array</td><td>List of stock ticker symbols to fetch filings for.</td></tr>
+<tr><td><code>ciks</code></td><td>array</td><td>List of 10-digit Central Index Key (CIK) numbers.</td></tr>
+<tr><td><code>form_types</code></td><td>array</td><td>Filter filings by form type: 10-K, 10-Q, 8-K, 4 (Form 4 insider filings), 13F-HR (13F institutional holdings), S-1, DEF 14A. Aliases such as Form 4, 13F and Proxy also work. Leave empty to match all forms.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Earliest filing date to include in ISO format (YYYY-MM-DD).</td></tr>
+<tr><td><code>date_to</code></td><td>string</td><td>Latest filing date to include in ISO format (YYYY-MM-DD).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum total filings to output.</td></tr>
+<tr><td><code>exclude_amendments</code></td><td>boolean</td><td>When true, excludes amended SEC filings ending with /A (such as 10-K/A, 10-Q/A, 4/A).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>accession_number</code></li>
+<li><code>cik</code></li>
+<li><code>company_name</code></li>
+<li><code>filing_date</code></li>
+<li><code>filing_index_url</code></li>
+<li><code>form</code></li>
+<li><code>primary_document_url</code></li>
+<li><code>report_date</code></li>
+<li><code>ticker</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/sec-edgar-filings</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;sec-edgar-filings&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/sec-edgar-filings&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>SEC filing record: $0.003 per event (sec-filing)</li>

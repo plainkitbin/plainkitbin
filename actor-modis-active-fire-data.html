@@ -14,6 +14,44 @@
 <pre>{
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>bounding_box</code></td><td>string</td><td>Area filter as &#x27;west,south,east,north&#x27; in decimal degrees, for example &#x27;-125,32,-114,42&#x27;. Leave empty for every row of the source file.</td></tr>
+<tr><td><code>satellite</code></td><td>string</td><td>Keep rows of one satellite: &#x27;A&#x27; (Aqua) or &#x27;T&#x27; (Terra). Leave empty for both.</td></tr>
+<tr><td><code>daynight</code></td><td>string</td><td>Keep day (&#x27;D&#x27;) or night (&#x27;N&#x27;) detections. Leave empty for both.</td></tr>
+<tr><td><code>min_confidence</code></td><td>integer</td><td>Keep rows whose confidence value is at least this number (0 to 100).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of fire detection rows to output (prefilled default 10).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>latitude</code></li>
+<li><code>longitude</code></li>
+<li><code>brightness</code></li>
+<li><code>scan</code></li>
+<li><code>track</code></li>
+<li><code>acq_date</code></li>
+<li><code>acq_time</code></li>
+<li><code>satellite</code></li>
+<li><code>confidence</code></li>
+<li><code>version</code></li>
+<li><code>bright_t31</code></li>
+<li><code>frp</code></li>
+<li><code>daynight</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/modis-active-fire-data</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;modis-active-fire-data&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/modis-active-fire-data&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>MODIS fire detection row: $0.002 per event (modis-fire-detection)</li>

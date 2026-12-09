@@ -25,6 +25,50 @@
   &quot;target_chembl_id&quot;: &quot;CHEMBL2095173&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>resource</code></td><td>string</td><td>activity returns bioactivity measurements of a target or molecule; molecule returns compound records found by name or ChEMBL ID.</td></tr>
+<tr><td><code>target_chembl_id</code></td><td>string</td><td>ChEMBL ID of a biological target, for example CHEMBL2095173. Activity mode needs this or a molecule ID.</td></tr>
+<tr><td><code>molecule_chembl_id</code></td><td>string</td><td>ChEMBL ID of one compound, for example CHEMBL25 (aspirin). Works in both modes. Leave empty to filter by target or name only.</td></tr>
+<tr><td><code>query</code></td><td>string</td><td>Molecule mode: case-insensitive text searched in the preferred compound name, for example aspirin. Ignored in activity mode.</td></tr>
+<tr><td><code>standard_type</code></td><td>string</td><td>Activity mode: only measurements of this type, for example IC50 or Ki. Leave empty for all types.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of rows to output (default 25, at most 500).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>record_id</code></li>
+<li><code>resource</code></li>
+<li><code>molecule_chembl_id</code></li>
+<li><code>molecule_pref_name</code></li>
+<li><code>target_chembl_id</code></li>
+<li><code>target_pref_name</code></li>
+<li><code>target_organism</code></li>
+<li><code>assay_chembl_id</code></li>
+<li><code>standard_type</code></li>
+<li><code>standard_relation</code></li>
+<li><code>standard_value</code></li>
+<li><code>standard_units</code></li>
+<li><code>pchembl_value</code></li>
+<li><code>canonical_smiles</code></li>
+<li><code>document_chembl_id</code></li>
+<li><code>source_url</code></li>
+<li><code>license</code></li>
+<li><code>attribution</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/chembl-bioactivity-compounds</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;chembl-bioactivity-compounds&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/chembl-bioactivity-compounds&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>ChEMBL bioactivity record: $0.005 per event (chembl-bioactivity-record)</li>

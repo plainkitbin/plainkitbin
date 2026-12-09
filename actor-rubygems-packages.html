@@ -15,6 +15,43 @@
   &quot;search&quot;: &quot;rails&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>search</code></td><td>string</td><td>Search text for Ruby gems on RubyGems.org, for example a gem name or a topic word such as rails or sidekiq.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of package rows to output (prefilled default 10, hard upper bound 1000).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>bug_tracker_uri</code></li>
+<li><code>changelog_uri</code></li>
+<li><code>documentation_uri</code></li>
+<li><code>downloads</code></li>
+<li><code>gem_uri</code></li>
+<li><code>homepage_uri</code></li>
+<li><code>info</code></li>
+<li><code>licenses</code></li>
+<li><code>name</code></li>
+<li><code>platform</code></li>
+<li><code>project_uri</code></li>
+<li><code>sha</code></li>
+<li><code>source_code_uri</code></li>
+<li><code>version</code></li>
+<li><code>version_downloads</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/rubygems-packages</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;rubygems-packages&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/rubygems-packages&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>RubyGems package record: $0.002 per event (rubygems-package)</li>

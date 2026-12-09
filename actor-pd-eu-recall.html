@@ -20,6 +20,38 @@
 <pre>{
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>search</code></td><td>string</td><td>Keep reports whose reference or publication date contains this text, for example Report-2026 or 2026-11. Product names are not part of this list. Leave empty for no text filter.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Keep reports published on or after this date (format: YYYY-MM-DD). Leave empty for no lower bound.</td></tr>
+<tr><td><code>date_to</code></td><td>string</td><td>Keep reports published on or before this date (format: YYYY-MM-DD). Leave empty for no upper bound.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of weekly report rows to output (default 10, upper bound 2000).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>reference</code></li>
+<li><code>publicationDate</code></li>
+<li><code>year</code></li>
+<li><code>month</code></li>
+<li><code>day</code></li>
+<li><code>week</code></li>
+<li><code>report_language</code></li>
+<li><code>URL</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-eu-recall</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-eu-recall&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-eu-recall&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>EU Safety Gate weekly report row: $0.0005 per event (eu-recall-report)</li>

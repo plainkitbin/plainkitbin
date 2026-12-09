@@ -26,6 +26,38 @@
   ],
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>companies</code></td><td>array</td><td>Company names (for example &#x27;Siemens&#x27;) or Wikidata item IDs (for example &#x27;Q95&#x27;). At most 100 entries.</td></tr>
+<tr><td><code>matches_per_company</code></td><td>integer</td><td>How many matching items to return for each company name. An item ID always gives at most one row.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Hard upper bound on the number of rows in this run.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>query</code></li>
+<li><code>item_id</code></li>
+<li><code>label</code></li>
+<li><code>description</code></li>
+<li><code>employee_count</code></li>
+<li><code>employee_count_date</code></li>
+<li><code>website</code></li>
+<li><code>wikidata_url</code></li>
+<li><code>reason_code</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-company-employee</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-company-employee&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-company-employee&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Company record: $0.005 per event (company-record)</li>

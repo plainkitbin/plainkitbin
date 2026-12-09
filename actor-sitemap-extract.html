@@ -17,6 +17,14 @@
   ],
   &quot;max_urls&quot;: 100
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>start_urls</code></td><td>array</td><td>Provide a website URL to discover Sitemap directives in robots.txt, or a sitemap URL directly.</td></tr>
+<tr><td><code>max_urls</code></td><td>integer</td><td>Maximum page URL records to return; values above the hard limit of 500 are rejected.</td></tr>
+<tr><td><code>lastmod_after</code></td><td>string</td><td>Optional ISO 8601 date or timestamp threshold (for example 2025-01-01). Only sitemap URLs with a lastmod date on or after this threshold are emitted and charged.</td></tr>
+<tr><td><code>url_keywords</code></td><td>array</td><td>Optional list of case-insensitive URL substrings (for example [&#x27;/blog/&#x27;, &#x27;/docs/&#x27;]). Only URLs matching at least one keyword are emitted and charged.</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>record_type</code></li>
@@ -26,6 +34,19 @@
 <li><code>priority</code></li>
 <li><code>sitemap</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/sitemap-extract</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;sitemap-extract&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/sitemap-extract&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Sitemap page URL extracted: $0.0005 per event (page-url-extracted)</li>

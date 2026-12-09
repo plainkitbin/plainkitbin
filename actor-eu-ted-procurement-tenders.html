@@ -23,6 +23,44 @@
   &quot;published_from&quot;: &quot;20261101&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>country_codes</code></td><td>array</td><td>Optional list of 3-letter ISO-3166-1 alpha-3 country codes (for example DEU, FRA, ESP, ITA, NLD).</td></tr>
+<tr><td><code>cpv_codes</code></td><td>array</td><td>Optional list of 8-digit Common Procurement Vocabulary (CPV) codes (for example 48000000, 72000000).</td></tr>
+<tr><td><code>published_from</code></td><td>string</td><td>Start publication date in YYYYMMDD format (for example 20261101).</td></tr>
+<tr><td><code>published_to</code></td><td>string</td><td>Optional end publication date in YYYYMMDD format (for example 20261130). Leave empty for no upper bound.</td></tr>
+<tr><td><code>keyword</code></td><td>string</td><td>Optional plain-text keyword searched in TED notice full text (safely quoted and escaped).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of procurement notice rows to output (default 25, at most 500).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>publication_number</code></li>
+<li><code>publication_date</code></li>
+<li><code>title</code></li>
+<li><code>title_lang</code></li>
+<li><code>country_code</code></li>
+<li><code>notice_type</code></li>
+<li><code>cpv_codes</code></li>
+<li><code>buyer_name</code></li>
+<li><code>deadline_date</code></li>
+<li><code>estimated_value</code></li>
+<li><code>currency</code></li>
+<li><code>ted_url</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/eu-ted-procurement-tenders</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;eu-ted-procurement-tenders&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/eu-ted-procurement-tenders&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>EU TED procurement notice record: $0.005 per event (procurement-notice)</li>

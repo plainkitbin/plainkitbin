@@ -24,6 +24,47 @@
   ],
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>lei_codes</code></td><td>array</td><td>Legal Entity Identifier codes of 20 letters or digits, for example HWUPKR0MPOU8FGXBT394. Up to 100 codes. Can be combined with the other filters.</td></tr>
+<tr><td><code>company_name</code></td><td>string</td><td>Legal name searched in the GLEIF registry, for example Apple Inc. Leave empty to skip.</td></tr>
+<tr><td><code>country</code></td><td>string</td><td>Two-letter ISO country code of the legal address, for example US, GB, DE or JP. Leave empty to skip.</td></tr>
+<tr><td><code>registration_status</code></td><td>string</td><td>Only return records with this LEI registration status. Leave empty for all statuses.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of LEI record rows to output (default 25, at most 500).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>lei</code></li>
+<li><code>legal_name</code></li>
+<li><code>other_names</code></li>
+<li><code>legal_status</code></li>
+<li><code>registration_status</code></li>
+<li><code>initial_registration_date</code></li>
+<li><code>last_update_date</code></li>
+<li><code>next_renewal_date</code></li>
+<li><code>managing_lou</code></li>
+<li><code>jurisdiction</code></li>
+<li><code>legal_form_id</code></li>
+<li><code>country</code></li>
+<li><code>city</code></li>
+<li><code>postal_code</code></li>
+<li><code>bic_codes</code></li>
+<li><code>source_url</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/gleif-lei-company-registry</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;gleif-lei-company-registry&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/gleif-lei-company-registry&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>GLEIF LEI record: $0.005 per event (lei-record)</li>

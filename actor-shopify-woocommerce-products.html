@@ -17,6 +17,45 @@
   ],
   &quot;maxProducts&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>storeUrls</code></td><td>array</td><td>One to 50 online store addresses, https only, for example https://shop.example.com. For a Shopify collection give the collection URL, for example https://shop.example.com/collections/summer-sale. You are responsible for the stores you list: use only stores whose terms allow reading their public catalog.</td></tr>
+<tr><td><code>productPageUrls</code></td><td>array</td><td>Optional product pages, https only, up to 200. They are read only when the store address gives no Shopify or WooCommerce catalog, or when the page&#x27;s host has no store URL. The Actor reads the schema.org Product data on the page.</td></tr>
+<tr><td><code>maxProducts</code></td><td>integer</td><td>The most product rows to return over all stores together (1 to 10000). Each row is one charged event.</td></tr>
+<tr><td><code>inStockOnly</code></td><td>boolean</td><td>When enabled, return and charge only products where available is true (at least one variant is in stock).</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional case-insensitive keywords matched against product title, vendor, product type, SKU, and variant titles/SKUs. Non-matching products are skipped and not charged.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>store_host</code></li>
+<li><code>platform</code></li>
+<li><code>product_id</code></li>
+<li><code>title</code></li>
+<li><code>vendor</code></li>
+<li><code>product_type</code></li>
+<li><code>price</code></li>
+<li><code>compare_at_price</code></li>
+<li><code>currency</code></li>
+<li><code>available</code></li>
+<li><code>sku</code></li>
+<li><code>product_url</code></li>
+<li><code>image_url</code></li>
+<li><code>updated_at</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/shopify-woocommerce-products</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;shopify-woocommerce-products&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/shopify-woocommerce-products&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Store product row: $0.0009 per event (store-product)</li>

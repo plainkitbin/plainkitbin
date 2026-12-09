@@ -15,6 +15,46 @@
   &quot;query&quot;: &quot;b2b&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>query</code></td><td>string</td><td>Search keyword, company name, or SIREN identifier to query.</td></tr>
+<tr><td><code>departement</code></td><td>string</td><td>Optional French department code to filter by (e.g. 75 for Paris, 69 for Lyon).</td></tr>
+<tr><td><code>activite_principale</code></td><td>string</td><td>Optional INSEE NAF/APE principal activity code filter (e.g. 62.01Z for computer programming, 70.22Z for business consulting).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of company records to deliver (default 10).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>activite_principale</code></li>
+<li><code>activite_principale_naf25</code></li>
+<li><code>categorie_entreprise</code></li>
+<li><code>date_creation</code></li>
+<li><code>date_fermeture</code></li>
+<li><code>etat_administratif</code></li>
+<li><code>nature_juridique</code></li>
+<li><code>nom_complet</code></li>
+<li><code>nom_raison_sociale</code></li>
+<li><code>nombre_etablissements</code></li>
+<li><code>nombre_etablissements_ouverts</code></li>
+<li><code>section_activite_principale</code></li>
+<li><code>sigle</code></li>
+<li><code>siren</code></li>
+<li><code>statut_diffusion</code></li>
+<li><code>tranche_effectif_salarie</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-france-company</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-france-company&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-france-company&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>French company record: $0.001 per event (france-company)</li>

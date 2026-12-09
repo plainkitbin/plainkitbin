@@ -24,6 +24,49 @@
   &quot;remote_only&quot;: true,
   &quot;max_jobs_per_company&quot;: 10
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>companies</code></td><td>array</td><td>Optional list of company tokens (e.g. cloudflare, leverdemo) or direct job board URLs. When omitted, runs directory search across bundled board tokens.</td></tr>
+<tr><td><code>companyDomains</code></td><td>array</td><td>Optional company website domains or URLs (e.g. cloudflare.com or https://www.notion.so). The Actor looks for a public job board whose name matches the domain label on Greenhouse, Lever, Ashby, Workable and Recruitee, and uses the first one with open jobs. Your website itself is never visited. A match is by name only, so check the company field. Unmatched domains are free and listed with a reason in the STATUS record.</td></tr>
+<tr><td><code>onlyNew</code></td><td>boolean</td><td>When true, return and charge only jobs that were not delivered by an earlier run with the same companies, domains and filters. The first run with this option has nothing to compare with, so it returns and charges all matching jobs. The list of known job ids is kept in a named dataset (ats-new-only-...) in your Apify account.</td></tr>
+<tr><td><code>keywords</code></td><td>array</td><td>Optional keywords to filter job postings by title or department (e.g. [&#x27;engineer&#x27;, &#x27;sales&#x27;]). Case-insensitive substring match.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional locations to filter job postings by location text (e.g. [&#x27;San Francisco&#x27;, &#x27;London&#x27;]). Case-insensitive substring match.</td></tr>
+<tr><td><code>remote_only</code></td><td>boolean</td><td>When true, keep only job postings that are marked as remote or mention remote in their location.</td></tr>
+<tr><td><code>posted_since</code></td><td>string</td><td>Optional ISO 8601 date or timestamp (e.g. 2026-11-01 or 2026-11-01T00:00:00Z). When set, only jobs with published_at on or after this date are delivered and charged.</td></tr>
+<tr><td><code>max_jobs_per_company</code></td><td>integer</td><td>Optional maximum number of jobs to return per company board.</td></tr>
+<tr><td><code>systems</code></td><td>array</td><td>Optional list of ATS systems to search when running directory search (greenhouse, lever, ashby, workable, recruitee). Defaults to all 5 systems.</td></tr>
+<tr><td><code>max_companies_scanned</code></td><td>integer</td><td>Maximum number of company boards to scan from directory. Default: 1816 (formula: floor(3600 * 0.5 / 0.9910) where timeout=3600s, median=0.9910s across N=25 live sample).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>apply_url</code></li>
+<li><code>company</code></li>
+<li><code>department</code></li>
+<li><code>description_text</code></li>
+<li><code>employment_type</code></li>
+<li><code>job_id</code></li>
+<li><code>location</code></li>
+<li><code>published_at</code></li>
+<li><code>remote</code></li>
+<li><code>system</code></li>
+<li><code>title</code></li>
+<li><code>updated_at</code></li>
+<li><code>url</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/ats-jobs-scraper</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;ats-jobs-scraper&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/ats-jobs-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Job delivered: $0.0025 per event (job-delivered)</li>

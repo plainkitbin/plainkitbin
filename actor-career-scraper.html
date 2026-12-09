@@ -17,6 +17,38 @@
   ],
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>job_titles</code></td><td>array</td><td>Job titles whose career.com page is read, for example &#x27;server&#x27; or &#x27;delivery driver&#x27;. One page is read per title, at most 50 titles. A title that career.com has no page for returns no rows.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of job rows to output across all titles (prefilled default 10, upper bound 500). Each page shows 12 jobs.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>company_name</code></li>
+<li><code>company_url</code></li>
+<li><code>employment_type</code></li>
+<li><code>job_id</code></li>
+<li><code>job_title</code></li>
+<li><code>job_url</code></li>
+<li><code>location</code></li>
+<li><code>posted_relative</code></li>
+<li><code>salary_estimate</code></li>
+<li><code>search_title</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/career-scraper</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;career-scraper&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/career-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>career job row: $0.005 per event (career-job)</li>

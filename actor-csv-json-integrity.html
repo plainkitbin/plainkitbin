@@ -20,6 +20,13 @@
     }
   ]
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>file_urls</code></td><td>array</td><td>HTTP(S) URLs ending in .csv or .json; at most 180 inputs per run.</td></tr>
+<tr><td><code>inline_documents</code></td><td>array</td><td>Each item is {name, format, content}; format must be csv or json; at most 180 inputs per run.</td></tr>
+<tr><td><code>maxRecords</code></td><td>integer</td><td>Stop after this many records in total across all documents (1 to 100000; default 100000, the per-document cap).</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>content_sha256</code></li>
@@ -31,6 +38,19 @@
 <li><code>status</code></li>
 <li><code>url</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/csv-json-integrity</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;csv-json-integrity&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/csv-json-integrity&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>CSV or JSON document parsed: $0.006 per event (csv-json-records)</li>

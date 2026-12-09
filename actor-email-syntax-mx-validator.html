@@ -16,6 +16,13 @@
     &quot;[email address]&quot;
   ]
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>emails</code></td><td>array</td><td>List of email addresses to validate; at most 100,000 addresses per run. The prefilled sample uses example.com, which publishes a null MX, so it returns status invalid with reason null_mx: put your own list in its place.</td></tr>
+<tr><td><code>inputDatasetId</code></td><td>string</td><td>Optional ID of one of your own Apify datasets. Addresses are read from the field named below and merged with the list above before duplicates are removed. The 100,000 address limit applies to the merged list. A dataset that cannot be read stops the run before any address is processed or charged.</td></tr>
+<tr><td><code>emailField</code></td><td>string</td><td>Name of the field that holds the address in each dataset item. Items without text in this field are skipped and not charged.</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>checked_utc</code></li>
@@ -33,6 +40,19 @@
 <li><code>status</code></li>
 <li><code>syntax_valid</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/email-syntax-mx-validator</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;email-syntax-mx-validator&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/email-syntax-mx-validator&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Email checked: $0.00029 per event (email-checked)</li>

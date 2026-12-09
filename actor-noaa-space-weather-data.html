@@ -21,6 +21,13 @@
 <pre>{
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Filter observations on or after this ISO date or time prefix (e.g. 2026-11-14).</td></tr>
+<tr><td><code>search</code></td><td>string</td><td>Optional filter substring matching time tag or Kp index label.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of space weather data records to deliver.</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>estimated_kp</code></li>
@@ -28,6 +35,19 @@
 <li><code>kp_index</code></li>
 <li><code>time_tag</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/noaa-space-weather-data</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;noaa-space-weather-data&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/noaa-space-weather-data&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>NOAA SWPC space weather record: $0.00125 per event (noaa-space-weather-record)</li>

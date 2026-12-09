@@ -16,6 +16,12 @@
     &quot;https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf&quot;
   ]
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>pdf_urls</code></td><td>array</td><td>HTTP or HTTPS URLs of PDF files, with up to five URLs.</td></tr>
+<tr><td><code>pageRange</code></td><td>string</td><td>Optional. Only these pages are extracted and charged. Use 1-based pages and ranges separated by commas, for example 1-5,8,12- (12- means page 12 to the end). Leave empty for all pages, up to 200 per document.</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>status</code></li>
@@ -23,6 +29,19 @@
 <li><code>total_bytes</code></li>
 <li><code>integrity</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pdf-extract</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pdf-extract&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pdf-extract&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>PDF page processed: $0.002 per event (pdf-page)</li>

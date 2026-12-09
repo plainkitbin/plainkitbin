@@ -17,6 +17,89 @@
   &quot;end_date&quot;: &quot;2026-12-01&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>user_agent</code></td><td>string</td><td>Required by SEC EDGAR fair-access policy. Provide an identifying application name and contact URL or domain.</td></tr>
+<tr><td><code>start_date</code></td><td>string</td><td>Earliest filing date in ISO format (YYYY-MM-DD). Omit to default to the last 7 days.</td></tr>
+<tr><td><code>end_date</code></td><td>string</td><td>Latest filing date in ISO format (YYYY-MM-DD). Omit to default to today (UTC).</td></tr>
+<tr><td><code>include_amendments</code></td><td>boolean</td><td>When true (default), includes both initial Form D filings and Form D/A amendments.</td></tr>
+<tr><td><code>query</code></td><td>string</td><td>Optional full-text search keyword passed to SEC EDGAR EFTS (for example, &#x27;Software&#x27; or &#x27;Biotech&#x27;).</td></tr>
+<tr><td><code>industry_groups</code></td><td>array</td><td>Optional Form D industry group filters (for example, &#x27;Other Technology&#x27;, &#x27;Biotechnology&#x27;, &#x27;Pooled Investment Fund&#x27;). Requires fetch_xml=true.</td></tr>
+<tr><td><code>states</code></td><td>array</td><td>Optional list of 2-letter US state or territory codes (for example, &#x27;CA&#x27;, &#x27;NY&#x27;, &#x27;DE&#x27;).</td></tr>
+<tr><td><code>min_offering_usd</code></td><td>number</td><td>Optional minimum total offering amount in USD (for example, 1000000). Set to 0 or omit for no minimum filter.</td></tr>
+<tr><td><code>cik</code></td><td>array</td><td>Optional SEC Central Index Key numbers (1 to 10 digits). Only filings inside the date range are searched.</td></tr>
+<tr><td><code>accession_number</code></td><td>array</td><td>Optional accession numbers such as 0001234567-26-000001. Only filings inside the date range are searched.</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Optional. Search this many days before end_date. Overrides start_date when set above 0.</td></tr>
+<tr><td><code>entity_types</code></td><td>array</td><td>Optional entity types as written in Form D, for example &#x27;Corporation&#x27;, &#x27;Limited Liability Company&#x27;, &#x27;Limited Partnership&#x27;. Requires fetch_xml=true.</td></tr>
+<tr><td><code>security_types</code></td><td>array</td><td>Optional. Any of: equity, debt, option, security_to_be_acquired, pooled_fund, tenant_in_common, mineral_property, other. Requires fetch_xml=true.</td></tr>
+<tr><td><code>exemptions</code></td><td>array</td><td>Optional claimed exemption codes, for example &#x27;06b&#x27;, &#x27;06c&#x27;, &#x27;04a&#x27;. A filing matches when it claims any of them.</td></tr>
+<tr><td><code>non_accredited_only</code></td><td>boolean</td><td>Keep only filings that report non-accredited investors. Requires fetch_xml=true.</td></tr>
+<tr><td><code>min_amount_sold_usd</code></td><td>number</td><td>Optional minimum total amount sold in USD. Requires fetch_xml=true.</td></tr>
+<tr><td><code>min_investors</code></td><td>integer</td><td>Optional minimum number of investors who already invested. Requires fetch_xml=true.</td></tr>
+<tr><td><code>sort_by</code></td><td>string</td><td>filed_desc keeps the order of the SEC search. amount_desc and amount_asc order by total amount sold, read at most 500 filings of the search before sorting, and require fetch_xml=true.</td></tr>
+<tr><td><code>fetch_xml</code></td><td>boolean</td><td>When true (default), fetches each filing&#x27;s Form D primary XML to extract offering amounts, industry group, exemptions, and security types.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of Form D filing leads to output (1 to 500).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>accession_number</code></li>
+<li><code>cik</code></li>
+<li><code>entity_name</code></li>
+<li><code>entity_type</code></li>
+<li><code>form</code></li>
+<li><code>filing_date</code></li>
+<li><code>file_number</code></li>
+<li><code>industry_group</code></li>
+<li><code>issuer_city</code></li>
+<li><code>issuer_state</code></li>
+<li><code>total_offering_amount</code></li>
+<li><code>total_amount_sold</code></li>
+<li><code>total_remaining</code></li>
+<li><code>minimum_investment</code></li>
+<li><code>is_equity</code></li>
+<li><code>is_debt</code></li>
+<li><code>is_pooled_fund</code></li>
+<li><code>federal_exemptions</code></li>
+<li><code>first_sale_date</code></li>
+<li><code>primary_xml_url</code></li>
+<li><code>filing_index_url</code></li>
+</ul>
+<h2>Live sample</h2>
+<p>Last verified: 2026-12-08T14:18:00Z</p>
+<p>Three rows from a real run started at that time against SEC EDGAR (default 7-day window, <code>fetch_xml=true</code>). The newest filings in it are dated 2026-12-08.</p>
+<table>
+<tr><th><code>accession_number</code></th><th><code>entity_name</code></th><th><code>form</code></th><th><code>filing_date</code></th><th><code>issuer_state</code></th><th><code>total_offering_amount</code></th><th><code>total_amount_sold</code></th><th><code>federal_exemptions</code></th></tr>
+<tr><td>0002162445-26-000002</td><td>OUTRIDER TVH 2610 a Series of CGF2026 LLC</td><td>D/A</td><td>2026-12-08</td><td>DE</td><td>315000</td><td>315000</td><td>06b, 3C, 3C.1</td></tr>
+<tr><td>0002161778-26-000002</td><td>Nadhi AI, Inc.</td><td>D/A</td><td>2026-12-08</td><td>CA</td><td>21140000</td><td>21139989</td><td>06b</td></tr>
+<tr><td>0002160583-26-000003</td><td>Equitybee 22-75072 a Series of Equitybee cFund Master LLC</td><td>D/A</td><td>2026-12-08</td><td>CA</td><td>null</td><td>241668</td><td>06c, 3C, 3C.1</td></tr>
+</table>
+<h2>Use in n8n (HTTP Request)</h2>
+<p>n8n HTTP Request node:</p>
+<ul>
+<li>Method: <code>POST</code></li>
+<li>URL: <code>https://api.apify.com/v2/acts/plainkitbin~sec-form-d-funding-leads/run-sync-get-dataset-items</code></li>
+<li>Header: <code>Authorization</code> = <code>Bearer &lt;YOUR_APIFY_TOKEN&gt;</code></li>
+<li>Body (JSON):</li>
+</ul>
+<pre>{
+  &quot;user_agent&quot;: &quot;PlainKitBinSecResearch/1.0 (https://plainkitbin.com)&quot;,
+  &quot;days_back&quot;: 1,
+  &quot;max_items&quot;: 100
+}</pre>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/sec-form-d-funding-leads</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;sec-form-d-funding-leads&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/sec-form-d-funding-leads&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>SEC Form D offering lead: $0.0019 per event (form-d-offering)</li>

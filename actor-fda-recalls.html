@@ -19,6 +19,45 @@
   ],
   &quot;max_items&quot;: 10
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>categories</code></td><td>array</td><td>FDA enforcement categories to search: food, drug, and/or device. Defaults to all three.</td></tr>
+<tr><td><code>search</code></td><td>string</td><td>Free-text search term matching product description, recalling firm, or reason for recall.</td></tr>
+<tr><td><code>classification</code></td><td>string</td><td>Health hazard classification level: &#x27;Class I&#x27;, &#x27;Class II&#x27;, or &#x27;Class III&#x27;. Leave empty for all classifications.</td></tr>
+<tr><td><code>status</code></td><td>string</td><td>Recall operational status: &#x27;Ongoing&#x27;, &#x27;Completed&#x27;, or &#x27;Terminated&#x27;. Leave empty for all statuses.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Filter by recall report date on or after this date (format: YYYY-MM-DD or YYYYMMDD).</td></tr>
+<tr><td><code>date_to</code></td><td>string</td><td>Filter by recall report date on or before this date (format: YYYY-MM-DD or YYYYMMDD).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of recall records to output across categories (prefilled default 10).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>category</code></li>
+<li><code>classification</code></li>
+<li><code>distribution_pattern</code></li>
+<li><code>product_description</code></li>
+<li><code>reason_for_recall</code></li>
+<li><code>recall_initiation_date</code></li>
+<li><code>recall_number</code></li>
+<li><code>recalling_firm</code></li>
+<li><code>report_date</code></li>
+<li><code>status</code></li>
+<li><code>termination_date</code></li>
+<li><code>voluntary_mandated</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/fda-recalls</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;fda-recalls&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/fda-recalls&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>FDA recall record: $0.005 per event (fda-recall)</li>

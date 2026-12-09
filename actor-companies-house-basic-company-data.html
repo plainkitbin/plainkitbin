@@ -19,6 +19,61 @@
   ],
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>company_number</code></td><td>string</td><td>Keep the company with this Companies House registration number (1 to 8 alphanumeric characters; numeric numbers are zero-padded to 8 digits, for example 08209948). Leave empty for no company number filter.</td></tr>
+<tr><td><code>name_contains</code></td><td>string</td><td>Keep companies whose current name contains this text, ignoring upper and lower case. Leave empty for no name filter.</td></tr>
+<tr><td><code>company_status</code></td><td>string</td><td>Keep companies with exactly this status text, for example Active. Leave empty for all statuses.</td></tr>
+<tr><td><code>company_category</code></td><td>string</td><td>Keep companies with exactly this category text, for example Private Limited Company. Leave empty for all categories.</td></tr>
+<tr><td><code>sic_code</code></td><td>string</td><td>Keep companies with at least one SIC code that starts with these 1 to 5 digits, for example 62020. Leave empty for no SIC filter.</td></tr>
+<tr><td><code>post_code_prefix</code></td><td>string</td><td>Keep companies whose registered office post code starts with this text, spaces ignored, for example EC1V. Leave empty for no post code filter.</td></tr>
+<tr><td><code>incorporated_from</code></td><td>string</td><td>Keep companies incorporated on or after this date (format: YYYY-MM-DD).</td></tr>
+<tr><td><code>incorporated_to</code></td><td>string</td><td>Keep companies incorporated on or before this date (format: YYYY-MM-DD).</td></tr>
+<tr><td><code>parts</code></td><td>array</td><td>Which of the 7 download files to read, in order (1 to 7). The files are sorted by company name, so part 1 starts with names beginning with a symbol or digit. A part is read only while more rows are needed.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of company rows to output (prefilled default 10).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>accounts_category</code></li>
+<li><code>accounts_last_made_up_date</code></li>
+<li><code>accounts_next_due_date</code></li>
+<li><code>charges_outstanding</code></li>
+<li><code>charges_total</code></li>
+<li><code>company_category</code></li>
+<li><code>company_name</code></li>
+<li><code>company_number</code></li>
+<li><code>company_status</code></li>
+<li><code>confirmation_statement_last_made_up_date</code></li>
+<li><code>confirmation_statement_next_due_date</code></li>
+<li><code>country_of_origin</code></li>
+<li><code>dissolution_date</code></li>
+<li><code>incorporation_date</code></li>
+<li><code>previous_names</code></li>
+<li><code>registered_address_line_1</code></li>
+<li><code>registered_address_line_2</code></li>
+<li><code>registered_country</code></li>
+<li><code>registered_county</code></li>
+<li><code>registered_post_code</code></li>
+<li><code>registered_post_town</code></li>
+<li><code>sic_codes</code></li>
+<li><code>snapshot_date</code></li>
+<li><code>source_part</code></li>
+<li><code>uri</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/companies-house-basic-company-data</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;companies-house-basic-company-data&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/companies-house-basic-company-data&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Companies House company row: $0.004 per event (company-row)</li>

@@ -16,6 +16,11 @@
     &quot;https://www.python.org/about/&quot;
   ]
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>urls</code></td><td>array</td><td>Provide 1 to 30 HTTP or HTTPS page URLs. The Actor audits only these URLs and does not crawl links.</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>url</code></li>
@@ -41,6 +46,19 @@
 <li><code>issues</code></li>
 <li><code>audited_at</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/seo-onpage-audit</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;seo-onpage-audit&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/seo-onpage-audit&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Page audited: $0.005 per event (page-audited)</li>

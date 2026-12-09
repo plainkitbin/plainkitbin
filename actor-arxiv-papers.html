@@ -22,6 +22,14 @@
   &quot;search&quot;: &quot;electron&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>search</code></td><td>string</td><td>Free-text search query matching paper titles, abstracts, or terms (e.g. &#x27;electron&#x27; or &#x27;ti:quantum&#x27;).</td></tr>
+<tr><td><code>category</code></td><td>string</td><td>Filter papers by arXiv subject classification (e.g. &#x27;cs.AI&#x27;, &#x27;physics&#x27;, &#x27;quant-ph&#x27;).</td></tr>
+<tr><td><code>id_list</code></td><td>string</td><td>Comma-separated list of arXiv paper IDs (e.g. &#x27;cond-mat/0011267,hep-th/0505137&#x27;).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of papers to collect and output (1 to 1000).</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>abstract</code></li>
@@ -39,6 +47,19 @@
 <li><code>title</code></li>
 <li><code>updated</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/arxiv-papers</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;arxiv-papers&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/arxiv-papers&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>arXiv paper record: $0.005 per event (arxiv-paper)</li>

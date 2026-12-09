@@ -16,6 +16,53 @@
   &quot;year&quot;: 2020,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>state_fips</code></td><td>integer</td><td>Two-digit FIPS code of the US state, for example 17 for Illinois, 6 for California, 11 for the District of Columbia.</td></tr>
+<tr><td><code>year</code></td><td>integer</td><td>Directory year to read, between 2010 and 2023 (the year in which the school year starts or ends, as the data provider labels it).</td></tr>
+<tr><td><code>charter</code></td><td>string</td><td>Keep only charter schools (1) or only schools that are not charter schools (0). Leave empty for all schools.</td></tr>
+<tr><td><code>search</code></td><td>string</td><td>Keep schools whose name, district name or city contains this text (not case sensitive). Leave empty for no text filter.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of school records to output (prefilled default 10, hard upper bound 1000).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>record_type</code></li>
+<li><code>ncessch</code></li>
+<li><code>school_name</code></li>
+<li><code>leaid</code></li>
+<li><code>lea_name</code></li>
+<li><code>year</code></li>
+<li><code>street_location</code></li>
+<li><code>city_location</code></li>
+<li><code>state_location</code></li>
+<li><code>zip_location</code></li>
+<li><code>county_code</code></li>
+<li><code>fips</code></li>
+<li><code>latitude</code></li>
+<li><code>longitude</code></li>
+<li><code>school_level</code></li>
+<li><code>school_type</code></li>
+<li><code>school_status</code></li>
+<li><code>lowest_grade_offered</code></li>
+<li><code>highest_grade_offered</code></li>
+<li><code>charter</code></li>
+<li><code>enrollment</code></li>
+<li><code>teachers_fte</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-us-education</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-us-education&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-us-education&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>School directory record: $0.004 per event (school-record)</li>

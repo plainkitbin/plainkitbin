@@ -15,6 +15,45 @@
   &quot;dataset&quot;: &quot;conservation-area&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>dataset</code></td><td>string</td><td>Which Planning Data dataset to read: conservation-area, listed-building, article-4-direction-area, scheduled-monument, world-heritage-site, green-belt, park-and-garden, tree-preservation-zone, flood-risk-zone, area-of-outstanding-natural-beauty, site-of-special-scientific-interest, national-park, ancient-woodland or battlefield.</td></tr>
+<tr><td><code>organisation_entity</code></td><td>integer</td><td>Only rows managed by this organisation, given as its Planning Data entity number (for example 75). 0 means no organisation filter.</td></tr>
+<tr><td><code>entry_date_since</code></td><td>string</td><td>Only rows whose entry date is on or after this date, written YYYY-MM-DD. Leave empty for all dates.</td></tr>
+<tr><td><code>longitude</code></td><td>string</td><td>Optional WGS84 longitude (-9.0 to 3.0, e.g. -0.1276 for Westminster) to find planning constraints at a specific point. Must be set together with latitude; leave empty for all locations.</td></tr>
+<tr><td><code>latitude</code></td><td>string</td><td>Optional WGS84 latitude (49.0 to 61.0, e.g. 51.5072 for Westminster) to find planning constraints at a specific point. Must be set together with longitude; leave empty for all locations.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of rows to output (prefilled default 10, upper bound 1000). Each page holds up to 100 rows.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>dataset</code></li>
+<li><code>documentation_url</code></li>
+<li><code>end_date</code></li>
+<li><code>entity</code></li>
+<li><code>entry_date</code></li>
+<li><code>grade</code></li>
+<li><code>name</code></li>
+<li><code>organisation_entity</code></li>
+<li><code>point</code></li>
+<li><code>quality</code></li>
+<li><code>reference</code></li>
+<li><code>start_date</code></li>
+<li><code>typology</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-england-planning-scraper</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-england-planning-scraper&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-england-planning-scraper&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>planning data row: $0.0001 per event (planning-entity)</li>

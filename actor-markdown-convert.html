@@ -20,6 +20,11 @@
     }
   ]
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>documents</code></td><td>array</td><td>Required: provide 1 to 1000 inline text documents. Each item needs a non-empty name (up to 128 characters, without path separators), a format of html or markdown, and non-empty content. Each content is limited to 1,000,000 UTF-8 bytes and all contents together to 5,000,000 bytes.</td></tr>
+</table>
 <h2>Output fields</h2>
 <ul>
 <li><code>input_index</code></li>
@@ -29,6 +34,19 @@
 <li><code>block_count</code></li>
 <li><code>sha256</code></li>
 </ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/markdown-convert</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;markdown-convert&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/markdown-convert&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Markdown document converted: $0.001 per event (markdown_conversion_document)</li>

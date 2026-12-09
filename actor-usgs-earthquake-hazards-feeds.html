@@ -16,6 +16,59 @@
   &quot;feed_period&quot;: &quot;hour&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>feed_magnitude</code></td><td>string</td><td>Earthquake magnitude threshold: all, 1.0, 2.5, 4.5, or significant.</td></tr>
+<tr><td><code>feed_period</code></td><td>string</td><td>Feed time window: hour (past hour), day (past 24h), week (past 7 days), or month (past 30 days).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum total earthquake records to output (1 to 1000).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>alert</code></li>
+<li><code>cdi</code></li>
+<li><code>code</code></li>
+<li><code>depth</code></li>
+<li><code>detail</code></li>
+<li><code>dmin</code></li>
+<li><code>felt</code></li>
+<li><code>gap</code></li>
+<li><code>id</code></li>
+<li><code>ids</code></li>
+<li><code>latitude</code></li>
+<li><code>longitude</code></li>
+<li><code>mag</code></li>
+<li><code>magType</code></li>
+<li><code>mmi</code></li>
+<li><code>net</code></li>
+<li><code>nst</code></li>
+<li><code>place</code></li>
+<li><code>rms</code></li>
+<li><code>sig</code></li>
+<li><code>sources</code></li>
+<li><code>status</code></li>
+<li><code>time</code></li>
+<li><code>title</code></li>
+<li><code>tsunami</code></li>
+<li><code>type</code></li>
+<li><code>types</code></li>
+<li><code>tz</code></li>
+<li><code>updated</code></li>
+<li><code>url</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/usgs-earthquake-hazards-feeds</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;usgs-earthquake-hazards-feeds&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/usgs-earthquake-hazards-feeds&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>USGS Earthquake Record: $0.003 per event (earthquake-record)</li>

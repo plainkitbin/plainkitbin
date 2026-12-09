@@ -17,6 +17,40 @@
   &quot;period&quot;: &quot;P1D&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>sites</code></td><td>string</td><td>Comma-separated USGS site numbers, 8 to 15 digits each (up to 50). Example: 01646500.</td></tr>
+<tr><td><code>parameter_codes</code></td><td>string</td><td>Comma-separated 5-digit USGS parameter codes. 00060 is discharge (streamflow). Leave empty for 00060.</td></tr>
+<tr><td><code>period</code></td><td>string</td><td>ISO 8601 duration of days back from the present, P1D to P7D. Leave empty for P1D.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum total measurement rows to output (1 to 1000).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>site_number</code></li>
+<li><code>site_name</code></li>
+<li><code>parameter_code</code></li>
+<li><code>parameter_name</code></li>
+<li><code>value</code></li>
+<li><code>unit</code></li>
+<li><code>date_time</code></li>
+<li><code>qualifiers</code></li>
+<li><code>latitude</code></li>
+<li><code>longitude</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/usgs-water-instantaneous-values</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;usgs-water-instantaneous-values&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/usgs-water-instantaneous-values&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>USGS water measurement row: $0.005 per event (usgs-water-value)</li>

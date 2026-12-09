@@ -18,6 +18,46 @@
   &quot;search&quot;: &quot;&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Start of date interval in ISO 8601 format (e.g. 2026-11-01T00:00:00Z).</td></tr>
+<tr><td><code>date_to</code></td><td>string</td><td>End of date interval in ISO 8601 format (e.g. 2026-11-02T00:00:00Z).</td></tr>
+<tr><td><code>date_type</code></td><td>string</td><td>Date field used for filtering: contractPublished, contractLastModified, contractStart, or contractEnd.</td></tr>
+<tr><td><code>search</code></td><td>string</td><td>Filter contract notices by keyword in title, description, buyer, or supplier.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of contract records to collect and output (1 to 1000).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>amount</code></li>
+<li><code>buyer_name</code></li>
+<li><code>contract_description</code></li>
+<li><code>contract_end_date</code></li>
+<li><code>contract_id</code></li>
+<li><code>contract_start_date</code></li>
+<li><code>contract_status</code></li>
+<li><code>contract_title</code></li>
+<li><code>currency</code></li>
+<li><code>date</code></li>
+<li><code>id</code></li>
+<li><code>initiation_type</code></li>
+<li><code>ocid</code></li>
+<li><code>procurement_method</code></li>
+<li><code>supplier_name</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/austender-contracts</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;austender-contracts&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/austender-contracts&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>AusTender contract record: $0.003 per event (austender-contract)</li>

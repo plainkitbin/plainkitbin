@@ -14,6 +14,50 @@
 <pre>{
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>search</code></td><td>string</td><td>Part of a nursing home name. Leave empty for all facilities.</td></tr>
+<tr><td><code>county</code></td><td>string</td><td>New York county name as written in the dataset, for example Westchester or Queens. Leave empty for all counties.</td></tr>
+<tr><td><code>bed_type</code></td><td>string</td><td>Dataset code of the bed or slot category, for example NHBEDSAV or VENTBEDSAV. Leave empty for all categories.</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of rows to deliver.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>facility_id</code></li>
+<li><code>facility_name</code></li>
+<li><code>county</code></li>
+<li><code>city</code></li>
+<li><code>bed_type_service_category</code></li>
+<li><code>total_capacity</code></li>
+<li><code>total_available</code></li>
+<li><code>total_available_category</code></li>
+<li><code>bed_census_date</code></li>
+<li><code>weeks_since_census</code></li>
+<li><code>data_recency_category</code></li>
+<li><code>certification_number</code></li>
+<li><code>street_address</code></li>
+<li><code>state</code></li>
+<li><code>zip_code</code></li>
+<li><code>area_office</code></li>
+<li><code>source</code></li>
+<li><code>source_last_modified</code></li>
+<li><code>retrieved_date</code></li>
+<li><code>disclaimer</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-ny-nursing</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-ny-nursing&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-ny-nursing&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>Bed census row: $0.0035 per event (nursing-bed-row)</li>

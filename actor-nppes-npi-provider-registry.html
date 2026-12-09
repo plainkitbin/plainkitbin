@@ -16,6 +16,47 @@
   &quot;city&quot;: &quot;LOS ANGELES&quot;,
   &quot;max_items&quot;: 5
 }</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>organization_name</code></td><td>string</td><td>Optional healthcare organization name filter (supports trailing wildcard &#x27;*&#x27;, e.g. &#x27;KAISER*&#x27;).</td></tr>
+<tr><td><code>taxonomy_description</code></td><td>string</td><td>Optional NUCC taxonomy or specialty description filter (e.g. &#x27;Hospital&#x27; or &#x27;Pharmacy&#x27;).</td></tr>
+<tr><td><code>state</code></td><td>string</td><td>Optional 2-letter US state or territory code (e.g. &#x27;CA&#x27;, &#x27;NY&#x27;). Combine with city, postal_code, organization_name, or taxonomy_description per CMS API rules.</td></tr>
+<tr><td><code>city</code></td><td>string</td><td>Optional practice city name filter (e.g. &#x27;LOS ANGELES&#x27;).</td></tr>
+<tr><td><code>postal_code</code></td><td>string</td><td>Optional 5-digit or 9-digit US ZIP code filter (e.g. &#x27;90026&#x27;).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of NPI-2 organization records to collect and output (1 to 500).</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>endpoint_urls</code></li>
+<li><code>enumeration_date</code></li>
+<li><code>enumeration_type</code></li>
+<li><code>last_updated_date</code></li>
+<li><code>npi_number</code></li>
+<li><code>npi_registry_url</code></li>
+<li><code>organization_name</code></li>
+<li><code>practice_city</code></li>
+<li><code>practice_country</code></li>
+<li><code>practice_postal_code</code></li>
+<li><code>practice_state</code></li>
+<li><code>primary_taxonomy_code</code></li>
+<li><code>primary_taxonomy_desc</code></li>
+<li><code>primary_taxonomy_state</code></li>
+<li><code>status</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/nppes-npi-provider-registry</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;nppes-npi-provider-registry&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/nppes-npi-provider-registry&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
 <h2>Price</h2>
 <ul>
 <li>NPI Provider Organization Record: $0.005 per event (npi-provider-record)</li>
