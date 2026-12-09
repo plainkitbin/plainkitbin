@@ -12,10 +12,10 @@
 - Description: Company, school & contract registers via Apify MCP: US, EU, UK, France, Norway, Taiwan, Spain, LEI.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 - Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts,plainkitbin/pd-france-company,plainkitbin/norway-brreg-companies,plainkitbin/taiwan-gcis-companies,plainkitbin/pd-spain-borme,plainkitbin/pd-us-congress,plainkitbin/gleif-lei-company-registry,plainkitbin/fdic-bank-institutions,plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders,plainkitbin/eu-ted-procurement-tenders,plainkitbin/pd-uk-contracts,plainkitbin/pd-us-education,plainkitbin/pd-uae-business,plainkitbin/pd-ucc-lien,plainkitbin/pd-company-employee
-- Server: `com.plainkitbin/dev-packages-and-earth-data` (version `1.1.0`)
+- Server: `com.plainkitbin/dev-packages-and-earth-data` (version `1.2.0`)
 - Description: PyPI, RubyGems, England planning, NOAA space weather, USGS, and MODIS fire data via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
-- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pypi-packages,plainkitbin/rubygems-packages,plainkitbin/pd-england-planning-scraper,plainkitbin/noaa-space-weather-data,plainkitbin/usgs-water-instantaneous-values,plainkitbin/usgs-earthquake-hazards-feeds,plainkitbin/modis-active-fire-data,plainkitbin/pd-icon
+- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pypi-packages,plainkitbin/rubygems-packages,plainkitbin/pd-england-planning-scraper,plainkitbin/noaa-space-weather-data,plainkitbin/usgs-water-instantaneous-values,plainkitbin/usgs-earthquake-hazards-feeds,plainkitbin/modis-active-fire-data,plainkitbin/pd-icon,plainkitbin/pd-gb-grid,plainkitbin/pd-github-marketplace
 - Server: `com.plainkitbin/jobs-seo-and-web-tools` (version `1.1.0`)
 - Description: Jobs, e-commerce, SEO audits, sitemaps, articles, PDFs, and email validation via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
