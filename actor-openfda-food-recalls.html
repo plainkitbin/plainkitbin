@@ -5,7 +5,7 @@
 <title>openFDA Food Recalls Scraper: Enforcement Reports</title>
 <meta name="description" content="Extract FDA food recall enforcement reports from openFDA as structured JSON dataset rows for food safety compliance, brand monitoring, and public health.">
 <link rel="canonical" href="https://plainkitbin.com/actor-openfda-food-recalls.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract FDA food recall enforcement reports from openFDA as structured JSON dataset rows for food safety compliance, brand monitoring, and public health.", "name": "FDA Food Recalls Scraper: openFDA Enforcement", "offers": {"\u0040type": "Offer", "price": 0.005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/openfda-food-recalls", "url": "https://plainkitbin.com/actor-openfda-food-recalls.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract FDA food recall enforcement reports from openFDA as structured JSON dataset rows for food safety compliance, brand monitoring, and public health.", "name": "FDA Food Recalls Scraper: openFDA Enforcement", "offers": {"\u0040type": "Offer", "price": 0.0019, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/openfda-food-recalls", "url": "https://plainkitbin.com/actor-openfda-food-recalls.html"}</script>
 </head>
 <body>
 <h1>FDA Food Recalls Scraper: openFDA Enforcement</h1>
@@ -21,7 +21,10 @@
 <tr><td><code>search</code></td><td>string</td><td>Free-text search term matching product description, recalling firm, reason for recall, or recall number.</td></tr>
 <tr><td><code>classification</code></td><td>string</td><td>Health hazard classification level: &#x27;Class I&#x27;, &#x27;Class II&#x27;, or &#x27;Class III&#x27;. Leave empty for all classifications.</td></tr>
 <tr><td><code>status</code></td><td>string</td><td>Recall operational status: &#x27;Ongoing&#x27;, &#x27;Completed&#x27;, or &#x27;Terminated&#x27;. Leave empty for all statuses.</td></tr>
-<tr><td><code>date_from</code></td><td>string</td><td>Filter by recall report date on or after this date (format: YYYY-MM-DD or YYYYMMDD).</td></tr>
+<tr><td><code>recalling_firms</code></td><td>array</td><td>Optional list of up to 20 recalling firm names (case-insensitive substring match against any listed firm).</td></tr>
+<tr><td><code>states</code></td><td>array</td><td>Optional list of up to 20 two-letter US state or territory codes (for example, &#x27;CA&#x27;, &#x27;NY&#x27;, &#x27;TX&#x27;).</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Optional lookback window in days (1 to 3650) for report_date. Used when date_from is empty; explicit date_from wins if both are set.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Filter by recall report date on or after this date (format: YYYY-MM-DD or YYYYMMDD). Takes precedence over days_back if both are provided.</td></tr>
 <tr><td><code>date_to</code></td><td>string</td><td>Filter by recall report date on or before this date (format: YYYY-MM-DD or YYYYMMDD).</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of food recall records to output across the run.</td></tr>
 </table>
@@ -36,10 +39,33 @@
 <li><code>recall_number</code></li>
 <li><code>recalling_firm</code></li>
 <li><code>report_date</code></li>
+<li><code>state</code></li>
 <li><code>status</code></li>
 <li><code>termination_date</code></li>
 <li><code>voluntary_mandated</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last verified: 2026-12-09T05:14:17Z</p>
+<p>Three rows returned by an unauthenticated public <code>GET</code> to <code>https://api.fda.gov/food/enforcement.json?sort=report_date:desc&amp;limit=3</code> (HTTP 200):</p>
+<table>
+<tr><th><code>recall_number</code></th><th><code>recalling_firm</code></th><th><code>state</code></th><th><code>classification</code></th><th><code>status</code></th><th><code>report_date</code></th><th><code>reason_for_recall</code></th></tr>
+<tr><td>H-0232-2027</td><td>NATURAL FOOD INGREDIENTS INC</td><td>CA</td><td>Class I</td><td>Ongoing</td><td>2026-12-02</td><td>Organic Date Powder positive for Salmonella</td></tr>
+<tr><td>H-0228-2027</td><td>Ana Salazar Modela Tu Cuerpo</td><td>FL</td><td>Class I</td><td>Ongoing</td><td>2026-12-02</td><td>Lipofit Extreme 2.0 Fat Burner contains fluoxetine in the daytime (am) tablets and 2,4-dinitrophenol in the nighttime (pm) tablets not listed on the product label.</td></tr>
+<tr><td>H-0231-2027</td><td>Salazar Tortilleria, LLC</td><td>CO</td><td>Class II</td><td>Completed</td><td>2026-12-02</td><td>The ingredients statement declares flour but not wheat.</td></tr>
+</table>
+<h2>Use in n8n (HTTP Request)</h2>
+<p>n8n HTTP Request node:</p>
+<ul>
+<li>Method: <code>POST</code></li>
+<li>URL: <code>https://api.apify.com/v2/acts/plainkitbin~openfda-food-recalls/run-sync-get-dataset-items</code></li>
+<li>Header: <code>Authorization</code> = <code>Bearer &lt;YOUR_APIFY_TOKEN&gt;</code></li>
+<li>Body (JSON):</li>
+</ul>
+<pre>{
+  &quot;days_back&quot;: 1,
+  &quot;classification&quot;: &quot;Class I&quot;,
+  &quot;max_items&quot;: 50
+}</pre>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -55,7 +81,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>openFDA Food Recall Record: $0.005 per event (openfda-food-recall)</li>
+<li>openFDA Food Recall Record: $0.0019 per event (openfda-food-recall)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/openfda-food-recalls">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>
