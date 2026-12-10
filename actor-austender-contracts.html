@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>AusTender Australian Government Contracts &amp; Tenders Scraper</title>
-<meta name="description" content="Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.003 per row.">
+<meta name="description" content="Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row.">
 <link rel="canonical" href="https://plainkitbin.com/actor-austender-contracts.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.003 per row.", "name": "AusTender Contracts Scraper: Government Tenders", "offers": {"\u0040type": "Offer", "price": 0.003, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/austender-contracts", "url": "https://plainkitbin.com/actor-austender-contracts.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row.", "name": "AusTender Contracts Scraper: Government Tenders", "offers": {"\u0040type": "Offer", "price": 0.0018, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/austender-contracts", "url": "https://plainkitbin.com/actor-austender-contracts.html"}</script>
 </head>
 <body>
 <h1>AusTender Contracts Scraper: Government Tenders</h1>
-<p>Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.003 per row.</p>
+<p>Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row.</p>
 <h2>Input example</h2>
 <pre>{
   &quot;date_from&quot;: &quot;2026-11-01T00:00:00Z&quot;,
@@ -21,10 +21,15 @@
 <h2>Input parameters</h2>
 <table>
 <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
-<tr><td><code>date_from</code></td><td>string</td><td>Start of date interval in ISO 8601 format (e.g. 2026-11-01T00:00:00Z).</td></tr>
-<tr><td><code>date_to</code></td><td>string</td><td>End of date interval in ISO 8601 format (e.g. 2026-11-02T00:00:00Z).</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Look back this many days from today (UTC), 1 to 3650. Applies only when date_from is empty: an explicit date_from wins. Use 1 or 7 for scheduled monitoring.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Start of the date interval (e.g. 2026-11-01T00:00:00Z). A value here wins over days_back. With date_from and days_back both empty, 2026-11-01T00:00:00Z is used.</td></tr>
+<tr><td><code>date_to</code></td><td>string</td><td>End of the date interval (e.g. 2026-11-02T00:00:00Z). Leave empty with days_back to end today (UTC). With date_to and days_back both empty, 2026-11-02T00:00:00Z is used.</td></tr>
 <tr><td><code>date_type</code></td><td>string</td><td>Date field used for filtering: contractPublished, contractLastModified, contractStart, or contractEnd.</td></tr>
 <tr><td><code>search</code></td><td>string</td><td>Filter contract notices by keyword in title, description, buyer, or supplier.</td></tr>
+<tr><td><code>buyers</code></td><td>array</td><td>Keep contracts whose buyer name contains any of these texts (case-insensitive), up to 20.</td></tr>
+<tr><td><code>suppliers</code></td><td>array</td><td>Keep contracts whose supplier name contains any of these texts (case-insensitive), up to 20.</td></tr>
+<tr><td><code>min_value_aud</code></td><td>number</td><td>Keep contracts valued at this AUD amount or more. Records without a numeric value are left out.</td></tr>
+<tr><td><code>max_value_aud</code></td><td>number</td><td>Keep contracts valued at this AUD amount or less. Records without a numeric value are left out.</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of contract records to collect and output (1 to 1000).</td></tr>
 </table>
 <h2>Output fields</h2>
@@ -45,6 +50,22 @@
 <li><code>procurement_method</code></li>
 <li><code>supplier_name</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last checked: 2026-12-10T00:23:27Z (HTTP 200 from the AusTender OCDS API, contracts published 2026-12-07 to 2026-12-10). Three records from that response:</p>
+<table>
+<tr><th>Contract ID</th><th>Published (UTC)</th><th>Buyer</th><th>Supplier</th><th>Value (AUD)</th><th>Description</th></tr>
+<tr><td>CN4294002</td><td>2026-12-09T23:54:07Z</td><td>Administrative Review Tribunal</td><td>MTP Services Pty Ltd</td><td>37773.00</td><td>APS 4 Finance Officer</td></tr>
+<tr><td>CN4293992</td><td>2026-12-09T22:52:04Z</td><td>Royal Australian Mint</td><td>Data Tools Pty Ltd</td><td>13750.00</td><td>Kleber CRM Address Validation Renewal</td></tr>
+<tr><td>CN4290001</td><td>2026-12-09T22:44:37Z</td><td>Reserve Bank of Australia</td><td>S&amp;P Global Limited</td><td>703217.00</td><td>Provision of International Banking and Corportate Data Services</td></tr>
+</table>
+<p>Text is shown as the source published it. This is a dated snapshot, not a live feed.</p>
+<h2>Daily monitoring</h2>
+<p>Create an Apify Schedule for this Actor to watch new notices:</p>
+<ul>
+<li>Daily run: <code>{"days_back": 1, "date_type": "contractPublished", "max_items": 100}</code></li>
+<li>Weekly run: <code>{"days_back": 7, "date_type": "contractPublished", "max_items": 500}</code></li>
+</ul>
+<p>Leave <code>date_from</code> and <code>date_to</code> empty so the window moves with each run. The window includes the start day, so neighbouring runs overlap. Each run has its own dataset, so remove repeats downstream by the <code>id</code> field; a repeated row in a later run is charged again.</p>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/austender-contracts</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -60,7 +81,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>AusTender contract record: $0.003 per event (austender-contract)</li>
+<li>AusTender contract record: $0.0018 per event (austender-contract)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/austender-contracts">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>

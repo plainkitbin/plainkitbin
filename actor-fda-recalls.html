@@ -5,7 +5,7 @@
 <title>FDA Recalls Scraper — openFDA Enforcement Reports</title>
 <meta name="description" content="Extract FDA recall enforcement reports for food, drugs, and medical devices from openFDA as structured JSON dataset rows for safety monitoring pipelines.">
 <link rel="canonical" href="https://plainkitbin.com/actor-fda-recalls.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract FDA recall enforcement reports for food, drugs, and medical devices from openFDA as structured JSON dataset rows for safety monitoring pipelines.", "name": "FDA Recalls Scraper: Food, Drug & Device Data", "offers": {"\u0040type": "Offer", "price": 0.005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/fda-recalls", "url": "https://plainkitbin.com/actor-fda-recalls.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract FDA recall enforcement reports for food, drugs, and medical devices from openFDA as structured JSON dataset rows for safety monitoring pipelines.", "name": "FDA Recalls Scraper: Food, Drug & Device Data", "offers": {"\u0040type": "Offer", "price": 0.0019, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/fda-recalls", "url": "https://plainkitbin.com/actor-fda-recalls.html"}</script>
 </head>
 <body>
 <h1>FDA Recalls Scraper: Food, Drug &amp; Device Data</h1>
@@ -26,7 +26,10 @@
 <tr><td><code>search</code></td><td>string</td><td>Free-text search term matching product description, recalling firm, or reason for recall.</td></tr>
 <tr><td><code>classification</code></td><td>string</td><td>Health hazard classification level: &#x27;Class I&#x27;, &#x27;Class II&#x27;, or &#x27;Class III&#x27;. Leave empty for all classifications.</td></tr>
 <tr><td><code>status</code></td><td>string</td><td>Recall operational status: &#x27;Ongoing&#x27;, &#x27;Completed&#x27;, or &#x27;Terminated&#x27;. Leave empty for all statuses.</td></tr>
-<tr><td><code>date_from</code></td><td>string</td><td>Filter by recall report date on or after this date (format: YYYY-MM-DD or YYYYMMDD).</td></tr>
+<tr><td><code>recalling_firms</code></td><td>array</td><td>Optional list of up to 20 recalling firm names (case-insensitive substring match against any listed firm).</td></tr>
+<tr><td><code>states</code></td><td>array</td><td>Optional list of up to 20 two-letter US state or territory codes (for example, &#x27;CA&#x27;, &#x27;NY&#x27;, &#x27;TX&#x27;).</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Optional lookback window in days (1 to 3650) for report_date. Used when date_from is empty; explicit date_from wins if both are set.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Filter by recall report date on or after this date (format: YYYY-MM-DD or YYYYMMDD). Takes precedence over days_back if both are provided.</td></tr>
 <tr><td><code>date_to</code></td><td>string</td><td>Filter by recall report date on or before this date (format: YYYY-MM-DD or YYYYMMDD).</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of recall records to output across categories (prefilled default 10).</td></tr>
 </table>
@@ -41,10 +44,34 @@
 <li><code>recall_number</code></li>
 <li><code>recalling_firm</code></li>
 <li><code>report_date</code></li>
+<li><code>state</code></li>
 <li><code>status</code></li>
 <li><code>termination_date</code></li>
 <li><code>voluntary_mandated</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last verified: 2026-12-10T00:21:35Z</p>
+<p>Three rows returned by an unauthenticated public <code>GET</code> to <code>https://api.fda.gov/drug/enforcement.json?sort=report_date:desc&amp;limit=3</code> (HTTP 200):</p>
+<table>
+<tr><th><code>recall_number</code></th><th><code>recalling_firm</code></th><th><code>state</code></th><th><code>classification</code></th><th><code>status</code></th><th><code>report_date</code></th><th><code>reason_for_recall</code></th></tr>
+<tr><td>D-0194-2027</td><td>Breckenridge Pharmaceutical, Inc.</td><td>NJ</td><td>Class II</td><td>Ongoing</td><td>2026-12-02</td><td>Presence of Foreign Substance: metal contamination identified as austenitic stainless steel</td></tr>
+<tr><td>D-0195-2027</td><td>American Health Packaging</td><td>OH</td><td>Class II</td><td>Ongoing</td><td>2026-12-02</td><td>Defective Container: card seal defects (weak/nonexistent seals), leading to the tablets falling out of their cavities.</td></tr>
+<tr><td>D-0184-2027</td><td>Advanced Cosmetic Research Laboratories, Inc.</td><td>CA</td><td>Class II</td><td>Ongoing</td><td>2026-11-25</td><td>CGMP Deviations</td></tr>
+</table>
+<h2>Use in n8n (HTTP Request)</h2>
+<p>n8n HTTP Request node:</p>
+<ul>
+<li>Method: <code>POST</code></li>
+<li>URL: <code>https://api.apify.com/v2/acts/plainkitbin~fda-recalls/run-sync-get-dataset-items</code></li>
+<li>Header: <code>Authorization</code> = <code>Bearer &lt;YOUR_APIFY_TOKEN&gt;</code></li>
+<li>Body (JSON):</li>
+</ul>
+<pre>{
+  &quot;categories&quot;: [&quot;food&quot;, &quot;drug&quot;, &quot;device&quot;],
+  &quot;days_back&quot;: 1,
+  &quot;classification&quot;: &quot;Class I&quot;,
+  &quot;max_items&quot;: 50
+}</pre>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/fda-recalls</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -60,7 +87,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>FDA recall record: $0.005 per event (fda-recall)</li>
+<li>FDA recall record: $0.0019 per event (fda-recall)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/fda-recalls">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>

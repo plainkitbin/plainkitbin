@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>PubMed Research Articles: Biomedical Metadata Scraper</title>
-<meta name="description" content="Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.004 per article.">
+<meta name="description" content="Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.0018 per article.">
 <link rel="canonical" href="https://plainkitbin.com/actor-pubmed-research-articles.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.004 per article.", "name": "PubMed Research Articles & Biomedical Metadata Scraper", "offers": {"\u0040type": "Offer", "price": 0.004, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pubmed-research-articles", "url": "https://plainkitbin.com/actor-pubmed-research-articles.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.0018 per article.", "name": "PubMed Research Articles & Biomedical Metadata Scraper", "offers": {"\u0040type": "Offer", "price": 0.0018, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pubmed-research-articles", "url": "https://plainkitbin.com/actor-pubmed-research-articles.html"}</script>
 </head>
 <body>
 <h1>PubMed Research Articles &amp; Biomedical Metadata Scraper</h1>
-<p>Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.004 per article.</p>
+<p>Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.0018 per article.</p>
 <h2>Input example</h2>
 <pre>{
   &quot;query&quot;: &quot;oncology clinical trial&quot;,
@@ -19,8 +19,10 @@
 <table>
 <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
 <tr><td><code>query</code></td><td>string</td><td>PubMed search query (keywords, MeSH terms, author, or journal filter).</td></tr>
-<tr><td><code>min_date</code></td><td>string</td><td>Earliest publication date in YYYY/MM/DD or YYYY-MM-DD format. Leave empty for no lower bound.</td></tr>
+<tr><td><code>journal</code></td><td>string</td><td>Optional journal name (up to 200 characters). Matches PubMed [Journal] field and is combined with the query. Double quotes are removed. Leave empty for all journals.</td></tr>
+<tr><td><code>min_date</code></td><td>string</td><td>Earliest publication date in YYYY/MM/DD or YYYY-MM-DD format. Leave empty for no lower bound. If set, it overrides days_back.</td></tr>
 <tr><td><code>max_date</code></td><td>string</td><td>Latest publication date in YYYY/MM/DD or YYYY-MM-DD format. Leave empty for no upper bound.</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Optional. Only articles published in the last N days (1 to 3650) are returned, for daily or weekly PubMed monitoring. Ignored when Minimum Publication Date is set. Leave empty for no window.</td></tr>
 <tr><td><code>sort</code></td><td>string</td><td>Sort order for PubMed search results: relevance or pub_date (newest publication date first).</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of PubMed article records to output (1 to 500, default 25).</td></tr>
 </table>
@@ -45,6 +47,15 @@
 <li><code>first_author</code></li>
 <li><code>pubmed_url</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last verified: 2026-12-10T00:26:07Z (UTC). Query <code>oncology clinical trial</code>, sorted by publication date, 3 records, checked with one unauthenticated NCBI E-utilities <code>esearch</code> plus <code>esummary</code> request pair.</p>
+<table>
+<tr><th>PMID</th><th>Title</th><th>Journal</th><th>Publication date</th></tr>
+<tr><td>43011506</td><td>Prospective Multicenter Evaluation of a Novel Low-Axial-Force Colonic Stent for Malignant Colorectal Obstruction.</td><td>DEN Open</td><td>2027 Apr</td></tr>
+<tr><td>42887231</td><td>Catalytic MXene implant interfaces reprogram radiation-induced foreign body response to prevent capsular contracture.</td><td>Biomaterials</td><td>2027 Mar</td></tr>
+<tr><td>43051435</td><td>Xihuang pill-induced reprogramming of tumor-associated macrophages to suppress glioblastoma progression is associated with the mTOR/autophagy-DAMP axis.</td><td>J Ethnopharmacol</td><td>2027 Feb 28</td></tr>
+</table>
+<p>The publication dates are exactly as NCBI returned them. Ahead-of-print records can carry a later publication date than the verification time.</p>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pubmed-research-articles</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -60,7 +71,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>PubMed article record: $0.004 per event (pubmed-article-record)</li>
+<li>PubMed article record: $0.0018 per event (pubmed-article-record)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/pubmed-research-articles">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>

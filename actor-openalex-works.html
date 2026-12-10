@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>OpenAlex Scholarly Works Scraper</title>
-<meta name="description" content="Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.005 per work row.">
+<meta name="description" content="Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.0005 per work row.">
 <link rel="canonical" href="https://plainkitbin.com/actor-openalex-works.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.005 per work row.", "name": "OpenAlex Works & Scholarly Literature Scraper", "offers": {"\u0040type": "Offer", "price": 0.005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/openalex-works", "url": "https://plainkitbin.com/actor-openalex-works.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.0005 per work row.", "name": "OpenAlex Works & Scholarly Literature Scraper", "offers": {"\u0040type": "Offer", "price": 0.0005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/openalex-works", "url": "https://plainkitbin.com/actor-openalex-works.html"}</script>
 </head>
 <body>
 <h1>OpenAlex Works &amp; Scholarly Literature Scraper</h1>
-<p>Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.005 per work row.</p>
+<p>Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.0005 per work row.</p>
 <h2>What it returns</h2>
 <ul>
 <li>**Research tools and literature reviews:** Extract papers matching specific keywords, authors, or research themes.</li>
@@ -28,6 +28,9 @@
 <tr><td><code>search</code></td><td>string</td><td>Free-text search query matching scholarly work titles, abstracts, or concepts.</td></tr>
 <tr><td><code>publication_year_from</code></td><td>integer</td><td>Filter works published in or after this calendar year.</td></tr>
 <tr><td><code>publication_year_to</code></td><td>integer</td><td>Filter works published in or before this calendar year.</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Filter works published within the last N days (1 to 3650). Leave empty for no rolling date window.</td></tr>
+<tr><td><code>doi</code></td><td>string</td><td>Filter by exact Digital Object Identifier (e.g. 10.1103/physrevlett.97.187401 or https://doi.org/...).</td></tr>
+<tr><td><code>sort_by</code></td><td>string</td><td>Sort order for returned works. Note: relevance_score:desc requires a non-empty Search Query.</td></tr>
 <tr><td><code>open_access_only</code></td><td>boolean</td><td>When true, restrict results to open access works only.</td></tr>
 <tr><td><code>min_citations</code></td><td>integer</td><td>Filter works with at least this many citations. Leave empty for no citation threshold.</td></tr>
 <tr><td><code>work_type</code></td><td>string</td><td>Filter works by specific scholarly type (e.g. article, book, preprint, dataset). Leave empty for all types.</td></tr>
@@ -48,6 +51,15 @@
 <li><code>title</code></li>
 <li><code>type</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last verified: 2026-12-10T00:21:22Z</p>
+<p>Sample live OpenAlex works returned by <code>GET https://api.openalex.org/works?per-page=3&amp;sort=publication_date:desc</code> (HTTP 200):</p>
+<table>
+<tr><th>OpenAlex ID</th><th>DOI</th><th>Title</th><th>Publication Date</th><th>Type</th></tr>
+<tr><td>https://openalex.org/W7248790900</td><td>https://doi.org/10.5281/zenodo.24945759</td><td>Nowhere to climb, nowhere to go: climate velocity, summit traps and protection gaps for threatened amphibians</td><td>2027-12-08</td><td>software</td></tr>
+<tr><td>https://openalex.org/W7247575610</td><td>https://doi.org/10.51244/ijrsi.2026.1311000179</td><td>Dynamic Capability Maturity at Heritage Tourism Destinations: Scale Development, Initial Validation, and Differential Performance Associations</td><td>2027-12-07</td><td>article</td></tr>
+<tr><td>https://openalex.org/W7247596099</td><td>https://doi.org/10.17632/cwdjgc8fp9</td><td>Reading nonacceptance in AI systems: source access, analytical code and aggregate estimates</td><td>2027-12-07</td><td>dataset</td></tr>
+</table>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/openalex-works</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -63,7 +75,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>OpenAlex work record: $0.005 per event (openalex-work)</li>
+<li>OpenAlex work record: $0.0005 per event (openalex-work)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/openalex-works">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>
