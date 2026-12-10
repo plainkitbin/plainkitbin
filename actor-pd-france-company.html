@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>France Company Data Scraper: SIRENE, INSEE &amp; NAF API</title>
-<meta name="description" content="Extract French company datasets from Annuaire des Entreprises API for B2B research. Structured JSON records with SIREN, activity codes, and addresses.">
+<meta name="description" content="French company data from SIRENE/INSEE, legal entities only. Filter active firms, PME/ETI/GE size and new registrations. $0.001 per row, $0 start fee.">
 <link rel="canonical" href="https://plainkitbin.com/actor-pd-france-company.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract French company datasets from Annuaire des Entreprises API for B2B research. Structured JSON records with SIREN, activity codes, and addresses.", "name": "France Company Data Scraper: SIRENE, INSEE & NAF", "offers": {"\u0040type": "Offer", "price": 0.001, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-france-company", "url": "https://plainkitbin.com/actor-pd-france-company.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "French company data from SIRENE/INSEE, legal entities only. Filter active firms, PME/ETI/GE size and new registrations. $0.001 per row, $0 start fee.", "name": "France Company Data Scraper: SIRENE, INSEE & NAF", "offers": {"\u0040type": "Offer", "price": 0.001, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-france-company", "url": "https://plainkitbin.com/actor-pd-france-company.html"}</script>
 </head>
 <body>
 <h1>France Company Data Scraper: SIRENE, INSEE &amp; NAF</h1>
-<p>Extract French company datasets from Annuaire des Entreprises API for B2B research. Structured JSON records with SIREN, activity codes, and addresses.</p>
+<p>French company data from SIRENE/INSEE, legal entities only. Filter active firms, PME/ETI/GE size and new registrations. $0.001 per row, $0 start fee.</p>
 <h2>Input example</h2>
 <pre>{
   &quot;query&quot;: &quot;b2b&quot;,
@@ -22,6 +22,10 @@
 <tr><td><code>departement</code></td><td>string</td><td>Optional French department code to filter by (e.g. 75 for Paris, 69 for Lyon).</td></tr>
 <tr><td><code>activite_principale</code></td><td>string</td><td>Optional INSEE NAF/APE principal activity code filter (e.g. 62.01Z for computer programming, 70.22Z for business consulting).</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of company records to deliver (default 10).</td></tr>
+<tr><td><code>active_only</code></td><td>boolean</td><td>When on, keep only active companies (administrative status A). Off by default.</td></tr>
+<tr><td><code>categorie_entreprise</code></td><td>string</td><td>Optional INSEE company size class: PME (small and medium), ETI (intermediate), GE (large). Leave empty for all sizes.</td></tr>
+<tr><td><code>created_after</code></td><td>string</td><td>Optional date in YYYY-MM-DD format. Keep only companies created on or after this date. An explicit date takes precedence over Days Back.</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Optional number of days (1 to 3650). Keep only companies created within that many days before today (UTC), for monitoring newly registered French companies.</td></tr>
 </table>
 <h2>Output fields</h2>
 <ul>
@@ -42,6 +46,16 @@
 <li><code>statut_diffusion</code></li>
 <li><code>tranche_effectif_salarie</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last verified: 2026-12-10T05:28:18Z</p>
+<p>Check performed: one unauthenticated public request, <code>GET https://recherche-entreprises.api.gouv.fr/search?q=b2b&amp;per_page=5</code>, answered with HTTP 200 and 5 results. All 5 results were legal-entity records, and the first 3 are shown below. The table shows no natural persons, no contact addresses and no placeholder contacts.</p>
+<table>
+<tr><th>SIREN</th><th>Company name</th><th>NAF code</th><th>Creation date</th><th>Status</th></tr>
+<tr><td>401915830</td><td>B2B</td><td>47.77Z</td><td>1995-08-29</td><td>A</td></tr>
+<tr><td>519171417</td><td>B2B</td><td>47.71Z</td><td>2009-12-01</td><td>A</td></tr>
+<tr><td>514318815</td><td>B2B (B2B)</td><td>64.20Z</td><td>2009-09-01</td><td>A</td></tr>
+</table>
+<p>Status <code>A</code> means active. The Actor reads this same public register on every run, so the live results can differ from this snapshot.</p>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-france-company</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>

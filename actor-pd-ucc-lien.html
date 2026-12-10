@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>CT UCC Lien Filings Scraper: Skip Trace &amp; Debtor Lookup</title>
-<meta name="description" content="Extract Connecticut business UCC lien filings from data.ct.gov as structured JSON dataset rows for skip trace, debtor lookup, and creditor research.">
+<meta name="description" content="Extract Connecticut business UCC lien filings from data.ct.gov by days_back, debtor_state, or secured_party as JSON rows at $0.0018/row.">
 <link rel="canonical" href="https://plainkitbin.com/actor-pd-ucc-lien.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract Connecticut business UCC lien filings from data.ct.gov as structured JSON dataset rows for skip trace, debtor lookup, and creditor research.", "name": "Connecticut UCC Lien Skip Trace Data Scraper", "offers": {"\u0040type": "Offer", "price": 0.005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-ucc-lien", "url": "https://plainkitbin.com/actor-pd-ucc-lien.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract Connecticut business UCC lien filings from data.ct.gov by days_back, debtor_state, or secured_party as JSON rows at $0.0018/row.", "name": "Connecticut UCC Lien Skip Trace Data Scraper", "offers": {"\u0040type": "Offer", "price": 0.0018, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-ucc-lien", "url": "https://plainkitbin.com/actor-pd-ucc-lien.html"}</script>
 </head>
 <body>
 <h1>Connecticut UCC Lien Skip Trace Data Scraper</h1>
-<p>Extract Connecticut business UCC lien filings from data.ct.gov as structured JSON dataset rows for skip trace, debtor lookup, and creditor research.</p>
+<p>Extract Connecticut business UCC lien filings from data.ct.gov by days_back, debtor_state, or secured_party as JSON rows at $0.0018/row.</p>
 <h2>Input example</h2>
 <pre>{
   &quot;search&quot;: &quot;LLC&quot;,
@@ -21,10 +21,13 @@
 <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
 <tr><td><code>search</code></td><td>string</td><td>Case-insensitive keyword matching debtor or secured party business name in data.ct.gov dataset xfev-8smz.</td></tr>
 <tr><td><code>debtor_city</code></td><td>string</td><td>Filter filings by exact debtor city name (for example HARTFORD, WATERFORD, or NEW LONDON). Leave empty for all cities.</td></tr>
+<tr><td><code>debtor_state</code></td><td>string</td><td>Optional 2-letter US state code filter for the debtor address (for example CT, NY, or MA). Leave empty for all states.</td></tr>
+<tr><td><code>secured_party</code></td><td>string</td><td>Case-insensitive keyword matching the secured party (lender or creditor) business name (for example BANK or CAPITAL). Leave empty for all secured parties.</td></tr>
 <tr><td><code>lien_status</code></td><td>string</td><td>Filter by lien status: Active, Released, or Terminated. Leave empty for all statuses.</td></tr>
 <tr><td><code>lien_type</code></td><td>string</td><td>Filter by lien type code (tx_lien_descript), such as OFS, MUNICIPAL, IRS, or LABOR. Leave empty for all lien types.</td></tr>
 <tr><td><code>date_from</code></td><td>string</td><td>Filter filings with filing date (dt_accept) on or after this date (YYYY-MM-DD).</td></tr>
 <tr><td><code>date_to</code></td><td>string</td><td>Filter filings with filing date (dt_accept) on or before this date (YYYY-MM-DD).</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Optional rolling window in days (1 to 3650, UTC) when Filing Date From is empty. Useful for daily UCC lead monitoring (for example 1 or 7).</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of UCC lien filing rows to output in one run (1 to 1000).</td></tr>
 </table>
 <h2>Output fields</h2>
@@ -52,6 +55,14 @@
 <li><code>cd_start_page</code></li>
 <li><code>qt_pages</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last verified: <code>2026-12-10T05:24:42Z</code> via unauthenticated public <code>GET</code> to <code>data.ct.gov</code> dataset <code>xfev-8smz</code> (<code>HTTP 200</code>, B2B filter <code>debtor_nm_bus IS NOT NULL AND sec_party_nm_bus IS NOT NULL AND debtor_nm_last IS NULL AND sec_party_nm_last IS NULL</code>, ordered by <code>dt_accept DESC</code>, <code>$limit=3</code>):</p>
+<table>
+<tr><th>Filing No.</th><th>Accepted Date</th><th>Status</th><th>Lien Type</th><th>Debtor Business</th><th>City / State</th><th>Secured Party</th></tr>
+<tr><td><code>0005425970</code></td><td><code>2026-12-08</code></td><td>Active</td><td>OFS</td><td>ARROW SYSTEMS INTEGRATION INC</td><td>Naugatuck, CT</td><td>C T CORPORATION SYSTEM, AS REPRESENTATIVE</td></tr>
+<tr><td><code>0005425752</code></td><td><code>2026-12-08</code></td><td>Active</td><td>OFS</td><td>STULA ENTERPRISES, LLC</td><td>NORWICH, CT</td><td>Kubota Credit Corporation, U.S.A.</td></tr>
+<tr><td><code>0005425819</code></td><td><code>2026-12-08</code></td><td>Active</td><td>OFS</td><td>SUNRISE ECO GREEN LLC</td><td>WATERBURY, CT</td><td>Corporation Service Company, as Representative</td></tr>
+</table>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-ucc-lien</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -67,7 +78,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>Connecticut UCC lien filing row: $0.005 per event (ct-ucc-lien)</li>
+<li>Connecticut UCC lien filing row: $0.0018 per event (ct-ucc-lien)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/pd-ucc-lien">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>

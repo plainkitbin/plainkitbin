@@ -21,6 +21,31 @@ AI crawler index: https://plainkitbin.com/llms.txt
   - From UK tender notice record: $0.0019 per event (uk-tender-notice)
   - Details: https://plainkitbin.com/actor-uk-contracts-finder-tenders.html
   - Apify Store: https://apify.com/plainkitbin/uk-contracts-finder-tenders
+- **FDA Food Recalls Scraper: openFDA Enforcement** (`openfda-food-recalls`)
+  - Extract FDA food recall enforcement reports from openFDA as structured JSON dataset rows for recall compliance, brand monitoring, and public health.
+  - From openFDA Food Recall Record: $0.0019 per event (openfda-food-recall)
+  - Details: https://plainkitbin.com/actor-openfda-food-recalls.html
+  - Apify Store: https://apify.com/plainkitbin/openfda-food-recalls
+- **AusTender Contracts Scraper: Government Tenders** (`austender-contracts`)
+  - Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row.
+  - From AusTender contract record: $0.0018 per event (austender-contract)
+  - Details: https://plainkitbin.com/actor-austender-contracts.html
+  - Apify Store: https://apify.com/plainkitbin/austender-contracts
+- **OpenAlex Works & Scholarly Literature Scraper** (`openalex-works`)
+  - Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.0005 per work row.
+  - From OpenAlex work record: $0.0005 per event (openalex-work)
+  - Details: https://plainkitbin.com/actor-openalex-works.html
+  - Apify Store: https://apify.com/plainkitbin/openalex-works
+- **FDA Recalls Scraper: Food, Drug & Device Data** (`fda-recalls`)
+  - Extract FDA recall enforcement reports for food, drugs, and medical devices from openFDA as structured JSON dataset rows for recall monitoring pipelines.
+  - From FDA recall record: $0.0019 per event (fda-recall)
+  - Details: https://plainkitbin.com/actor-fda-recalls.html
+  - Apify Store: https://apify.com/plainkitbin/fda-recalls
+- **PubMed Research Articles & Biomedical Metadata Scraper** (`pubmed-research-articles`)
+  - Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.0018 per article.
+  - From PubMed article record: $0.0018 per event (pubmed-article-record)
+  - Details: https://plainkitbin.com/actor-pubmed-research-articles.html
+  - Apify Store: https://apify.com/plainkitbin/pubmed-research-articles
 
 ## Official MCP Registry Servers
 

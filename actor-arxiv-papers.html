@@ -5,7 +5,7 @@
 <title>arXiv Paper Search Scraper: Research Papers &amp; Abstracts</title>
 <meta name="description" content="Extract scientific preprints, paper abstracts, authors, and PDF links from arXiv as structured JSON dataset records for research and citation analysis.">
 <link rel="canonical" href="https://plainkitbin.com/actor-arxiv-papers.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract scientific preprints, paper abstracts, authors, and PDF links from arXiv as structured JSON dataset records for research and citation analysis.", "name": "arXiv Paper Scraper: Research Papers & Abstracts", "offers": {"\u0040type": "Offer", "price": 0.005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/arxiv-papers", "url": "https://plainkitbin.com/actor-arxiv-papers.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract scientific preprints, paper abstracts, authors, and PDF links from arXiv as structured JSON dataset records for research and citation analysis.", "name": "arXiv Paper Scraper: Research Papers & Abstracts", "offers": {"\u0040type": "Offer", "price": 0.0008, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/arxiv-papers", "url": "https://plainkitbin.com/actor-arxiv-papers.html"}</script>
 </head>
 <body>
 <h1>arXiv Paper Scraper: Research Papers &amp; Abstracts</h1>
@@ -28,6 +28,11 @@
 <tr><td><code>search</code></td><td>string</td><td>Free-text search query matching paper titles, abstracts, or terms (e.g. &#x27;electron&#x27; or &#x27;ti:quantum&#x27;).</td></tr>
 <tr><td><code>category</code></td><td>string</td><td>Filter papers by arXiv subject classification (e.g. &#x27;cs.AI&#x27;, &#x27;physics&#x27;, &#x27;quant-ph&#x27;).</td></tr>
 <tr><td><code>id_list</code></td><td>string</td><td>Comma-separated list of arXiv paper IDs (e.g. &#x27;cond-mat/0011267,hep-th/0505137&#x27;).</td></tr>
+<tr><td><code>authors</code></td><td>array</td><td>Keep papers where at least one of these names appears in the author list (case-insensitive, up to 20 names). Use whole name words such as &#x27;Hinton&#x27; or &#x27;Geoffrey Hinton&#x27;.</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Keep papers first published within the last N days (UTC). Ignored when Date From is set.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Earliest publication date to keep, inclusive, as YYYY-MM-DD.</td></tr>
+<tr><td><code>date_to</code></td><td>string</td><td>Latest publication date to keep, inclusive, as YYYY-MM-DD.</td></tr>
+<tr><td><code>sort_by</code></td><td>string</td><td>Result order, descending. Leave on Default to keep the arXiv API default order.</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of papers to collect and output (1 to 1000).</td></tr>
 </table>
 <h2>Output fields</h2>
@@ -47,6 +52,15 @@
 <li><code>title</code></li>
 <li><code>updated</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last verified: 2026-12-10T05:28:06Z</p>
+<p>Three newest <code>cs.AI</code> records returned by the arXiv API (HTTP 200) for <code>search_query=cat:cs.AI&amp;sortBy=submittedDate&amp;sortOrder=descending&amp;max_results=3</code>:</p>
+<table>
+<tr><th>arXiv ID</th><th>Published (UTC)</th><th>Title</th><th>First author</th></tr>
+<tr><td>2612.15347v1 (https://arxiv.org/abs/2612.15347v1)</td><td>2026-12-09T17:32:16Z</td><td>EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator</td><td>Ziyan Jiang</td></tr>
+<tr><td>2612.15338v1 (https://arxiv.org/abs/2612.15338v1)</td><td>2026-12-09T17:24:47Z</td><td>C-Vis: Targeted Self-Evolution of Vision-Language Models via Autonomous Curriculum Synthesis</td><td>Shenglang Zhang</td></tr>
+<tr><td>2612.15333v1 (https://arxiv.org/abs/2612.15333v1)</td><td>2026-12-09T17:19:37Z</td><td>Multiplicity Amnesia and Paralysis in LLM Data Agents</td><td>Peter S. Eldridge</td></tr>
+</table>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/arxiv-papers</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -62,7 +76,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>arXiv paper record: $0.005 per event (arxiv-paper)</li>
+<li>arXiv paper record: $0.0008 per event (arxiv-paper)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/arxiv-papers">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>

@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Career Jobs Scraper: Career.com Job Listings</title>
-<meta name="description" content="Career scraper for career.com job listings: job title, company, location, job type and salary estimate as JSON rows. Pay per event, $0.005 per row.">
+<meta name="description" content="Career scraper for career.com job listings: job title, company, location, job type and salary estimate as JSON rows. Pay per event, $0.0015 per row.">
 <link rel="canonical" href="https://plainkitbin.com/actor-career-scraper.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Career scraper for career.com job listings: job title, company, location, job type and salary estimate as JSON rows. Pay per event, $0.005 per row.", "name": "Career.com Job Listings & Career Jobs Scraper", "offers": {"\u0040type": "Offer", "price": 0.005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/career-scraper", "url": "https://plainkitbin.com/actor-career-scraper.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Career scraper for career.com job listings: job title, company, location, job type and salary estimate as JSON rows. Pay per event, $0.0015 per row.", "name": "Career.com Job Listings & Career Jobs Scraper", "offers": {"\u0040type": "Offer", "price": 0.0015, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/career-scraper", "url": "https://plainkitbin.com/actor-career-scraper.html"}</script>
 </head>
 <body>
 <h1>Career.com Job Listings &amp; Career Jobs Scraper</h1>
-<p>Career scraper for career.com job listings: job title, company, location, job type and salary estimate as JSON rows. Pay per event, $0.005 per row.</p>
+<p>Career scraper for career.com job listings: job title, company, location, job type and salary estimate as JSON rows. Pay per event, $0.0015 per row.</p>
 <h2>Input example</h2>
 <pre>{
   &quot;job_titles&quot;: [
@@ -22,6 +22,10 @@
 <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
 <tr><td><code>job_titles</code></td><td>array</td><td>Job titles whose career.com page is read, for example &#x27;server&#x27; or &#x27;delivery driver&#x27;. One page is read per title, at most 50 titles. A title that career.com has no page for returns no rows.</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of job rows to output across all titles (prefilled default 10, upper bound 500). Each page shows 12 jobs.</td></tr>
+<tr><td><code>locations</code></td><td>array</td><td>Optional. Keep only jobs whose location contains at least one of these texts, ignoring case, for example &#x27;TX&#x27; or &#x27;Chicago&#x27;. At most 20. Empty keeps every location.</td></tr>
+<tr><td><code>companies</code></td><td>array</td><td>Optional. Keep only jobs whose company name contains at least one of these texts, ignoring case. At most 20. Empty keeps every company.</td></tr>
+<tr><td><code>employment_types</code></td><td>array</td><td>Optional. Keep only jobs whose job type contains at least one of these texts, for example &#x27;Full-time&#x27;, &#x27;Part-time&#x27; or &#x27;Contract&#x27;. Case is ignored and a hyphen counts as a space. At most 10. Cards without a job type are dropped.</td></tr>
+<tr><td><code>remote_only</code></td><td>boolean</td><td>Keep only jobs that say &#x27;remote&#x27; in the location, job type or job title.</td></tr>
 </table>
 <h2>Output fields</h2>
 <ul>
@@ -36,6 +40,29 @@
 <li><code>salary_estimate</code></li>
 <li><code>search_title</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last checked: 2026-12-10T05:35:07Z</p>
+<p>One unauthenticated public <code>GET</code> to <code>https://www.career.com/jobs/server-jobs</code> returned HTTP 200 with 12 job cards. The first 3, as printed by the site:</p>
+<table>
+<tr><th>Job title</th><th>Company</th><th>Location</th><th>Job type</th><th>Salary estimate</th><th>Posting age</th><th>Job link</th></tr>
+<tr><td>Server</td><td>Smile LLC dba Basil Ginger</td><td>Wasilla, AK</td><td>Full Time, Part Time</td><td>$30k-37k</td><td>0 Months Ago</td><td>job page (https://www.career.com/job/smile-llc-dba-basil-ginger/server/j202512160316449207776)</td></tr>
+<tr><td>Server</td><td>Elior Group</td><td>Meridian, MS</td><td>Full Time</td><td>$23k-29k</td><td>0 Months Ago</td><td>job page (https://www.career.com/job/elior-group/server/j202512160412376536473)</td></tr>
+<tr><td>Server</td><td>Elior Group</td><td>Poplarville, MS</td><td>Full Time</td><td>$23k-28k</td><td>0 Months Ago</td><td>job page (https://www.career.com/job/elior-group/server/j202512160059091673209)</td></tr>
+</table>
+<p>This is a snapshot of one moment; the cards and the posting age text change on the site.</p>
+<h2>Use in n8n (HTTP Request)</h2>
+<p>n8n HTTP Request node with these settings. The call starts a run and returns the dataset rows in one response.</p>
+<ul>
+<li>Method: <code>POST</code></li>
+<li>URL: <code>https://api.apify.com/v2/acts/plainkitbin~career-scraper/run-sync-get-dataset-items</code></li>
+<li>Header: <code>Authorization: Bearer &lt;YOUR_APIFY_TOKEN&gt;</code></li>
+<li>Body (JSON):</li>
+</ul>
+<pre>{
+  &quot;job_titles&quot;: [&quot;server&quot;],
+  &quot;max_items&quot;: 5,
+  &quot;remote_only&quot;: false
+}</pre>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/career-scraper</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -51,7 +78,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>career job row: $0.005 per event (career-job)</li>
+<li>career job row: $0.0015 per event (career-job)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/career-scraper">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>
