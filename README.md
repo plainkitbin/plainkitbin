@@ -46,6 +46,26 @@ AI crawler index: https://plainkitbin.com/llms.txt
   - From PubMed article record: $0.0018 per event (pubmed-article-record)
   - Details: https://plainkitbin.com/actor-pubmed-research-articles.html
   - Apify Store: https://apify.com/plainkitbin/pubmed-research-articles
+- **arXiv Paper Scraper: Research Papers & Abstracts** (`arxiv-papers`)
+  - Extract scientific preprints, paper abstracts, authors, and PDF links from arXiv as structured JSON dataset records for research and citation analysis.
+  - From arXiv paper record: $0.0008 per event (arxiv-paper)
+  - Details: https://plainkitbin.com/actor-arxiv-papers.html
+  - Apify Store: https://apify.com/plainkitbin/arxiv-papers
+- **UK Companies House Basic Company Data Scraper** (`companies-house-basic-company-data`)
+  - Companies House data scraper: get UK company register rows (name, number, status, address, SIC codes, dates) as JSON from bulk downloads. $0.0014/row.
+  - From Companies House company row: $0.0014 per event (company-row)
+  - Details: https://plainkitbin.com/actor-companies-house-basic-company-data.html
+  - Apify Store: https://apify.com/plainkitbin/companies-house-basic-company-data
+- **Career.com Job Listings & Career Jobs Scraper** (`career-scraper`)
+  - Career scraper for career.com job listings: job title, company, location, job type and salary estimate as JSON rows. Pay per event, $0.0015 per row.
+  - From career job row: $0.0015 per event (career-job)
+  - Details: https://plainkitbin.com/actor-career-scraper.html
+  - Apify Store: https://apify.com/plainkitbin/career-scraper
+- **Connecticut UCC Lien Skip Trace Data Scraper** (`pd-ucc-lien`)
+  - Extract Connecticut business UCC lien filings from data.ct.gov by days_back, debtor_state, or secured_party as JSON rows at $0.0018/row.
+  - From Connecticut UCC lien filing row: $0.0018 per event (ct-ucc-lien)
+  - Details: https://plainkitbin.com/actor-pd-ucc-lien.html
+  - Apify Store: https://apify.com/plainkitbin/pd-ucc-lien
 
 ## Official MCP Registry Servers
 
