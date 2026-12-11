@@ -5,7 +5,7 @@
 <title>Spain BORME Scraper: Registro Mercantil Daily Summary</title>
 <meta name="description" content="Extract Spain Registro Mercantil &amp; BORME daily notices from public BOE REST API as structured JSON dataset rows with identifiers, dates, and PDF links.">
 <link rel="canonical" href="https://plainkitbin.com/actor-pd-spain-borme.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract Spain Registro Mercantil & BORME daily notices from public BOE REST API as structured JSON dataset rows with identifiers, dates, and PDF links.", "name": "Spain BORME Scraper: Registro Mercantil Data", "offers": {"\u0040type": "Offer", "price": 0.003, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-spain-borme", "url": "https://plainkitbin.com/actor-pd-spain-borme.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract Spain Registro Mercantil & BORME daily notices from public BOE REST API as structured JSON dataset rows with identifiers, dates, and PDF links.", "name": "Spain BORME Scraper: Registro Mercantil Data", "offers": {"\u0040type": "Offer", "price": 0.001, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-spain-borme", "url": "https://plainkitbin.com/actor-pd-spain-borme.html"}</script>
 </head>
 <body>
 <h1>Spain BORME Scraper: Registro Mercantil Data</h1>
@@ -19,9 +19,13 @@
 <table>
 <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
 <tr><td><code>date</code></td><td>string</td><td>Publication date of the BORME daily summary (YYYY-MM-DD or YYYYMMDD, e.g. 20261123).</td></tr>
-<tr><td><code>section</code></td><td>string</td><td>Filter by BORME section: &#x27;A&#x27; (Actos inscritos), &#x27;B&#x27; (Otros actos publicados), or &#x27;C&#x27; (Anuncios y avisos legales). Leave empty for all sections.</td></tr>
+<tr><td><code>date_from</code></td><td>string</td><td>Optional first date of a range (YYYY-MM-DD or YYYYMMDD). When &#x27;date_from&#x27; or &#x27;date_to&#x27; is set, &#x27;date&#x27; is not used. At most 14 calendar days; days without a BORME publication are skipped and not charged.</td></tr>
+<tr><td><code>date_to</code></td><td>string</td><td>Optional last date of a range, included (YYYY-MM-DD or YYYYMMDD). If only one of &#x27;date_from&#x27; and &#x27;date_to&#x27; is set, that single day is fetched.</td></tr>
+<tr><td><code>section</code></td><td>string</td><td>Filter by BORME section: &#x27;A&#x27; (Actos inscritos), &#x27;B&#x27; (Otros actos publicados), or &#x27;C&#x27; (Anuncios y avisos legales). Leave empty for all sections. This version returns rows for Sections A and B only; Section C returns no rows and charges nothing.</td></tr>
 <tr><td><code>query</code></td><td>string</td><td>Case-insensitive substring filter matching province title (e.g. &#x27;MADRID&#x27;, &#x27;BARCELONA&#x27;) or notice identifier (e.g. &#x27;BORME-A-2026-224-28&#x27;).</td></tr>
-<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of BORME summary notice items to output (1 to 1000).</td></tr>
+<tr><td><code>province</code></td><td>string</td><td>Case-insensitive substring filter on the notice title, which is the province name in Sections A and B (e.g. &#x27;MADRID&#x27;). Accents must match the published spelling.</td></tr>
+<tr><td><code>identifier_prefix</code></td><td>string</td><td>Case-insensitive prefix filter on the notice identifier (e.g. &#x27;BORME-A-2026&#x27; or &#x27;BORME-B-&#x27;).</td></tr>
+<tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of BORME summary notice items to output per run, across all dates (1 to 1000).</td></tr>
 </table>
 <h2>Output fields</h2>
 <ul>
@@ -37,6 +41,27 @@
 <li><code>url_html</code></li>
 <li><code>url_pdf</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Checked on 2026-12-11 against the public API with the Actor's own fetch and parse code:</p>
+<ul>
+<li><code>GET https://www.boe.es/datosabiertos/api/borme/sumario/20261210</code> returned HTTP 200 (Thursday 2026-12-10, issue 235).</li>
+<li>Rows the Actor extracts for that day: 34 (30 in Section A, 4 in Section B). The same summary also listed 36 Section C entries, which this version does not return.</li>
+<li><code>GET https://www.boe.es/datosabiertos/api/borme/sumario/20261206</code> (a Sunday) returned HTTP 404.</li>
+</ul>
+<p>One row from that check:</p>
+<pre>{
+  &quot;diario_numero&quot;: &quot;235&quot;,
+  &quot;fecha_publicacion&quot;: &quot;20261210&quot;,
+  &quot;identificador&quot;: &quot;BORME-A-2026-235-01&quot;,
+  &quot;pagina_final&quot;: &quot;58094&quot;,
+  &quot;pagina_inicial&quot;: &quot;58091&quot;,
+  &quot;seccion_codigo&quot;: &quot;A&quot;,
+  &quot;seccion_nombre&quot;: &quot;SECCIÓN PRIMERA. Empresarios. Actos inscritos&quot;,
+  &quot;sz_bytes&quot;: &quot;213866&quot;,
+  &quot;titulo&quot;: &quot;ARABA/ÁLAVA&quot;,
+  &quot;url_html&quot;: &quot;https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-235-01&quot;,
+  &quot;url_pdf&quot;: &quot;https://www.boe.es/borme/dias/2026/12/10/pdfs/BORME-A-2026-235-01.pdf&quot;
+}</pre>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-spain-borme</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -52,7 +77,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>BORME notice record: $0.003 per event (borme-notice)</li>
+<li>BORME notice record: $0.001 per event (borme-notice)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/pd-spain-borme">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>
