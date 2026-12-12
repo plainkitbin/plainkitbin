@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Shopify &amp; WooCommerce Products, Price, Stock &amp; SKU Scraper</title>
-<meta name="description" content="Shopify and WooCommerce product scraper: extract store catalog prices, compare-at price, stock, variants and SKU as JSON dataset rows. $0.0009/row.">
+<meta name="description" content="Shopify and WooCommerce product scraper: catalog prices, compare-at price, stock, variants and SKU as JSON rows, with price, vendor and type filters. $0.00049/row, no start fee.">
 <link rel="canonical" href="https://plainkitbin.com/actor-shopify-woocommerce-products.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Shopify and WooCommerce product scraper: extract store catalog prices, compare-at price, stock, variants and SKU as JSON dataset rows. $0.0009/row.", "name": "Shopify & WooCommerce Products & Prices Scraper", "offers": {"\u0040type": "Offer", "price": 0.0009, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/shopify-woocommerce-products", "url": "https://plainkitbin.com/actor-shopify-woocommerce-products.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Shopify and WooCommerce product scraper: catalog prices, compare-at price, stock, variants and SKU as JSON rows, with price, vendor and type filters. $0.00049/row, no start fee.", "name": "Shopify & WooCommerce Products & Prices Scraper", "offers": {"\u0040type": "Offer", "price": 0.00049, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/shopify-woocommerce-products", "url": "https://plainkitbin.com/actor-shopify-woocommerce-products.html"}</script>
 </head>
 <body>
 <h1>Shopify &amp; WooCommerce Products &amp; Prices Scraper</h1>
-<p>Shopify and WooCommerce product scraper: extract store catalog prices, compare-at price, stock, variants and SKU as JSON dataset rows. $0.0009/row.</p>
+<p>Shopify and WooCommerce product scraper: catalog prices, compare-at price, stock, variants and SKU as JSON rows, with price, vendor and type filters. $0.00049/row, no start fee.</p>
 <h2>Input example</h2>
 <pre>{
   &quot;storeUrls&quot;: [
@@ -25,6 +25,10 @@
 <tr><td><code>maxProducts</code></td><td>integer</td><td>The most product rows to return over all stores together (1 to 10000). Each row is one charged event.</td></tr>
 <tr><td><code>inStockOnly</code></td><td>boolean</td><td>When enabled, return and charge only products where available is true (at least one variant is in stock).</td></tr>
 <tr><td><code>keywords</code></td><td>array</td><td>Optional case-insensitive keywords matched against product title, vendor, product type, SKU, and variant titles/SKUs. Non-matching products are skipped and not charged.</td></tr>
+<tr><td><code>minPrice</code></td><td>number</td><td>Optional. Return and charge only products whose parsed price is at least this amount, in the store currency. Products without a numeric price are skipped and not charged.</td></tr>
+<tr><td><code>maxPrice</code></td><td>number</td><td>Optional. Return and charge only products whose parsed price is at most this amount, in the store currency. Products without a numeric price are skipped and not charged. Must not be lower than Minimum price.</td></tr>
+<tr><td><code>vendors</code></td><td>array</td><td>Optional case-insensitive substrings matched against the product vendor or brand. A product matches when any entry occurs in its vendor. Empty matches all. Non-matching products are skipped and not charged.</td></tr>
+<tr><td><code>productTypes</code></td><td>array</td><td>Optional case-insensitive substrings matched against the product type or category. A product matches when any entry occurs in its type. Empty matches all. Non-matching products are skipped and not charged.</td></tr>
 </table>
 <h2>Output fields</h2>
 <ul>
@@ -58,7 +62,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>Store product row: $0.0009 per event (store-product)</li>
+<li>Store product row: $0.00049 per event (store-product)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/shopify-woocommerce-products">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>

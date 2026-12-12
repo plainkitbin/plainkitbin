@@ -11,13 +11,13 @@ AI crawler index: https://plainkitbin.com/llms.txt
 
 ## Featured Public-Data Actors
 
-- **SEC Form D Funding Leads & Private Offerings Scraper** (`sec-form-d-funding-leads`)
-  - Extract recent SEC EDGAR Form D and D/A private placement funding leads with offering amounts, industry group, exemptions, and XML links as clean JSON.
+- **SEC Form D: Startup Funding & Private Placement Leads** (`sec-form-d-funding-leads`)
+  - SEC Form D fundraising leads from EDGAR: startup funding and private placement filings with issuer name, city, offering amount, amount sold and filing links. Not affiliated with the SEC.
   - From SEC Form D offering lead: $0.0019 per event (form-d-offering)
   - Details: https://plainkitbin.com/actor-sec-form-d-funding-leads.html
   - Apify Store: https://apify.com/plainkitbin/sec-form-d-funding-leads
-- **UK Contracts Finder & Find a Tender OCDS Scraper** (`uk-contracts-finder-tenders`)
-  - Extract UK public procurement notices from Contracts Finder and Find a Tender OCDS 1.1 APIs as structured JSON at $0.0019 per notice row (OGL v3.0).
+- **UK Government Tenders | Contracts Finder, Find a Tender** (`uk-contracts-finder-tenders`)
+  - UK tenders and government contracts: public procurement notices from Contracts Finder and Find a Tender with buyer, value and deadline. Open Government Licence v3.0.
   - From UK tender notice record: $0.0019 per event (uk-tender-notice)
   - Details: https://plainkitbin.com/actor-uk-contracts-finder-tenders.html
   - Apify Store: https://apify.com/plainkitbin/uk-contracts-finder-tenders

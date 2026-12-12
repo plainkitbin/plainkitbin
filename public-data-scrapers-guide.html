@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public-Data Scrapers Guide by Developer Task | PlainKitBin</title>
+<meta name="description" content="Compare PlainKitBin public-data Actors by developer task: SEC Form D and federal procurement, UK and Australia tenders, FDA recalls and biomedical literature, and e-commerce and job board monitoring.">
+<link rel="canonical" href="https://plainkitbin.com/public-data-scrapers-guide.html">
+<script type="application/ld+json">
+{
+  "\u0040context": "https://schema.org",
+  "\u0040type": "TechArticle",
+  "headline": "Public-Data Scrapers Guide by Developer Task",
+  "description": "Use-case comparison and workflows for PlainKitBin public-data Actors, with n8n HTTP Request and Apify REST API examples.",
+  "url": "https://plainkitbin.com/public-data-scrapers-guide.html",
+  "author": {"\u0040type": "Organization", "name": "PlainKitBin"},
+  "publisher": {"\u0040type": "Organization", "name": "PlainKitBin"}
+}
+</script>
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#52616b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7f4;font:16px/1.6 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:4rem 1.25rem}
+a{color:#075985;font-weight:650}
+a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+p,li{max-width:42rem;color:var(--muted)}
+h1,h2{color:var(--ink)}
+pre{background:#fff;border:1px solid #d6dde2;border-radius:6px;padding:1rem;overflow-x:auto;color:var(--ink)}
+code{font-size:0.92em;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">PlainKitBin</a> &middot; <a href="mcp-public-data-guide.html">MCP setup guide</a></p>
+<h1>Public-data scrapers by developer task</h1>
+<p>Pick the Actor that matches the data source and the job you need done. Each Actor has a detail page with its input fields, output fields, and a live sample. Each one also has a Store page on Apify, where the current pricing is shown.</p>
+<p>The lists below link to both pages for every Actor.</p>
+
+<h2 id="sec-procurement">1. SEC Form D and federal procurement feeds</h2>
+<ul>
+<li><a href="https://apify.com/plainkitbin/sec-form-d-funding-leads">SEC Form D Funding Leads</a> and <a href="https://apify.com/plainkitbin/sec-form-d-funding-leads">Apify Store</a>: recent private offering filings with offering amounts, industry group, and exemptions.</li>
+<li><a href="https://apify.com/plainkitbin/sec-edgar-filings">SEC EDGAR Filings</a> and <a href="https://apify.com/plainkitbin/sec-edgar-filings">Apify Store</a>: 10-K, 8-K, Form 4, and 13F filings.</li>
+<li><a href="https://apify.com/plainkitbin/pd-gov-contracts">US Government Contracts</a> and <a href="https://apify.com/plainkitbin/pd-gov-contracts">Apify Store</a>: federal award and agency spending records.</li>
+</ul>
+
+<h2 id="uk-au-tenders">2. UK and Australia public tenders</h2>
+<ul>
+<li><a href="https://apify.com/plainkitbin/uk-contracts-finder-tenders">UK Contracts Finder and Find a Tender</a> and <a href="https://apify.com/plainkitbin/uk-contracts-finder-tenders">Apify Store</a>: OCDS tender notices with value, region, and buyer filters.</li>
+<li><a href="https://apify.com/plainkitbin/pd-uk-contracts">UK Find a Tender Company and Contracts</a> and <a href="https://apify.com/plainkitbin/pd-uk-contracts">Apify Store</a>: UK contract and company records.</li>
+<li><a href="https://apify.com/plainkitbin/austender-contracts">AusTender Contracts</a> and <a href="https://apify.com/plainkitbin/austender-contracts">Apify Store</a>: Australian government tender and contract notices.</li>
+<li><a href="https://apify.com/plainkitbin/eu-ted-procurement-tenders">EU TED Procurement Tenders</a> and <a href="https://apify.com/plainkitbin/eu-ted-procurement-tenders">Apify Store</a>: EU tender notices for cross-border comparison.</li>
+</ul>
+
+<h2 id="fda-biomedical">3. FDA recalls and biomedical literature</h2>
+<ul>
+<li><a href="https://apify.com/plainkitbin/openfda-food-recalls">FDA Food Recalls (openFDA)</a> and <a href="https://apify.com/plainkitbin/openfda-food-recalls">Apify Store</a>: openFDA food enforcement records.</li>
+<li><a href="https://apify.com/plainkitbin/fda-recalls">FDA Recalls</a> and <a href="https://apify.com/plainkitbin/fda-recalls">Apify Store</a>: food, drug, and device recall records.</li>
+<li><a href="https://apify.com/plainkitbin/openalex-works">OpenAlex Works</a> and <a href="https://apify.com/plainkitbin/openalex-works">Apify Store</a>: scholarly works metadata.</li>
+<li><a href="https://apify.com/plainkitbin/pubmed-research-articles">PubMed Research Articles</a> and <a href="https://apify.com/plainkitbin/pubmed-research-articles">Apify Store</a>: PubMed article metadata.</li>
+<li><a href="https://apify.com/plainkitbin/arxiv-papers">arXiv Papers</a> and <a href="https://apify.com/plainkitbin/arxiv-papers">Apify Store</a>: preprint metadata and abstracts.</li>
+</ul>
+
+<h2 id="ecommerce-jobs">4. E-commerce catalog and ATS job board monitoring</h2>
+<ul>
+<li><a href="https://apify.com/plainkitbin/shopify-woocommerce-products">Shopify and WooCommerce Products</a> and <a href="https://apify.com/plainkitbin/shopify-woocommerce-products">Apify Store</a>: product catalogs and prices from store feeds.</li>
+<li><a href="https://apify.com/plainkitbin/ats-jobs-scraper">ATS Jobs Scraper</a> and <a href="https://apify.com/plainkitbin/ats-jobs-scraper">Apify Store</a>: Greenhouse, Lever, and Ashby job postings.</li>
+<li><a href="https://apify.com/plainkitbin/greenhouse-jobs-scraper">Greenhouse Jobs Scraper</a> and <a href="https://apify.com/plainkitbin/greenhouse-jobs-scraper">Apify Store</a>: public Greenhouse job board postings.</li>
+</ul>
+
+<h2 id="n8n">Workflow: n8n HTTP Request</h2>
+<p>Add an HTTP Request node. Set the method to POST and the URL to the Actor's run endpoint. Add an <code>Authorization</code> header with your Apify token. Send the JSON body below. The field names come from the Actor's input schema.</p>
+<pre><code>POST https://api.apify.com/v2/acts/plainkitbin~sec-form-d-funding-leads/run-sync-get-dataset-items
+Authorization: Bearer YOUR_APIFY_TOKEN
+Content-Type: application/json</code></pre>
+<pre><code class="language-json">{
+  "days_back": 7
+}</code></pre>
+<p>For UK tenders, use the same node with the UK run endpoint and this body:</p>
+<pre><code>POST https://api.apify.com/v2/acts/plainkitbin~uk-contracts-finder-tenders/run-sync-get-dataset-items</code></pre>
+<pre><code class="language-json">{
+  "only_open": true
+}</code></pre>
+
+<h2 id="rest-api">Workflow: Apify REST API</h2>
+<p>Each Actor can be run from the Apify REST API with a single request. The response is the dataset items as JSON.</p>
+<pre><code>curl -X POST "https://api.apify.com/v2/acts/plainkitbin~sec-form-d-funding-leads/run-sync-get-dataset-items" \
+  -H "Authorization: Bearer YOUR_APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"days_back": 7}'</code></pre>
+<p>Replace <code>sec-form-d-funding-leads</code> with any slug from the lists above. Runs use your own Apify account and usage limits.</p>
+
+<h2 id="choosing">Choosing between Actors</h2>
+<ul>
+<li>Start with the Actor whose source matches your data. Use the detail page to check the input fields before you build a workflow.</li>
+<li>Keep one Actor per source. A single run stays simpler to debug than a combined one.</li>
+<li>For AI agents, use the <a href="mcp-public-data-guide.html">MCP setup guide</a> to expose only the Actors a task needs.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+<li><a href="index.html">PlainKitBin home and full Actor catalog</a></li>
+<li><a href="mcp-public-data-guide.html">MCP setup guide for Claude Desktop, Cursor, and MCP clients</a></li>
+<li><a href="https://apify.com/plainkitbin">All PlainKitBin Actors on Apify Store</a></li>
+</ul>
+</main>
+</body>
+</html>

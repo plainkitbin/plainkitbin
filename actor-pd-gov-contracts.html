@@ -5,10 +5,10 @@
 <title>US Gov Contracts Scraper: USAspending Agency Spending</title>
 <meta name="description" content="Extract US federal agency budget authority, obligations, and outlay data from the USAspending.gov API as structured JSON dataset records for analysis.">
 <link rel="canonical" href="https://plainkitbin.com/actor-pd-gov-contracts.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract US federal agency budget authority, obligations, and outlay data from the USAspending.gov API as structured JSON dataset records for analysis.", "name": "US Gov Contracts Scraper: USAspending Agency Data", "offers": {"\u0040type": "Offer", "price": 0.003, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-gov-contracts", "url": "https://plainkitbin.com/actor-pd-gov-contracts.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract US federal agency budget authority, obligations, and outlay data from the USAspending.gov API as structured JSON dataset records for analysis.", "name": "USAspending Federal Agency Spending | US Gov Contracts", "offers": {"\u0040type": "Offer", "price": 0.0014, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-gov-contracts", "url": "https://plainkitbin.com/actor-pd-gov-contracts.html"}</script>
 </head>
 <body>
-<h1>US Gov Contracts Scraper: USAspending Agency Data</h1>
+<h1>USAspending Federal Agency Spending | US Gov Contracts</h1>
 <p>Extract US federal agency budget authority, obligations, and outlay data from the USAspending.gov API as structured JSON dataset records for analysis.</p>
 <h2>Input example</h2>
 <pre>{
@@ -24,6 +24,10 @@
 <tr><td><code>sort</code></td><td>string</td><td>Metric used to sort spending records.</td></tr>
 <tr><td><code>order</code></td><td>string</td><td>Sorting direction: descending (desc) or ascending (asc).</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum total number of agency spending records to output (1-1000).</td></tr>
+<tr><td><code>abbreviations</code></td><td>array</td><td>Keep only agencies with these abbreviations, for example DOD or HHS (exact match, case-insensitive, up to 50). Leave empty to match all.</td></tr>
+<tr><td><code>min_obligated_amount</code></td><td>number</td><td>Keep agencies whose obligated_amount is this many US dollars or more. Leave empty for no minimum.</td></tr>
+<tr><td><code>max_obligated_amount</code></td><td>number</td><td>Keep agencies whose obligated_amount is this many US dollars or less. Must not be below the minimum. Leave empty for no maximum.</td></tr>
+<tr><td><code>min_budget_authority</code></td><td>number</td><td>Keep agencies whose budget_authority_amount is this many US dollars or more. Leave empty for no minimum.</td></tr>
 </table>
 <h2>Output fields</h2>
 <ul>
@@ -41,6 +45,16 @@
 <li><code>percentage_of_total_budget_authority</code></li>
 <li><code>toptier_code</code></li>
 </ul>
+<h2>Live sample</h2>
+<p>Last verified: 2026-12-11T14:25:08Z</p>
+<p>One unauthenticated GET of <code>https://api.usaspending.gov/api/v2/references/toptier_agencies/?sort=obligated_amount&amp;order=desc</code> returned HTTP 200 with 111 agencies. The first three rows (fiscal year 2026, quarter 4, US dollars):</p>
+<table>
+<tr><th>Agency</th><th>Abbreviation</th><th>Obligated amount</th><th>Budget authority</th><th>Outlays</th></tr>
+<tr><td>Department of Health and Human Services</td><td>HHS</td><td>3,178,504,574,728.37</td><td>3,524,332,883,053.65</td><td>2,954,915,382,244.14</td></tr>
+<tr><td>Department of the Treasury</td><td>TREAS</td><td>2,113,980,697,249.02</td><td>2,546,273,640,888.22</td><td>2,120,586,025,182.89</td></tr>
+<tr><td>Social Security Administration</td><td>SSA</td><td>1,821,908,785,721.72</td><td>1,824,894,281,988.65</td><td>1,812,897,376,319.24</td></tr>
+</table>
+<p>This is a snapshot from that moment. Each run reads the current values.</p>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
@@ -56,7 +70,7 @@
 }</pre>
 <h2>Price</h2>
 <ul>
-<li>USAspending record: $0.003 per event (gov-contract)</li>
+<li>USAspending record: $0.0014 per event (gov-contract)</li>
 </ul>
 <p><a href="https://apify.com/plainkitbin/pd-gov-contracts">Open on the Apify Store</a></p>
 <p><a href="https://plainkitbin.com/">All Actors</a></p>

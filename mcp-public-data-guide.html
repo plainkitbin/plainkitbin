@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP Setup Guide for PlainKitBin Data Servers | PlainKitBin</title>
+<meta name="description" content="Connect Claude Desktop, Cursor, or any MCP client to PlainKitBin's five Official MCP Registry servers for public company, procurement, pharma, package, and jobs data.">
+<link rel="canonical" href="https://plainkitbin.com/mcp-public-data-guide.html">
+<script type="application/ld+json">
+{
+  "\u0040context": "https://schema.org",
+  "\u0040type": "TechArticle",
+  "headline": "MCP Setup Guide for PlainKitBin Data Servers",
+  "description": "Set up Claude Desktop, Cursor, and other MCP clients with PlainKitBin's five Official MCP Registry servers.",
+  "url": "https://plainkitbin.com/mcp-public-data-guide.html",
+  "author": {"\u0040type": "Organization", "name": "PlainKitBin"},
+  "publisher": {"\u0040type": "Organization", "name": "PlainKitBin"}
+}
+</script>
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#52616b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7f4;font:16px/1.6 system-ui,sans-serif}
+main{max-width:52rem;margin:auto;padding:4rem 1.25rem}
+a{color:#075985;font-weight:650}
+a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+p,li{max-width:42rem;color:var(--muted)}
+h1,h2{color:var(--ink)}
+pre{background:#fff;border:1px solid #d6dde2;border-radius:6px;padding:1rem;overflow-x:auto;color:var(--ink)}
+code{font-size:0.92em;word-break:break-all}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:0.92em}
+th,td{border:1px solid #d6dde2;padding:0.5rem;text-align:left;vertical-align:top;color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html">PlainKitBin</a> &middot; <a href="public-data-scrapers-guide.html">Public-data scrapers guide</a></p>
+<h1>Connect Claude Desktop, Cursor, and MCP clients to PlainKitBin data servers</h1>
+<p>PlainKitBin publishes five servers in the Official MCP Registry. Each server is a Streamable HTTP endpoint hosted by Apify. Calls run on your own Apify account and count against your own Apify usage limits.</p>
+
+<h2 id="before">Before you start</h2>
+<ol>
+<li>Create or sign in to an Apify account.</li>
+<li>Copy your personal API token from the Apify Console.</li>
+<li>Replace <code>YOUR_APIFY_TOKEN</code> in the snippets below with that token. Keep the token in your client config only. Do not paste it into chat, issues, or shared files.</li>
+</ol>
+
+<h2 id="servers">The five Official MCP Registry servers</h2>
+<p>Each row matches the manifest on disk. The tool count is the number of Actors in the endpoint's <code>tools=</code> list.</p>
+<table>
+<thead>
+<tr><th>Registry name</th><th>Version</th><th>Tools</th><th>Streamable HTTP endpoint</th></tr>
+</thead>
+<tbody>
+<tr><td><code>com.plainkitbin/public-data-actors</code></td><td>1.0.0</td><td>5</td><td><code>https://mcp.apify.com?tools=plainkitbin/austender-contracts,plainkitbin/sec-edgar-filings,plainkitbin/fda-recalls,plainkitbin/companies-house-basic-company-data,plainkitbin/ats-jobs-scraper</code></td></tr>
+<tr><td><code>com.plainkitbin/company-and-contract-registers</code></td><td>1.3.0</td><td>16</td><td><code>https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts,plainkitbin/pd-france-company,plainkitbin/norway-brreg-companies,plainkitbin/taiwan-gcis-companies,plainkitbin/pd-spain-borme,plainkitbin/pd-us-congress,plainkitbin/gleif-lei-company-registry,plainkitbin/fdic-bank-institutions,plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders,plainkitbin/eu-ted-procurement-tenders,plainkitbin/pd-uk-contracts,plainkitbin/pd-us-education,plainkitbin/pd-uae-business,plainkitbin/pd-ucc-lien,plainkitbin/pd-company-employee</code></td></tr>
+<tr><td><code>com.plainkitbin/pharma-and-research-data</code></td><td>1.3.0</td><td>14</td><td><code>https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry,plainkitbin/pubmed-research-articles,plainkitbin/pd-ny-nursing</code></td></tr>
+<tr><td><code>com.plainkitbin/dev-packages-and-earth-data</code></td><td>1.2.0</td><td>10</td><td><code>https://mcp.apify.com?tools=plainkitbin/pypi-packages,plainkitbin/rubygems-packages,plainkitbin/pd-england-planning-scraper,plainkitbin/noaa-space-weather-data,plainkitbin/usgs-water-instantaneous-values,plainkitbin/usgs-earthquake-hazards-feeds,plainkitbin/modis-active-fire-data,plainkitbin/pd-icon,plainkitbin/pd-gb-grid,plainkitbin/pd-github-marketplace</code></td></tr>
+<tr><td><code>com.plainkitbin/jobs-seo-and-web-tools</code></td><td>1.1.0</td><td>11</td><td><code>https://mcp.apify.com?tools=plainkitbin/greenhouse-jobs-scraper,plainkitbin/shopify-woocommerce-products,plainkitbin/seo-onpage-audit,plainkitbin/sitemap-extract,plainkitbin/article-extract,plainkitbin/markdown-convert,plainkitbin/pdf-extract,plainkitbin/csv-json-integrity,plainkitbin/email-syntax-mx-validator,plainkitbin/rss-feed-json,plainkitbin/career-scraper</code></td></tr>
+</tbody>
+</table>
+
+<h2 id="claude-desktop">Claude Desktop</h2>
+<p>Open your <code>claude_desktop_config.json</code> file and add the <code>mcpServers</code> entry below. Then restart Claude Desktop. The file's location depends on your operating system and Claude Desktop version.</p>
+<pre><code class="language-json">{
+  "mcpServers": {
+    "plainkitbin-public-data": {
+      "url": "https://mcp.apify.com?tools=plainkitbin/austender-contracts,plainkitbin/sec-edgar-filings,plainkitbin/fda-recalls,plainkitbin/companies-house-basic-company-data,plainkitbin/ats-jobs-scraper",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+<p>Remote URL entries depend on the Claude Desktop version. If your build does not accept them, check that version's MCP documentation for the supported remote-server setup.</p>
+
+<h2 id="cursor">Cursor</h2>
+<p>Add the entry below to <code>~/.cursor/mcp.json</code> for all projects, or to <code>.cursor/mcp.json</code> for one project. Use a different key for each server you add.</p>
+<pre><code class="language-json">{
+  "mcpServers": {
+    "plainkitbin-public-data": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=plainkitbin/austender-contracts,plainkitbin/sec-edgar-filings,plainkitbin/fda-recalls,plainkitbin/companies-house-basic-company-data,plainkitbin/ats-jobs-scraper",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+
+<h2 id="other-clients">Other MCP clients (servers key)</h2>
+<p>Some clients, including VS Code, read a <code>servers</code> object instead of <code>mcpServers</code>. Use the same URL and header with this shape.</p>
+<pre><code class="language-json">{
+  "servers": {
+    "plainkitbin-public-data": {
+      "type": "http",
+      "url": "https://mcp.apify.com?tools=plainkitbin/austender-contracts,plainkitbin/sec-edgar-filings,plainkitbin/fda-recalls,plainkitbin/companies-house-basic-company-data,plainkitbin/ats-jobs-scraper",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}</code></pre>
+
+<h2 id="tool-selection">Tool selection tips</h2>
+<ul>
+<li>Expose only the Actors a task needs. A smaller <code>tools=</code> list gives the model fewer choices and a shorter tool list.</li>
+<li>Name each Actor as <code>plainkitbin/&lt;slug&gt;</code>, separated by commas. Example: <code>https://mcp.apify.com?tools=plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders</code></li>
+<li>Use one key per registry server if you want to switch between data domains without editing the URL.</li>
+<li>Read each Actor's input fields on its detail page before you ask a model to run it. The flagship pages are <a href="https://apify.com/plainkitbin/sec-form-d-funding-leads">SEC Form D Funding Leads</a> and <a href="https://apify.com/plainkitbin/uk-contracts-finder-tenders">UK Contracts Finder and Find a Tender</a>.</li>
+</ul>
+
+<h2 id="related">Related pages</h2>
+<ul>
+<li><a href="index.html">PlainKitBin home and full Actor catalog</a></li>
+<li><a href="public-data-scrapers-guide.html">Public-data scrapers guide by developer task</a></li>
+<li><a href="https://apify.com/plainkitbin">All PlainKitBin Actors on Apify Store</a></li>
+</ul>
+</main>
+</body>
+</html>
