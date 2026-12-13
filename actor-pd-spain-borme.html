@@ -12,13 +12,12 @@
 <p>Extract Spain Registro Mercantil &amp; BORME daily notices from public BOE REST API as structured JSON dataset rows with identifiers, dates, and PDF links.</p>
 <h2>Input example</h2>
 <pre>{
-  &quot;date&quot;: &quot;20261123&quot;,
   &quot;max_items&quot;: 5
 }</pre>
 <h2>Input parameters</h2>
 <table>
 <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
-<tr><td><code>date</code></td><td>string</td><td>Publication date of the BORME daily summary (YYYY-MM-DD or YYYYMMDD, e.g. 20261123).</td></tr>
+<tr><td><code>date</code></td><td>string</td><td>Publication date of the BORME daily summary (YYYY-MM-DD or YYYYMMDD, e.g. 20261210). Leave &#x27;date&#x27;, &#x27;date_from&#x27; and &#x27;date_to&#x27; all empty to automatically fetch the latest published BORME summary (looking back up to 7 days across weekends and holidays).</td></tr>
 <tr><td><code>date_from</code></td><td>string</td><td>Optional first date of a range (YYYY-MM-DD or YYYYMMDD). When &#x27;date_from&#x27; or &#x27;date_to&#x27; is set, &#x27;date&#x27; is not used. At most 14 calendar days; days without a BORME publication are skipped and not charged.</td></tr>
 <tr><td><code>date_to</code></td><td>string</td><td>Optional last date of a range, included (YYYY-MM-DD or YYYYMMDD). If only one of &#x27;date_from&#x27; and &#x27;date_to&#x27; is set, that single day is fetched.</td></tr>
 <tr><td><code>section</code></td><td>string</td><td>Filter by BORME section: &#x27;A&#x27; (Actos inscritos), &#x27;B&#x27; (Otros actos publicados), or &#x27;C&#x27; (Anuncios y avisos legales). Leave empty for all sections. This version returns rows for Sections A and B only; Section C returns no rows and charges nothing.</td></tr>

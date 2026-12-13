@@ -20,7 +20,7 @@
     &quot;48000000&quot;,
     &quot;72000000&quot;
   ],
-  &quot;published_from&quot;: &quot;20261101&quot;,
+  &quot;days_back&quot;: 30,
   &quot;max_items&quot;: 5
 }</pre>
 <h2>Input parameters</h2>
@@ -28,7 +28,8 @@
 <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
 <tr><td><code>country_codes</code></td><td>array</td><td>Optional list of 3-letter ISO-3166-1 alpha-3 country codes (for example DEU, FRA, ESP, ITA, NLD).</td></tr>
 <tr><td><code>cpv_codes</code></td><td>array</td><td>Optional list of 8-digit Common Procurement Vocabulary (CPV) codes (for example 48000000, 72000000).</td></tr>
-<tr><td><code>published_from</code></td><td>string</td><td>Start publication date in YYYYMMDD format (for example 20261101).</td></tr>
+<tr><td><code>published_from</code></td><td>string</td><td>Optional start publication date in YYYYMMDD format (for example 20261101). When left empty, &#x27;Days Back&#x27; is used, counted from today (UTC), or from &#x27;Published To&#x27; if set.</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Rolling window in days (1-365) used when &#x27;Published From&#x27; is empty. Counted back from today UTC, or from &#x27;Published To&#x27; if set.</td></tr>
 <tr><td><code>published_to</code></td><td>string</td><td>Optional end publication date in YYYYMMDD format (for example 20261130). Leave empty for no upper bound.</td></tr>
 <tr><td><code>keyword</code></td><td>string</td><td>Optional plain-text keyword searched in TED notice full text (safely quoted and escaped).</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of procurement notice rows to output (default 25, at most 500).</td></tr>
