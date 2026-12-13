@@ -74,7 +74,7 @@ Each server runs through Apify's hosted MCP endpoint and uses your own Apify acc
 - `com.plainkitbin/public-data-actors` v1.0.0, 5 tools
   - Public B2B data Actors via Apify MCP: AusTender, SEC EDGAR, FDA, Companies House, and ATS jobs.
   - Streamable HTTP endpoint: https://mcp.apify.com?tools=plainkitbin/austender-contracts,plainkitbin/sec-edgar-filings,plainkitbin/fda-recalls,plainkitbin/companies-house-basic-company-data,plainkitbin/ats-jobs-scraper
-- `com.plainkitbin/company-and-contract-registers` v1.3.0, 15 tools
+- `com.plainkitbin/company-and-contract-registers` v1.3.1, 15 tools
   - Company, school & contract registers via Apify MCP: US, EU, UK, France, Norway, Taiwan, Spain, LEI.
   - Streamable HTTP endpoint: https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts,plainkitbin/pd-france-company,plainkitbin/norway-brreg-companies,plainkitbin/taiwan-gcis-companies,plainkitbin/pd-spain-borme,plainkitbin/pd-us-congress,plainkitbin/gleif-lei-company-registry,plainkitbin/fdic-bank-institutions,plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders,plainkitbin/eu-ted-procurement-tenders,plainkitbin/pd-us-education,plainkitbin/pd-uae-business,plainkitbin/pd-ucc-lien,plainkitbin/pd-company-employee
 - `com.plainkitbin/dev-packages-and-earth-data` v1.2.0, 10 tools
