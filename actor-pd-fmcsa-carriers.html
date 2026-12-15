@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FMCSA Carrier Data: Crashes and Inspections</title>
+<meta name="description" content="US trucking company data as JSON: USDOT number, fleet size, safety rating, crash and inspection totals and SMS data. Pay only for each row delivered.">
+<link rel="canonical" href="https://plainkitbin.com/actor-pd-fmcsa-carriers.html">
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "US trucking company data as JSON: USDOT number, fleet size, safety rating, crash and inspection totals and SMS data. Pay only for each row delivered.", "name": "US FMCSA Carriers: Crashes, Inspections, SMS", "offers": {"\u0040type": "Offer", "price": 0.001, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-fmcsa-carriers", "url": "https://plainkitbin.com/actor-pd-fmcsa-carriers.html"}</script>
+</head>
+<body>
+<h1>US FMCSA Carriers: Crashes, Inspections, SMS</h1>
+<p>US trucking company data as JSON: USDOT number, fleet size, safety rating, crash and inspection totals and SMS data. Pay only for each row delivered.</p>
+<h2>Input example</h2>
+<pre>{
+  &quot;physicalState&quot;: &quot;TX&quot;,
+  &quot;status&quot;: &quot;A&quot;,
+  &quot;maxItems&quot;: 5
+}</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>physicalState</code></td><td>string</td><td>Two letter code of the physical address, for example TX.</td></tr>
+<tr><td><code>city</code></td><td>string</td><td>City of the physical address, for example Houston. The whole city name must match.</td></tr>
+<tr><td><code>zipCode</code></td><td>string</td><td>5 digits or ZIP+4, for example 77002. A 5-digit value also matches the ZIP+4 codes that start with it.</td></tr>
+<tr><td><code>status</code></td><td>string</td><td>A (active), I (inactive) or P (pending). Leave empty for all.</td></tr>
+<tr><td><code>minPowerUnits</code></td><td>integer</td><td>Only carriers with at least this many power units. 0 means no condition.</td></tr>
+<tr><td><code>minDrivers</code></td><td>integer</td><td>Only carriers with at least this many drivers. 0 means no condition.</td></tr>
+<tr><td><code>addedAfter</code></td><td>string</td><td>Earliest date the record was added, written YYYY-MM-DD, for example 2020-01-01.</td></tr>
+<tr><td><code>addedBefore</code></td><td>string</td><td>Latest date the record was added, written YYYY-MM-DD.</td></tr>
+<tr><td><code>includeCrashes</code></td><td>boolean</td><td>Add crash count, fatalities, injuries, tow-aways and latest crash date from the SMS crash file. Turn off for a faster run.</td></tr>
+<tr><td><code>includeInspections</code></td><td>boolean</td><td>Add inspection count, violation and out-of-service totals and latest inspection date from the vehicle inspection file. Turn off for a faster run.</td></tr>
+<tr><td><code>includeSms</code></td><td>boolean</td><td>Add for-hire, private property, hazmat and passenger flags, recent mileage, power units and drivers from the SMS census file. Turn off for a faster run.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Maximum number of rows. Each delivered row is one charged event.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>dot_number</code></li>
+<li><code>legal_name</code></li>
+<li><code>physical_city</code></li>
+<li><code>physical_state</code></li>
+<li><code>physical_zip</code></li>
+<li><code>physical_country</code></li>
+<li><code>county_code</code></li>
+<li><code>status_code</code></li>
+<li><code>business_org_desc</code></li>
+<li><code>power_units</code></li>
+<li><code>truck_units</code></li>
+<li><code>total_drivers</code></li>
+<li><code>safety_rating</code></li>
+<li><code>safety_rating_date</code></li>
+<li><code>mcs150_date</code></li>
+<li><code>add_date</code></li>
+<li><code>entity_basis</code></li>
+<li><code>crash_count</code></li>
+<li><code>crash_fatalities</code></li>
+<li><code>crash_injuries</code></li>
+<li><code>crash_tow_away_count</code></li>
+<li><code>latest_crash_date</code></li>
+<li><code>inspection_count</code></li>
+<li><code>inspection_violations_total</code></li>
+<li><code>inspection_oos_total</code></li>
+<li><code>inspection_driver_oos_total</code></li>
+<li><code>inspection_vehicle_oos_total</code></li>
+<li><code>inspection_hazmat_oos_total</code></li>
+<li><code>latest_inspection_date</code></li>
+<li><code>sms_authorized_for_hire</code></li>
+<li><code>sms_exempt_for_hire</code></li>
+<li><code>sms_private_property</code></li>
+<li><code>sms_hm_flag</code></li>
+<li><code>sms_pc_flag</code></li>
+<li><code>sms_recent_mileage</code></li>
+<li><code>sms_recent_mileage_year</code></li>
+<li><code>sms_power_units</code></li>
+<li><code>sms_driver_total</code></li>
+<li><code>source_url</code></li>
+<li><code>licence</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-fmcsa-carriers</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-fmcsa-carriers&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-fmcsa-carriers&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>Motor carrier row: $0.001 per event (fmcsa-motor-carrier)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/pd-fmcsa-carriers">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>
