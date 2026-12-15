@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>US Building Permits API: Seattle, Austin, SF</title>
+<meta name="description" content="Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost, ZIP and description. Pay per row.">
+<link rel="canonical" href="https://plainkitbin.com/actor-pd-us-building-permits.html">
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost, ZIP and description. Pay per row.", "name": "US Building Permits: Seattle, Austin and SF", "offers": {"\u0040type": "Offer", "price": 0.0005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-us-building-permits", "url": "https://plainkitbin.com/actor-pd-us-building-permits.html"}</script>
+</head>
+<body>
+<h1>US Building Permits: Seattle, Austin and SF</h1>
+<p>Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost, ZIP and description. Pay per row.</p>
+<h2>Input example</h2>
+<pre>{
+  &quot;cities&quot;: [
+    &quot;seattle&quot;,
+    &quot;austin&quot;
+  ],
+  &quot;permitClass&quot;: &quot;commercial&quot;,
+  &quot;maxItems&quot;: 5
+}</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>cities</code></td><td>array</td><td>Cities to read. Allowed values: seattle, austin, san_francisco. Leave empty for all three.</td></tr>
+<tr><td><code>permitClass</code></td><td>string</td><td>commercial (non-residential, the default), residential, or all. Descriptions are returned for commercial permits only.</td></tr>
+<tr><td><code>status</code></td><td>string</td><td>Status as the city writes it, for example Issued (Seattle and San Francisco) or Active (Austin). Upper and lower case are treated the same.</td></tr>
+<tr><td><code>keyword</code></td><td>string</td><td>Part of the work description, for example tenant or solar. Upper and lower case are treated the same.</td></tr>
+<tr><td><code>zipCode</code></td><td>string</td><td>5-digit ZIP code of the project, for example 98101, 78701 or 94105.</td></tr>
+<tr><td><code>minEstimatedCost</code></td><td>integer</td><td>Only permits with a recorded cost of at least this many US dollars. Permits without a recorded cost are left out.</td></tr>
+<tr><td><code>issuedSince</code></td><td>string</td><td>Earliest issue date, written YYYY-MM-DD.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Maximum number of rows over all cities. Each delivered row is one charged event.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>city</code></li>
+<li><code>state</code></li>
+<li><code>permit_number</code></li>
+<li><code>permit_type</code></li>
+<li><code>permit_class</code></li>
+<li><code>work_class</code></li>
+<li><code>status</code></li>
+<li><code>description</code></li>
+<li><code>applied_date</code></li>
+<li><code>issued_date</code></li>
+<li><code>estimated_cost_usd</code></li>
+<li><code>zip_code</code></li>
+<li><code>neighborhood_or_district</code></li>
+<li><code>source_dataset_id</code></li>
+<li><code>source_url</code></li>
+<li><code>licence</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-us-building-permits</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-us-building-permits&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-us-building-permits&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>Building permit row: $0.0005 per event (us-building-permit-row)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/pd-us-building-permits">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>

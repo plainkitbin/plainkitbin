@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Colorado Business Entity Search: LLC Data Export</title>
+<meta name="description" content="Search Colorado business entities by name, city, ZIP, status, type and formation date. JSON rows from the Secretary of State open dataset. Pay per row.">
+<link rel="canonical" href="https://plainkitbin.com/actor-pd-colorado-entities.html">
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Search Colorado business entities by name, city, ZIP, status, type and formation date. JSON rows from the Secretary of State open dataset. Pay per row.", "name": "Colorado Business Entities: LLCs and Corporations", "offers": {"\u0040type": "Offer", "price": 0.000995, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-colorado-entities", "url": "https://plainkitbin.com/actor-pd-colorado-entities.html"}</script>
+</head>
+<body>
+<h1>Colorado Business Entities: LLCs and Corporations</h1>
+<p>Search Colorado business entities by name, city, ZIP, status, type and formation date. JSON rows from the Secretary of State open dataset. Pay per row.</p>
+<h2>Input example</h2>
+<pre>{
+  &quot;entityStatus&quot;: &quot;Good Standing&quot;,
+  &quot;formedAfter&quot;: &quot;2026-01-01&quot;,
+  &quot;maxItems&quot;: 5
+}</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>entityNameContains</code></td><td>string</td><td>Part of the entity name, for example solar. Upper and lower case are treated the same.</td></tr>
+<tr><td><code>city</code></td><td>string</td><td>City of the principal address, for example Denver. The whole city name must match.</td></tr>
+<tr><td><code>zipCode</code></td><td>string</td><td>5 digits or ZIP+4, for example 80202. A 5-digit value also matches the ZIP+4 codes that start with it.</td></tr>
+<tr><td><code>entityStatus</code></td><td>string</td><td>Status as the register writes it, for example Good Standing, Delinquent, Noncompliant or Voluntarily Dissolved.</td></tr>
+<tr><td><code>entityTypes</code></td><td>array</td><td>Codes to include. Allowed: DLLC, FLLC (limited liability company), DPC, FPC (profit corporation), DNC, FNC (nonprofit corporation), DLLLP, FLLLP (limited liability limited partnership). D is domestic, F is foreign. Leave empty for all eight.</td></tr>
+<tr><td><code>formedAfter</code></td><td>string</td><td>Earliest formation date, written YYYY-MM-DD.</td></tr>
+<tr><td><code>formedBefore</code></td><td>string</td><td>Latest formation date, written YYYY-MM-DD.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Maximum number of rows. Each delivered row is one charged event.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>entity_id</code></li>
+<li><code>entity_name</code></li>
+<li><code>entity_type</code></li>
+<li><code>entity_status</code></li>
+<li><code>principal_address1</code></li>
+<li><code>principal_city</code></li>
+<li><code>principal_state</code></li>
+<li><code>principal_zip</code></li>
+<li><code>principal_country</code></li>
+<li><code>jurisdiction_of_formation</code></li>
+<li><code>formation_date</code></li>
+<li><code>source_url</code></li>
+<li><code>licence</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-colorado-entities</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-colorado-entities&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-colorado-entities&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>Business entity row: $0.000995 per event (colorado-business-entity)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/pd-colorado-entities">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>
