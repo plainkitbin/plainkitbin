@@ -2,7 +2,7 @@
 
 PlainKitBin publishes structured public-data tools and small developer tools.
 
-- **56 live public Apify Actors**: https://apify.com/plainkitbin
+- **59 live public Apify Actors**: https://apify.com/plainkitbin
 - **5 Official MCP Registry servers** for AI agents, starting with `com.plainkitbin/public-data-actors`
 - **Python CLI tools** on PyPI: `plainkitbin`, `contextpack`, `sqlitemd`, `csv2md`, `reqextract`, `secret-scan-cli`
 
@@ -107,7 +107,7 @@ Minimal MCP client configuration (replace the placeholder with your own Apify to
 
 ## All Public Apify Actors
 
-56 public Actors are live. Browse them at https://apify.com/plainkitbin. Details and
+59 public Actors are live. Browse them at https://apify.com/plainkitbin. Details and
 catalog pages are at https://plainkitbin.com/.
 
 ## PyPI CLI Tools

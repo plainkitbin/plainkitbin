@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OFAC Sanctions Screening API: Companies and Vessels</title>
+<meta name="description" content="Screen company, vessel and aircraft names against OFAC SDN and Consolidated sanctions lists. JSON with aliases, programs and match score. No individuals.">
+<link rel="canonical" href="https://plainkitbin.com/actor-pd-us-ofac-sanctions.html">
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Screen company, vessel and aircraft names against OFAC SDN and Consolidated sanctions lists. JSON with aliases, programs and match score. No individuals.", "name": "OFAC Sanctions Screener: Entities and Vessels", "offers": {"\u0040type": "Offer", "price": 0.0005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-us-ofac-sanctions", "url": "https://plainkitbin.com/actor-pd-us-ofac-sanctions.html"}</script>
+</head>
+<body>
+<h1>OFAC Sanctions Screener: Entities and Vessels</h1>
+<p>Screen company, vessel and aircraft names against OFAC SDN and Consolidated sanctions lists. JSON with aliases, programs and match score. No individuals.</p>
+<h2>Input example</h2>
+<pre>{
+  &quot;query&quot;: &quot;Rosneft&quot;,
+  &quot;maxItems&quot;: 5
+}</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>queries</code></td><td>array</td><td>Up to 100 company, organisation, vessel or aircraft names. Leave this and Single Name empty to list records without scoring. Names of people are not covered.</td></tr>
+<tr><td><code>query</code></td><td>string</td><td>One name to screen, for example Rosneft. It is added to Names to Screen.</td></tr>
+<tr><td><code>listSource</code></td><td>string</td><td>Which OFAC list to read: both, the SDN list only, or the Consolidated (non-SDN) list only.</td></tr>
+<tr><td><code>entityTypes</code></td><td>array</td><td>Allowed values: entity, vessel, aircraft. Leave empty for all three.</td></tr>
+<tr><td><code>program</code></td><td>string</td><td>Part of an OFAC program code, for example SDGT, IRAN, RUSSIA-EO14024 or CUBA.</td></tr>
+<tr><td><code>country</code></td><td>string</td><td>Country of a listed address or flag of a vessel, for example Russia or Panama. Whole words, upper and lower case are the same.</td></tr>
+<tr><td><code>minScore</code></td><td>number</td><td>From 0 to 1. Used only when names are given. 1 is the same name; 0.75 also returns close spellings.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Maximum number of records per run. Each delivered record is one charged event.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>record_id</code></li>
+<li><code>ent_num</code></li>
+<li><code>list_source</code></li>
+<li><code>entity_name</code></li>
+<li><code>entity_type</code></li>
+<li><code>programs</code></li>
+<li><code>aliases</code></li>
+<li><code>countries</code></li>
+<li><code>cities</code></li>
+<li><code>vessel_type</code></li>
+<li><code>vessel_flag</code></li>
+<li><code>call_sign</code></li>
+<li><code>match_score</code></li>
+<li><code>matched_query</code></li>
+<li><code>matched_on</code></li>
+<li><code>source_url</code></li>
+<li><code>fetched_at</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-us-ofac-sanctions</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-us-ofac-sanctions&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-us-ofac-sanctions&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>Sanctions list record: $0.0005 per event (sanctions-entity-record)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/pd-us-ofac-sanctions">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>

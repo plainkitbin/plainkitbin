@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>UK Visa Sponsor Register: Licensed Sponsor List</title>
+<meta name="description" content="Search the UK visa sponsor register by organisation, town, county, route and rating. JSON rows from the Home Office list of licensed sponsors. Pay per row.">
+<link rel="canonical" href="https://plainkitbin.com/actor-pd-uk-visa-sponsors.html">
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Search the UK visa sponsor register by organisation, town, county, route and rating. JSON rows from the Home Office list of licensed sponsors. Pay per row.", "name": "UK Visa Sponsor Register: Licensed Sponsors", "offers": {"\u0040type": "Offer", "price": 0.00025, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-uk-visa-sponsors", "url": "https://plainkitbin.com/actor-pd-uk-visa-sponsors.html"}</script>
+</head>
+<body>
+<h1>UK Visa Sponsor Register: Licensed Sponsors</h1>
+<p>Search the UK visa sponsor register by organisation, town, county, route and rating. JSON rows from the Home Office list of licensed sponsors. Pay per row.</p>
+<h2>Input example</h2>
+<pre>{
+  &quot;route&quot;: &quot;Skilled Worker&quot;,
+  &quot;maxItems&quot;: 5
+}</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>organisationNameContains</code></td><td>string</td><td>Part of the organisation name, for example care or university. Not case sensitive. Leave empty for all.</td></tr>
+<tr><td><code>townCity</code></td><td>string</td><td>Whole words in the register&#x27;s Town/City column, for example Leeds. Not case sensitive.</td></tr>
+<tr><td><code>county</code></td><td>string</td><td>Whole words in the register&#x27;s County column, for example Kent. Many register entries have no county.</td></tr>
+<tr><td><code>route</code></td><td>string</td><td>Visa route, for example Skilled Worker, Creative Worker or Scale-up.</td></tr>
+<tr><td><code>typeAndRating</code></td><td>string</td><td>Whole words in the register&#x27;s Type &amp; Rating column, for example A rating, B rating or Temporary Worker.</td></tr>
+<tr><td><code>maxItems</code></td><td>integer</td><td>Maximum number of records. Each delivered record is one charged event.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>organisation_name</code></li>
+<li><code>town_city</code></li>
+<li><code>county</code></li>
+<li><code>type_and_rating</code></li>
+<li><code>route</code></li>
+<li><code>register_date</code></li>
+<li><code>source_url</code></li>
+<li><code>licence</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/pd-uk-visa-sponsors</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;pd-uk-visa-sponsors&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/pd-uk-visa-sponsors&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>Sponsor register row: $0.00025 per event (uk-visa-sponsor-record)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/pd-uk-visa-sponsors">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>

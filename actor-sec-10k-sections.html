@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SEC 10-K, 10-Q &amp; 8-K Section &amp; XBRL Extractor</title>
+<meta name="description" content="Extract SEC 10-K, 10-Q and 8-K Item sections from EDGAR by ticker or CIK as JSON rows with section text, filing links and XBRL revenue and net income.">
+<link rel="canonical" href="https://plainkitbin.com/actor-sec-10k-sections.html">
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract SEC 10-K, 10-Q and 8-K Item sections from EDGAR by ticker or CIK as JSON rows with section text, filing links and XBRL revenue and net income.", "name": "SEC 10-K, 10-Q & 8-K Section & XBRL Extractor", "offers": {"\u0040type": "Offer", "price": 0.0019, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/sec-10k-sections", "url": "https://plainkitbin.com/actor-sec-10k-sections.html"}</script>
+</head>
+<body>
+<h1>SEC 10-K, 10-Q &amp; 8-K Section &amp; XBRL Extractor</h1>
+<p>Extract SEC 10-K, 10-Q and 8-K Item sections from EDGAR by ticker or CIK as JSON rows with section text, filing links and XBRL revenue and net income.</p>
+<h2>Input example</h2>
+<pre>{
+  &quot;user_agent&quot;: &quot;PlainKitBinSecResearch/1.0 (https://plainkitbin.com)&quot;,
+  &quot;tickers&quot;: [
+    &quot;AAPL&quot;
+  ],
+  &quot;form_types&quot;: [
+    &quot;10-K&quot;
+  ],
+  &quot;max_filings&quot;: 1
+}</pre>
+<h2>Input parameters</h2>
+<table>
+<tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+<tr><td><code>user_agent</code></td><td>string</td><td>Required by SEC EDGAR fair-access policy. Give an application name and a contact URL or domain.</td></tr>
+<tr><td><code>tickers</code></td><td>array</td><td>US stock tickers, for example AAPL. Give tickers, CIKs or both (50 companies at most).</td></tr>
+<tr><td><code>ciks</code></td><td>array</td><td>SEC Central Index Key numbers (1 to 10 digits).</td></tr>
+<tr><td><code>form_types</code></td><td>array</td><td>Any of 10-K, 10-Q, 8-K. Empty means all three.</td></tr>
+<tr><td><code>max_filings</code></td><td>integer</td><td>Newest filings to read for each company, across the chosen form types.</td></tr>
+<tr><td><code>max_text_chars</code></td><td>integer</td><td>Longer sections are cut and marked with truncated=true.</td></tr>
+<tr><td><code>include_xbrl</code></td><td>boolean</td><td>Add revenues, net income and assets to 10-K and 10-Q rows.</td></tr>
+</table>
+<h2>Output fields</h2>
+<ul>
+<li><code>cik</code></li>
+<li><code>ticker</code></li>
+<li><code>company</code></li>
+<li><code>form</code></li>
+<li><code>filed_date</code></li>
+<li><code>report_date</code></li>
+<li><code>accession_number</code></li>
+<li><code>item</code></li>
+<li><code>title</code></li>
+<li><code>text</code></li>
+<li><code>truncated</code></li>
+<li><code>char_count</code></li>
+<li><code>source_url</code></li>
+<li><code>revenues_usd</code></li>
+<li><code>net_income_loss_usd</code></li>
+<li><code>assets_usd</code></li>
+</ul>
+<h2>Use as an MCP tool</h2>
+<p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/sec-10k-sections</code></p>
+<p>Replace the token placeholder with your own Apify API token.</p>
+<pre>{
+  &quot;mcpServers&quot;: {
+    &quot;sec-10k-sections&quot;: {
+      &quot;url&quot;: &quot;https://mcp.apify.com?tools=plainkitbin/sec-10k-sections&quot;,
+      &quot;headers&quot;: {
+        &quot;Authorization&quot;: &quot;Bearer &lt;YOUR_APIFY_TOKEN&gt;&quot;
+      }
+    }
+  }
+}</pre>
+<h2>Price</h2>
+<ul>
+<li>SEC Filing Section: $0.0019 per event (filing-section)</li>
+</ul>
+<p><a href="https://apify.com/plainkitbin/sec-10k-sections">Open on the Apify Store</a></p>
+<p><a href="https://plainkitbin.com/">All Actors</a></p>
+</body>
+</html>
