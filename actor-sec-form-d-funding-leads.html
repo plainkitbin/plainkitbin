@@ -13,8 +13,7 @@
 <h2>Input example</h2>
 <pre>{
   &quot;user_agent&quot;: &quot;PlainKitBinSecResearch/1.0 (https://plainkitbin.com)&quot;,
-  &quot;start_date&quot;: &quot;2026-11-25&quot;,
-  &quot;end_date&quot;: &quot;2026-12-01&quot;,
+  &quot;days_back&quot;: 7,
   &quot;max_items&quot;: 5
 }</pre>
 <h2>Input parameters</h2>
@@ -30,7 +29,7 @@
 <tr><td><code>min_offering_usd</code></td><td>number</td><td>Optional minimum total offering amount in USD (for example, 1000000). Set to 0 or omit for no minimum filter.</td></tr>
 <tr><td><code>cik</code></td><td>array</td><td>Optional SEC Central Index Key numbers (1 to 10 digits). Only filings inside the date range are searched.</td></tr>
 <tr><td><code>accession_number</code></td><td>array</td><td>Optional accession numbers such as 0001234567-26-000001. Only filings inside the date range are searched.</td></tr>
-<tr><td><code>days_back</code></td><td>integer</td><td>Optional. Search this many days before end_date. Overrides start_date when set above 0.</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Optional. Search this many days before end_date. Leave at 0 (default) to automatically search the last 7 days when start_date is empty, or set above 0 to override start_date.</td></tr>
 <tr><td><code>entity_types</code></td><td>array</td><td>Optional entity types as written in Form D, for example &#x27;Corporation&#x27;, &#x27;Limited Liability Company&#x27;, &#x27;Limited Partnership&#x27;. Requires fetch_xml=true.</td></tr>
 <tr><td><code>security_types</code></td><td>array</td><td>Optional. Any of: equity, debt, option, security_to_be_acquired, pooled_fund, tenant_in_common, mineral_property, other. Requires fetch_xml=true.</td></tr>
 <tr><td><code>exemptions</code></td><td>array</td><td>Optional claimed exemption codes, for example &#x27;06b&#x27;, &#x27;06c&#x27;, &#x27;04a&#x27;. A filing matches when it claims any of them.</td></tr>
