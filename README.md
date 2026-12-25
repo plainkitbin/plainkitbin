@@ -1,6 +1,21 @@
 # PlainKitBin
 
-PlainKitBin publishes structured public-data tools and small developer tools.
+## Bank statement converters
+
+Open a bank statement file in your browser and download it as CSV for Excel. The file is read on your machine and is not uploaded.
+
+| Format | Used by | Converter |
+| --- | --- | --- |
+| MT940 | Banks in many countries that send SWIFT MT940 files, for example ING and Santander | [MT940 to Excel](https://plainkitbin.com/mt940-to-excel.html) |
+| camt.053 | Banks that send ISO 20022 camt.053 files, for example Nordea and BNP Paribas | [camt.053 to Excel](https://plainkitbin.com/camt053-to-excel.html) |
+| BAI2 | US and Canadian banks and cash-management reports (BAI standard), for example Renasant Bank, SSB and National Bank of Canada | [BAI2 to Excel](https://plainkitbin.com/bai2-to-excel.html) |
+| OFX, QFX | Banks and brokers that offer OFX or QFX downloads (OFX 2.2 standard) | [OFX to Excel](https://plainkitbin.com/ofx-to-excel.html) |
+| Norma 43 | Spanish banks (AEB Norma 43 standard) | [Norma 43 a Excel](https://plainkitbin.com/norma-43-a-excel.html) |
+| CODA | Belgian banks (Febelfin CODA 2.6 standard) | [CODA naar Excel](https://plainkitbin.com/coda-naar-excel.html) |
+
+Code lookups: [BAI2 codes](https://plainkitbin.com/bai2-code-list.html) · [MT940 codes](https://plainkitbin.com/mt940-transaction-codes.html) · [camt.053 codes](https://plainkitbin.com/camt053-transaction-codes.html)
+
+## Public-data Actors and developer tools
 
 - **60 live public Apify Actors**: https://apify.com/plainkitbin
 - **5 Official MCP Registry servers** for AI agents, starting with `com.plainkitbin/public-data-actors`
@@ -100,71 +115,7 @@ Minimal MCP client configuration (replace the placeholder with your own Apify to
 }
 ```
 
-## All public Actors on the Apify Store
-
-The 60 public Actors below are published on the Apify Store under the username plainkitbin.
-Each line gives the Actor purpose and its Store page. Catalog pages are at https://plainkitbin.com/.
-
-- **arXiv Paper Scraper: Research Papers & Abstracts**: Extract scientific preprints, paper abstracts, authors, and PDF links from arXiv as structured JSON dataset records for research and citation analysis. https://apify.com/plainkitbin/arxiv-papers
-- **ATS Jobs Scraper: Greenhouse, Lever & Ashby Jobs**: Scrape public job postings from Greenhouse, Lever, Ashby, Workable and Recruitee by company token or 9,761-board keyword search as JSON dataset rows. https://apify.com/plainkitbin/ats-jobs-scraper
-- **AusTender Contracts Scraper: Government Tenders**: Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row. https://apify.com/plainkitbin/austender-contracts
-- **Canada Health Drug Products Database (DPD) Lookup**: Look up Health Canada Drug Product Database (DPD) records by DIN, brand name or status as JSON rows: ingredients, company and status, priced per row. https://apify.com/plainkitbin/canada-health-drug-products
-- **ChEMBL Bioactivity and Compounds Data Scraper**: Get ChEMBL bioactivity and compound data as JSON rows: IC50 and Ki values by target or molecule, SMILES and IDs, CC BY-SA 3.0 attribution. https://apify.com/plainkitbin/chembl-bioactivity-compounds
-- **Colorado Business Entities: LLCs and Corporations**: Search Colorado business entities by name, city, ZIP, status, type and formation date. https://apify.com/plainkitbin/pd-colorado-entities
-- **Company Enrichment: Employee Count & Website**: Look up company employee count and website by name or Wikidata item ID. https://apify.com/plainkitbin/pd-company-employee
-- **Connecticut UCC Lien Skip Trace Data Scraper**: Extract Connecticut business UCC lien filings from data.ct.gov by days_back, debtor_state, or secured_party as JSON rows at $0.0018/row. https://apify.com/plainkitbin/pd-ucc-lien
-- **Crossref Works Scraper: Scholarly Metadata & DOIs**: Get scholarly works from the Crossref REST API as JSON rows: DOI, title, journal, publisher, date, citation count. https://apify.com/plainkitbin/crossref-works
-- **CSV to JSON Converter, Validator & Integrity Tool**: Convert CSV documents to structured JSON with integrity hashes and validation. https://apify.com/plainkitbin/csv-json-integrity
-- **DailyMed SPL Drug Labels RESTful API Scraper**: Export United States drug label (SPL) rows by drug name from the DailyMed RESTful API as structured JSON dataset records for medical research pipelines. https://apify.com/plainkitbin/dailymed-spl-labels
-- **Education Data Portal School Directory Scraper**: Get US school directory data from the Education Data Portal API as JSON rows: school ID, district, address, grades. https://apify.com/plainkitbin/pd-us-education
-- **England Planning Scraper: Conservation & TPO Data**: England planning data scraper for 14 constraint datasets: conservation areas, listed buildings, TPO and flood zones by organisation or point. https://apify.com/plainkitbin/pd-england-planning-scraper
-- **EU TED Public Procurement Tenders Scraper**: Extract EU Tenders Electronic Daily (TED) public procurement notices by country, CPV code, date and keyword via official TED Search API v3 as JSON rows. https://apify.com/plainkitbin/eu-ted-procurement-tenders
-- **FDA Food Recalls Scraper: openFDA Enforcement**: Extract FDA food recall enforcement reports from openFDA as structured JSON dataset rows for recall compliance, brand monitoring, and public health. https://apify.com/plainkitbin/openfda-food-recalls
-- **FDA Recalls Scraper: Food, Drug & Device Data**: Extract FDA recall enforcement reports for food, drugs, and medical devices from openFDA as structured JSON dataset rows for recall monitoring pipelines. https://apify.com/plainkitbin/fda-recalls
-- **FDIC Bank Institutions & Financials API Scraper**: Get FDIC bank institutions data as JSON rows: certificate, charter, state, assets, deposits and ROA from the public BankFind API, priced per row. https://apify.com/plainkitbin/fdic-bank-institutions
-- **France Company Data Scraper: SIRENE, INSEE & NAF**: French company data from SIRENE/INSEE, legal entities only. https://apify.com/plainkitbin/pd-france-company
-- **GLEIF LEI Company Registry Lookup and Search**: Look up GLEIF LEI company registry records by LEI code, name, country or status as JSON rows: legal name, status, jurisdiction, BIC codes. https://apify.com/plainkitbin/gleif-lei-company-registry
-- **Greenhouse Jobs Scraper: Public Job Board Postings**: Scrape public Greenhouse job postings by company token or career URL with keyword, location, and remote filters as clean JSON dataset rows. https://apify.com/plainkitbin/greenhouse-jobs-scraper
-- **HTML to Markdown Converter: Inline HTML & Text**: Convert inline HTML or Markdown text into clean, canonical Markdown with SHA-256 hashes for source and output. https://apify.com/plainkitbin/markdown-convert
-- **MODIS Active Fire Data Scraper: NASA FIRMS CSV**: Get MODIS active fire data from the NASA FIRMS CSV as JSON rows: satellite fire hotspots for the USA and Hawaii with location, confidence and FRP. https://apify.com/plainkitbin/modis-active-fire-data
-- **NESO Interconnector Register Scraper: GB Grid**: Scrape the NESO Interconnector Register: GB interconnector capacity data with project, connection site, MW, date and status as JSON rows for analysts. https://apify.com/plainkitbin/pd-gb-grid
-- **New York Business Entities: NY DOS Register**: Search New York business entities by name, type, county, jurisdiction and filing date. https://apify.com/plainkitbin/pd-ny-corporations
-- **NOAA Space Weather Prediction Center Scraper**: Extract planetary K-index geomagnetic activity observations and space weather data from NOAA SWPC as structured JSON dataset rows for research pipelines. https://apify.com/plainkitbin/noaa-space-weather-data
-- **Norway Brreg Companies Open Data Register Scraper**: Get Norway Brreg open data as JSON rows: Norwegian company register facts from Enhetsregisteret by name, industry or municipality, priced per row. https://apify.com/plainkitbin/norway-brreg-companies
-- **NPPES NPI Healthcare Organization Registry**: Query US CMS NPPES NPI Registry v2.1 public FOIA healthcare organization records (NPI-2) by name, taxonomy, state, city, or ZIP as clean JSON rows. https://apify.com/plainkitbin/nppes-npi-provider-registry
-- **NY Nursing Home Weekly Bed Census Scraper**: Export New York nursing home bed availability and weekly bed census rows from health.data.ny.gov as JSON, filtered by county, facility name or bed type. https://apify.com/plainkitbin/pd-ny-nursing
-- **OFAC Sanctions Screener: Entities and Vessels**: Screen company, vessel and aircraft names against OFAC SDN and Consolidated sanctions lists. https://apify.com/plainkitbin/pd-us-ofac-sanctions
-- **On-Page SEO Audit & Technical SEO Onpage Audit**: Audit webpage technical SEO factors including titles, meta tags, canonicals, robots, headings, alt text, links, Open Graph, and JSON-LD structured data. https://apify.com/plainkitbin/seo-onpage-audit
-- **Open Source Icon Metadata Scraper (icons.json)**: Scrape open source icon library metadata: name, label, unicode, styles and search terms for each icon as JSON rows. https://apify.com/plainkitbin/pd-icon
-- **OpenAlex Works & Scholarly Literature Scraper**: Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. https://apify.com/plainkitbin/openalex-works
-- **OpenCitations REST API Citation Link Scraper**: Extract academic citation bibliographic metadata and citation links via OpenCitations REST API as structured JSON dataset rows for scientific literature. https://apify.com/plainkitbin/opencitations-citations
-- **pd-eu-recall**: https://apify.com/plainkitbin/pd-eu-recall
-- **PDF to Text & PDF Extractor: Markdown & Hashes**: Extract text and Markdown from public PDF URLs page by page with SHA-256 content hashes. https://apify.com/plainkitbin/pdf-extract
-- **PLOS ONE Open Articles Scraper: Search API**: Extract open-access research articles and metadata from the PLOS Search API as structured JSON dataset rows for academic analysis and scientific research. https://apify.com/plainkitbin/plos-one-open-articles
-- **PubMed Research Articles & Biomedical Metadata Scraper**: Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.0018 per article. https://apify.com/plainkitbin/pubmed-research-articles
-- **PyPI Packages Scraper: Python Repository Data**: Scrape the PyPI python repository: version, summary, license and Python requirement for each package name, as JSON rows. https://apify.com/plainkitbin/pypi-packages
-- **RSS Feed to JSON Scraper: Date & Keyword Filter**: Convert public RSS 2.0, RDF, and Atom feeds to JSON dataset rows with titles, links, ISO dates, summaries, and published_after or keyword filters. https://apify.com/plainkitbin/rss-feed-json
-- **RubyGems.org API Scraper: Ruby Gems Packages**: Search rubygems ruby packages and get Ruby gem names, versions, download counts, licenses and source links as JSON rows. https://apify.com/plainkitbin/rubygems-packages
-- **RxNorm NDC Identifiers Scraper by Drug Name**: Turn a drug name into NDC rows with RxCUI, labeler and packaging from the public RxNorm REST API as JSON. https://apify.com/plainkitbin/rxnorm-ndc-identifiers
-- **SEC 10-K, 10-Q & 8-K Section & XBRL Extractor**: Extract SEC 10-K, 10-Q and 8-K Item sections from EDGAR by ticker or CIK as JSON rows with section text, filing links and XBRL revenue and net income. https://apify.com/plainkitbin/sec-10k-sections
-- **SEC EDGAR Filings Scraper: 10-K, 8-K, Form 4 & 13F**: Download recent SEC EDGAR filings including 10-K, 10-Q, 8-K, Form 4, and 13F as clean structured JSON dataset rows for financial and equity research. https://apify.com/plainkitbin/sec-edgar-filings
-- **SEC Form D: Startup Funding & Private Placement Leads**: SEC Form D fundraising leads from EDGAR: startup funding and private placement filings with issuer name, city, offering amount, amount sold and filing links. https://apify.com/plainkitbin/sec-form-d-funding-leads
-- **Shopify & WooCommerce Products & Prices Scraper**: Shopify and WooCommerce product scraper: prices, compare-at price, stock, variants and SKU as a JSON dataset, with vendor and type filters. https://apify.com/plainkitbin/shopify-woocommerce-products
-- **Spain BORME Scraper: Registro Mercantil Data**: Extract Spain Registro Mercantil & BORME daily notices from public BOE REST API as structured JSON dataset rows with identifiers, dates, and PDF links. https://apify.com/plainkitbin/pd-spain-borme
-- **Taiwan Company Data & GCIS Registry Scraper**: Extract company registration data from the Taiwan MOEA Department of Commerce open data platform as structured JSON rows with capital and status details. https://apify.com/plainkitbin/taiwan-gcis-companies
-- **UAE Industrial Licence Finder: MoIAT Factory Data**: Not a mobile phone number finder: UAE industrial licence holders from the MoIAT open API as rows with company, address, emirate and products. https://apify.com/plainkitbin/pd-uae-business
-- **UK Companies House Basic Company Data Scraper**: Companies House data scraper: get UK company register rows (name, number, status, address, SIC codes, dates) as JSON from bulk downloads. https://apify.com/plainkitbin/companies-house-basic-company-data
-- **UK Find a Tender Company & Contracts Scraper**: Scrape UK Find a Tender public procurement notices via the OCDS API: buyer, title, stage, value, CPV code and tender end date as clean JSON rows. https://apify.com/plainkitbin/pd-uk-contracts
-- **UK Government Tenders | Contracts Finder, Find a Tender**: UK tenders and government contracts: public procurement notices from Contracts Finder and Find a Tender with buyer, value and deadline. https://apify.com/plainkitbin/uk-contracts-finder-tenders
-- **UK Visa Sponsor Register: Licensed Sponsors**: Search the UK visa sponsor register by organisation, town, county, route and rating. https://apify.com/plainkitbin/pd-uk-visa-sponsors
-- **US Building Permits: Seattle, Austin and SF**: Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost, ZIP and description. https://apify.com/plainkitbin/pd-us-building-permits
-- **US Congress Bills Scraper: GovInfo Bill Status**: GovInfo scraper for US Congress bill status data: titles, latest actions, committees and policy areas from BILLSTATUS XML files as JSON dataset rows. https://apify.com/plainkitbin/pd-us-congress
-- **US FMCSA Carriers: Crashes, Inspections, SMS**: https://apify.com/plainkitbin/pd-fmcsa-carriers
-- **US Government Bids and RFPs: LA, SF, NYC, MD, DE**: Open city, county and state bids and RFPs from Los Angeles, San Francisco, New York City, Montgomery County MD and Delaware as JSON rows. https://apify.com/plainkitbin/pd-us-sled-bids
-- **USAspending Federal Agency Spending | US Gov Contracts**: Extract US federal agency budget authority, obligations, and outlay data from the USAspending.gov API as structured JSON dataset records for analysis. https://apify.com/plainkitbin/pd-gov-contracts
-- **USGS Earthquake Hazards Program Feeds Scraper**: https://apify.com/plainkitbin/usgs-earthquake-hazards-feeds
-- **USGS NWIS Instantaneous Water Values Scraper**: Extract USGS NWIS instantaneous streamflow and gauge measurements as structured JSON dataset rows for hydrological and environmental monitoring pipelines. https://apify.com/plainkitbin/usgs-water-instantaneous-values
-- **XML Sitemap URL & Sitemap Extractor to JSON**: Find and extract page URLs from XML sitemaps, sitemap indexes, gzip sitemaps, and robots.txt directives with lastmod and changefreq metadata into datasets. https://apify.com/plainkitbin/sitemap-extract
+All 60 public Actors are listed on the Apify Store: https://apify.com/plainkitbin
 
 ## PyPI CLI Tools
 

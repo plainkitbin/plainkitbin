@@ -23,6 +23,24 @@ p{max-width:42rem;color:var(--muted)}
 <p>Small Python command-line utility with an MIT license.</p>
 <p><a href="https://pypi.org/project/plainkitbin-reqextract/">Get ReqExtract on PyPI</a></p>
 <p>It reads syntax trees and leaves version decisions for the project owner.</p>
+<p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
 </main>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
 </body>
 </html>

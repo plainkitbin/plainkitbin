@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dZX6AJTwvcp7OtZlUCCMxojR76O+xGVnzme2h+Z9Elg='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UE98+u46UIp70nRP75q7Wk+8bJiZ2Ul6gvvr8LjGd3A=' 'sha256-Orv0BMbMBNOIBU6a0znReHwIlo3UkDCCast3VVJwCIo='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BAI2 to Excel and CSV converter, free in the browser</title>
 <meta name="description" content="Read a BAI2 cash management file as a table and save CSV for Excel. The bank file is not uploaded anywhere.">
@@ -265,9 +265,11 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <a href="ofx-to-excel.html">OFX to Excel</a>
 <a href="norma-43-a-excel.html">Norma 43 a Excel</a>
 <a href="coda-naar-excel.html">CODA naar Excel</a>
+<a href="bai2-code-list.html">BAI2 code list</a>
 <a href="index.html">PlainKitBin</a>
 </nav>
 <p>Built with AI assistance and released under human oversight.</p>
+<p class="visit-note">This page counts visits without cookies (GoatCounter). The file you open is not sent.</p>
 </main>
 <script>
 const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,10,2/\n02,EXCOMPANY,EXBANK,1,261230,0600,USD,2/\n03,0001234567,USD,010,500000,,,015,548750,,/\n16,165,75000,0,BANKREF1,CUSTREF1,Invented customer payment/\n16,475,26250,0,BANKREF2,1042,Invented check 1042 paid/\n49,1150000,4/\n98,1150000,1,6/\n99,1150000,1,8/\n", "sampleName": "example.bai2", "slug": "bai2-to-excel"};
@@ -505,8 +507,93 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     };
   }
 
+  // A balance proof only covers what stands in the file. These checks say when a part of an account is absent.
+  function markGap(context, statement, message) {
+    context.warn(statement.line, message);
+    statement.gap = true;
+  }
+
+  function pageOf(statement) {
+    const match = /^(\d+)\/(\d+)$/.exec(statement.id);
+    return match ? { number: match[1], page: +match[2] } : null;
+  }
+
+  function follows(before, after) {
+    const first = pageOf(before);
+    const second = pageOf(after);
+    // Some banks write the same page number on every part; only a jump shows that a part is absent.
+    return !first || !second || first.number !== second.number || second.page <= first.page + 1;
+  }
+
+  // Intermediate balances mean that the statement goes on: every such end needs its other half.
+  function linkPages(context, group) {
+    const taken = new Set();
+    for (const statement of group) {
+      if (statement.pageNumber || !statement.closing || !statement.closing.part) continue;
+      const next = group.find(function (other) {
+        return other !== statement && !taken.has(other) && other.opening && other.opening.part
+          && subtract(other.opening.value, statement.closing.value).units === 0n && follows(statement, other);
+      });
+      if (next) taken.add(next);
+      else markGap(context, statement, 'This statement goes on (its last balance is an intermediate one) and the part after it is not in this file.');
+    }
+    for (const statement of group) {
+      if (statement.pageNumber || !statement.opening || !statement.opening.part || taken.has(statement)) continue;
+      markGap(context, statement, 'This statement continues an earlier part (its first balance is an intermediate one) and that part is not in this file.');
+    }
+  }
+
+  function linkNumberedPages(context, group) {
+    const numbers = new Set(group.map(function (statement) { return statement.pageNumber; }));
+    for (const statement of group) {
+      if (!statement.pageNumber) continue;
+      if (statement.pageNumber > 1 && !numbers.has(statement.pageNumber - 1)) {
+        markGap(context, statement, 'This is page ' + statement.pageNumber + ' of a statement; page ' + (statement.pageNumber - 1) + ' is not in this file.');
+      }
+      if (!statement.lastPage && !numbers.has(statement.pageNumber + 1)) {
+        markGap(context, statement, 'This is page ' + statement.pageNumber + ' of a statement and not the last one; the next page is not in this file.');
+      }
+    }
+  }
+
+  // The closing balance of one day must be the opening balance of the next one.
+  function linkPeriods(context, group) {
+    const whole = group.filter(function (statement) {
+      return statement.opening && statement.closing && statement.opening.date && statement.closing.date;
+    });
+    whole.sort(function (a, b) { return a.closing.date.localeCompare(b.closing.date); });
+    for (let i = 1; i < whole.length; i++) {
+      const before = whole[i - 1];
+      const after = whole[i];
+      if (before.closing.part || after.opening.part) continue;
+      // Reports of the same day or of overlapping periods do not follow one another.
+      if (before.closing.date >= after.closing.date || before.closing.date > after.opening.date) continue;
+      if (subtract(after.opening.value, before.closing.value).units === 0n) continue;
+      const message = 'The balance changes between the statement that ends on ' + before.closing.date + ' and the one that ends on '
+        + after.closing.date + ' without any transaction: a statement of this account may be missing.';
+      markGap(context, after, message);
+      before.gap = true;
+    }
+  }
+
+  function linkStatements(context, format) {
+    const groups = new Map();
+    for (const statement of context.statements) {
+      const key = statement.account + '\u0001' + statement.currency;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(statement);
+    }
+    for (const group of groups.values()) {
+      linkPages(context, group);
+      linkNumberedPages(context, group);
+      // camt.052 reports are taken during the day; their balances are not meant to chain.
+      if (format !== 'camt.052') linkPeriods(context, group);
+    }
+  }
+
   // Turns the internal amounts into text and runs the balance proof of every statement.
   function finish(context, format) {
+    linkStatements(context, format);
     context.statements.forEach(function (statement, index) {
       let sum = { units: 0n, scale: 0 };
       for (const transaction of statement.transactions) {
@@ -528,6 +615,11 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
           ? { statement: index, status: 'OK', difference: null }
           : { statement: index, status: 'DIFFERENCE', difference: amountText(difference, statement.currency) };
       }
+      // The arithmetic of this part agrees, but a part of the account is absent: that is not "complete".
+      if (statement.gap && check.status === 'OK') check.status = 'GAP';
+      delete statement.gap;
+      delete statement.pageNumber;
+      delete statement.lastPage;
       statement.check = check;
       for (const key of ['opening', 'closing']) {
         const balance = statement[key];
@@ -671,6 +763,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       let pending = null;
       const totals = [];
       let closed = false;
+      const balancesSeen = new Set();
       for (const field of message) {
         const value = field.lines[0].trim();
         const tag = field.tag;
@@ -691,7 +784,10 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
           }
           if (!balance.currency) context.warn(field.line, 'Balance field :' + tag + ': has no currency code; ' + statement.currency + ' was taken from the statement.');
           statement.currency = balance.currency || statement.currency;
-          statement[tag[1] === '0' ? 'opening' : 'closing'] = { value: balance.value, date: balance.date };
+          const side = tag[1] === '0' ? 'opening' : 'closing';
+          if (balancesSeen.has(side)) context.warn(field.line, 'A second ' + side + ' balance stands in one statement; a line may be doubled or a statement header missing.');
+          balancesSeen.add(side);
+          statement[side] = { value: balance.value, date: balance.date, part: tag[2] === 'M' };
           if (tag[1] === '2') closed = true;
         } else if (tag === '34F') {
           const limit = /^([A-Z]{3})/.exec(value);
@@ -777,6 +873,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         }
       }
       const isReport = message.some(function (field) { return field.tag === '34F' || field.tag === '13D'; });
+      if (isReport && !totals.length) context.warn(statement.line, 'This interim report states no totals of the bank (:90D:, :90C:), so a missing line cannot be noticed.');
       if (!isReport && (!statement.opening || !closed)) context.warn(statement.line, 'This statement lacks its opening or closing balance; the file may be cut off.');
     }
     if (!context.statements.length) throw new Error('No MT940 or MT942 statement was found in the file.');
@@ -991,7 +1088,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       if (!statement.currency) statement.currency = signed.currency;
       (found[code] = found[code] || []).push({ value: signed.value, date: camtDate(at(balance, 'Dt')) });
     }
-    const interim = (found.ITBD || []).slice();
+    const interim = (found.ITBD || []).map(function (balance) { return { value: balance.value, date: balance.date, part: true }; });
     let opening = (found.OPBD || [])[0] || (found.PRCD || [])[0] || null;
     let closing = (found.CLBD || [])[0] || null;
     // Split statements carry interim booked balances in place of the opening or closing one.
@@ -1001,6 +1098,27 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     else if (!closing && interim.length) context.warn(node.line, 'The only balance is an interim one (ITBD); it is not shown as a closing balance.');
     statement.opening = opening;
     statement.closing = closing;
+  }
+
+  // An interim balance only means "goes on" in an end of day statement; reports of the day use it for "so far".
+  function dropDayMarks(statement) {
+    for (const balance of [statement.opening, statement.closing]) {
+      if (balance) balance.part = false;
+    }
+  }
+
+  function camtMessagePages(messages, context) {
+    const pages = [];
+    for (const pair of messages) {
+      const paging = at(pair[0], 'GrpHdr/MsgPgntn');
+      if (paging) pages.push({ number: +textAt(paging, 'PgNb'), last: textAt(paging, 'LastPgInd') !== 'false', line: paging.line });
+    }
+    const numbers = new Set(pages.map(function (page) { return page.number; }));
+    for (const page of pages) {
+      if ((page.number > 1 && !numbers.has(page.number - 1)) || (!page.last && !numbers.has(page.number + 1))) {
+        context.warn(page.line, 'This is page ' + page.number + ' of a message in several pages and a page next to it is not in this file.');
+      }
+    }
   }
 
   function parseCamt(tree, context) {
@@ -1022,7 +1140,21 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         statement.currency = textAt(account, 'Ccy');
         statement.id = textAt(node, 'Id');
         camtBalances(node, statement, context);
-        for (const entry of children(node, 'Ntry')) camtEntry(entry, statement, context);
+        if (format !== 'camt.053') dropDayMarks(statement);
+        const paging = at(node, 'StmtPgntn') || at(node, 'RptPgntn') || at(node, 'NtfctnPgntn');
+        if (paging) {
+          statement.pageNumber = +textAt(paging, 'PgNb');
+          statement.lastPage = textAt(paging, 'LastPgInd') !== 'false';
+        }
+        const seen = new Set();
+        for (const entry of children(node, 'Ntry')) {
+          camtEntry(entry, statement, context);
+          if (textAt(entry, 'AcctSvcrRef')) {
+            const whole = JSON.stringify(entry, function (key, value) { return key === 'line' ? undefined : value; });
+            if (seen.has(whole)) context.warn(entry.line, 'Two entries are the same in every field, bank reference included; the file may repeat one.');
+            seen.add(whole);
+          }
+        }
         if (!statement.currency && statement.transactions.length) statement.currency = statement.transactions[0].currency;
         const declared = textAt(node, 'TxsSummry/TtlNtries/NbOfNtries');
         if (declared && +declared !== children(node, 'Ntry').length) {
@@ -1030,6 +1162,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         }
       }
     }
+    camtMessagePages(messages, context);
     if (!context.statements.length) throw new Error('No camt.052, camt.053 or camt.054 statement was found in the file.');
     const outside = findAll(tree, ['Ntry'], []).length - context.sourceTransactions;
     if (outside > 0) {
@@ -1152,9 +1285,18 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     for (const response of responses) {
       const statement = newStatement(context, response.line);
       statement.currency = textAt(response, 'CURDEF');
+      if (!statement.currency) context.warn(response.line, 'The statement states no currency (CURDEF); check the file and the amounts.');
       const account = at(response, 'BANKACCTFROM') || at(response, 'CCACCTFROM') || at(response, 'INVACCTFROM');
       statement.account = textAt(account, 'ACCTID');
-      for (const node of findAll(response, ['STMTTRN'], [])) ofxTransaction(node, statement, context, 'BOOKED');
+      const identifiers = new Set();
+      for (const node of findAll(response, ['STMTTRN'], [])) {
+        ofxTransaction(node, statement, context, 'BOOKED');
+        const identifier = textAt(node, 'FITID');
+        if (identifier && identifiers.has(identifier)) {
+          context.warn(node.line, 'Two transactions carry the same bank identifier (FITID ' + identifier.slice(0, 40) + '); the file may repeat one.');
+        }
+        identifiers.add(identifier);
+      }
       for (const node of findAll(response, ['STMTTRNP'], [])) {
         context.warn(node.line, 'Pending transaction is not converted: ' + textAt(node, 'NAME'));
       }
@@ -1774,6 +1916,10 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       const line = lines[i];
       if (line.trim() === '') continue;
       if (line[0] === '!') {
+        if (fields.length && !inAccount && /^(bank|cash|ccard|oth a|oth l|invst)$/i.test(section)) {
+          context.sourceTransactions += 1;
+          context.drop(start, 'a record has no closing "^" before the next header.');
+        }
         const header = line.slice(1).trim();
         if (/^type:/i.test(header)) {
           section = header.slice(5).trim();
@@ -1787,7 +1933,13 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         continue;
       }
       if (line[0] === '^') {
-        if (inAccount) {
+        const date = fields.find(function (field) { return field[0] === 'D'; });
+        const money = fields.find(function (field) { return field[0] === 'T'; });
+        if (inAccount && date && money && qifDateParts(date.slice(1)) && /\d/.test(money)) {
+          // An account entry has no date and amount: this is a booking whose list header is gone.
+          context.sourceTransactions += 1;
+          context.drop(start, 'a booking stands in the account list; a "!Type" line may be missing.');
+        } else if (inAccount) {
           const name = fields.find(function (field) { return field[0] === 'N'; });
           account = name ? name.slice(1).trim() : '';
         } else if (/^(bank|cash|ccard|oth a|oth l|invst)$/i.test(section)) {
@@ -1847,7 +1999,10 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         else if (letter === 'S') splits.push({ category: value, memo: '', amount: '' });
         else if (letter === 'E' && splits.length) splits[splits.length - 1].memo = value;
         else if (letter === '$' && splits.length) splits[splits.length - 1].amount = value;
-        else if ('DTUPMNLCYQIO'.indexOf(letter) >= 0 && values[letter] !== undefined) {
+        else if (letter === 'T' && values.T !== undefined && values.T !== value) {
+          context.sourceTransactions += 1;
+          context.drop(record.line, 'a second amount (' + value.slice(0, 30) + ') stands in one record; a "^" line may be missing.');
+        } else if ('DTUPMNLCYQIO'.indexOf(letter) >= 0 && values[letter] !== undefined) {
           context.warn(record.line, 'QIF field "' + letter + '" stands twice in one record; the first one was used.');
         } else if ('DTUPMNLCYQIO'.indexOf(letter) >= 0) values[letter] = value;
         else context.warn(record.line, 'QIF field "' + letter + '" is not known.');
@@ -1922,7 +2077,8 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     const kind = recognise(text, name);
     let format;
     function marked() {
-      return (text.match(/<STMTTRN>/g) || []).length;
+      // A record that lost its opening line still has its closing one.
+      return Math.max((text.match(/<STMTTRN>/g) || []).length, (text.match(/<\/STMTTRN>/g) || []).length);
     }
     if (kind === 'mt') {
       format = parseMT(text, context);
@@ -2067,6 +2223,8 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
 
   function xmlEscape(text) {
     return text
+      // In a workbook "_x0041_" means "A" (ECMA-376, ST_Xstring); such a run in the bank's text is escaped to stay as it is.
+      .replace(/_(?=x[0-9A-Fa-f]{4}_)/g, '_x005F_')
       .replace(/[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, '\ufffd')
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\r/g, '&#13;');
   }
@@ -2208,6 +2366,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       files: 'Files', file: 'File', format: 'Format', account: 'Account', period: 'Period', count: 'Transactions', check: 'Balance check',
       ok: 'Complete: opening + {n} transactions = closing', okMany: 'Complete: {s} statements, opening + {n} transactions = closing',
       difference: 'Difference: closing minus (opening + {n} transactions) = {d}', noBalance: 'Not checked: the file does not state both an opening and a closing balance',
+      gap: 'Only a part is in this file: opening + {n} transactions = closing for what is here (see warnings)',
       lost: 'Attention: {k} records could not be converted (see warnings)', uncounted: '{k} listed but not counted (pending, other currency)',
       warnings: 'Warnings', warningsNote: 'Reader messages are in English. Check each one against your file.', line: 'line', none: 'No warnings.',
       table: 'All transactions', search: 'Search', columns: 'Columns', shown: '{a} of {b} transactions shown', capped: 'The screen shows the first {a} of {b}; downloads hold all.',
@@ -2224,6 +2383,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       files: 'Dateien', file: 'Datei', format: 'Format', account: 'Konto', period: 'Zeitraum', count: 'Umsätze', check: 'Saldoprüfung',
       ok: 'Vollständig: Anfangssaldo + {n} Umsätze = Endsaldo', okMany: 'Vollständig: {s} Auszüge, Anfangssaldo + {n} Umsätze = Endsaldo',
       difference: 'Differenz: Endsaldo minus (Anfangssaldo + {n} Umsätze) = {d}', noBalance: 'Nicht geprüft: die Datei nennt nicht Anfangs- und Endsaldo',
+      gap: 'Die Datei enthält nur einen Teil: Für das Vorhandene gilt Anfangssaldo + {n} Umsätze = Endsaldo (siehe Hinweise)',
       lost: 'Achtung: {k} Sätze konnten nicht umgewandelt werden (siehe Hinweise)', uncounted: '{k} aufgeführt, aber nicht gezählt (vorgemerkt, andere Währung)',
       warnings: 'Hinweise', warningsNote: 'Meldungen des Lesers sind auf Englisch. Bitte jede mit der Datei vergleichen.', line: 'Zeile', none: 'Keine Hinweise.',
       table: 'Alle Umsätze', search: 'Suchen', columns: 'Spalten', shown: '{a} von {b} Umsätzen', capped: 'Angezeigt werden die ersten {a} von {b}; Downloads enthalten alle.',
@@ -2240,6 +2400,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       files: 'Archivos', file: 'Archivo', format: 'Formato', account: 'Cuenta', period: 'Periodo', count: 'Movimientos', check: 'Cuadre de saldo',
       ok: 'Completo: saldo inicial + {n} movimientos = saldo final', okMany: 'Completo: {s} extractos, saldo inicial + {n} movimientos = saldo final',
       difference: 'Diferencia: saldo final menos (saldo inicial + {n} movimientos) = {d}', noBalance: 'Sin comprobar: el archivo no indica saldo inicial y final',
+      gap: 'El archivo solo contiene una parte: en lo que hay, saldo inicial + {n} movimientos = saldo final (vea los avisos)',
       lost: 'Atención: {k} registros no se pudieron convertir (vea los avisos)', uncounted: '{k} en la lista pero no contados (pendientes, otra moneda)',
       warnings: 'Avisos', warningsNote: 'Los mensajes del lector están en inglés. Compruebe cada uno en su archivo.', line: 'línea', none: 'Sin avisos.',
       table: 'Todos los movimientos', search: 'Buscar', columns: 'Columnas', shown: '{a} de {b} movimientos', capped: 'En pantalla los primeros {a} de {b}; las descargas los incluyen todos.',
@@ -2256,6 +2417,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       files: 'Bestanden', file: 'Bestand', format: 'Formaat', account: 'Rekening', period: 'Periode', count: 'Transacties', check: 'Saldocontrole',
       ok: 'Volledig: beginsaldo + {n} transacties = eindsaldo', okMany: 'Volledig: {s} afschriften, beginsaldo + {n} transacties = eindsaldo',
       difference: 'Verschil: eindsaldo min (beginsaldo + {n} transacties) = {d}', noBalance: 'Niet gecontroleerd: het bestand noemt niet zowel begin- als eindsaldo',
+      gap: 'Het bestand bevat maar een deel: voor wat er is, klopt beginsaldo + {n} transacties = eindsaldo (zie waarschuwingen)',
       lost: 'Let op: {k} records konden niet worden omgezet (zie waarschuwingen)', uncounted: '{k} vermeld maar niet meegeteld (in behandeling, andere valuta)',
       warnings: 'Waarschuwingen', warningsNote: 'Meldingen van de lezer zijn in het Engels. Controleer ze in uw bestand.', line: 'regel', none: 'Geen waarschuwingen.',
       table: 'Alle transacties', search: 'Zoeken', columns: 'Kolommen', shown: '{a} van {b} transacties', capped: 'Op het scherm de eerste {a} van {b}; downloads bevatten alles.',
@@ -2272,6 +2434,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       files: 'Fichiers', file: 'Fichier', format: 'Format', account: 'Compte', period: 'Période', count: 'Opérations', check: 'Contrôle du solde',
       ok: 'Complet : solde initial + {n} opérations = solde final', okMany: 'Complet : {s} relevés, solde initial + {n} opérations = solde final',
       difference: 'Écart : solde final moins (solde initial + {n} opérations) = {d}', noBalance: 'Non contrôlé : le fichier n’indique pas les deux soldes, initial et final',
+      gap: 'Le fichier ne contient qu’une partie : pour ce qui est présent, solde initial + {n} opérations = solde final (voir les avertissements)',
       lost: 'Attention : {k} enregistrements n’ont pas pu être convertis (voir les avertissements)', uncounted: '{k} listées mais non comptées (en attente, autre devise)',
       warnings: 'Avertissements', warningsNote: 'Les messages du lecteur sont en anglais. Vérifiez chacun dans votre fichier.', line: 'ligne', none: 'Aucun avertissement.',
       table: 'Toutes les opérations', search: 'Rechercher', columns: 'Colonnes', shown: '{a} opérations sur {b}', capped: 'L’écran montre les {a} premières sur {b} ; les téléchargements contiennent tout.',
@@ -2372,6 +2535,13 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       for (const warning of entry.result.warnings) all.warnings.push(Object.assign({ file: entry.name }, warning));
     }
     return all;
+  }
+
+  // A file that could not be read must not be absent from a download without a word.
+  function failures() {
+    return loaded.filter(function (entry) { return entry.error; }).map(function (entry) {
+      return { file: entry.name, line: 0, message: 'File not converted: ' + entry.error };
+    });
   }
 
   function readOptions() {
@@ -2491,6 +2661,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         const status = statement.check.status;
         const n = countedTransactions(statement);
         if (status === 'OK') lines.push({ kind: 'good', words: who + text('ok', { n: n }) });
+        else if (status === 'GAP') lines.push({ kind: 'bad', words: who + text('gap', { n: n }) });
         else if (status === 'DIFFERENCE') lines.push({ kind: 'bad', words: who + text('difference', { n: n, d: showAmount(statement.check.difference) + ' ' + statement.currency }) });
         else lines.push({ kind: 'unknown', words: who + text('noBalance', {}) });
       }
@@ -2650,18 +2821,22 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     return core.toCSV(result, { columns: columns(), separator: setting('separator'), decimal: setting('decimal'), date: setting('date'), bom: true });
   }
 
-  function write(kind, entries) {
-    if (kind === 'xlsx') return core.toXLSX(combined(entries), { columns: columns() });
+  function write(kind, entries, failed) {
     if (kind === 'csv') return csv(combined(entries));
+    if (kind === 'xlsx') {
+      const all = combined(entries);
+      all.warnings = all.warnings.concat(failed);
+      return core.toXLSX(all, { columns: columns() });
+    }
     const files = entries.map(function (entry) { return Object.assign({ file: entry.name }, entry.result); });
-    return core.toJSON({ files: files });
+    return core.toJSON(failed.length ? { files: files, notConverted: failed } : { files: files });
   }
 
   function download(kind) {
     const entries = converted();
     if (!entries.length) return;
     if (!element('per-file').checked || entries.length === 1) {
-      save('statements.' + kind, write(kind, entries), TYPES[kind]);
+      save('statements.' + kind, write(kind, entries, failures()), TYPES[kind]);
       return;
     }
     const used = new Set();
@@ -2671,9 +2846,14 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       let name = stem + '.' + kind;
       for (let number = 2; used.has(name.toLowerCase()); number++) name = stem + '-' + number + '.' + kind;
       used.add(name.toLowerCase());
-      const data = write(kind, [entry]);
+      const data = write(kind, [entry], []);
       return [name, typeof data === 'string' ? encoder.encode(data) : data];
     });
+    const failed = failures();
+    if (failed.length) {
+      const lines = failed.map(function (one) { return one.file + ': ' + one.message; });
+      files.push(['not-converted.txt', encoder.encode(lines.join('\r\n') + '\r\n')]);
+    }
     save('statements-' + kind + '.zip', core.zip(files), 'application/zip');
   }
 
@@ -2782,5 +2962,22 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
   start();
 })();
 </script>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27; none&#x27; style-src &#x27; unsafe-inline&#x27; script-src &#x27 'sha256-Orv0BMbMBNOIBU6a0znReHwIlo3UkDCCast3VVJwCIo='; unsafe-inline&#x27; img-src https://plainkitbin.goatcounter.com">
 <title>MT940 transaction codes: what each code means</title>
 <meta name="description" content="Look up an MT940 transaction type code and see its meaning, whether it is a debit or a credit, and its sources. Searchable list.">
 <link rel="canonical" href="https://plainkitbin.com/mt940-transaction-codes.html">
@@ -105,6 +105,7 @@ td:first-child { white-space: nowrap; font-family: monospace; }
 <li>mt940: SWIFT&#x27;s own user handbook (login) was not read</li>
 </ul>
 <p>Convert a file of this format to a table: <a href="mt940-to-excel.html">MT940 to Excel converter</a>. The file stays in your browser.</p>
+<p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
 </main>
 <script>
 (function () {
@@ -123,5 +124,22 @@ td:first-child { white-space: nowrap; font-family: monospace; }
   });
 })();
 </script>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
 </body>
 </html>

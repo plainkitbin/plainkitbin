@@ -167,6 +167,24 @@ Content-Type: application/json</code></pre>
 <li><a href="mcp-public-data-guide.html">MCP setup guide for Claude Desktop, Cursor, and MCP clients</a></li>
 <li><a href="https://apify.com/plainkitbin">All PlainKitBin Actors on Apify Store</a></li>
 </ul>
+<p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
 </main>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
 </body>
 </html>
