@@ -2,6 +2,15 @@
 
 > Public B2B data Apify Actors, Official MCP Registry server, and offline Python developer utilities.
 
+## Free bank statement converters (in the browser, the file is not sent)
+
+- [MT940 to Excel converter online, free, in your browser](https://plainkitbin.com/mt940-to-excel.html): Convert an MT940 bank statement to a table that Excel opens. Runs in your browser; the file is not uploaded.
+- [camt.053 to Excel and CSV converter, free and offline](https://plainkitbin.com/camt053-to-excel.html): Turn a camt.053 XML statement into a CSV table for Excel. Works in your browser; the XML is not uploaded.
+- [BAI2 to Excel and CSV converter, free in the browser](https://plainkitbin.com/bai2-to-excel.html): Read a BAI2 cash management file as a table and save CSV for Excel. The bank file is not uploaded anywhere.
+- [OFX to Excel converter, also QFX to CSV, free](https://plainkitbin.com/ofx-to-excel.html): Open an OFX or QFX bank download as a table and save CSV for Excel. Nothing is uploaded from your computer.
+- [Norma 43 a Excel: conversor online gratis en su navegador](https://plainkitbin.com/norma-43-a-excel.html): Convierta un fichero Norma 43 (cuaderno 43) del banco a una tabla para Excel. El archivo no se sube a ningún sitio.
+- [CODA-bestand openen en naar Excel omzetten, gratis](https://plainkitbin.com/coda-naar-excel.html): CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet geüpload. Aussi en français.
+
 ## Official MCP Registry
 
 - Server: `com.plainkitbin/public-data-actors` (version `1.0.0`)
@@ -32,7 +41,6 @@
 - [ATS Jobs Scraper: Greenhouse, Lever & Ashby Jobs](https://apify.com/plainkitbin/ats-jobs-scraper) — [Details](https://plainkitbin.com/actor-ats-jobs-scraper.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/ats-jobs-scraper) | Price: Job delivered: $0.0025 per event (job-delivered)
 - [AusTender Contracts Scraper: Government Tenders](https://apify.com/plainkitbin/austender-contracts) — [Details](https://plainkitbin.com/actor-austender-contracts.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/austender-contracts) | Price: AusTender contract record: $0.0018 per event (austender-contract)
 - [Canada Health Drug Products Database (DPD) Lookup](https://apify.com/plainkitbin/canada-health-drug-products) — [Details](https://plainkitbin.com/actor-canada-health-drug-products.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/canada-health-drug-products) | Price: DPD drug product record: $0.0015 per event (dpd-drug-product)
-- [Career.com Job Listings & Career Jobs Scraper](https://apify.com/plainkitbin/career-scraper) — [Details](https://plainkitbin.com/actor-career-scraper.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/career-scraper) | Price: career job row: $0.0015 per event (career-job)
 - [ChEMBL Bioactivity and Compounds Data Scraper](https://apify.com/plainkitbin/chembl-bioactivity-compounds) — [Details](https://plainkitbin.com/actor-chembl-bioactivity-compounds.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/chembl-bioactivity-compounds) | Price: ChEMBL bioactivity record: $0.0005 per event (chembl-bioactivity-record)
 - [UK Companies House Basic Company Data Scraper](https://apify.com/plainkitbin/companies-house-basic-company-data) — [Details](https://plainkitbin.com/actor-companies-house-basic-company-data.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/companies-house-basic-company-data) | Price: Companies House company row: $0.0014 per event (company-row)
 - [Crossref Works Scraper: Scholarly Metadata & DOIs](https://apify.com/plainkitbin/crossref-works) — [Details](https://plainkitbin.com/actor-crossref-works.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/crossref-works) | Price: Crossref work record: $0.001 per event (crossref-work)
@@ -59,7 +67,6 @@
 - [US FMCSA Carriers: Crashes, Inspections, SMS](https://apify.com/plainkitbin/pd-fmcsa-carriers) — [Details](https://plainkitbin.com/actor-pd-fmcsa-carriers.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-fmcsa-carriers) | Price: Motor carrier row: $0.001 per event (fmcsa-motor-carrier)
 - [France Company Data Scraper: SIRENE, INSEE & NAF](https://apify.com/plainkitbin/pd-france-company) — [Details](https://plainkitbin.com/actor-pd-france-company.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-france-company) | Price: French company record: $0.001 per event (france-company)
 - [NESO Interconnector Register Scraper: GB Grid](https://apify.com/plainkitbin/pd-gb-grid) — [Details](https://plainkitbin.com/actor-pd-gb-grid.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-gb-grid) | Price: Interconnector register row: $0.001 per event (interconnector-record)
-- [GitHub Marketplace Actions Developer Tools Scraper](https://apify.com/plainkitbin/pd-github-marketplace) — [Details](https://plainkitbin.com/actor-pd-github-marketplace.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-github-marketplace) | Price: Marketplace action row: $0.00275 per event (marketplace-action)
 - [USAspending Federal Agency Spending | US Gov Contracts](https://apify.com/plainkitbin/pd-gov-contracts) — [Details](https://plainkitbin.com/actor-pd-gov-contracts.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts) | Price: USAspending record: $0.0014 per event (gov-contract)
 - [Open Source Icon Metadata Scraper (icons.json)](https://apify.com/plainkitbin/pd-icon) — [Details](https://plainkitbin.com/actor-pd-icon.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-icon) | Price: Icon metadata record: $0.003 per event (icon-record)
 - [New York Business Entities: NY DOS Register](https://apify.com/plainkitbin/pd-ny-corporations) — [Details](https://plainkitbin.com/actor-pd-ny-corporations.html) | [Streamable HTTP MCP](https://mcp.apify.com?tools=plainkitbin/pd-ny-corporations) | Price: Business entity row: $0.00075 per event (ny-business-entity-record)

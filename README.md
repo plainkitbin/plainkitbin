@@ -2,7 +2,7 @@
 
 PlainKitBin publishes structured public-data tools and small developer tools.
 
-- **64 live public Apify Actors**: https://apify.com/plainkitbin
+- **62 live public Apify Actors**: https://apify.com/plainkitbin
 - **5 Official MCP Registry servers** for AI agents, starting with `com.plainkitbin/public-data-actors`
 - **Python CLI tools** on PyPI: `plainkitbin`, `contextpack`, `sqlitemd`, `csv2md`, `reqextract`, `secret-scan-cli`
 
@@ -56,11 +56,6 @@ AI crawler index: https://plainkitbin.com/llms.txt
   - From Companies House company row: $0.0014 per event (company-row)
   - Details: https://plainkitbin.com/actor-companies-house-basic-company-data.html
   - Apify Store: https://apify.com/plainkitbin/companies-house-basic-company-data
-- **Career.com Job Listings & Career Jobs Scraper** (`career-scraper`)
-  - Career scraper for career.com job listings: job title, company, location, job type and salary estimate as JSON rows. Pay per event, $0.0015 per row.
-  - From career job row: $0.0015 per event (career-job)
-  - Details: https://plainkitbin.com/actor-career-scraper.html
-  - Apify Store: https://apify.com/plainkitbin/career-scraper
 - **Connecticut UCC Lien Skip Trace Data Scraper** (`pd-ucc-lien`)
   - Extract Connecticut business UCC lien filings from data.ct.gov by days_back, debtor_state, or secured_party as JSON rows at $0.0018/row.
   - From Connecticut UCC lien filing row: $0.0018 per event (ct-ucc-lien)
@@ -107,7 +102,7 @@ Minimal MCP client configuration (replace the placeholder with your own Apify to
 
 ## All public Actors on the Apify Store
 
-The 64 public Actors below are published on the Apify Store under the username plainkitbin.
+The 62 public Actors below are published on the Apify Store under the username plainkitbin.
 Each line gives the Actor purpose and its Store page. Catalog pages are at https://plainkitbin.com/.
 
 - **arXiv Paper Scraper: Research Papers & Abstracts**: Extract scientific preprints, paper abstracts, authors, and PDF links from arXiv as structured JSON dataset records for research and citation analysis. https://apify.com/plainkitbin/arxiv-papers
@@ -115,7 +110,6 @@ Each line gives the Actor purpose and its Store page. Catalog pages are at https
 - **AusTender Contracts Scraper: Government Tenders**: Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row. https://apify.com/plainkitbin/austender-contracts
 - **Bulk Email Verifier & Validator: Syntax, MX, Role**: Bulk email verifier and validator: RFC syntax, DNS MX, role accounts, exact match on a built-in disposable list (not exhaustive). https://apify.com/plainkitbin/email-syntax-mx-validator
 - **Canada Health Drug Products Database (DPD) Lookup**: Look up Health Canada Drug Product Database (DPD) records by DIN, brand name or status as JSON rows: ingredients, company and status, priced per row. https://apify.com/plainkitbin/canada-health-drug-products
-- **Career.com Job Listings & Career Jobs Scraper**: Career scraper for career.com job listings: job title, company, location, job type and salary estimate as JSON rows. https://apify.com/plainkitbin/career-scraper
 - **ChEMBL Bioactivity and Compounds Data Scraper**: Get ChEMBL bioactivity and compound data as JSON rows: IC50 and Ki values by target or molecule, SMILES and IDs, CC BY-SA 3.0 attribution. https://apify.com/plainkitbin/chembl-bioactivity-compounds
 - **Colorado Business Entities: LLCs and Corporations**: Search Colorado business entities by name, city, ZIP, status, type and formation date. https://apify.com/plainkitbin/pd-colorado-entities
 - **Company Enrichment: Employee Count & Website**: Look up company employee count and website by name or Wikidata item ID. https://apify.com/plainkitbin/pd-company-employee
@@ -130,7 +124,6 @@ Each line gives the Actor purpose and its Store page. Catalog pages are at https
 - **FDA Recalls Scraper: Food, Drug & Device Data**: Extract FDA recall enforcement reports for food, drugs, and medical devices from openFDA as structured JSON dataset rows for recall monitoring pipelines. https://apify.com/plainkitbin/fda-recalls
 - **FDIC Bank Institutions & Financials API Scraper**: Get FDIC bank institutions data as JSON rows: certificate, charter, state, assets, deposits and ROA from the public BankFind API, priced per row. https://apify.com/plainkitbin/fdic-bank-institutions
 - **France Company Data Scraper: SIRENE, INSEE & NAF**: French company data from SIRENE/INSEE, legal entities only. https://apify.com/plainkitbin/pd-france-company
-- **GitHub Marketplace Actions Developer Tools Scraper**: Find developer tools on GitHub Marketplace: a GitHub Actions search scraper that returns action names, slugs, URLs and short descriptions as JSON rows. https://apify.com/plainkitbin/pd-github-marketplace
 - **GLEIF LEI Company Registry Lookup and Search**: Look up GLEIF LEI company registry records by LEI code, name, country or status as JSON rows: legal name, status, jurisdiction, BIC codes. https://apify.com/plainkitbin/gleif-lei-company-registry
 - **Greenhouse Jobs Scraper: Public Job Board Postings**: Scrape public Greenhouse job postings by company token or career URL with keyword, location, and remote filters as clean JSON dataset rows. https://apify.com/plainkitbin/greenhouse-jobs-scraper
 - **HTML to Markdown Converter: Inline HTML & Text**: Convert inline HTML or Markdown text into clean, canonical Markdown with SHA-256 hashes for source and output. https://apify.com/plainkitbin/markdown-convert
