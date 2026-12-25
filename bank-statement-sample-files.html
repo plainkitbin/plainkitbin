@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-OjLWpQHFuZ+WJjT27HfJZzLdi1Y0vB6NeCWkpJN+Rrw='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MT940 sample file download, camt.053 example XML, BAI2 sample file</title>
+<meta name="description" content="MT940 sample file download, camt.053 example XML and BAI2 sample file, with OFX, Norma 43 and CODA examples. Invented data, every part explained.">
+<link rel="canonical" href="https://plainkitbin.com/bank-statement-sample-files.html">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: 1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.drop {
+  border: 2px dashed currentColor;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0.75rem 0;
+}
+
+.drop .bar {
+  justify-content: center;
+}
+
+button,
+select,
+input[type="search"] {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+}
+
+:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #8888;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+td {
+  min-width: 4rem;
+}
+
+th button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.good::before {
+  content: "\2713\00a0";
+}
+
+.bad {
+  font-weight: bold;
+}
+
+.bad::before {
+  content: "\26a0\00a0";
+}
+
+#warning-list {
+  padding-left: 1.25rem;
+}
+
+#column-choice label {
+  white-space: nowrap;
+}
+
+.quiet {
+  opacity: 0.8;
+}
+
+h1 { line-height: 1.15; }
+main > section, main > p, main > ul, main > h2, main > h3, main > nav { max-width: 60rem; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.compare > div { min-width: 0; }
+pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8rem; }
+#tool { max-width: none; }
+#files th, #files td { min-width: 6rem; }
+#files td:last-child { min-width: 12rem; }
+.compare th, .compare td { overflow-wrap: normal; }
+.sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
+@media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<h1>Sample bank statement files to download</h1>
+<p>Here are an MT940 sample file download, a camt.053 example XML and a BAI2 sample file, followed by OFX, Norma 43 and CODA examples. Everything is invented: the names, companies, amounts and account numbers belong to nobody. Read a sample on this page or save it with its download link, then try it in the converter for its format.</p>
+<nav class="sisters" aria-label="Samples">
+<a href="#mt940">MT940 sample file</a>
+<a href="#camt053">camt.053 example XML</a>
+<a href="#bai2">BAI2 sample file</a>
+<a href="#ofx">OFX sample file (also for QFX)</a>
+<a href="#norma43">Norma 43 example file</a>
+<a href="#coda">CODA example file</a>
+</nav>
+<section id="mt940">
+<h2>MT940 sample file</h2>
+<pre tabindex="0" data-file="sample-example.sta">:20:EXAMPLE-2612
+:25:37000000/0001234567
+:28C:12/1
+:60F:C261201EUR1000,00
+:61:2612031203D45,50NDDTMANDATE7//BANK000101
+:86:105?00SEPA DIRECT DEBIT?20Electricity December?32Example Power Ltd
+:61:2612101210C250,00NTRFINV-2026-014//BANK000102
+:86:166?00CREDIT TRANSFER?20Invoice 2026-014?32Invented Bakery
+:62F:C261231EUR1204,50
+-
+</pre>
+<p><a download="sample-example.sta" href="data:text/plain;charset=utf-8;base64,OjIwOkVYQU1QTEUtMjYxMgo6MjU6MzcwMDAwMDAvMDAwMTIzNDU2Nwo6MjhDOjEyLzEKOjYwRjpDMjYxMjAxRVVSMTAwMCwwMAo6NjE6MjYxMjAzMTIwM0Q0NSw1ME5ERFRNQU5EQVRFNy8vQkFOSzAwMDEwMQo6ODY6MTA1PzAwU0VQQSBESVJFQ1QgREVCSVQ/MjBFbGVjdHJpY2l0eSBEZWNlbWJlcj8zMkV4YW1wbGUgUG93ZXIgTHRkCjo2MToyNjEyMTAxMjEwQzI1MCwwME5UUkZJTlYtMjAyNi0wMTQvL0JBTkswMDAxMDIKOjg2OjE2Nj8wMENSRURJVCBUUkFOU0ZFUj8yMEludm9pY2UgMjAyNi0wMTQ/MzJJbnZlbnRlZCBCYWtlcnkKOjYyRjpDMjYxMjMxRVVSMTIwNCw1MAotCg==">Download sample-example.sta</a></p>
+<h3>What each part means</h3>
+<ul>
+<li><code>:20:</code> The reference the bank gives this message.</li>
+<li><code>:25:</code> The account, here a bank code and an account number.</li>
+<li><code>:28C:</code> The statement number and the page.</li>
+<li><code>:60F:</code> The opening balance: C for credit, the date, the currency and the amount.</li>
+<li><code>:61:</code> One booking: value date, entry date, D or C, amount, type code and references.</li>
+<li><code>:86:</code> The details of the booking above; ?20 is the text and ?32 the name of the other side.</li>
+<li><code>:62F:</code> The closing balance.</li>
+<li><code>-</code> The end of the message.</li>
+</ul>
+<h3>Harder MT940 sample: two statements, a reversal, long details</h3>
+<pre tabindex="0" data-file="sample-two-statements.sta">:20:EXAMPLE-2612-A
+:25:DE89370400440532013000
+:28C:13/1
+:60F:C261201EUR2000,00
+:61:2612021202C750,00NTRFINV-2026-020//BANK000201
+:86:Invented workshop rent
+for the months of November
+and December, paid in one amount
+:61:2612021202D120,40NMSCNONREF//BANK000202
+:86:Invented packaging supplies
+:62F:C261202EUR2629,60
+-
+:20:EXAMPLE-2612-B
+:25:DE89370400440532013000
+:28C:14/1
+:60F:C261202EUR2629,60
+:61:2612031203RC750,00NTRFINV-2026-020//BANK000203
+:86:Reversal of the invented rent payment
+booked on 2 December,
+sent back by the paying bank
+:61:2612031203C80,00NTRFINV-2026-021//BANK000204
+:86:Invented deposit refund
+:62F:C261203EUR1959,60
+-
+</pre>
+<p><a download="sample-two-statements.sta" href="data:text/plain;charset=utf-8;base64,OjIwOkVYQU1QTEUtMjYxMi1BCjoyNTpERTg5MzcwNDAwNDQwNTMyMDEzMDAwCjoyOEM6MTMvMQo6NjBGOkMyNjEyMDFFVVIyMDAwLDAwCjo2MToyNjEyMDIxMjAyQzc1MCwwME5UUkZJTlYtMjAyNi0wMjAvL0JBTkswMDAyMDEKOjg2OkludmVudGVkIHdvcmtzaG9wIHJlbnQKZm9yIHRoZSBtb250aHMgb2YgTm92ZW1iZXIKYW5kIERlY2VtYmVyLCBwYWlkIGluIG9uZSBhbW91bnQKOjYxOjI2MTIwMjEyMDJEMTIwLDQwTk1TQ05PTlJFRi8vQkFOSzAwMDIwMgo6ODY6SW52ZW50ZWQgcGFja2FnaW5nIHN1cHBsaWVzCjo2MkY6QzI2MTIwMkVVUjI2MjksNjAKLQo6MjA6RVhBTVBMRS0yNjEyLUIKOjI1OkRFODkzNzA0MDA0NDA1MzIwMTMwMDAKOjI4QzoxNC8xCjo2MEY6QzI2MTIwMkVVUjI2MjksNjAKOjYxOjI2MTIwMzEyMDNSQzc1MCwwME5UUkZJTlYtMjAyNi0wMjAvL0JBTkswMDAyMDMKOjg2OlJldmVyc2FsIG9mIHRoZSBpbnZlbnRlZCByZW50IHBheW1lbnQKYm9va2VkIG9uIDIgRGVjZW1iZXIsCnNlbnQgYmFjayBieSB0aGUgcGF5aW5nIGJhbmsKOjYxOjI2MTIwMzEyMDNDODAsMDBOVFJGSU5WLTIwMjYtMDIxLy9CQU5LMDAwMjA0Cjo4NjpJbnZlbnRlZCBkZXBvc2l0IHJlZnVuZAo6NjJGOkMyNjEyMDNFVVIxOTU5LDYwCi0K">Download sample-two-statements.sta</a></p>
+<ul>
+<li><code>Two :20: blocks</code> The file holds two statements, and the second starts with the closing balance of the first.</li>
+<li><code>:61: with RC</code> RC is the reversal of a credit, so the amount leaves the account again.</li>
+<li><code>:86: over several lines</code> The lines after :86: belong to the same booking until the next tag.</li>
+</ul>
+<p class="sisters"><a href="mt940-to-excel.html">MT940 converter</a> <a href="mt940-transaction-codes.html">MT940 transaction codes</a></p>
+</section>
+<section id="camt053">
+<h2>camt.053 example XML</h2>
+<pre tabindex="0" data-file="sample-example-camt053.xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;Document xmlns=&quot;urn:iso:std:iso:20022:tech:xsd:camt.053.001.02&quot;&gt;
+&lt;BkToCstmrStmt&gt;&lt;Stmt&gt;&lt;Id&gt;EXAMPLE-12&lt;/Id&gt;
+&lt;Acct&gt;&lt;Id&gt;&lt;IBAN&gt;DE89370400440532013000&lt;/IBAN&gt;&lt;/Id&gt;&lt;Ccy&gt;EUR&lt;/Ccy&gt;&lt;/Acct&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;OPBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;800.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-01&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;CLBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;941.20&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-31&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;190.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Sts&gt;BOOK&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-07&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-07&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;Refs&gt;&lt;EndToEndId&gt;ORDER-551&lt;/EndToEndId&gt;&lt;/Refs&gt;
+&lt;RltdPties&gt;&lt;Dbtr&gt;&lt;Nm&gt;Invented Florist&lt;/Nm&gt;&lt;/Dbtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;&lt;Ustrd&gt;Order 551&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;48.80&lt;/Amt&gt;&lt;CdtDbtInd&gt;DBIT&lt;/CdtDbtInd&gt;&lt;Sts&gt;BOOK&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;RltdPties&gt;&lt;Cdtr&gt;&lt;Nm&gt;Example Telecom&lt;/Nm&gt;&lt;/Cdtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;&lt;Ustrd&gt;Phone December&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;/Stmt&gt;&lt;/BkToCstmrStmt&gt;
+&lt;/Document&gt;
+</pre>
+<p><a download="sample-example-camt053.xml" href="data:application/xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPERvY3VtZW50IHhtbG5zPSJ1cm46aXNvOnN0ZDppc286MjAwMjI6dGVjaDp4c2Q6Y2FtdC4wNTMuMDAxLjAyIj4KPEJrVG9Dc3RtclN0bXQ+PFN0bXQ+PElkPkVYQU1QTEUtMTI8L0lkPgo8QWNjdD48SWQ+PElCQU4+REU4OTM3MDQwMDQ0MDUzMjAxMzAwMDwvSUJBTj48L0lkPjxDY3k+RVVSPC9DY3k+PC9BY2N0Pgo8QmFsPjxUcD48Q2RPclBydHJ5PjxDZD5PUEJEPC9DZD48L0NkT3JQcnRyeT48L1RwPjxBbXQgQ2N5PSJFVVIiPjgwMC4wMDwvQW10PjxDZHREYnRJbmQ+Q1JEVDwvQ2R0RGJ0SW5kPjxEdD48RHQ+MjAyNi0xMi0wMTwvRHQ+PC9EdD48L0JhbD4KPEJhbD48VHA+PENkT3JQcnRyeT48Q2Q+Q0xCRDwvQ2Q+PC9DZE9yUHJ0cnk+PC9UcD48QW10IENjeT0iRVVSIj45NDEuMjA8L0FtdD48Q2R0RGJ0SW5kPkNSRFQ8L0NkdERidEluZD48RHQ+PER0PjIwMjYtMTItMzE8L0R0PjwvRHQ+PC9CYWw+CjxOdHJ5PjxBbXQgQ2N5PSJFVVIiPjE5MC4wMDwvQW10PjxDZHREYnRJbmQ+Q1JEVDwvQ2R0RGJ0SW5kPjxTdHM+Qk9PSzwvU3RzPgo8Qm9va2dEdD48RHQ+MjAyNi0xMi0wNzwvRHQ+PC9Cb29rZ0R0PjxWYWxEdD48RHQ+MjAyNi0xMi0wNzwvRHQ+PC9WYWxEdD4KPE50cnlEdGxzPjxUeER0bHM+PFJlZnM+PEVuZFRvRW5kSWQ+T1JERVItNTUxPC9FbmRUb0VuZElkPjwvUmVmcz4KPFJsdGRQdGllcz48RGJ0cj48Tm0+SW52ZW50ZWQgRmxvcmlzdDwvTm0+PC9EYnRyPjwvUmx0ZFB0aWVzPgo8Um10SW5mPjxVc3RyZD5PcmRlciA1NTE8L1VzdHJkPjwvUm10SW5mPjwvVHhEdGxzPjwvTnRyeUR0bHM+PC9OdHJ5Pgo8TnRyeT48QW10IENjeT0iRVVSIj40OC44MDwvQW10PjxDZHREYnRJbmQ+REJJVDwvQ2R0RGJ0SW5kPjxTdHM+Qk9PSzwvU3RzPgo8Qm9va2dEdD48RHQ+MjAyNi0xMi0xNTwvRHQ+PC9Cb29rZ0R0PjxWYWxEdD48RHQ+MjAyNi0xMi0xNTwvRHQ+PC9WYWxEdD4KPE50cnlEdGxzPjxUeER0bHM+PFJsdGRQdGllcz48Q2R0cj48Tm0+RXhhbXBsZSBUZWxlY29tPC9ObT48L0NkdHI+PC9SbHRkUHRpZXM+CjxSbXRJbmY+PFVzdHJkPlBob25lIERlY2VtYmVyPC9Vc3RyZD48L1JtdEluZj48L1R4RHRscz48L050cnlEdGxzPjwvTnRyeT4KPC9TdG10PjwvQmtUb0NzdG1yU3RtdD4KPC9Eb2N1bWVudD4K">Download sample-example-camt053.xml</a></p>
+<h3>What each part means</h3>
+<ul>
+<li><code>Document</code> The outer element, whose namespace names the message version.</li>
+<li><code>BkToCstmrStmt / Stmt</code> The message and one statement inside it, with its Id.</li>
+<li><code>Acct</code> The account as IBAN and its currency.</li>
+<li><code>Bal with OPBD</code> The booked balance at the start.</li>
+<li><code>Bal with CLBD</code> The booked balance at the end.</li>
+<li><code>Ntry</code> One entry with amount, CRDT or DBIT, status and dates.</li>
+<li><code>NtryDtls / TxDtls</code> The details of the payment behind the entry.</li>
+<li><code>RltdPties and RmtInf</code> The other party and the text that travelled with the payment.</li>
+</ul>
+<h3>Harder camt.053 example: two statements, a reversal, long text</h3>
+<pre tabindex="0" data-file="sample-two-statements-camt053.xml">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;Document xmlns=&quot;urn:iso:std:iso:20022:tech:xsd:camt.053.001.02&quot;&gt;
+&lt;BkToCstmrStmt&gt;
+&lt;Stmt&gt;&lt;Id&gt;EXAMPLE-13&lt;/Id&gt;
+&lt;Acct&gt;&lt;Id&gt;&lt;IBAN&gt;DE89370400440532013000&lt;/IBAN&gt;&lt;/Id&gt;&lt;Ccy&gt;EUR&lt;/Ccy&gt;&lt;/Acct&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;OPBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;1000.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-28&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;CLBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;1374.50&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-28&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;400.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Sts&gt;BOOK&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-28&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-28&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;RltdPties&gt;&lt;Dbtr&gt;&lt;Nm&gt;Invented Cafe&lt;/Nm&gt;&lt;/Dbtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;
+&lt;Ustrd&gt;Invented order 612&lt;/Ustrd&gt;
+&lt;Ustrd&gt;two tables and four chairs&lt;/Ustrd&gt;
+&lt;Ustrd&gt;delivery in January&lt;/Ustrd&gt;
+&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;25.50&lt;/Amt&gt;&lt;CdtDbtInd&gt;DBIT&lt;/CdtDbtInd&gt;&lt;Sts&gt;BOOK&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-28&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-28&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;RltdPties&gt;&lt;Cdtr&gt;&lt;Nm&gt;Example Courier&lt;/Nm&gt;&lt;/Cdtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;
+&lt;Ustrd&gt;Invented parcel fee&lt;/Ustrd&gt;
+&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;/Stmt&gt;
+&lt;Stmt&gt;&lt;Id&gt;EXAMPLE-14&lt;/Id&gt;
+&lt;Acct&gt;&lt;Id&gt;&lt;IBAN&gt;DE89370400440532013000&lt;/IBAN&gt;&lt;/Id&gt;&lt;Ccy&gt;EUR&lt;/Ccy&gt;&lt;/Acct&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;OPBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;1374.50&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-29&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;CLBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;1034.50&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-29&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;400.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;DBIT&lt;/CdtDbtInd&gt;&lt;RvslInd&gt;true&lt;/RvslInd&gt;&lt;Sts&gt;BOOK&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-29&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-29&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;RltdPties&gt;&lt;Dbtr&gt;&lt;Nm&gt;Invented Cafe&lt;/Nm&gt;&lt;/Dbtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;
+&lt;Ustrd&gt;Reversal of invented order 612&lt;/Ustrd&gt;
+&lt;Ustrd&gt;payment recalled by the paying bank&lt;/Ustrd&gt;
+&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;60.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Sts&gt;BOOK&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-29&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-29&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;RltdPties&gt;&lt;Dbtr&gt;&lt;Nm&gt;Invented Bookshop&lt;/Nm&gt;&lt;/Dbtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;
+&lt;Ustrd&gt;Invented gift voucher&lt;/Ustrd&gt;
+&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;/Stmt&gt;
+&lt;/BkToCstmrStmt&gt;
+&lt;/Document&gt;
+</pre>
+<p><a download="sample-two-statements-camt053.xml" href="data:application/xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPERvY3VtZW50IHhtbG5zPSJ1cm46aXNvOnN0ZDppc286MjAwMjI6dGVjaDp4c2Q6Y2FtdC4wNTMuMDAxLjAyIj4KPEJrVG9Dc3RtclN0bXQ+CjxTdG10PjxJZD5FWEFNUExFLTEzPC9JZD4KPEFjY3Q+PElkPjxJQkFOPkRFODkzNzA0MDA0NDA1MzIwMTMwMDA8L0lCQU4+PC9JZD48Q2N5PkVVUjwvQ2N5PjwvQWNjdD4KPEJhbD48VHA+PENkT3JQcnRyeT48Q2Q+T1BCRDwvQ2Q+PC9DZE9yUHJ0cnk+PC9UcD48QW10IENjeT0iRVVSIj4xMDAwLjAwPC9BbXQ+PENkdERidEluZD5DUkRUPC9DZHREYnRJbmQ+PER0PjxEdD4yMDI2LTEyLTI4PC9EdD48L0R0PjwvQmFsPgo8QmFsPjxUcD48Q2RPclBydHJ5PjxDZD5DTEJEPC9DZD48L0NkT3JQcnRyeT48L1RwPjxBbXQgQ2N5PSJFVVIiPjEzNzQuNTA8L0FtdD48Q2R0RGJ0SW5kPkNSRFQ8L0NkdERidEluZD48RHQ+PER0PjIwMjYtMTItMjg8L0R0PjwvRHQ+PC9CYWw+CjxOdHJ5PjxBbXQgQ2N5PSJFVVIiPjQwMC4wMDwvQW10PjxDZHREYnRJbmQ+Q1JEVDwvQ2R0RGJ0SW5kPjxTdHM+Qk9PSzwvU3RzPgo8Qm9va2dEdD48RHQ+MjAyNi0xMi0yODwvRHQ+PC9Cb29rZ0R0PjxWYWxEdD48RHQ+MjAyNi0xMi0yODwvRHQ+PC9WYWxEdD4KPE50cnlEdGxzPjxUeER0bHM+PFJsdGRQdGllcz48RGJ0cj48Tm0+SW52ZW50ZWQgQ2FmZTwvTm0+PC9EYnRyPjwvUmx0ZFB0aWVzPgo8Um10SW5mPgo8VXN0cmQ+SW52ZW50ZWQgb3JkZXIgNjEyPC9Vc3RyZD4KPFVzdHJkPnR3byB0YWJsZXMgYW5kIGZvdXIgY2hhaXJzPC9Vc3RyZD4KPFVzdHJkPmRlbGl2ZXJ5IGluIEphbnVhcnk8L1VzdHJkPgo8L1JtdEluZj48L1R4RHRscz48L050cnlEdGxzPjwvTnRyeT4KPE50cnk+PEFtdCBDY3k9IkVVUiI+MjUuNTA8L0FtdD48Q2R0RGJ0SW5kPkRCSVQ8L0NkdERidEluZD48U3RzPkJPT0s8L1N0cz4KPEJvb2tnRHQ+PER0PjIwMjYtMTItMjg8L0R0PjwvQm9va2dEdD48VmFsRHQ+PER0PjIwMjYtMTItMjg8L0R0PjwvVmFsRHQ+CjxOdHJ5RHRscz48VHhEdGxzPjxSbHRkUHRpZXM+PENkdHI+PE5tPkV4YW1wbGUgQ291cmllcjwvTm0+PC9DZHRyPjwvUmx0ZFB0aWVzPgo8Um10SW5mPgo8VXN0cmQ+SW52ZW50ZWQgcGFyY2VsIGZlZTwvVXN0cmQ+CjwvUm10SW5mPjwvVHhEdGxzPjwvTnRyeUR0bHM+PC9OdHJ5Pgo8L1N0bXQ+CjxTdG10PjxJZD5FWEFNUExFLTE0PC9JZD4KPEFjY3Q+PElkPjxJQkFOPkRFODkzNzA0MDA0NDA1MzIwMTMwMDA8L0lCQU4+PC9JZD48Q2N5PkVVUjwvQ2N5PjwvQWNjdD4KPEJhbD48VHA+PENkT3JQcnRyeT48Q2Q+T1BCRDwvQ2Q+PC9DZE9yUHJ0cnk+PC9UcD48QW10IENjeT0iRVVSIj4xMzc0LjUwPC9BbXQ+PENkdERidEluZD5DUkRUPC9DZHREYnRJbmQ+PER0PjxEdD4yMDI2LTEyLTI5PC9EdD48L0R0PjwvQmFsPgo8QmFsPjxUcD48Q2RPclBydHJ5PjxDZD5DTEJEPC9DZD48L0NkT3JQcnRyeT48L1RwPjxBbXQgQ2N5PSJFVVIiPjEwMzQuNTA8L0FtdD48Q2R0RGJ0SW5kPkNSRFQ8L0NkdERidEluZD48RHQ+PER0PjIwMjYtMTItMjk8L0R0PjwvRHQ+PC9CYWw+CjxOdHJ5PjxBbXQgQ2N5PSJFVVIiPjQwMC4wMDwvQW10PjxDZHREYnRJbmQ+REJJVDwvQ2R0RGJ0SW5kPjxSdnNsSW5kPnRydWU8L1J2c2xJbmQ+PFN0cz5CT09LPC9TdHM+CjxCb29rZ0R0PjxEdD4yMDI2LTEyLTI5PC9EdD48L0Jvb2tnRHQ+PFZhbER0PjxEdD4yMDI2LTEyLTI5PC9EdD48L1ZhbER0Pgo8TnRyeUR0bHM+PFR4RHRscz48Umx0ZFB0aWVzPjxEYnRyPjxObT5JbnZlbnRlZCBDYWZlPC9ObT48L0RidHI+PC9SbHRkUHRpZXM+CjxSbXRJbmY+CjxVc3RyZD5SZXZlcnNhbCBvZiBpbnZlbnRlZCBvcmRlciA2MTI8L1VzdHJkPgo8VXN0cmQ+cGF5bWVudCByZWNhbGxlZCBieSB0aGUgcGF5aW5nIGJhbms8L1VzdHJkPgo8L1JtdEluZj48L1R4RHRscz48L050cnlEdGxzPjwvTnRyeT4KPE50cnk+PEFtdCBDY3k9IkVVUiI+NjAuMDA8L0FtdD48Q2R0RGJ0SW5kPkNSRFQ8L0NkdERidEluZD48U3RzPkJPT0s8L1N0cz4KPEJvb2tnRHQ+PER0PjIwMjYtMTItMjk8L0R0PjwvQm9va2dEdD48VmFsRHQ+PER0PjIwMjYtMTItMjk8L0R0PjwvVmFsRHQ+CjxOdHJ5RHRscz48VHhEdGxzPjxSbHRkUHRpZXM+PERidHI+PE5tPkludmVudGVkIEJvb2tzaG9wPC9ObT48L0RidHI+PC9SbHRkUHRpZXM+CjxSbXRJbmY+CjxVc3RyZD5JbnZlbnRlZCBnaWZ0IHZvdWNoZXI8L1VzdHJkPgo8L1JtdEluZj48L1R4RHRscz48L050cnlEdGxzPjwvTnRyeT4KPC9TdG10Pgo8L0JrVG9Dc3RtclN0bXQ+CjwvRG9jdW1lbnQ+Cg==">Download sample-two-statements-camt053.xml</a></p>
+<ul>
+<li><code>Two Stmt elements</code> One file carries two days of one account, each with its own balances.</li>
+<li><code>RvslInd true</code> The entry undoes an earlier one, and CdtDbtInd says which way the money goes now.</li>
+<li><code>Several Ustrd</code> A long text is split into several elements that belong together.</li>
+</ul>
+<p class="sisters"><a href="camt053-to-excel.html">camt.053 converter</a> <a href="camt053-transaction-codes.html">CAMT.053 transaction codes</a></p>
+</section>
+<section id="bai2">
+<h2>BAI2 sample file</h2>
+<pre tabindex="0" data-file="sample-example.bai2">01,EXBANK,EXCOMPANY,261231,0600,1,80,10,2/
+02,EXCOMPANY,EXBANK,1,261230,0600,USD,2/
+03,0001234567,USD,010,500000,,,015,548750,,/
+16,165,75000,0,BANKREF1,CUSTREF1,Invented customer payment/
+16,475,26250,0,BANKREF2,1042,Invented check 1042 paid/
+49,1150000,4/
+98,1150000,1,6/
+99,1150000,1,8/
+</pre>
+<p><a download="sample-example.bai2" href="data:text/plain;charset=utf-8;base64,MDEsRVhCQU5LLEVYQ09NUEFOWSwyNjEyMzEsMDYwMCwxLDgwLDEwLDIvCjAyLEVYQ09NUEFOWSxFWEJBTkssMSwyNjEyMzAsMDYwMCxVU0QsMi8KMDMsMDAwMTIzNDU2NyxVU0QsMDEwLDUwMDAwMCwsLDAxNSw1NDg3NTAsLC8KMTYsMTY1LDc1MDAwLDAsQkFOS1JFRjEsQ1VTVFJFRjEsSW52ZW50ZWQgY3VzdG9tZXIgcGF5bWVudC8KMTYsNDc1LDI2MjUwLDAsQkFOS1JFRjIsMTA0MixJbnZlbnRlZCBjaGVjayAxMDQyIHBhaWQvCjQ5LDExNTAwMDAsNC8KOTgsMTE1MDAwMCwxLDYvCjk5LDExNTAwMDAsMSw4Lwo=">Download sample-example.bai2</a></p>
+<h3>What each part means</h3>
+<ul>
+<li><code>01</code> The file header: sender, receiver, creation date and time.</li>
+<li><code>02</code> The group header: banks, as-of date and currency.</li>
+<li><code>03</code> The account with its summary codes, 010 for the opening and 015 for the closing ledger balance.</li>
+<li><code>16</code> One transaction: type code, amount without a decimal point, references and text.</li>
+<li><code>49</code> The account trailer: control total and number of records.</li>
+<li><code>98</code> The group trailer: control total, number of accounts and number of records.</li>
+<li><code>99</code> The file trailer: control total, number of groups and number of records.</li>
+</ul>
+<h3>Harder BAI2 sample: two days, a reversal, continuation records</h3>
+<pre tabindex="0" data-file="sample-two-statements.bai2">01,EXBANK,EXCOMPANY,261229,0600,2,80,10,2/
+02,EXCOMPANY,EXBANK,1,261228,0600,USD,2/
+03,0001234567,USD,010,500000,,,015,590000,,/
+16,165,120000,0,BANKREF11,CUSTREF11,Invented payment for order 77
+88,covering two delivery runs
+88,and the deposit for the crates
+16,475,30000,0,BANKREF12,1043,Invented check 1043 paid
+49,1240000,6/
+98,1240000,1,8/
+02,EXCOMPANY,EXBANK,1,261229,0600,USD,2/
+03,0001234567,USD,010,590000,,,015,515000,,/
+16,552,120000,0,BANKREF13,CUSTREF11,Reversal of the invented payment
+88,for order 77 received the day before
+16,195,45000,0,BANKREF14,CUSTREF14,Invented incoming transfer
+49,1270000,5/
+98,1270000,1,7/
+99,2510000,2,17/
+</pre>
+<p><a download="sample-two-statements.bai2" href="data:text/plain;charset=utf-8;base64,MDEsRVhCQU5LLEVYQ09NUEFOWSwyNjEyMjksMDYwMCwyLDgwLDEwLDIvCjAyLEVYQ09NUEFOWSxFWEJBTkssMSwyNjEyMjgsMDYwMCxVU0QsMi8KMDMsMDAwMTIzNDU2NyxVU0QsMDEwLDUwMDAwMCwsLDAxNSw1OTAwMDAsLC8KMTYsMTY1LDEyMDAwMCwwLEJBTktSRUYxMSxDVVNUUkVGMTEsSW52ZW50ZWQgcGF5bWVudCBmb3Igb3JkZXIgNzcKODgsY292ZXJpbmcgdHdvIGRlbGl2ZXJ5IHJ1bnMKODgsYW5kIHRoZSBkZXBvc2l0IGZvciB0aGUgY3JhdGVzCjE2LDQ3NSwzMDAwMCwwLEJBTktSRUYxMiwxMDQzLEludmVudGVkIGNoZWNrIDEwNDMgcGFpZAo0OSwxMjQwMDAwLDYvCjk4LDEyNDAwMDAsMSw4LwowMixFWENPTVBBTlksRVhCQU5LLDEsMjYxMjI5LDA2MDAsVVNELDIvCjAzLDAwMDEyMzQ1NjcsVVNELDAxMCw1OTAwMDAsLCwwMTUsNTE1MDAwLCwvCjE2LDU1MiwxMjAwMDAsMCxCQU5LUkVGMTMsQ1VTVFJFRjExLFJldmVyc2FsIG9mIHRoZSBpbnZlbnRlZCBwYXltZW50Cjg4LGZvciBvcmRlciA3NyByZWNlaXZlZCB0aGUgZGF5IGJlZm9yZQoxNiwxOTUsNDUwMDAsMCxCQU5LUkVGMTQsQ1VTVFJFRjE0LEludmVudGVkIGluY29taW5nIHRyYW5zZmVyCjQ5LDEyNzAwMDAsNS8KOTgsMTI3MDAwMCwxLDcvCjk5LDI1MTAwMDAsMiwxNy8K">Download sample-two-statements.bai2</a></p>
+<ul>
+<li><code>Two 02 groups</code> The file holds two days, each with its own account record and balances.</li>
+<li><code>Type 552</code> A debit that reverses an earlier credit.</li>
+<li><code>88</code> A continuation record that carries on the text of the record before it.</li>
+</ul>
+<p class="sisters"><a href="bai2-to-excel.html">BAI2 converter</a> <a href="bai2-code-list.html">BAI2 code list</a></p>
+</section>
+<section id="ofx">
+<h2>OFX sample file (also for QFX)</h2>
+<pre tabindex="0" data-file="sample-example.ofx">OFXHEADER:100
+DATA:OFXSGML
+VERSION:102
+ENCODING:USASCII
+CHARSET:1252
+
+&lt;OFX&gt;&lt;BANKMSGSRSV1&gt;&lt;STMTTRNRS&gt;&lt;STMTRS&gt;
+&lt;CURDEF&gt;USD
+&lt;BANKACCTFROM&gt;&lt;BANKID&gt;000000000&lt;ACCTID&gt;000123456&lt;ACCTTYPE&gt;CHECKING&lt;/BANKACCTFROM&gt;
+&lt;BANKTRANLIST&gt;
+&lt;STMTTRN&gt;&lt;TRNTYPE&gt;DEBIT&lt;DTPOSTED&gt;20261204&lt;TRNAMT&gt;-18.40&lt;FITID&gt;A1001&lt;NAME&gt;Invented Coffee Roaster&lt;/STMTTRN&gt;
+&lt;STMTTRN&gt;&lt;TRNTYPE&gt;CHECK&lt;DTPOSTED&gt;20261211&lt;TRNAMT&gt;-320.00&lt;FITID&gt;A1002&lt;CHECKNUM&gt;1043&lt;MEMO&gt;Invented rent share&lt;/STMTTRN&gt;
+&lt;STMTTRN&gt;&lt;TRNTYPE&gt;DEP&lt;DTPOSTED&gt;20261218&lt;TRNAMT&gt;600.00&lt;FITID&gt;A1003&lt;NAME&gt;Example Client LLC&lt;/STMTTRN&gt;
+&lt;/BANKTRANLIST&gt;
+&lt;LEDGERBAL&gt;&lt;BALAMT&gt;1261.60&lt;DTASOF&gt;20261231&lt;/LEDGERBAL&gt;
+&lt;/STMTRS&gt;&lt;/STMTTRNRS&gt;&lt;/BANKMSGSRSV1&gt;&lt;/OFX&gt;
+</pre>
+<p><a download="sample-example.ofx" href="data:text/plain;charset=utf-8;base64,T0ZYSEVBREVSOjEwMApEQVRBOk9GWFNHTUwKVkVSU0lPTjoxMDIKRU5DT0RJTkc6VVNBU0NJSQpDSEFSU0VUOjEyNTIKCjxPRlg+PEJBTktNU0dTUlNWMT48U1RNVFRSTlJTPjxTVE1UUlM+CjxDVVJERUY+VVNECjxCQU5LQUNDVEZST00+PEJBTktJRD4wMDAwMDAwMDA8QUNDVElEPjAwMDEyMzQ1NjxBQ0NUVFlQRT5DSEVDS0lORzwvQkFOS0FDQ1RGUk9NPgo8QkFOS1RSQU5MSVNUPgo8U1RNVFRSTj48VFJOVFlQRT5ERUJJVDxEVFBPU1RFRD4yMDI2MTIwNDxUUk5BTVQ+LTE4LjQwPEZJVElEPkExMDAxPE5BTUU+SW52ZW50ZWQgQ29mZmVlIFJvYXN0ZXI8L1NUTVRUUk4+CjxTVE1UVFJOPjxUUk5UWVBFPkNIRUNLPERUUE9TVEVEPjIwMjYxMjExPFRSTkFNVD4tMzIwLjAwPEZJVElEPkExMDAyPENIRUNLTlVNPjEwNDM8TUVNTz5JbnZlbnRlZCByZW50IHNoYXJlPC9TVE1UVFJOPgo8U1RNVFRSTj48VFJOVFlQRT5ERVA8RFRQT1NURUQ+MjAyNjEyMTg8VFJOQU1UPjYwMC4wMDxGSVRJRD5BMTAwMzxOQU1FPkV4YW1wbGUgQ2xpZW50IExMQzwvU1RNVFRSTj4KPC9CQU5LVFJBTkxJU1Q+CjxMRURHRVJCQUw+PEJBTEFNVD4xMjYxLjYwPERUQVNPRj4yMDI2MTIzMTwvTEVER0VSQkFMPgo8L1NUTVRSUz48L1NUTVRUUk5SUz48L0JBTktNU0dTUlNWMT48L09GWD4K">Download sample-example.ofx</a></p>
+<h3>What each part means</h3>
+<ul>
+<li><code>OFXHEADER to CHARSET</code> Header lines that name the OFX version and the character set.</li>
+<li><code>CURDEF</code> The currency of the amounts.</li>
+<li><code>BANKACCTFROM</code> Bank, account number and account type.</li>
+<li><code>BANKTRANLIST</code> The list that holds the transactions.</li>
+<li><code>STMTTRN</code> One transaction: type, date posted, signed amount, identifier, name or memo.</li>
+<li><code>LEDGERBAL</code> The balance on one date; there is no opening balance, so completeness cannot be proved.</li>
+</ul>
+<p class="sisters"><a href="ofx-to-excel.html">OFX, QFX converter</a></p>
+</section>
+<section id="norma43">
+<h2>Norma 43 example file</h2>
+<pre tabindex="0" data-file="sample-ejemplo.n43">119999000100000123452612012612312000000001500009783EMPRESA INVENTADA            
+22    0001261205261205030011000000000062500000000001000000000000RECIBO LUZ      
+2301SUMINISTRO INVENTADO SA                                                     
+22    0001261220261220020022000000000484000000000002000000000000FACTURA 2026-031
+2301TRANSFERENCIA DE CLIENTE FICTICIO                                           
+3399990001000001234500001000000000062500000100000000048400200000000192150978    
+88999999999999999999000006                                                      
+</pre>
+<p><a download="sample-ejemplo.n43" href="data:text/plain;charset=utf-8;base64,MTE5OTk5MDAwMTAwMDAwMTIzNDUyNjEyMDEyNjEyMzEyMDAwMDAwMDAxNTAwMDA5NzgzRU1QUkVTQSBJTlZFTlRBREEgICAgICAgICAgICAKMjIgICAgMDAwMTI2MTIwNTI2MTIwNTAzMDAxMTAwMDAwMDAwMDA2MjUwMDAwMDAwMDAwMTAwMDAwMDAwMDAwMFJFQ0lCTyBMVVogICAgICAKMjMwMVNVTUlOSVNUUk8gSU5WRU5UQURPIFNBICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKMjIgICAgMDAwMTI2MTIyMDI2MTIyMDAyMDAyMjAwMDAwMDAwMDQ4NDAwMDAwMDAwMDAwMjAwMDAwMDAwMDAwMEZBQ1RVUkEgMjAyNi0wMzEKMjMwMVRSQU5TRkVSRU5DSUEgREUgQ0xJRU5URSBGSUNUSUNJTyAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKMzM5OTk5MDAwMTAwMDAwMTIzNDUwMDAwMTAwMDAwMDAwMDA2MjUwMDAwMDEwMDAwMDAwMDA0ODQwMDIwMDAwMDAwMDE5MjE1MDk3OCAgICAKODg5OTk5OTk5OTk5OTk5OTk5OTkwMDAwMDYgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAK">Download sample-ejemplo.n43</a></p>
+<h3>What each part means</h3>
+<ul>
+<li><code>11</code> The account header: bank, branch, account, dates, opening balance and currency.</li>
+<li><code>22</code> One movement: dates, concept code, debit or credit sign, amount and references.</li>
+<li><code>23</code> Extra text for the movement above.</li>
+<li><code>33</code> The end of the account: counts and sums of debits and credits, and the closing balance.</li>
+<li><code>88</code> The end of the file with the number of records.</li>
+</ul>
+<p class="sisters"><a href="norma-43-a-excel.html">Norma 43 converter</a></p>
+</section>
+<section id="coda">
+<h2>CODA example file</h2>
+<pre tabindex="0" data-file="sample-voorbeeld.cod">0000031122600005                                                                                                               2
+10012000123456748 EUR                     0000000002500000011226VOORBEELD BV                                                 012
+2100010000REF0000000001        1000000000121000081226001500000HUUR KANTOOR DECEMBER                                08122601201 0
+2300010000BE00999999999999                     VERZONNEN VASTGOED                                                            0 0
+2100020000REF0000000002        0000000000363000181226001500001101123456789002                                      18122601201 0
+2300020000BE00888888888888                     FICTIEVE KLANT NV                                                             0 0
+8012000123456748                         0000000002742000311226                                                                0
+9               000006000000000121000000000000363000                                                                           2
+</pre>
+<p><a download="sample-voorbeeld.cod" href="data:text/plain;charset=utf-8;base64,MDAwMDAzMTEyMjYwMDAwNSAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDIKMTAwMTIwMDAxMjM0NTY3NDggRVVSICAgICAgICAgICAgICAgICAgICAgMDAwMDAwMDAwMjUwMDAwMDAxMTIyNlZPT1JCRUVMRCBCViAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAwMTIKMjEwMDAxMDAwMFJFRjAwMDAwMDAwMDEgICAgICAgIDEwMDAwMDAwMDAxMjEwMDAwODEyMjYwMDE1MDAwMDBIVVVSIEtBTlRPT1IgREVDRU1CRVIgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDA4MTIyNjAxMjAxIDAKMjMwMDAxMDAwMEJFMDA5OTk5OTk5OTk5OTkgICAgICAgICAgICAgICAgICAgICBWRVJaT05ORU4gVkFTVEdPRUQgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAwIDAKMjEwMDAyMDAwMFJFRjAwMDAwMDAwMDIgICAgICAgIDAwMDAwMDAwMDAzNjMwMDAxODEyMjYwMDE1MDAwMDExMDExMjM0NTY3ODkwMDIgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDE4MTIyNjAxMjAxIDAKMjMwMDAyMDAwMEJFMDA4ODg4ODg4ODg4ODggICAgICAgICAgICAgICAgICAgICBGSUNUSUVWRSBLTEFOVCBOViAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAwIDAKODAxMjAwMDEyMzQ1Njc0OCAgICAgICAgICAgICAgICAgICAgICAgICAwMDAwMDAwMDAyNzQyMDAwMzExMjI2ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDAKOSAgICAgICAgICAgICAgIDAwMDAwNjAwMDAwMDAwMDEyMTAwMDAwMDAwMDAwMDM2MzAwMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIDIK">Download sample-voorbeeld.cod</a></p>
+<h3>What each part means</h3>
+<ul>
+<li><code>0</code> The start of the file: creation date and version.</li>
+<li><code>1</code> The account, its currency and the old balance.</li>
+<li><code>21</code> One movement: reference, sign, amount, dates and message.</li>
+<li><code>23</code> The other party of the movement.</li>
+<li><code>8</code> The new balance.</li>
+<li><code>9</code> The end of the file: number of records and totals of debits and credits.</li>
+</ul>
+<p class="sisters"><a href="coda-naar-excel.html">CODA converter</a></p>
+</section>
+<p class="sisters"><a href="index.html">PlainKitBin</a></p>
+<p>Built with AI assistance and released under human oversight.</p>
+<p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
+</main>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad"].indexOf(door) >= 0) count("door-" + door, true);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
+</body>
+</html>

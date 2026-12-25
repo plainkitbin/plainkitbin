@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src &#x27; none&#x27; style-src &#x27; unsafe-inline&#x27; script-src &#x27 'sha256-Orv0BMbMBNOIBU6a0znReHwIlo3UkDCCast3VVJwCIo='; unsafe-inline&#x27; img-src https://plainkitbin.goatcounter.com">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27; none&#x27; style-src &#x27; unsafe-inline&#x27; script-src &#x27 'sha256-OjLWpQHFuZ+WJjT27HfJZzLdi1Y0vB6NeCWkpJN+Rrw='; unsafe-inline&#x27; img-src https://plainkitbin.goatcounter.com">
 <title>BAI2 transaction codes: what each code means</title>
 <meta name="description" content="Look up a BAI2 bank code such as 495 and see its meaning, whether it is a debit or a credit, and its sources. Searchable list.">
 <link rel="canonical" href="https://plainkitbin.com/bai2-code-list.html">
@@ -571,6 +571,8 @@ td:first-child { white-space: nowrap; font-family: monospace; }
     new Image(1, 1).src = url;
   }
   count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad"].indexOf(door) >= 0) count("door-" + door, true);
   var links = document.querySelectorAll('a[data-paid-link]');
   for (var i = 0; i < links.length; i++) {
     links[i].addEventListener("click", function () { count("paid_link", true); });

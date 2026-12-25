@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V9kz85QqeWbnPwzPJbpzTssO84o/6HMZZgVGdjALdtI=' 'sha256-Orv0BMbMBNOIBU6a0znReHwIlo3UkDCCast3VVJwCIo='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V9kz85QqeWbnPwzPJbpzTssO84o/6HMZZgVGdjALdtI=' 'sha256-OjLWpQHFuZ+WJjT27HfJZzLdi1Y0vB6NeCWkpJN+Rrw='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CODA-bestand openen en naar Excel omzetten, gratis</title>
 <meta name="description" content="CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet geüpload. Aussi en français.">
@@ -271,6 +271,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <a href="bai2-to-excel.html">BAI2 to Excel</a>
 <a href="ofx-to-excel.html">OFX to Excel</a>
 <a href="norma-43-a-excel.html">Norma 43 a Excel</a>
+<a href="bank-statement-sample-files.html">Voorbeeldbestanden</a>
 <a href="index.html">PlainKitBin</a>
 </nav>
 <p>Built with AI assistance and released under human oversight.</p>
@@ -2979,6 +2980,8 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     new Image(1, 1).src = url;
   }
   count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad"].indexOf(door) >= 0) count("door-" + door, true);
   var links = document.querySelectorAll('a[data-paid-link]');
   for (var i = 0; i < links.length; i++) {
     links[i].addEventListener("click", function () { count("paid_link", true); });

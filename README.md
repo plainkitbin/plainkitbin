@@ -6,14 +6,16 @@ Open a bank statement file in your browser and download it as CSV for Excel. The
 
 | Format | Used by | Converter |
 | --- | --- | --- |
-| MT940 | Banks in many countries that send SWIFT MT940 files, for example ING and Santander | [MT940 to Excel](https://plainkitbin.com/mt940-to-excel.html) |
-| camt.053 | Banks that send ISO 20022 camt.053 files, for example Nordea and BNP Paribas | [camt.053 to Excel](https://plainkitbin.com/camt053-to-excel.html) |
-| BAI2 | US and Canadian banks and cash-management reports (BAI standard), for example Renasant Bank, SSB and National Bank of Canada | [BAI2 to Excel](https://plainkitbin.com/bai2-to-excel.html) |
-| OFX, QFX | Banks and brokers that offer OFX or QFX downloads (OFX 2.2 standard) | [OFX to Excel](https://plainkitbin.com/ofx-to-excel.html) |
-| Norma 43 | Spanish banks (AEB Norma 43 standard) | [Norma 43 a Excel](https://plainkitbin.com/norma-43-a-excel.html) |
-| CODA | Belgian banks (Febelfin CODA 2.6 standard) | [CODA naar Excel](https://plainkitbin.com/coda-naar-excel.html) |
+| MT940 | Banks in many countries that send SWIFT MT940 files, for example ING and Santander | [MT940 to Excel](https://plainkitbin.com/mt940-to-excel.html?d=github) |
+| camt.053 | Banks that send ISO 20022 camt.053 files, for example Nordea and BNP Paribas | [camt.053 to Excel](https://plainkitbin.com/camt053-to-excel.html?d=github) |
+| BAI2 | US and Canadian banks and cash-management reports (BAI standard), for example Renasant Bank, SSB and National Bank of Canada | [BAI2 to Excel](https://plainkitbin.com/bai2-to-excel.html?d=github) |
+| OFX, QFX | Banks and brokers that offer OFX or QFX downloads (OFX 2.2 standard) | [OFX to Excel](https://plainkitbin.com/ofx-to-excel.html?d=github) |
+| Norma 43 | Spanish banks (AEB Norma 43 standard) | [Norma 43 a Excel](https://plainkitbin.com/norma-43-a-excel.html?d=github) |
+| CODA | Belgian banks (Febelfin CODA 2.6 standard) | [CODA naar Excel](https://plainkitbin.com/coda-naar-excel.html?d=github) |
 
-Code lookups: [BAI2 codes](https://plainkitbin.com/bai2-code-list.html) · [MT940 codes](https://plainkitbin.com/mt940-transaction-codes.html) · [camt.053 codes](https://plainkitbin.com/camt053-transaction-codes.html)
+Code lookups: [BAI2 codes](https://plainkitbin.com/bai2-code-list.html?d=github) · [MT940 codes](https://plainkitbin.com/mt940-transaction-codes.html?d=github) · [camt.053 codes](https://plainkitbin.com/camt053-transaction-codes.html?d=github)
+
+Sample files to try: [Sample bank statement files](https://plainkitbin.com/bank-statement-sample-files.html?d=github)
 
 ## Public-data Actors and developer tools
 
@@ -21,7 +23,7 @@ Code lookups: [BAI2 codes](https://plainkitbin.com/bai2-code-list.html) · [MT94
 - **5 Official MCP Registry servers** for AI agents, starting with `com.plainkitbin/public-data-actors`
 - **Python CLI tools** on PyPI: `plainkitbin`, `contextpack`, `sqlitemd`, `csv2md`, `reqextract`, `secret-scan-cli`
 
-Website: https://plainkitbin.com
+Website: https://plainkitbin.com/?d=github
 AI crawler index: https://plainkitbin.com/llms.txt
 
 ## Featured Public-Data Actors
@@ -29,52 +31,52 @@ AI crawler index: https://plainkitbin.com/llms.txt
 - **SEC Form D: Startup Funding & Private Placement Leads** (`sec-form-d-funding-leads`)
   - SEC Form D fundraising leads from EDGAR: startup funding and private placement filings with issuer name, city, offering amount, amount sold and filing links. Not affiliated with the SEC.
   - From SEC Form D offering lead: $0.0019 per event (form-d-offering)
-  - Details: https://plainkitbin.com/actor-sec-form-d-funding-leads.html
+  - Details: https://plainkitbin.com/actor-sec-form-d-funding-leads.html?d=github
   - Apify Store: https://apify.com/plainkitbin/sec-form-d-funding-leads
 - **UK Government Tenders | Contracts Finder, Find a Tender** (`uk-contracts-finder-tenders`)
   - UK tenders and government contracts: public procurement notices from Contracts Finder and Find a Tender with buyer, value and deadline. Open Government Licence v3.0.
   - From UK tender notice record: $0.0019 per event (uk-tender-notice)
-  - Details: https://plainkitbin.com/actor-uk-contracts-finder-tenders.html
+  - Details: https://plainkitbin.com/actor-uk-contracts-finder-tenders.html?d=github
   - Apify Store: https://apify.com/plainkitbin/uk-contracts-finder-tenders
 - **FDA Food Recalls Scraper: openFDA Enforcement** (`openfda-food-recalls`)
   - Extract FDA food recall enforcement reports from openFDA as structured JSON dataset rows for recall compliance, brand monitoring, and public health.
   - From openFDA Food Recall Record: $0.0019 per event (openfda-food-recall)
-  - Details: https://plainkitbin.com/actor-openfda-food-recalls.html
+  - Details: https://plainkitbin.com/actor-openfda-food-recalls.html?d=github
   - Apify Store: https://apify.com/plainkitbin/openfda-food-recalls
 - **AusTender Contracts Scraper: Government Tenders** (`austender-contracts`)
   - Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row.
   - From AusTender contract record: $0.0018 per event (austender-contract)
-  - Details: https://plainkitbin.com/actor-austender-contracts.html
+  - Details: https://plainkitbin.com/actor-austender-contracts.html?d=github
   - Apify Store: https://apify.com/plainkitbin/austender-contracts
 - **OpenAlex Works & Scholarly Literature Scraper** (`openalex-works`)
   - Extract scholarly works, citations, authors, and open-access metadata from OpenAlex as structured JSON. Pay-per-event pricing at $0.0005 per work row.
   - From OpenAlex work record: $0.0005 per event (openalex-work)
-  - Details: https://plainkitbin.com/actor-openalex-works.html
+  - Details: https://plainkitbin.com/actor-openalex-works.html?d=github
   - Apify Store: https://apify.com/plainkitbin/openalex-works
 - **FDA Recalls Scraper: Food, Drug & Device Data** (`fda-recalls`)
   - Extract FDA recall enforcement reports for food, drugs, and medical devices from openFDA as structured JSON dataset rows for recall monitoring pipelines.
   - From FDA recall record: $0.0019 per event (fda-recall)
-  - Details: https://plainkitbin.com/actor-fda-recalls.html
+  - Details: https://plainkitbin.com/actor-fda-recalls.html?d=github
   - Apify Store: https://apify.com/plainkitbin/fda-recalls
 - **PubMed Research Articles & Biomedical Metadata Scraper** (`pubmed-research-articles`)
   - Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.0018 per article.
   - From PubMed article record: $0.0018 per event (pubmed-article-record)
-  - Details: https://plainkitbin.com/actor-pubmed-research-articles.html
+  - Details: https://plainkitbin.com/actor-pubmed-research-articles.html?d=github
   - Apify Store: https://apify.com/plainkitbin/pubmed-research-articles
 - **arXiv Paper Scraper: Research Papers & Abstracts** (`arxiv-papers`)
   - Extract scientific preprints, paper abstracts, authors, and PDF links from arXiv as structured JSON dataset records for research and citation analysis.
   - From arXiv paper record: $0.0008 per event (arxiv-paper)
-  - Details: https://plainkitbin.com/actor-arxiv-papers.html
+  - Details: https://plainkitbin.com/actor-arxiv-papers.html?d=github
   - Apify Store: https://apify.com/plainkitbin/arxiv-papers
 - **UK Companies House Basic Company Data Scraper** (`companies-house-basic-company-data`)
   - Companies House data scraper: get UK company register rows (name, number, status, address, SIC codes, dates) as JSON from bulk downloads. $0.0014/row.
   - From Companies House company row: $0.0014 per event (company-row)
-  - Details: https://plainkitbin.com/actor-companies-house-basic-company-data.html
+  - Details: https://plainkitbin.com/actor-companies-house-basic-company-data.html?d=github
   - Apify Store: https://apify.com/plainkitbin/companies-house-basic-company-data
 - **Connecticut UCC Lien Skip Trace Data Scraper** (`pd-ucc-lien`)
   - Extract Connecticut business UCC lien filings from data.ct.gov by days_back, debtor_state, or secured_party as JSON rows at $0.0018/row.
   - From Connecticut UCC lien filing row: $0.0018 per event (ct-ucc-lien)
-  - Details: https://plainkitbin.com/actor-pd-ucc-lien.html
+  - Details: https://plainkitbin.com/actor-pd-ucc-lien.html?d=github
   - Apify Store: https://apify.com/plainkitbin/pd-ucc-lien
 
 ## Official MCP Registry Servers

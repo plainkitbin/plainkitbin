@@ -10,6 +10,7 @@
 - [OFX to Excel converter, also QFX to CSV, free](https://plainkitbin.com/ofx-to-excel.html): Open an OFX or QFX bank download as a table and save CSV for Excel. Nothing is uploaded from your computer.
 - [Norma 43 a Excel: conversor online gratis en su navegador](https://plainkitbin.com/norma-43-a-excel.html): Convierta un fichero Norma 43 (cuaderno 43) del banco a una tabla para Excel. El archivo no se sube a ningún sitio.
 - [CODA-bestand openen en naar Excel omzetten, gratis](https://plainkitbin.com/coda-naar-excel.html): CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet geüpload. Aussi en français.
+- [MT940 sample file download, camt.053 example XML, BAI2 sample file](https://plainkitbin.com/bank-statement-sample-files.html): MT940 sample file download, camt.053 example XML and BAI2 sample file, with OFX, Norma 43 and CODA examples. Invented data, every part explained.
 
 ## Bank statement code lookup (one page per code list, in your browser)
 
