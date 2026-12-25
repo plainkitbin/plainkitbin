@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;">
+<title>MT940 transaction codes: what each code means</title>
+<meta name="description" content="Look up an MT940 transaction type code and see its meaning, whether it is a debit or a credit, and its sources. Searchable list.">
+<link rel="canonical" href="https://plainkitbin.com/mt940-transaction-codes.html">
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 1rem; max-width: 64rem; }
+h1 { line-height: 1.2; }
+pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.9rem; }
+mark { background: #ffe680; padding: 0 0.15rem; }
+input[type=search] { width: min(30rem, 100%); padding: 0.4rem; font-size: 1rem; }
+table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+th, td { border: 1px solid #8888; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #8882; }
+tr:target { background: #ffe680; outline: 2px solid #b08900; }
+td p { margin: 0 0 0.3rem 0; }
+td:first-child { white-space: nowrap; font-family: monospace; }
+</style>
+</head>
+<body>
+<main>
+<h1>MT940 transaction codes: look up a code</h1>
+<p>In an MT940 file the code sits in the :61: transaction line, after the D or C mark and the amount, as N followed by a three-letter code.</p>
+<p>An invented line made up for this page shows the place with the code marked:</p>
+<pre>:61:2612031203D45,50N<mark>TRF</mark>INVOICE1//BANK000101</pre>
+<p><label for="find">Search the codes</label><br><input id="find" type="search" placeholder="Type a code or a word, for example TRF"></p>
+<p id="count"></p>
+<table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Debit or credit</th><th>Level or group</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="BNK"><td><a href="#BNK">BNK</a></td><td><p>Bank fee on a securities item. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="BOE"><td><a href="#BOE">BOE</a></td><td><p>Bill of exchange. [<a href="#src-1">1</a>]</p><p>Bill of exchange. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="BRF"><td><a href="#BRF">BRF</a></td><td><p>Brokerage fee. [<a href="#src-1">1</a>]</p><p>Brokerage fee. [<a href="#src-2">2</a>]</p></td><td>debit / either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="CAR"><td><a href="#CAR">CAR</a></td><td><p>Securities corporate action with no more specific code. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="CAS"><td><a href="#CAS">CAS</a></td><td><p>Cash paid in place of securities. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="CHG"><td><a href="#CHG">CHG</a></td><td><p>Charges and other expenses. [<a href="#src-1">1</a>]</p><p>Charges and other expenses. [<a href="#src-2">2</a>]</p></td><td>debit / either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="CHK"><td><a href="#CHK">CHK</a></td><td><p>Cheque. [<a href="#src-1">1</a>]</p><p>Cheques. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="CLR"><td><a href="#CLR">CLR</a></td><td><p>Cheques sent in a cash letter. [<a href="#src-1">1</a>]</p><p>Cash letters and cheque remittances. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="CMI"><td><a href="#CMI">CMI</a></td><td><p>Cash management item with no further detail. [<a href="#src-1">1</a>]</p><p>Cash management item. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="CMN"><td><a href="#CMN">CMN</a></td><td><p>Cash management by notional pooling. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="CMP"><td><a href="#CMP">CMP</a></td><td><p>Compensation claim. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="CMS"><td><a href="#CMS">CMS</a></td><td><p>Cash management by sweeping. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="CMT"><td><a href="#CMT">CMT</a></td><td><p>Cash management by topping up. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="CMZ"><td><a href="#CMZ">CMZ</a></td><td><p>Cash management by zero balancing. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="COL"><td><a href="#COL">COL</a></td><td><p>Collection, when the principal amount is booked. [<a href="#src-1">1</a>]</p><p>Collections. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="COM"><td><a href="#COM">COM</a></td><td><p>Commission. [<a href="#src-1">1</a>]</p><p>Commission. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="CPN"><td><a href="#CPN">CPN</a></td><td><p>Coupon payment on securities. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="DCR"><td><a href="#DCR">DCR</a></td><td><p>Documentary credit, when the principal amount is booked. [<a href="#src-1">1</a>]</p><p>Documentary credit. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="DDT"><td><a href="#DDT">DDT</a></td><td><p>Direct debit. [<a href="#src-1">1</a>]</p><p>Direct debit. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="DIS"><td><a href="#DIS">DIS</a></td><td><p>Distribution of gains on securities. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="DIV"><td><a href="#DIV">DIV</a></td><td><p>Dividend. [<a href="#src-1">1</a>]</p><p>Dividends. [<a href="#src-2">2</a>]</p></td><td>credit / either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="ECK"><td><a href="#ECK">ECK</a></td><td><p>Eurocheques. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-2">2</a></td></tr>
+<tr id="EQA"><td><a href="#EQA">EQA</a></td><td><p>Equivalent amount. [<a href="#src-1">1</a>]</p><p>Equivalent amount. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="EXT"><td><a href="#EXT">EXT</a></td><td><p>Securities transfer to or from outside for the holder&#x27;s own account. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="F"><td><a href="#F">F</a></td><td><p>The statement is the first notice of this entry, which the bank itself originated. [<a href="#src-1">1</a>]</p></td><td>either</td><td>prefix letter</td><td><a href="#src-1">1</a></td></tr>
+<tr id="FEX"><td><a href="#FEX">FEX</a></td><td><p>Foreign exchange deal. [<a href="#src-1">1</a>]</p><p>Foreign exchange. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="INT"><td><a href="#INT">INT</a></td><td><p>Interest. [<a href="#src-1">1</a>]</p><p>Interest. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="LBX"><td><a href="#LBX">LBX</a></td><td><p>Lockbox receipt. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="LDP"><td><a href="#LDP">LDP</a></td><td><p>Loan deposit. [<a href="#src-1">1</a>]</p><p>Loan deposit. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="MAR"><td><a href="#MAR">MAR</a></td><td><p>Margin payment or receipt. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="MAT"><td><a href="#MAT">MAT</a></td><td><p>Maturity of a security. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="MGT"><td><a href="#MGT">MGT</a></td><td><p>Management fee. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="MSC"><td><a href="#MSC">MSC</a></td><td><p>Miscellaneous entry. [<a href="#src-1">1</a>]</p><p>Miscellaneous; this bank also uses it for items with no code of their own. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="N"><td><a href="#N">N</a></td><td><p>The entry is a payment or transfer that did not come through SWIFT, or one where a letter code is preferred. [<a href="#src-1">1</a>]</p></td><td>either</td><td>prefix letter</td><td><a href="#src-1">1</a></td></tr>
+<tr id="NWI"><td><a href="#NWI">NWI</a></td><td><p>Distribution of a new securities issue. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="ODC"><td><a href="#ODC">ODC</a></td><td><p>Overdraft charge. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="OPT"><td><a href="#OPT">OPT</a></td><td><p>Options. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="PCH"><td><a href="#PCH">PCH</a></td><td><p>Purchase of securities, including time deposits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="POP"><td><a href="#POP">POP</a></td><td><p>Proceeds from a pair-off. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="PRN"><td><a href="#PRN">PRN</a></td><td><p>Principal paid down or up. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="REC"><td><a href="#REC">REC</a></td><td><p>Tax reclaimed. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="RED"><td><a href="#RED">RED</a></td><td><p>Redemption or withdrawal of securities. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="RIG"><td><a href="#RIG">RIG</a></td><td><p>Subscription rights. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="RTI"><td><a href="#RTI">RTI</a></td><td><p>Returned item. [<a href="#src-1">1</a>]</p><p>Returned item. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="S"><td><a href="#S">S</a></td><td><p>The entry is tied to a SWIFT transfer instruction or a related charge message; the three digits that follow are the message type. [<a href="#src-1">1</a>]</p></td><td>either</td><td>prefix letter</td><td><a href="#src-1">1</a></td></tr>
+<tr id="SAL"><td><a href="#SAL">SAL</a></td><td><p>Sale of securities, including time deposits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="SEC"><td><a href="#SEC">SEC</a></td><td><p>Securities, when the principal amount is booked. [<a href="#src-1">1</a>]</p><p>Securities. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="SLE"><td><a href="#SLE">SLE</a></td><td><p>Securities lending. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="STO"><td><a href="#STO">STO</a></td><td><p>Standing order. [<a href="#src-1">1</a>]</p><p>Standing order. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="STP"><td><a href="#STP">STP</a></td><td><p>Stamp duty. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="SUB"><td><a href="#SUB">SUB</a></td><td><p>Subscription to securities. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="SWP"><td><a href="#SWP">SWP</a></td><td><p>Swap payment. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="TAX"><td><a href="#TAX">TAX</a></td><td><p>Withholding tax. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="TCK"><td><a href="#TCK">TCK</a></td><td><p>Travellers&#x27; cheques. [<a href="#src-1">1</a>]</p><p>Travellers&#x27; cheques. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="TCM"><td><a href="#TCM">TCM</a></td><td><p>Collateral management by a third party (tripartite). [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="TRA"><td><a href="#TRA">TRA</a></td><td><p>Securities transfer between the holder&#x27;s own accounts. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="TRF"><td><a href="#TRF">TRF</a></td><td><p>Transfer of money. [<a href="#src-1">1</a>]</p><p>Transfer. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="TRN"><td><a href="#TRN">TRN</a></td><td><p>Securities transaction fee. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="UWC"><td><a href="#UWC">UWC</a></td><td><p>Underwriting commission. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+<tr id="VDA"><td><a href="#VDA">VDA</a></td><td><p>Value date correction that withdraws a wrongly dated entry. [<a href="#src-1">1</a>]</p><p>Value date adjustment. [<a href="#src-2">2</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="WAR"><td><a href="#WAR">WAR</a></td><td><p>Warrant. [<a href="#src-1">1</a>]</p></td><td>either</td><td>identification code</td><td><a href="#src-1">1</a></td></tr>
+</tbody>
+</table>
+<h2>Sources</h2>
+<ol>
+<li id="src-1"><a href="https://www.sepaforcorporates.com/swift-for-corporates/list-mt940-transaction-type-identification-codes/">https://www.sepaforcorporates.com/swift-for-corporates/list-mt940-transaction-type-identification-codes/</a><br>page footer: all rights reserved</li>
+<li id="src-2"><a href="https://tools.natwest.com/content/dam/natwest_com/Business_and_Content/PDFs/Export-file-layout-guide-SWIFT-format.pdf">https://tools.natwest.com/content/dam/natwest_com/Business_and_Content/PDFs/Export-file-layout-guide-SWIFT-format.pdf</a><br>no reuse terms found by searching the extracted text</li>
+</ol>
+<h2>Not read</h2>
+<ul>
+<li>mt940: SWIFT&#x27;s own user handbook (login) was not read</li>
+</ul>
+<p>Convert a file of this format to a table: <a href="mt940-to-excel.html">MT940 to Excel converter</a>. The file stays in your browser.</p>
+</main>
+<script>
+(function () {
+  var box = document.getElementById('find');
+  var rows = document.querySelectorAll('tbody tr');
+  var count = document.getElementById('count');
+  box.addEventListener('input', function () {
+    var q = box.value.trim().toLowerCase();
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var hit = q === '' || rows[i].textContent.toLowerCase().indexOf(q) !== -1;
+      rows[i].hidden = !hit;
+      if (hit) { shown += 1; }
+    }
+    count.textContent = shown + ' of ' + rows.length + ' codes shown';
+  });
+})();
+</script>
+</body>
+</html>

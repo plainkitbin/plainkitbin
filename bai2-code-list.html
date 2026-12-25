@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;">
+<title>BAI2 transaction codes: what each code means</title>
+<meta name="description" content="Look up a BAI2 bank code such as 495 and see its meaning, whether it is a debit or a credit, and its sources. Searchable list.">
+<link rel="canonical" href="https://plainkitbin.com/bai2-code-list.html">
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 1rem; max-width: 64rem; }
+h1 { line-height: 1.2; }
+pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.9rem; }
+mark { background: #ffe680; padding: 0 0.15rem; }
+input[type=search] { width: min(30rem, 100%); padding: 0.4rem; font-size: 1rem; }
+table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+th, td { border: 1px solid #8888; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #8882; }
+tr:target { background: #ffe680; outline: 2px solid #b08900; }
+td p { margin: 0 0 0.3rem 0; }
+td:first-child { white-space: nowrap; font-family: monospace; }
+</style>
+</head>
+<body>
+<main>
+<h1>BAI2 transaction codes: what code 495 means</h1>
+<p>In a BAI2 file the code is a type code: a field of an account record 03 (summaries) or of a transaction record 16 (single items).</p>
+<p>An invented line made up for this page shows the place with the code marked:</p>
+<pre>16,<mark>495</mark>,75000,0,BANKREF1,CUSTREF1,Invented wire payment/</pre>
+<p><label for="find">Search the codes</label><br><input id="find" type="search" placeholder="Type a code or a word, for example 495"></p>
+<p id="count"></p>
+<table>
+<thead><tr><th>Code</th><th>Meaning</th><th>Debit or credit</th><th>Level or group</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="010"><td><a href="#010">010</a></td><td><p>Balance or position figure: book balance at the start of the day. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="011"><td><a href="#011">011</a></td><td><p>Balance or position figure: month-to-date average of the start-of-day book balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="012"><td><a href="#012">012</a></td><td><p>Balance or position figure: year-to-date average of the start-of-day book balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="015"><td><a href="#015">015</a></td><td><p>Balance or position figure: book balance at the end of the day. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="020"><td><a href="#020">020</a></td><td><p>Balance or position figure: month-to-date average of the end-of-day book balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="021"><td><a href="#021">021</a></td><td><p>Balance or position figure: previous month&#x27;s average end-of-day book balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="022"><td><a href="#022">022</a></td><td><p>Balance or position figure: net total of adjustments made to balances. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="024"><td><a href="#024">024</a></td><td><p>Balance or position figure: year-to-date average end-of-day book balance as of the previous month. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="025"><td><a href="#025">025</a></td><td><p>Balance or position figure: year-to-date average of the end-of-day book balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="030"><td><a href="#030">030</a></td><td><p>Balance or position figure: book balance as it stands now. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="037"><td><a href="#037">037</a></td><td><p>Balance or position figure: net ACH position. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="039"><td><a href="#039">039</a></td><td><p>Balance or position figure: start-of-day usable balance plus same-day ACH and DTC deposits. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="040"><td><a href="#040">040</a></td><td><p>Balance or position figure: usable (collected) balance at the start of the day. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="041"><td><a href="#041">041</a></td><td><p>Balance or position figure: month-to-date average of the start-of-day usable balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="042"><td><a href="#042">042</a></td><td><p>Balance or position figure: year-to-date average of the start-of-day usable balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="043"><td><a href="#043">043</a></td><td><p>Balance or position figure: previous month&#x27;s average usable balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="044"><td><a href="#044">044</a></td><td><p>Balance or position figure: start-of-day usable balance of a disbursement account. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="045"><td><a href="#045">045</a></td><td><p>Balance or position figure: usable balance at the end of the day. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="050"><td><a href="#050">050</a></td><td><p>Balance or position figure: month-to-date average of the end-of-day usable balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="051"><td><a href="#051">051</a></td><td><p>Balance or position figure: previous month&#x27;s average end-of-day usable balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="054"><td><a href="#054">054</a></td><td><p>Balance or position figure: year-to-date average end-of-day usable balance as of the previous month. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="055"><td><a href="#055">055</a></td><td><p>Balance or position figure: year-to-date average of the end-of-day usable balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="056"><td><a href="#056">056</a></td><td><p>Balance or position figure: outstanding loan balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="057"><td><a href="#057">057</a></td><td><p>Balance or position figure: total amount held in investments. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="059"><td><a href="#059">059</a></td><td><p>Balance or position figure: current usable balance with CRS suppressed. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="060"><td><a href="#060">060</a></td><td><p>Balance or position figure: usable balance as it stands now. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="061"><td><a href="#061">061</a></td><td><p>Balance or position figure: month-to-date average of the current usable balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="062"><td><a href="#062">062</a></td><td><p>Balance or position figure: year-to-date average of the current usable balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="063"><td><a href="#063">063</a></td><td><p>Balance or position figure: total funds not yet collected (float). [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="065"><td><a href="#065">065</a></td><td><p>Balance or position figure: balance the account is meant to hold (target). [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="066"><td><a href="#066">066</a></td><td><p>Balance or position figure: balance after adjustments. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="067"><td><a href="#067">067</a></td><td><p>Balance or position figure: month-to-date adjusted balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="068"><td><a href="#068">068</a></td><td><p>Balance or position figure: year-to-date adjusted balance. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="070"><td><a href="#070">070</a></td><td><p>Balance or position figure: float that is available the same day. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="072"><td><a href="#072">072</a></td><td><p>Balance or position figure: float that becomes available in one day. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="073"><td><a href="#073">073</a></td><td><p>Balance or position figure: adjustment to float. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="074"><td><a href="#074">074</a></td><td><p>Balance or position figure: float that becomes available in two or more days. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="075"><td><a href="#075">075</a></td><td><p>Balance or position figure: float that becomes available in three or more days. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="076"><td><a href="#076">076</a></td><td><p>Balance or position figure: adjustment applied to balances. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="077"><td><a href="#077">077</a></td><td><p>Balance or position figure: month-to-date average of balance adjustments. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="078"><td><a href="#078">078</a></td><td><p>Balance or position figure: year-to-date average of balance adjustments. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="079"><td><a href="#079">079</a></td><td><p>Balance or position figure: float that becomes available in four days. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="080"><td><a href="#080">080</a></td><td><p>Balance or position figure: float that becomes available in five days. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="081"><td><a href="#081">081</a></td><td><p>Balance or position figure: float that becomes available in six days. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="082"><td><a href="#082">082</a></td><td><p>Balance or position figure: month-to-date average of one-day float. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="083"><td><a href="#083">083</a></td><td><p>Balance or position figure: year-to-date average of one-day float. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="084"><td><a href="#084">084</a></td><td><p>Balance or position figure: month-to-date average of two-day float. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="085"><td><a href="#085">085</a></td><td><p>Balance or position figure: year-to-date average of two-day float. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="086"><td><a href="#086">086</a></td><td><p>Balance or position figure: figure used to calculate a funds transfer. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="100"><td><a href="#100">100</a></td><td><p>Period summary for the account: all money credited. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="101"><td><a href="#101">101</a></td><td><p>Period summary for the account: month-to-date amount credited. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="105"><td><a href="#105">105</a></td><td><p>Period summary for the account: credits that are not listed one by one. [<a href="#src-1">1</a>]</p><p>Bank entry made to close an account. [<a href="#src-2">2</a>]</p></td><td>credit / status</td><td>summary / bank list</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="106"><td><a href="#106">106</a></td><td><p>Period summary for the account: deposits still subject to float. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="107"><td><a href="#107">107</a></td><td><p>Period summary for the account: year-to-date credit adjustments. [<a href="#src-1">1</a>]</p><p>Closing entry. [<a href="#src-2">2</a>]</p></td><td>credit / status</td><td>summary / bank list</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="108"><td><a href="#108">108</a></td><td><p>Single transaction: credit of any kind. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="109"><td><a href="#109">109</a></td><td><p>Period summary for the account: lockbox deposits received today. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="110"><td><a href="#110">110</a></td><td><p>Period summary for the account: all lockbox deposits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="115"><td><a href="#115">115</a></td><td><p>Single transaction: deposit collected through a lockbox. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="116"><td><a href="#116">116</a></td><td><p>Single transaction: single item inside a lockbox deposit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="118"><td><a href="#118">118</a></td><td><p>Single transaction: correction that adds money to a lockbox deposit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="120"><td><a href="#120">120</a></td><td><p>Period summary for the account: credits received by electronic data interchange. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="121"><td><a href="#121">121</a></td><td><p>Single transaction: credit received by electronic data interchange. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="122"><td><a href="#122">122</a></td><td><p>Single transaction: credit received through EDIBANX. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="123"><td><a href="#123">123</a></td><td><p>Single transaction: returned credit handled through EDIBANX. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="130"><td><a href="#130">130</a></td><td><p>Period summary for the account: all cash concentration credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="131"><td><a href="#131">131</a></td><td><p>Period summary for the account: all DTC (depository transfer) credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="135"><td><a href="#135">135</a></td><td><p>Single transaction: DTC concentration credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="136"><td><a href="#136">136</a></td><td><p>Single transaction: single item inside a DTC deposit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="140"><td><a href="#140">140</a></td><td><p>Period summary for the account: all ACH credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="142"><td><a href="#142">142</a></td><td><p>Single transaction: ACH credit received. [<a href="#src-1">1</a>]</p><p>ACH credit. [<a href="#src-3">3</a>]</p></td><td>credit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-3">3</a></td></tr>
+<tr id="143"><td><a href="#143">143</a></td><td><p>Single transaction: single item inside an ACH deposit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="145"><td><a href="#145">145</a></td><td><p>Single transaction: ACH credit that concentrates cash into this account. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="146"><td><a href="#146">146</a></td><td><p>Period summary for the account: all bank card deposits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="147"><td><a href="#147">147</a></td><td><p>Single transaction: single bank card deposit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="150"><td><a href="#150">150</a></td><td><p>Period summary for the account: all preauthorized payment credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="155"><td><a href="#155">155</a></td><td><p>Single transaction: credit from a preauthorized draft. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="156"><td><a href="#156">156</a></td><td><p>Single transaction: single item inside a preauthorized-check deposit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="158"><td><a href="#158">158</a></td><td><p>Instant payment received. [<a href="#src-3">3</a>]</p><p>Real-time payment received (the summary code for these is 158 and the detail code 159 in the announcement&#x27;s columns). [<a href="#src-5">5</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-3">3</a> <a href="#src-5">5</a></td></tr>
+<tr id="159"><td><a href="#159">159</a></td><td><p>Real-time payment received, detail or summary partner of code 158. [<a href="#src-5">5</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-5">5</a></td></tr>
+<tr id="160"><td><a href="#160">160</a></td><td><p>Period summary for the account: ACH credits that fund disbursements. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="162"><td><a href="#162">162</a></td><td><p>Period summary for the account: settlement of corporate trade payments (credit side). [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="163"><td><a href="#163">163</a></td><td><p>Period summary for the account: corporate trade payment credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="164"><td><a href="#164">164</a></td><td><p>Single transaction: corporate trade payment credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="165"><td><a href="#165">165</a></td><td><p>Single transaction: preauthorized ACH credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="166"><td><a href="#166">166</a></td><td><p>Single transaction: ACH settlement credit. [<a href="#src-1">1</a>]</p><p>ACH settlement credit. [<a href="#src-3">3</a>]</p></td><td>credit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-3">3</a></td></tr>
+<tr id="167"><td><a href="#167">167</a></td><td><p>Period summary for the account: ACH settlement credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="168"><td><a href="#168">168</a></td><td><p>Single transaction: credit settling an ACH return or adjustment. [<a href="#src-1">1</a>]</p><p>Returned item. [<a href="#src-4">4</a>]</p></td><td>credit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-4">4</a></td></tr>
+<tr id="169"><td><a href="#169">169</a></td><td><p>Single transaction: ACH credit that fits no other ACH code. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="170"><td><a href="#170">170</a></td><td><p>Period summary for the account: other check deposits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="171"><td><a href="#171">171</a></td><td><p>Single transaction: deposit credited for a loan. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="172"><td><a href="#172">172</a></td><td><p>Single transaction: credit correcting an earlier deposit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="173"><td><a href="#173">173</a></td><td><p>Single transaction: deposit prepared by the bank. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="174"><td><a href="#174">174</a></td><td><p>Single transaction: deposit of another kind. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="175"><td><a href="#175">175</a></td><td><p>Single transaction: package of checks deposited. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="176"><td><a href="#176">176</a></td><td><p>Single transaction: check deposited again after being returned. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="178"><td><a href="#178">178</a></td><td><p>Period summary for the account: list-post credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="180"><td><a href="#180">180</a></td><td><p>Period summary for the account: all loan proceeds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="182"><td><a href="#182">182</a></td><td><p>Period summary for the account: deposits prepared by the bank. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="184"><td><a href="#184">184</a></td><td><p>Single transaction: deposit of a draft. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="185"><td><a href="#185">185</a></td><td><p>Period summary for the account: miscellaneous deposits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="186"><td><a href="#186">186</a></td><td><p>Period summary for the account: all cash letter credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="187"><td><a href="#187">187</a></td><td><p>Single transaction: cash letter credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="188"><td><a href="#188">188</a></td><td><p>Period summary for the account: all cash letter adjustments. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="189"><td><a href="#189">189</a></td><td><p>Single transaction: cash letter adjustment. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="190"><td><a href="#190">190</a></td><td><p>Period summary for the account: incoming money transfers. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="191"><td><a href="#191">191</a></td><td><p>Single transaction: incoming internal money transfer. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="195"><td><a href="#195">195</a></td><td><p>Single transaction: incoming money (wire) transfer. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="196"><td><a href="#196">196</a></td><td><p>Single transaction: credit adjusting a money transfer. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="197"><td><a href="#197">197</a></td><td><p>Money received by mobile number or e-mail. [<a href="#src-4">4</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-4">4</a></td></tr>
+<tr id="198"><td><a href="#198">198</a></td><td><p>Single transaction: compensation payment received. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="200"><td><a href="#200">200</a></td><td><p>Period summary for the account: all automatic transfer credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="201"><td><a href="#201">201</a></td><td><p>Single transaction: automatic transfer credit. [<a href="#src-1">1</a>]</p><p>Electronic funds transfer (AFT) received. [<a href="#src-4">4</a>]</p></td><td>credit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-4">4</a></td></tr>
+<tr id="202"><td><a href="#202">202</a></td><td><p>Single transaction: credit from bond operations. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="205"><td><a href="#205">205</a></td><td><p>Period summary for the account: all book transfer credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="206"><td><a href="#206">206</a></td><td><p>Single transaction: book transfer credit (moved within the same bank). [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="207"><td><a href="#207">207</a></td><td><p>Period summary for the account: all international money transfer credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="208"><td><a href="#208">208</a></td><td><p>Single transaction: international money transfer credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="210"><td><a href="#210">210</a></td><td><p>Period summary for the account: all international credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="212"><td><a href="#212">212</a></td><td><p>Single transaction: credit under a foreign letter of credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="213"><td><a href="#213">213</a></td><td><p>Single transaction: credit under a letter of credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="214"><td><a href="#214">214</a></td><td><p>Single transaction: credit from a foreign exchange transaction. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="215"><td><a href="#215">215</a></td><td><p>Period summary for the account: all letter of credit credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="216"><td><a href="#216">216</a></td><td><p>Single transaction: remittance credit from abroad. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="218"><td><a href="#218">218</a></td><td><p>Single transaction: credit from a collection abroad. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="221"><td><a href="#221">221</a></td><td><p>Single transaction: purchase of a foreign check by the bank. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="222"><td><a href="#222">222</a></td><td><p>Single transaction: foreign checks deposited. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="224"><td><a href="#224">224</a></td><td><p>Single transaction: commission credited. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="226"><td><a href="#226">226</a></td><td><p>Single transaction: credit from international money market trading. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="227"><td><a href="#227">227</a></td><td><p>Single transaction: standing order credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="229"><td><a href="#229">229</a></td><td><p>Single transaction: international credit that fits no other code. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="230"><td><a href="#230">230</a></td><td><p>Period summary for the account: all securities credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="231"><td><a href="#231">231</a></td><td><p>Period summary for the account: all collection credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="232"><td><a href="#232">232</a></td><td><p>Single transaction: proceeds from selling a debt security. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="233"><td><a href="#233">233</a></td><td><p>Single transaction: proceeds from securities sold. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="234"><td><a href="#234">234</a></td><td><p>Single transaction: proceeds from selling shares. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="235"><td><a href="#235">235</a></td><td><p>Single transaction: reverse repurchase agreement that has matured. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="236"><td><a href="#236">236</a></td><td><p>Single transaction: proceeds of a matured debt security. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="237"><td><a href="#237">237</a></td><td><p>Single transaction: single collection credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="238"><td><a href="#238">238</a></td><td><p>Single transaction: dividends collected. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="239"><td><a href="#239">239</a></td><td><p>Period summary for the account: all bankers&#x27; acceptance credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="240"><td><a href="#240">240</a></td><td><p>Single transaction: coupon collections from banks. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="241"><td><a href="#241">241</a></td><td><p>Single transaction: bankers&#x27; acceptance credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="242"><td><a href="#242">242</a></td><td><p>Single transaction: interest income collected. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="243"><td><a href="#243">243</a></td><td><p>Single transaction: fed funds purchased that have matured. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="244"><td><a href="#244">244</a></td><td><p>Single transaction: payment of interest or matured principal. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="245"><td><a href="#245">245</a></td><td><p>Period summary for the account: dividends paid monthly. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="246"><td><a href="#246">246</a></td><td><p>Single transaction: commercial paper credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="247"><td><a href="#247">247</a></td><td><p>Single transaction: credit from a change in capital. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="248"><td><a href="#248">248</a></td><td><p>Single transaction: adjustment to savings bond sales. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="249"><td><a href="#249">249</a></td><td><p>Single transaction: securities credit that fits no other code. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="250"><td><a href="#250">250</a></td><td><p>Period summary for the account: checks that were posted and then returned. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="251"><td><a href="#251">251</a></td><td><p>Period summary for the account: all reversals of debits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="252"><td><a href="#252">252</a></td><td><p>Single transaction: reversal of an earlier debit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="254"><td><a href="#254">254</a></td><td><p>Single transaction: credit correcting a posting error. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="255"><td><a href="#255">255</a></td><td><p>Single transaction: check that was posted and then returned. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="256"><td><a href="#256">256</a></td><td><p>Period summary for the account: all returned ACH items. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="257"><td><a href="#257">257</a></td><td><p>Single transaction: single returned ACH item. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="258"><td><a href="#258">258</a></td><td><p>Single transaction: credit reversing an ACH entry. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="260"><td><a href="#260">260</a></td><td><p>Period summary for the account: all rejected credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="261"><td><a href="#261">261</a></td><td><p>Single transaction: single rejected credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="263"><td><a href="#263">263</a></td><td><p>Single transaction: overdraft related credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="266"><td><a href="#266">266</a></td><td><p>Single transaction: returned item credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="268"><td><a href="#268">268</a></td><td><p>Single transaction: credit adjusting a returned item. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="270"><td><a href="#270">270</a></td><td><p>Period summary for the account: all zero-balance-account credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="271"><td><a href="#271">271</a></td><td><p>Period summary for the account: net zero-balance amount. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="272"><td><a href="#272">272</a></td><td><p>Interest moved into the account. [<a href="#src-2">2</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-2">2</a></td></tr>
+<tr id="274"><td><a href="#274">274</a></td><td><p>Single transaction: combined total of zero-balance or disbursement credits not sent one by one. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="275"><td><a href="#275">275</a></td><td><p>Single transaction: zero-balance-account credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="276"><td><a href="#276">276</a></td><td><p>Single transaction: float adjustment on a zero-balance account. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="277"><td><a href="#277">277</a></td><td><p>Single transaction: transfer into a zero-balance account. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="278"><td><a href="#278">278</a></td><td><p>Single transaction: credit adjustment on a zero-balance account. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="280"><td><a href="#280">280</a></td><td><p>Period summary for the account: all controlled disbursement credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="281"><td><a href="#281">281</a></td><td><p>Single transaction: controlled disbursement credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="285"><td><a href="#285">285</a></td><td><p>Period summary for the account: all DTC disbursing credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="286"><td><a href="#286">286</a></td><td><p>Single transaction: DTC disbursing credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="294"><td><a href="#294">294</a></td><td><p>Period summary for the account: all ATM credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="295"><td><a href="#295">295</a></td><td><p>Single transaction: ATM credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="301"><td><a href="#301">301</a></td><td><p>Single transaction: commercial deposit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="302"><td><a href="#302">302</a></td><td><p>Period summary for the account: deposits from correspondent banks. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="303"><td><a href="#303">303</a></td><td><p>Period summary for the account: incoming wires in FF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="304"><td><a href="#304">304</a></td><td><p>Period summary for the account: incoming wires in CHF (clearing house) funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="305"><td><a href="#305">305</a></td><td><p>Period summary for the account: fed funds sold. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="306"><td><a href="#306">306</a></td><td><p>Single transaction: fed funds sold. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="307"><td><a href="#307">307</a></td><td><p>Period summary for the account: all trust credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="308"><td><a href="#308">308</a></td><td><p>Single transaction: trust credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="309"><td><a href="#309">309</a></td><td><p>Period summary for the account: value-dated funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="310"><td><a href="#310">310</a></td><td><p>Period summary for the account: all commercial deposits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="315"><td><a href="#315">315</a></td><td><p>Period summary for the account: international credits in FF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="316"><td><a href="#316">316</a></td><td><p>Period summary for the account: international credits in CHF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="318"><td><a href="#318">318</a></td><td><p>Period summary for the account: foreign checks purchased. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="319"><td><a href="#319">319</a></td><td><p>Period summary for the account: deposits made late. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="320"><td><a href="#320">320</a></td><td><p>Period summary for the account: securities sold, FF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="321"><td><a href="#321">321</a></td><td><p>Period summary for the account: securities sold, CHF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="324"><td><a href="#324">324</a></td><td><p>Period summary for the account: securities matured, FF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="325"><td><a href="#325">325</a></td><td><p>Period summary for the account: securities matured, CHF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="326"><td><a href="#326">326</a></td><td><p>Period summary for the account: interest from securities. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="327"><td><a href="#327">327</a></td><td><p>Period summary for the account: securities that matured. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="328"><td><a href="#328">328</a></td><td><p>Period summary for the account: securities interest, FF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="329"><td><a href="#329">329</a></td><td><p>Period summary for the account: securities interest, CHF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="330"><td><a href="#330">330</a></td><td><p>Period summary for the account: all escrow credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="331"><td><a href="#331">331</a></td><td><p>Single transaction: single escrow credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="332"><td><a href="#332">332</a></td><td><p>Period summary for the account: miscellaneous securities credits, FF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="336"><td><a href="#336">336</a></td><td><p>Period summary for the account: miscellaneous securities credits, CHF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="338"><td><a href="#338">338</a></td><td><p>Period summary for the account: securities sold. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="340"><td><a href="#340">340</a></td><td><p>Period summary for the account: all broker deposits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="341"><td><a href="#341">341</a></td><td><p>Period summary for the account: broker deposits, FF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="342"><td><a href="#342">342</a></td><td><p>Single transaction: deposit from a broker. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="343"><td><a href="#343">343</a></td><td><p>Period summary for the account: broker deposits, CHF funds. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="344"><td><a href="#344">344</a></td><td><p>Single transaction: back-valued credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="345"><td><a href="#345">345</a></td><td><p>Single transaction: single item inside a broker&#x27;s deposit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="346"><td><a href="#346">346</a></td><td><p>Single transaction: interest earned by a sweep investment. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="347"><td><a href="#347">347</a></td><td><p>Single transaction: sweep investment sold back into the account. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="348"><td><a href="#348">348</a></td><td><p>Single transaction: credit from futures trading. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="349"><td><a href="#349">349</a></td><td><p>Single transaction: payment of principal received. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="350"><td><a href="#350">350</a></td><td><p>Period summary for the account: investments sold. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="351"><td><a href="#351">351</a></td><td><p>Single transaction: single investment sold. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="352"><td><a href="#352">352</a></td><td><p>Period summary for the account: all cash center credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="353"><td><a href="#353">353</a></td><td><p>Single transaction: cash center credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="354"><td><a href="#354">354</a></td><td><p>Single transaction: interest credited. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="355"><td><a href="#355">355</a></td><td><p>Period summary for the account: investment interest. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="356"><td><a href="#356">356</a></td><td><p>Period summary for the account: all credit adjustments. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="357"><td><a href="#357">357</a></td><td><p>Single transaction: credit adjustment. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="358"><td><a href="#358">358</a></td><td><p>Single transaction: year-to-date adjustment credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="359"><td><a href="#359">359</a></td><td><p>Single transaction: credit adjusting interest. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="360"><td><a href="#360">360</a></td><td><p>Period summary for the account: all credits excluding wires and returned checks. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="361"><td><a href="#361">361</a></td><td><p>Period summary for the account: grand total of credits minus grand total of debits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="362"><td><a href="#362">362</a></td><td><p>Single transaction: collection credit from a correspondent bank. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="363"><td><a href="#363">363</a></td><td><p>Single transaction: adjustment to a correspondent collection. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="364"><td><a href="#364">364</a></td><td><p>Single transaction: credit from a loan participation. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="366"><td><a href="#366">366</a></td><td><p>Single transaction: cash and coin deposited. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="367"><td><a href="#367">367</a></td><td><p>Single transaction: food stamp letter credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="368"><td><a href="#368">368</a></td><td><p>Single transaction: food stamp adjustment credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="369"><td><a href="#369">369</a></td><td><p>Single transaction: clearing settlement credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="370"><td><a href="#370">370</a></td><td><p>Period summary for the account: all back-valued credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="372"><td><a href="#372">372</a></td><td><p>Single transaction: adjustment of a back-valued item. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="373"><td><a href="#373">373</a></td><td><p>Single transaction: customer payroll credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="374"><td><a href="#374">374</a></td><td><p>Single transaction: entry recapping the Federal Reserve statement. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="376"><td><a href="#376">376</a></td><td><p>Single transaction: savings bond letter or adjustment. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="377"><td><a href="#377">377</a></td><td><p>Single transaction: Treasury tax and loan credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="378"><td><a href="#378">378</a></td><td><p>Single transaction: transfer of Treasury credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="379"><td><a href="#379">379</a></td><td><p>Single transaction: Federal Reserve cash letter credit for government checks. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="381"><td><a href="#381">381</a></td><td><p>Single transaction: Federal Reserve adjustment on government checks. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="382"><td><a href="#382">382</a></td><td><p>Single transaction: Federal Reserve postal money order credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="383"><td><a href="#383">383</a></td><td><p>Single transaction: adjustment to Federal Reserve postal money orders. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="384"><td><a href="#384">384</a></td><td><p>Single transaction: Federal Reserve cash letter automatic charge credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="385"><td><a href="#385">385</a></td><td><p>Period summary for the account: all universal credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="386"><td><a href="#386">386</a></td><td><p>Single transaction: adjustment to a Federal Reserve cash letter automatic charge. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="387"><td><a href="#387">387</a></td><td><p>Single transaction: Federal Reserve fine-sort cash letter credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="388"><td><a href="#388">388</a></td><td><p>Single transaction: Federal Reserve fine-sort adjustment. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="389"><td><a href="#389">389</a></td><td><p>Period summary for the account: freight payment credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="390"><td><a href="#390">390</a></td><td><p>Period summary for the account: all miscellaneous credits. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="391"><td><a href="#391">391</a></td><td><p>Single transaction: universal credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="392"><td><a href="#392">392</a></td><td><p>Single transaction: freight payment credit. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="393"><td><a href="#393">393</a></td><td><p>Single transaction: credit over 10,000 dollars listed on its own. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="394"><td><a href="#394">394</a></td><td><p>Single transaction: combined total of credits not sent one by one. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="395"><td><a href="#395">395</a></td><td><p>Single transaction: check reversal. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="397"><td><a href="#397">397</a></td><td><p>Single transaction: float adjustment. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="398"><td><a href="#398">398</a></td><td><p>Single transaction: refund of a fee. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="399"><td><a href="#399">399</a></td><td><p>Single transaction: credit that fits no other code. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="400"><td><a href="#400">400</a></td><td><p>Period summary for the account: all money debited. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="401"><td><a href="#401">401</a></td><td><p>Period summary for the account: month-to-date amount debited. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="403"><td><a href="#403">403</a></td><td><p>Period summary for the account: today&#x27;s total debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="405"><td><a href="#405">405</a></td><td><p>Period summary for the account: all debits excluding wires and charge-backs. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="406"><td><a href="#406">406</a></td><td><p>Period summary for the account: debits that are not listed one by one. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="408"><td><a href="#408">408</a></td><td><p>Single transaction: float adjustment. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="409"><td><a href="#409">409</a></td><td><p>Single transaction: debit of any kind. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="410"><td><a href="#410">410</a></td><td><p>Period summary for the account: year-to-date adjustments. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="412"><td><a href="#412">412</a></td><td><p>Period summary for the account: all debits excluding returned items. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="415"><td><a href="#415">415</a></td><td><p>Single transaction: lockbox debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="416"><td><a href="#416">416</a></td><td><p>Period summary for the account: all lockbox debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="420"><td><a href="#420">420</a></td><td><p>Period summary for the account: debits sent by electronic data interchange. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="421"><td><a href="#421">421</a></td><td><p>Single transaction: debit sent by electronic data interchange. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="422"><td><a href="#422">422</a></td><td><p>Single transaction: EDIBANX settlement debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="423"><td><a href="#423">423</a></td><td><p>Single transaction: returned item debit handled through EDIBANX. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="430"><td><a href="#430">430</a></td><td><p>Period summary for the account: all payable-through drafts. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="435"><td><a href="#435">435</a></td><td><p>Single transaction: payable-through draft. [<a href="#src-1">1</a>]</p><p>Federal tax withheld. [<a href="#src-2">2</a>]</p></td><td>debit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="445"><td><a href="#445">445</a></td><td><p>Single transaction: ACH debit that moves cash to a concentration account. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="446"><td><a href="#446">446</a></td><td><p>Period summary for the account: ACH debits that fund disbursements. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="447"><td><a href="#447">447</a></td><td><p>Single transaction: ACH debit that funds disbursements. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="450"><td><a href="#450">450</a></td><td><p>Period summary for the account: all ACH debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="451"><td><a href="#451">451</a></td><td><p>Single transaction: ACH debit received. [<a href="#src-1">1</a>]</p><p>Preauthorized withdrawal. [<a href="#src-2">2</a>]</p></td><td>debit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="452"><td><a href="#452">452</a></td><td><p>Single transaction: single item inside an ACH disbursement or debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="455"><td><a href="#455">455</a></td><td><p>Single transaction: preauthorized ACH debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="458"><td><a href="#458">458</a></td><td><p>Instant payment sent. [<a href="#src-3">3</a>]</p><p>Real-time payment sent (paired with code 459 in the announcement&#x27;s columns). [<a href="#src-5">5</a>]</p></td><td>debit</td><td>bank list</td><td><a href="#src-3">3</a> <a href="#src-5">5</a></td></tr>
+<tr id="459"><td><a href="#459">459</a></td><td><p>Real-time payment sent, detail or summary partner of code 458. [<a href="#src-5">5</a>]</p></td><td>debit</td><td>bank list</td><td><a href="#src-5">5</a></td></tr>
+<tr id="462"><td><a href="#462">462</a></td><td><p>Single transaction: ACH debit started by the account holder. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="463"><td><a href="#463">463</a></td><td><p>Period summary for the account: corporate trade payment debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="464"><td><a href="#464">464</a></td><td><p>Single transaction: corporate trade payment debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="465"><td><a href="#465">465</a></td><td><p>Period summary for the account: settlement of corporate trade payments (debit side). [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="466"><td><a href="#466">466</a></td><td><p>Single transaction: ACH settlement debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="467"><td><a href="#467">467</a></td><td><p>Period summary for the account: ACH settlement debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="468"><td><a href="#468">468</a></td><td><p>Single transaction: debit settling an ACH return or adjustment. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="469"><td><a href="#469">469</a></td><td><p>Single transaction: ACH debit that fits no other ACH code. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="470"><td><a href="#470">470</a></td><td><p>Period summary for the account: all checks paid. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="471"><td><a href="#471">471</a></td><td><p>Period summary for the account: month-to-date total of checks paid. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="472"><td><a href="#472">472</a></td><td><p>Single transaction: combined total of paid checks not sent one by one. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="474"><td><a href="#474">474</a></td><td><p>Single transaction: certified check charged. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="475"><td><a href="#475">475</a></td><td><p>Single transaction: check paid from the account. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="476"><td><a href="#476">476</a></td><td><p>Single transaction: debit by Federal Reserve Bank letter. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="477"><td><a href="#477">477</a></td><td><p>Single transaction: debit started by the bank. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="478"><td><a href="#478">478</a></td><td><p>Period summary for the account: list-post debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="479"><td><a href="#479">479</a></td><td><p>Single transaction: list-post debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="480"><td><a href="#480">480</a></td><td><p>Period summary for the account: all loan payments. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="481"><td><a href="#481">481</a></td><td><p>Single transaction: single loan payment. [<a href="#src-1">1</a>]</p><p>Loan payment; one table of this bank shows it as a credit and another as a debit. [<a href="#src-3">3</a>]</p></td><td>debit / either</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-3">3</a></td></tr>
+<tr id="482"><td><a href="#482">482</a></td><td><p>Period summary for the account: all debits started by the bank. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="484"><td><a href="#484">484</a></td><td><p>Single transaction: draft charged. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="485"><td><a href="#485">485</a></td><td><p>Single transaction: DTC debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="486"><td><a href="#486">486</a></td><td><p>Period summary for the account: all cash letter debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="487"><td><a href="#487">487</a></td><td><p>Single transaction: cash letter debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="489"><td><a href="#489">489</a></td><td><p>Single transaction: cash letter adjustment. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="490"><td><a href="#490">490</a></td><td><p>Period summary for the account: outgoing money transfers. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="491"><td><a href="#491">491</a></td><td><p>Single transaction: outgoing internal money transfer. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="493"><td><a href="#493">493</a></td><td><p>Single transaction: money transfer started from the customer&#x27;s terminal. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="495"><td><a href="#495">495</a></td><td><p>Single transaction: outgoing money (wire) transfer. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="496"><td><a href="#496">496</a></td><td><p>Single transaction: debit adjusting a money transfer. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="497"><td><a href="#497">497</a></td><td><p>Money sent by e-mail or mobile number. [<a href="#src-4">4</a>]</p></td><td>debit</td><td>bank list</td><td><a href="#src-4">4</a></td></tr>
+<tr id="498"><td><a href="#498">498</a></td><td><p>Single transaction: compensation payment made. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="500"><td><a href="#500">500</a></td><td><p>Period summary for the account: all automatic transfer debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="501"><td><a href="#501">501</a></td><td><p>Single transaction: automatic transfer debit. [<a href="#src-1">1</a>]</p><p>Transfer out of the account. [<a href="#src-3">3</a>]</p><p>Electronic funds transfer (AFT) sent. [<a href="#src-4">4</a>]</p></td><td>debit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-3">3</a> <a href="#src-4">4</a></td></tr>
+<tr id="502"><td><a href="#502">502</a></td><td><p>Single transaction: debit for bond operations. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="505"><td><a href="#505">505</a></td><td><p>Period summary for the account: all book transfer debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="506"><td><a href="#506">506</a></td><td><p>Single transaction: book transfer debit (moved within the same bank). [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="507"><td><a href="#507">507</a></td><td><p>Period summary for the account: all international money transfer debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="508"><td><a href="#508">508</a></td><td><p>Single transaction: international money transfer debit. [<a href="#src-1">1</a>]</p><p>Outgoing wire in a foreign currency. [<a href="#src-2">2</a>]</p></td><td>debit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="510"><td><a href="#510">510</a></td><td><p>Period summary for the account: all international debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="512"><td><a href="#512">512</a></td><td><p>Single transaction: debit under a letter of credit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="513"><td><a href="#513">513</a></td><td><p>Single transaction: letter of credit item. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="514"><td><a href="#514">514</a></td><td><p>Single transaction: debit for a foreign exchange transaction. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="515"><td><a href="#515">515</a></td><td><p>Period summary for the account: all letter of credit items. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="516"><td><a href="#516">516</a></td><td><p>Single transaction: remittance debit abroad. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="518"><td><a href="#518">518</a></td><td><p>Single transaction: debit for a collection abroad. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="522"><td><a href="#522">522</a></td><td><p>Single transaction: foreign check paid. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="524"><td><a href="#524">524</a></td><td><p>Single transaction: commission charged. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="526"><td><a href="#526">526</a></td><td><p>Single transaction: debit from international money market trading. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="527"><td><a href="#527">527</a></td><td><p>Single transaction: standing order debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="529"><td><a href="#529">529</a></td><td><p>Single transaction: international debit that fits no other code. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="530"><td><a href="#530">530</a></td><td><p>Period summary for the account: all securities debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="531"><td><a href="#531">531</a></td><td><p>Single transaction: payment for securities purchased. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="532"><td><a href="#532">532</a></td><td><p>Period summary for the account: amount of securities purchased. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="533"><td><a href="#533">533</a></td><td><p>Single transaction: debit for a securities collection. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="534"><td><a href="#534">534</a></td><td><p>Period summary for the account: miscellaneous securities debits, FF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="535"><td><a href="#535">535</a></td><td><p>Single transaction: purchase of shares. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="536"><td><a href="#536">536</a></td><td><p>Period summary for the account: miscellaneous securities debits, CHF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="537"><td><a href="#537">537</a></td><td><p>Period summary for the account: all collection debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="538"><td><a href="#538">538</a></td><td><p>Single transaction: repurchase agreement that has matured. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="539"><td><a href="#539">539</a></td><td><p>Period summary for the account: bankers&#x27; acceptance debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="540"><td><a href="#540">540</a></td><td><p>Single transaction: debit for coupon collection. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="541"><td><a href="#541">541</a></td><td><p>Single transaction: bankers&#x27; acceptance debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="542"><td><a href="#542">542</a></td><td><p>Single transaction: purchase of a debt security. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="543"><td><a href="#543">543</a></td><td><p>Single transaction: domestic collection debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="544"><td><a href="#544">544</a></td><td><p>Single transaction: payment of interest or matured principal. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="546"><td><a href="#546">546</a></td><td><p>Single transaction: commercial paper debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="547"><td><a href="#547">547</a></td><td><p>Single transaction: debit from a change in capital. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="548"><td><a href="#548">548</a></td><td><p>Single transaction: adjustment to savings bond sales. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="549"><td><a href="#549">549</a></td><td><p>Single transaction: securities debit that fits no other code. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="550"><td><a href="#550">550</a></td><td><p>Period summary for the account: all deposited items that were returned. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="551"><td><a href="#551">551</a></td><td><p>Period summary for the account: all reversals of credits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="552"><td><a href="#552">552</a></td><td><p>Single transaction: reversal of an earlier credit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="554"><td><a href="#554">554</a></td><td><p>Single transaction: debit correcting a posting error. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="555"><td><a href="#555">555</a></td><td><p>Single transaction: deposited item returned unpaid. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="556"><td><a href="#556">556</a></td><td><p>Period summary for the account: all returned ACH items. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="557"><td><a href="#557">557</a></td><td><p>Single transaction: single returned ACH item. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="558"><td><a href="#558">558</a></td><td><p>Single transaction: debit reversing an ACH entry. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="560"><td><a href="#560">560</a></td><td><p>Period summary for the account: all rejected debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="561"><td><a href="#561">561</a></td><td><p>Single transaction: single rejected debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="563"><td><a href="#563">563</a></td><td><p>Single transaction: overdraft related debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="564"><td><a href="#564">564</a></td><td><p>Single transaction: overdraft fee. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="566"><td><a href="#566">566</a></td><td><p>Single transaction: returned item debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="567"><td><a href="#567">567</a></td><td><p>Single transaction: fee for a returned item. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="568"><td><a href="#568">568</a></td><td><p>Single transaction: debit adjusting a returned item. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="570"><td><a href="#570">570</a></td><td><p>Period summary for the account: all zero-balance-account debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="574"><td><a href="#574">574</a></td><td><p>Single transaction: combined total of zero-balance debits not sent one by one. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="575"><td><a href="#575">575</a></td><td><p>Single transaction: zero-balance-account debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="577"><td><a href="#577">577</a></td><td><p>Single transaction: transfer out of a zero-balance account. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="578"><td><a href="#578">578</a></td><td><p>Single transaction: debit adjustment on a zero-balance account. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="580"><td><a href="#580">580</a></td><td><p>Period summary for the account: all controlled disbursement debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="581"><td><a href="#581">581</a></td><td><p>Single transaction: controlled disbursement debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="583"><td><a href="#583">583</a></td><td><p>Period summary for the account: disbursing checks paid, early figure. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="584"><td><a href="#584">584</a></td><td><p>Period summary for the account: disbursing checks paid, later figure. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="585"><td><a href="#585">585</a></td><td><p>Period summary for the account: amount needed to fund disbursements. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="586"><td><a href="#586">586</a></td><td><p>Period summary for the account: estimate of Federal Reserve presentments. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="587"><td><a href="#587">587</a></td><td><p>Period summary for the account: debits arriving after notification. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="588"><td><a href="#588">588</a></td><td><p>Period summary for the account: disbursing checks paid, final figure. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="590"><td><a href="#590">590</a></td><td><p>Period summary for the account: all DTC debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="594"><td><a href="#594">594</a></td><td><p>Period summary for the account: all ATM debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="595"><td><a href="#595">595</a></td><td><p>Single transaction: ATM debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="596"><td><a href="#596">596</a></td><td><p>Period summary for the account: all ARP debits (printed as APR in the specification). [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="597"><td><a href="#597">597</a></td><td><p>Single transaction: account reconciliation (ARP) debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="601"><td><a href="#601">601</a></td><td><p>Period summary for the account: estimated total disbursement. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="602"><td><a href="#602">602</a></td><td><p>Period summary for the account: adjusted total disbursement. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="610"><td><a href="#610">610</a></td><td><p>Period summary for the account: total funds required. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="611"><td><a href="#611">611</a></td><td><p>Period summary for the account: outgoing wires in CHF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="612"><td><a href="#612">612</a></td><td><p>Period summary for the account: outgoing wires in FF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="613"><td><a href="#613">613</a></td><td><p>Period summary for the account: international debits in CHF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="614"><td><a href="#614">614</a></td><td><p>Period summary for the account: international debits in FF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="615"><td><a href="#615">615</a></td><td><p>Period summary for the account: Federal Reserve to commercial bank debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="616"><td><a href="#616">616</a></td><td><p>Single transaction: Federal Reserve to commercial bank debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="617"><td><a href="#617">617</a></td><td><p>Period summary for the account: securities purchased, CHF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="618"><td><a href="#618">618</a></td><td><p>Period summary for the account: securities purchased, FF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="621"><td><a href="#621">621</a></td><td><p>Period summary for the account: broker debits, CHF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="622"><td><a href="#622">622</a></td><td><p>Single transaction: broker debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="623"><td><a href="#623">623</a></td><td><p>Period summary for the account: broker debits, FF funds. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="625"><td><a href="#625">625</a></td><td><p>Period summary for the account: all broker debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="626"><td><a href="#626">626</a></td><td><p>Period summary for the account: fed funds purchased. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="627"><td><a href="#627">627</a></td><td><p>Single transaction: fed funds purchase. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="628"><td><a href="#628">628</a></td><td><p>Period summary for the account: all cash center debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="629"><td><a href="#629">629</a></td><td><p>Single transaction: cash center debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="630"><td><a href="#630">630</a></td><td><p>Period summary for the account: all debit adjustments. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="631"><td><a href="#631">631</a></td><td><p>Single transaction: debit adjustment. [<a href="#src-1">1</a>]</p><p>Correction on the account. [<a href="#src-2">2</a>]</p></td><td>debit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="632"><td><a href="#632">632</a></td><td><p>Period summary for the account: all trust debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="633"><td><a href="#633">633</a></td><td><p>Single transaction: trust debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="634"><td><a href="#634">634</a></td><td><p>Single transaction: year-to-date adjustment debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="640"><td><a href="#640">640</a></td><td><p>Period summary for the account: all escrow debits. [<a href="#src-1">1</a>]</p><p>Charge for ordering checks. [<a href="#src-2">2</a>]</p></td><td>debit</td><td>summary / bank list</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="641"><td><a href="#641">641</a></td><td><p>Single transaction: single escrow debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="644"><td><a href="#644">644</a></td><td><p>Single transaction: back-valued debit. [<a href="#src-1">1</a>]</p><p>Back-dated debit. [<a href="#src-2">2</a>]</p></td><td>debit</td><td>detail / bank list</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="646"><td><a href="#646">646</a></td><td><p>Period summary for the account: transfer calculation debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="650"><td><a href="#650">650</a></td><td><p>Period summary for the account: investments purchased. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="651"><td><a href="#651">651</a></td><td><p>Single transaction: single investment purchased. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="654"><td><a href="#654">654</a></td><td><p>Single transaction: interest charged. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="655"><td><a href="#655">655</a></td><td><p>Period summary for the account: investment interest debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="656"><td><a href="#656">656</a></td><td><p>Single transaction: purchase of a sweep investment out of the account. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="657"><td><a href="#657">657</a></td><td><p>Single transaction: debit from futures trading. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="658"><td><a href="#658">658</a></td><td><p>Single transaction: payment of principal made. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="659"><td><a href="#659">659</a></td><td><p>Single transaction: debit adjusting interest. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="661"><td><a href="#661">661</a></td><td><p>Single transaction: account analysis service fee. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="662"><td><a href="#662">662</a></td><td><p>Single transaction: collection debit from a correspondent bank. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="663"><td><a href="#663">663</a></td><td><p>Single transaction: adjustment to a correspondent collection. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="664"><td><a href="#664">664</a></td><td><p>Single transaction: debit for a loan participation. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="665"><td><a href="#665">665</a></td><td><p>Period summary for the account: intercept debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="666"><td><a href="#666">666</a></td><td><p>Single transaction: cash and coin shipped to the customer. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="667"><td><a href="#667">667</a></td><td><p>Single transaction: food stamp letter debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="668"><td><a href="#668">668</a></td><td><p>Single transaction: food stamp adjustment debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="669"><td><a href="#669">669</a></td><td><p>Single transaction: clearing settlement debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="670"><td><a href="#670">670</a></td><td><p>Period summary for the account: all back-valued debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="672"><td><a href="#672">672</a></td><td><p>Single transaction: adjustment of a back-valued item. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="673"><td><a href="#673">673</a></td><td><p>Single transaction: customer payroll debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="674"><td><a href="#674">674</a></td><td><p>Single transaction: entry recapping the Federal Reserve statement. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="676"><td><a href="#676">676</a></td><td><p>Single transaction: savings bond letter or adjustment. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="677"><td><a href="#677">677</a></td><td><p>Single transaction: Treasury tax and loan debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="678"><td><a href="#678">678</a></td><td><p>Single transaction: transfer of Treasury debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="679"><td><a href="#679">679</a></td><td><p>Single transaction: Federal Reserve cash letter debit for government checks. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="681"><td><a href="#681">681</a></td><td><p>Single transaction: Federal Reserve adjustment on government checks. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="682"><td><a href="#682">682</a></td><td><p>Single transaction: Federal Reserve postal money order debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="683"><td><a href="#683">683</a></td><td><p>Single transaction: adjustment to Federal Reserve postal money orders. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="684"><td><a href="#684">684</a></td><td><p>Single transaction: Federal Reserve cash letter automatic charge debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="685"><td><a href="#685">685</a></td><td><p>Period summary for the account: all universal debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="686"><td><a href="#686">686</a></td><td><p>Single transaction: adjustment to a Federal Reserve cash letter automatic charge. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="687"><td><a href="#687">687</a></td><td><p>Single transaction: Federal Reserve fine-sort cash letter debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="688"><td><a href="#688">688</a></td><td><p>Single transaction: Federal Reserve fine-sort adjustment. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="689"><td><a href="#689">689</a></td><td><p>Period summary for the account: Federal Reserve freight payment debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="690"><td><a href="#690">690</a></td><td><p>Period summary for the account: all miscellaneous debits. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="691"><td><a href="#691">691</a></td><td><p>Single transaction: universal debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="692"><td><a href="#692">692</a></td><td><p>Single transaction: freight payment debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="693"><td><a href="#693">693</a></td><td><p>Single transaction: debit over 10,000 dollars listed on its own. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="694"><td><a href="#694">694</a></td><td><p>Single transaction: reversal of a deposit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="695"><td><a href="#695">695</a></td><td><p>Single transaction: debit correcting a deposit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="696"><td><a href="#696">696</a></td><td><p>Single transaction: regular collection debit. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="697"><td><a href="#697">697</a></td><td><p>Single transaction: combined total of debits not sent one by one. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="698"><td><a href="#698">698</a></td><td><p>Single transaction: miscellaneous bank fee. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="699"><td><a href="#699">699</a></td><td><p>Single transaction: debit that fits no other code. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="701"><td><a href="#701">701</a></td><td><p>Balance or position figure: principal still owed on the loan. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="703"><td><a href="#703">703</a></td><td><p>Balance or position figure: amount still available to draw on the commitment. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="705"><td><a href="#705">705</a></td><td><p>Balance or position figure: payment amount now due. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="707"><td><a href="#707">707</a></td><td><p>Balance or position figure: principal that is overdue. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="709"><td><a href="#709">709</a></td><td><p>Balance or position figure: interest that is overdue. [<a href="#src-1">1</a>]</p></td><td>status</td><td>status</td><td><a href="#src-1">1</a></td></tr>
+<tr id="720"><td><a href="#720">720</a></td><td><p>Period summary for the account: all loan payments. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="721"><td><a href="#721">721</a></td><td><p>Single transaction: part of a loan payment applied to interest. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="722"><td><a href="#722">722</a></td><td><p>Single transaction: part of a loan payment applied to principal. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="723"><td><a href="#723">723</a></td><td><p>Single transaction: part of a loan payment applied to escrow. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="724"><td><a href="#724">724</a></td><td><p>Single transaction: part of a loan payment applied to late charges. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="725"><td><a href="#725">725</a></td><td><p>Single transaction: part of a loan payment applied to a rate buydown. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="726"><td><a href="#726">726</a></td><td><p>Single transaction: part of a loan payment applied to miscellaneous fees. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="727"><td><a href="#727">727</a></td><td><p>Single transaction: part of a loan payment applied to deferred interest. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="728"><td><a href="#728">728</a></td><td><p>Single transaction: part of a loan payment applied to a service charge. [<a href="#src-1">1</a>]</p></td><td>credit</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="760"><td><a href="#760">760</a></td><td><p>Period summary for the account: money paid out on a loan. [<a href="#src-1">1</a>]</p></td><td>debit</td><td>summary</td><td><a href="#src-1">1</a></td></tr>
+<tr id="890"><td><a href="#890">890</a></td><td><p>A note that carries information only and moves no money. [<a href="#src-1">1</a>]</p></td><td>status</td><td>detail</td><td><a href="#src-1">1</a></td></tr>
+<tr id="900"><td><a href="#900">900</a></td><td><p>Deposit made from a mobile device. [<a href="#src-2">2</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-2">2</a></td></tr>
+<tr id="920"><td><a href="#920">920</a></td><td><p>Credit-side prenotification. [<a href="#src-2">2</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-2">2</a></td></tr>
+<tr id="926"><td><a href="#926">926</a></td><td><p>East West Bank own code: CashBridge deposit. [<a href="#src-6">6</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-6">6</a></td></tr>
+<tr id="928"><td><a href="#928">928</a></td><td><p>East West Bank own code: DepositBridgePlus deposit. [<a href="#src-6">6</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-6">6</a></td></tr>
+<tr id="929"><td><a href="#929">929</a></td><td><p>Deposit through a bank&#x27;s smart safe service (SafePoint). [<a href="#src-2">2</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-2">2</a></td></tr>
+<tr id="930"><td><a href="#930">930</a></td><td><p>Provisional credit. [<a href="#src-2">2</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-2">2</a></td></tr>
+<tr id="931"><td><a href="#931">931</a></td><td><p>East West Bank own code: correspondent banking deposit. [<a href="#src-6">6</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-6">6</a></td></tr>
+<tr id="933"><td><a href="#933">933</a></td><td><p>Credit adjustment for the smart safe service (SafePoint). [<a href="#src-2">2</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-2">2</a></td></tr>
+<tr id="935"><td><a href="#935">935</a></td><td><p>Accelerated transfers account, credit side. [<a href="#src-4">4</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-4">4</a></td></tr>
+<tr id="938"><td><a href="#938">938</a></td><td><p>East West Bank own code: transfer received from another region. [<a href="#src-6">6</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-6">6</a></td></tr>
+<tr id="939"><td><a href="#939">939</a></td><td><p>East West Bank own code: cross-border book credit. [<a href="#src-6">6</a>]</p></td><td>credit</td><td>bank list</td><td><a href="#src-6">6</a></td></tr>
+<tr id="960"><td><a href="#960">960</a></td><td><p>Debit-side prenotification. [<a href="#src-2">2</a>]</p></td><td>debit</td><td>bank list</td><td><a href="#src-2">2</a></td></tr>
+<tr id="968"><td><a href="#968">968</a></td><td><p>Debit adjustment for the smart safe service (SafePoint). [<a href="#src-2">2</a>]</p></td><td>debit</td><td>bank list</td><td><a href="#src-2">2</a></td></tr>
+<tr id="983"><td><a href="#983">983</a></td><td><p>Accelerated transfers account, debit side. [<a href="#src-4">4</a>]</p></td><td>debit</td><td>bank list</td><td><a href="#src-4">4</a></td></tr>
+<tr id="988"><td><a href="#988">988</a></td><td><p>East West Bank own code: transfer sent to another region. [<a href="#src-6">6</a>]</p></td><td>debit</td><td>bank list</td><td><a href="#src-6">6</a></td></tr>
+<tr id="989"><td><a href="#989">989</a></td><td><p>East West Bank own code: cross-border book debit. [<a href="#src-6">6</a>]</p></td><td>debit</td><td>bank list</td><td><a href="#src-6">6</a></td></tr>
+</tbody>
+</table>
+<h2>Sources</h2>
+<ol>
+<li id="src-1"><a href="https://www.bai.org/docs/default-source/libraries/site-general-downloads/cash_management_2005.pdf">https://www.bai.org/docs/default-source/libraries/site-general-downloads/cash_management_2005.pdf</a><br>BAI copyright 2005: no reproduction without written permission. Only the code numbers and their sense are recorded, in our own words.</li>
+<li id="src-2"><a href="https://www.renasantbank.com/-/media/renasantbank/pdfs/bai-code-sheet.pdf">https://www.renasantbank.com/-/media/renasantbank/pdfs/bai-code-sheet.pdf</a><br>no terms stated in the sheet</li>
+<li id="src-3"><a href="https://prd.ssbcdn.com/ssbweb/media/pdf/ssb-bai2-format-v3-jan-2025-rev.pdf">https://prd.ssbcdn.com/ssbweb/media/pdf/ssb-bai2-format-v3-jan-2025-rev.pdf</a><br>no terms stated in the passages read</li>
+<li id="src-4"><a href="https://www.nbc.ca/content/dam/bnc/outils-apps/entreprises/guides/guide-releve-compte-bai-en.pdf">https://www.nbc.ca/content/dam/bnc/outils-apps/entreprises/guides/guide-releve-compte-bai-en.pdf</a><br>no terms stated in the passages read</li>
+<li id="src-5"><a href="https://x9.org/wp-content/uploads/2018/07/BTRS-BAI2-Transaction-Codes-and-Format-to-Support-Real-Time-Payments.pdf">https://x9.org/wp-content/uploads/2018/07/BTRS-BAI2-Transaction-Codes-and-Format-to-Support-Real-Time-Payments.pdf</a><br>no terms stated in the passages read</li>
+<li id="src-6"><a href="https://www.eastwestbank.com/content/dam/ewb-dotcom/docs/business-training-center/BAI2_Reporting_Reference_Guide.pdf">https://www.eastwestbank.com/content/dam/ewb-dotcom/docs/business-training-center/BAI2_Reporting_Reference_Guide.pdf</a><br>no terms stated in the passages read</li>
+</ol>
+<h2>Not read</h2>
+<ul>
+<li>bai2: main list is the 2005 BAI manual; later X9 additions other than the real-time payment codes were not read</li>
+</ul>
+<p>Convert a file of this format to a table: <a href="bai2-to-excel.html">BAI2 to Excel and CSV converter</a>. The file stays in your browser.</p>
+</main>
+<script>
+(function () {
+  var box = document.getElementById('find');
+  var rows = document.querySelectorAll('tbody tr');
+  var count = document.getElementById('count');
+  box.addEventListener('input', function () {
+    var q = box.value.trim().toLowerCase();
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var hit = q === '' || rows[i].textContent.toLowerCase().indexOf(q) !== -1;
+      rows[i].hidden = !hit;
+      if (hit) { shown += 1; }
+    }
+    count.textContent = shown + ' of ' + rows.length + ' codes shown';
+  });
+})();
+</script>
+</body>
+</html>

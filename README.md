@@ -2,7 +2,7 @@
 
 PlainKitBin publishes structured public-data tools and small developer tools.
 
-- **62 live public Apify Actors**: https://apify.com/plainkitbin
+- **60 live public Apify Actors**: https://apify.com/plainkitbin
 - **5 Official MCP Registry servers** for AI agents, starting with `com.plainkitbin/public-data-actors`
 - **Python CLI tools** on PyPI: `plainkitbin`, `contextpack`, `sqlitemd`, `csv2md`, `reqextract`, `secret-scan-cli`
 
@@ -102,13 +102,12 @@ Minimal MCP client configuration (replace the placeholder with your own Apify to
 
 ## All public Actors on the Apify Store
 
-The 62 public Actors below are published on the Apify Store under the username plainkitbin.
+The 60 public Actors below are published on the Apify Store under the username plainkitbin.
 Each line gives the Actor purpose and its Store page. Catalog pages are at https://plainkitbin.com/.
 
 - **arXiv Paper Scraper: Research Papers & Abstracts**: Extract scientific preprints, paper abstracts, authors, and PDF links from arXiv as structured JSON dataset records for research and citation analysis. https://apify.com/plainkitbin/arxiv-papers
 - **ATS Jobs Scraper: Greenhouse, Lever & Ashby Jobs**: Scrape public job postings from Greenhouse, Lever, Ashby, Workable and Recruitee by company token or 9,761-board keyword search as JSON dataset rows. https://apify.com/plainkitbin/ats-jobs-scraper
 - **AusTender Contracts Scraper: Government Tenders**: Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row. https://apify.com/plainkitbin/austender-contracts
-- **Bulk Email Verifier & Validator: Syntax, MX, Role**: Bulk email verifier and validator: RFC syntax, DNS MX, role accounts, exact match on a built-in disposable list (not exhaustive). https://apify.com/plainkitbin/email-syntax-mx-validator
 - **Canada Health Drug Products Database (DPD) Lookup**: Look up Health Canada Drug Product Database (DPD) records by DIN, brand name or status as JSON rows: ingredients, company and status, priced per row. https://apify.com/plainkitbin/canada-health-drug-products
 - **ChEMBL Bioactivity and Compounds Data Scraper**: Get ChEMBL bioactivity and compound data as JSON rows: IC50 and Ki values by target or molecule, SMILES and IDs, CC BY-SA 3.0 attribution. https://apify.com/plainkitbin/chembl-bioactivity-compounds
 - **Colorado Business Entities: LLCs and Corporations**: Search Colorado business entities by name, city, ZIP, status, type and formation date. https://apify.com/plainkitbin/pd-colorado-entities
@@ -144,7 +143,6 @@ Each line gives the Actor purpose and its Store page. Catalog pages are at https
 - **PLOS ONE Open Articles Scraper: Search API**: Extract open-access research articles and metadata from the PLOS Search API as structured JSON dataset rows for academic analysis and scientific research. https://apify.com/plainkitbin/plos-one-open-articles
 - **PubMed Research Articles & Biomedical Metadata Scraper**: Extract PubMed research article metadata from NIH NCBI E-utilities as structured JSON: PMID, title, journal, publication dates, DOI, PMC ID, ISSN and author count at $0.0018 per article. https://apify.com/plainkitbin/pubmed-research-articles
 - **PyPI Packages Scraper: Python Repository Data**: Scrape the PyPI python repository: version, summary, license and Python requirement for each package name, as JSON rows. https://apify.com/plainkitbin/pypi-packages
-- **Readable Article Text & Web Article Extractor**: Article extractor for readable main text, Markdown, title, author, date, language, word count, and a content hash from a bounded list of article URLs. https://apify.com/plainkitbin/article-extract
 - **RSS Feed to JSON Scraper: Date & Keyword Filter**: Convert public RSS 2.0, RDF, and Atom feeds to JSON dataset rows with titles, links, ISO dates, summaries, and published_after or keyword filters. https://apify.com/plainkitbin/rss-feed-json
 - **RubyGems.org API Scraper: Ruby Gems Packages**: Search rubygems ruby packages and get Ruby gem names, versions, download counts, licenses and source links as JSON rows. https://apify.com/plainkitbin/rubygems-packages
 - **RxNorm NDC Identifiers Scraper by Drug Name**: Turn a drug name into NDC rows with RxCUI, labeler and packaging from the public RxNorm REST API as JSON. https://apify.com/plainkitbin/rxnorm-ndc-identifiers
