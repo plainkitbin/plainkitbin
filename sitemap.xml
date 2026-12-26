@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://plainkitbin.com/</loc><lastmod>2026-12-25T21:36:05Z</lastmod></url>
+<url><loc>https://plainkitbin.com/</loc><lastmod>2026-12-26T22:25:38Z</lastmod></url>
 <url><loc>https://plainkitbin.com/contextpack.html</loc><lastmod>2026-12-26T07:13:13Z</lastmod></url>
 <url><loc>https://plainkitbin.com/sqlitemd.html</loc><lastmod>2026-12-26T07:13:13Z</lastmod></url>
 <url><loc>https://plainkitbin.com/csv2md.html</loc><lastmod>2026-12-26T07:13:13Z</lastmod></url>
 <url><loc>https://plainkitbin.com/reqextract.html</loc><lastmod>2026-12-26T07:13:13Z</lastmod></url>
 <url><loc>https://plainkitbin.com/secret-scan-cli.html</loc><lastmod>2026-12-26T07:13:13Z</lastmod></url>
 <url><loc>https://plainkitbin.com/mcp-public-data-guide.html</loc><lastmod>2026-12-26T03:16:27Z</lastmod></url>
-<url><loc>https://plainkitbin.com/public-data-scrapers-guide.html</loc><lastmod>2026-12-26T03:16:27Z</lastmod></url>
+<url><loc>https://plainkitbin.com/public-data-scrapers-guide.html</loc><lastmod>2026-12-25T22:31:41Z</lastmod></url>
 <url><loc>https://plainkitbin.com/dirsnapshot.html</loc><lastmod>2026-12-26T07:13:13Z</lastmod></url>
 <url><loc>https://plainkitbin.com/actors.html</loc><lastmod>2026-12-26T03:16:27Z</lastmod></url>
 <url><loc>https://plainkitbin.com/mt940-to-excel.html</loc><lastmod>2026-12-26T08:16:00Z</lastmod></url>
@@ -69,7 +69,7 @@
 <url><loc>https://plainkitbin.com/actor-pd-us-building-permits.html</loc><lastmod>2026-12-25T08:25:44Z</lastmod></url>
 <url><loc>https://plainkitbin.com/actor-pd-us-congress.html</loc><lastmod>2026-12-19T13:11:16Z</lastmod></url>
 <url><loc>https://plainkitbin.com/actor-pd-us-education.html</loc><lastmod>2026-12-25T21:32:40Z</lastmod></url>
-<url><loc>https://plainkitbin.com/actor-pd-us-ofac-sanctions.html</loc><lastmod>2026-12-19T12:43:07Z</lastmod></url>
+<url><loc>https://plainkitbin.com/actor-pd-us-ofac-sanctions.html</loc><lastmod>2026-12-26T22:25:38Z</lastmod></url>
 <url><loc>https://plainkitbin.com/actor-pd-us-sled-bids.html</loc><lastmod>2026-12-19T12:40:35Z</lastmod></url>
 <url><loc>https://plainkitbin.com/actor-pdf-extract.html</loc><lastmod>2026-12-25T19:27:28Z</lastmod></url>
 <url><loc>https://plainkitbin.com/actor-plos-one-open-articles.html</loc><lastmod>2026-12-25T20:31:25Z</lastmod></url>
