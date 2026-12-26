@@ -7,6 +7,10 @@
 <title>camt.053 to Excel and CSV converter, free and offline</title>
 <meta name="description" content="Turn a camt.053 XML statement into a CSV table for Excel. Works in your browser; the XML is not uploaded.">
 <link rel="canonical" href="https://plainkitbin.com/camt053-to-excel.html">
+<link rel="alternate" hreflang="en" href="https://plainkitbin.com/camt053-to-excel.html">
+<link rel="alternate" hreflang="de" href="https://plainkitbin.com/camt053-in-excel-umwandeln.html">
+<link rel="alternate" hreflang="nl" href="https://plainkitbin.com/camt053-naar-excel.html">
+<link rel="alternate" hreflang="x-default" href="https://plainkitbin.com/camt053-to-excel.html">
 <link rel="icon" href="data:,">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "Turn a camt.053 XML statement into a CSV table for Excel. Works in your browser; the XML is not uploaded.", "inLanguage": "en", "name": "camt.053 to Excel and CSV converter", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/camt053-to-excel.html"}</script>
 <style>
@@ -146,7 +150,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <body>
 <main>
 <h1>camt.053 to Excel and CSV converter</h1>
-<p>To turn camt.053 into Excel or CSV, drop the XML file into the box below and save the CSV, then open it in Excel. The converter reads ISO 20022 camt.052, camt.053 and camt.054 XML in your own browser, the file stays on your computer and your file is never sent.</p>
+<p>To turn camt.053 into Excel or CSV, drop the XML file into the box below and save the CSV, then open it in Excel. The converter reads ISO 20022 camt.052, camt.053 and camt.054 XML in your browser: the file stays on your computer and is never sent anywhere.</p>
 <section id="tool" aria-label="camt.053 to Excel and CSV converter">
 <div class="bar">
 <label><span data-t="language"></span> <select id="language">
@@ -257,8 +261,8 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <p>Newer schema versions put the name one level deeper, under Pty/Nm. Old converters miss it. This reader looks in both places.</p>
 <h3>One entry, but the bank says there were many payments</h3>
 <p>A batch booking is one Ntry with several TxDtls. The table keeps one row with the booked total, so your sum stays right.</p>
-<h3>The download is a zip file</h3>
-<p>Some portals deliver camt files packed. Unpack the archive first; the converter refuses a zip and tells you so.</p>
+<h3>Excel shows nested XML tags instead of a table</h3>
+<p>A camt.053 file is nested XML, not a flat spreadsheet. This reader flattens each booked entry into one row with date, amount, counterparty, description and reference.</p>
 <h2>The camt.053 completeness proof</h2>
 <p>The converter takes OPBD (or PRCD), adds all entries whose status is BOOK and whose currency is that of the account, and compares with CLBD. Pending entries appear in the table but stay out of the sum.</p>
 <h2>Limits of this camt.053 page</h2>
@@ -268,13 +272,15 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>No validation against the XSD schema of your bank.</li>
 <li>No conversion from camt.053 back into MT940.</li>
 </ul>
-<!-- PAID_EDITION {"link": "View the paid camt edition", "sentence": "If you receive camt files every day, the paid edition converts a whole folder into one XLSX."} -->
+<p>If you receive camt files every day, the paid edition converts a whole folder into one XLSX. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1">View the paid camt edition</a></p>
 <nav class="sisters" aria-label="Converters">
 <a href="mt940-to-excel.html">MT940 to Excel</a>
 <a href="bai2-to-excel.html">BAI2 to Excel</a>
 <a href="ofx-to-excel.html">OFX to Excel</a>
 <a href="norma-43-a-excel.html">Norma 43 a Excel</a>
 <a href="coda-naar-excel.html">CODA naar Excel</a>
+<a href="camt053-in-excel-umwandeln.html" hreflang="de" lang="de">camt.053 in Excel (Deutsch)</a>
+<a href="camt053-naar-excel.html" hreflang="nl" lang="nl">CAMT.053 naar Excel (Nederlands)</a>
 <a href="camt053-transaction-codes.html">CAMT.053 transaction codes</a>
 <a href="bank-statement-sample-files.html">Sample bank statement files</a>
 <a href="index.html">PlainKitBin</a>

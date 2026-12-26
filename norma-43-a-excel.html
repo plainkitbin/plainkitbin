@@ -5,10 +5,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3Pi+PRTHYfVjpa3d/9dOAjr/RkgPJI2ljnsIQLubUHo=' 'sha256-OjLWpQHFuZ+WJjT27HfJZzLdi1Y0vB6NeCWkpJN+Rrw='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Norma 43 a Excel: conversor online gratis en su navegador</title>
-<meta name="description" content="Convierta un fichero Norma 43 (cuaderno 43) del banco a una tabla para Excel. El archivo no se sube a ningún sitio.">
+<meta name="description" content="Convierta un fichero Norma 43 (Cuaderno 43) del banco a una tabla para Excel. El fichero no se sube a ningún servidor.">
 <link rel="canonical" href="https://plainkitbin.com/norma-43-a-excel.html">
 <link rel="icon" href="data:,">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "Convierta un fichero Norma 43 (cuaderno 43) del banco a una tabla para Excel. El archivo no se sube a ning\u00fan sitio.", "inLanguage": "es", "name": "Conversor Norma 43 a Excel", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/norma-43-a-excel.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "Convierta un fichero Norma 43 (Cuaderno 43) del banco a una tabla para Excel. El fichero no se sube a ning\u00fan servidor.", "inLanguage": "es", "name": "Conversor Norma 43 a Excel", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/norma-43-a-excel.html"}</script>
 <style>
 :root {
   color-scheme: light dark;
@@ -146,7 +146,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <body>
 <main>
 <h1>Conversor Norma 43 a Excel</h1>
-<p>Para pasar la Norma 43 a Excel, elija el fichero del banco en el recuadro y descargue el CSV, que Excel abre directamente. El conversor lee el cuaderno 43 de la AEB (.n43, .q43, .c43, .txt) dentro de su navegador: el archivo se queda en su ordenador y nunca se envía.</p>
+<p>Para pasar la Norma 43 a Excel, elija el fichero del banco en el recuadro y descargue el CSV, que Excel abre directamente. El conversor lee el Cuaderno 43 de la AEB (.n43, .q43, .c43, .txt) dentro de su navegador: el fichero permanece en su ordenador y nunca se envía.</p>
 <section id="tool" aria-label="Conversor Norma 43 a Excel">
 <div class="bar">
 <label><span data-t="language"></span> <select id="language">
@@ -206,7 +206,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 </div>
 </section>
 <h2>Cómo comprobar que el fichero no sale de su equipo</h2>
-<p>Abra las herramientas de desarrollo, pestaña Red, y cargue un extracto: no aparece ninguna petición nueva. También puede desconectar internet después de abrir la página y convertir igualmente.</p>
+<p>Abra las herramientas de desarrollo, pestaña Red, y cargue un extracto: no aparece ninguna petición nueva. También puede desconectar internet después de abrir la página y hacer la conversión igualmente.</p>
 <h2>Ejemplo resuelto: registros de 80 posiciones y la tabla</h2>
 <p>A la izquierda, un extracto inventado con un recibo y un cobro tal como lo entrega el banco; a la derecha, lo que la página obtiene de él.</p>
 <div class="compare"><div><pre tabindex="0">119999000100000123452612012612312000000001500009783EMPRESA INVENTADA            
@@ -229,27 +229,27 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <tr><td>20/12/2026</td><td>20/12/2026</td><td>484,00</td><td>TRANSFERENCIA DE CLIENTE FICTICIO FACTURA 2026-031</td><td></td><td>FACTURA 2026-031</td></tr>
 </tbody></table></div>
 </div></div>
-<p>Saldo inicial 1.500,00, menos 62,50, más 484,00, da el saldo final 1.921,50 declarado.</p>
+<p>El saldo inicial (1.500,00), menos 62,50 y más 484,00, cuadra con el saldo final declarado (1.921,50).</p>
 <h2>Qué significa cada registro</h2>
 <div class="scroll" tabindex="0"><table><thead><tr><th>Registro</th><th>Contenido</th></tr></thead><tbody>
 <tr><td><code>11</code></td><td>Cabecera de cuenta: entidad, oficina, cuenta, fechas, saldo inicial y divisa.</td></tr>
-<tr><td><code>22</code></td><td>Movimiento principal: fechas, concepto común, signo, importe y referencias.</td></tr>
+<tr><td><code>22</code></td><td>Movimiento principal: fechas, código de concepto común, clave de debe o haber, importe y referencias.</td></tr>
 <tr><td><code>23</code></td><td>Conceptos complementarios del movimiento anterior.</td></tr>
-<tr><td><code>24</code></td><td>Importe en la divisa original, si la hay.</td></tr>
+<tr><td><code>24</code></td><td>Importe en la divisa original, si difiere de la cuenta.</td></tr>
 <tr><td><code>33</code></td><td>Fin de cuenta: número y suma de apuntes y saldo final.</td></tr>
 <tr><td><code>88</code></td><td>Fin de fichero con el número de registros.</td></tr>
 </tbody></table></div>
 <h2>Errores habituales con la Norma 43</h2>
 <h3>Los importes salen multiplicados por cien</h3>
-<p>El fichero escribe 00000000006250 para 62,50: los dos decimales van implícitos. Un importador de texto no lo sabe; esta página los coloca.</p>
+<p>El fichero escribe 00000000006250 para 62,50: los dos decimales van implícitos. Una importación de texto normal no lo interpreta; esta página coloca la coma decimal.</p>
 <h3>Los cargos aparecen como positivos</h3>
-<p>No hay signo menos. La posición del signo vale 1 para el debe y 2 para el haber, y la tabla muestra el debe como importe negativo.</p>
-<h3>La Ñ o los acentos se ven mal</h3>
-<p>Algunos bancos entregan el fichero en una codificación antigua. La página lee UTF-8 o Windows-1252; si ve símbolos extraños, guarde el fichero como UTF-8.</p>
+<p>No hay signo menos. La clave del registro 22 vale 1 para el debe y 2 para el haber; la tabla muestra los cargos en negativo.</p>
+<h3>El concepto viene partido y el programa contable rechaza el fichero</h3>
+<p>Los conceptos largos se reparten en varios registros 23 de dos bloques de 38 caracteres, y algunos programas fallan si una referencia lleva letras o signos. Esta página une las líneas del movimiento y lee también referencias alfanuméricas.</p>
 <h3>Falta el final del extracto</h3>
 <p>Una descarga cortada no trae los registros 33 u 88. La página lo avisa y no da el extracto por completo.</p>
 <h2>Cómo se hace el cuadre de saldo</h2>
-<p>La página suma al saldo inicial del registro 11 todos los movimientos 22 y compara el resultado con el saldo final del registro 33. Además revisa el número de apuntes y las sumas de debe y haber que declara el banco.</p>
+<p>La página suma al saldo inicial del registro 11 todos los movimientos 22 y compara el resultado con el saldo final del registro 33. Además, comprueba el número de apuntes y las sumas de debe y haber declaradas por el banco.</p>
 <h2>Lo que esta página no hace</h2>
 <ul>
 <li>Convierte un solo fichero cada vez y el CSV gratuito incluye los 50 primeros movimientos.</li>
@@ -257,7 +257,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>No genera ficheros Norma 43 ni los envía al programa de contabilidad.</li>
 <li>No lee extractos en PDF.</li>
 </ul>
-<!-- PAID_EDITION {"link": "Ver la edición de pago para Norma 43", "sentence": "Si maneja muchos ficheros del cuaderno 43, hay una edición de pago que los une en un solo Excel."} -->
+<p>Si trabaja con muchos ficheros del Cuaderno 43, hay una edición de pago que los reúne en un solo libro Excel. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1">Ver la edición de pago para Norma 43</a></p>
 <nav class="sisters" aria-label="Converters">
 <a href="mt940-to-excel.html">MT940 to Excel</a>
 <a href="camt053-to-excel.html">camt.053 to Excel</a>

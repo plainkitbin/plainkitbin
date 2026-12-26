@@ -146,7 +146,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <body>
 <main>
 <h1>BAI2 to Excel and CSV converter</h1>
-<p>To get BAI2 into Excel, open your .bai or .txt report below and download CSV, which Excel reads without an import wizard on most systems. The page decodes BAI2 balance and transaction records locally in your browser; the report stays on your machine and your file is never sent.</p>
+<p>To get BAI2 into Excel, open your .bai or .txt report below and download CSV, which Excel reads without an import wizard on most systems. The page decodes BAI2 balance and transaction records locally in your browser; the report stays on your computer and is never sent anywhere.</p>
 <section id="tool" aria-label="BAI2 to Excel and CSV converter">
 <div class="bar">
 <label><span data-t="language"></span> <select id="language">
@@ -235,7 +235,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <div class="scroll" tabindex="0"><table><thead><tr><th>Record</th><th>Meaning</th></tr></thead><tbody>
 <tr><td><code>01</code></td><td>File header: sender, receiver, creation date.</td></tr>
 <tr><td><code>02</code></td><td>Group header: banks, as-of date, currency.</td></tr>
-<tr><td><code>03</code></td><td>Account and its summary codes, such as 010 opening and 015 closing ledger.</td></tr>
+<tr><td><code>03</code></td><td>Account and its summary codes, such as 010 opening and 015 closing ledger balances.</td></tr>
 <tr><td><code>16</code></td><td>One transaction: type code, amount, funds type, references, text.</td></tr>
 <tr><td><code>88</code></td><td>Continuation of the record before it.</td></tr>
 <tr><td><code>49 / 98 / 99</code></td><td>Account, group and file trailers with control totals.</td></tr>
@@ -250,7 +250,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <h3>Control totals do not match</h3>
 <p>Trailers 49, 98 and 99 carry sums and record counts. A mismatch usually means a truncated or edited file; each one is listed as a warning.</p>
 <h2>Balance proof for a BAI2 account</h2>
-<p>When the 03 record states both 010 and 015, the converter adds all detail amounts to the opening ledger balance and compares. Files that carry only summaries, with no detail records, cannot be proved.</p>
+<p>When the 03 record states both 010 and 015, the converter adds all detail amounts to the opening ledger balance and compares the total with the closing balance. Files that carry only summaries, with no detail records, cannot be proved.</p>
 <h2>What the BAI2 page leaves to you</h2>
 <ul>
 <li>A single report per load, with up to 50 rows in the free CSV.</li>
@@ -258,7 +258,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>No lockbox image files and no BTRS delivery or scheduling.</li>
 <li>No bank reconciliation against your ledger.</li>
 </ul>
-<!-- PAID_EDITION {"link": "Paid BAI2 edition details", "sentence": "For daily BAI2 reporting across several accounts there is a paid edition with XLSX output."} -->
+<p>For daily BAI2 reporting across several accounts there is a paid edition with XLSX output. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1">Paid BAI2 edition details</a></p>
 <nav class="sisters" aria-label="Converters">
 <a href="mt940-to-excel.html">MT940 to Excel</a>
 <a href="camt053-to-excel.html">camt.053 to Excel</a>

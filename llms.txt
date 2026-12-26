@@ -8,8 +8,16 @@
 - [camt.053 to Excel and CSV converter, free and offline](https://plainkitbin.com/camt053-to-excel.html): Turn a camt.053 XML statement into a CSV table for Excel. Works in your browser; the XML is not uploaded.
 - [BAI2 to Excel and CSV converter, free in the browser](https://plainkitbin.com/bai2-to-excel.html): Read a BAI2 cash management file as a table and save CSV for Excel. The bank file is not uploaded anywhere.
 - [OFX to Excel converter, also QFX to CSV, free](https://plainkitbin.com/ofx-to-excel.html): Open an OFX or QFX bank download as a table and save CSV for Excel. Nothing is uploaded from your computer.
-- [Norma 43 a Excel: conversor online gratis en su navegador](https://plainkitbin.com/norma-43-a-excel.html): Convierta un fichero Norma 43 (cuaderno 43) del banco a una tabla para Excel. El archivo no se sube a ningún sitio.
-- [CODA-bestand openen en naar Excel omzetten, gratis](https://plainkitbin.com/coda-naar-excel.html): CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet geüpload. Aussi en français.
+- [Norma 43 a Excel: conversor online gratis en su navegador](https://plainkitbin.com/norma-43-a-excel.html): Convierta un fichero Norma 43 (Cuaderno 43) del banco a una tabla para Excel. El fichero no se sube a ningún servidor.
+- [CODA-bestand openen en naar Excel omzetten, gratis](https://plainkitbin.com/coda-naar-excel.html): CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet geüpload.
+- [MT940 in Excel umwandeln: Datei öffnen, kostenlos](https://plainkitbin.com/mt940-in-excel-umwandeln.html): MT940-Datei (.sta) in Excel öffnen: im Browser umwandeln und als CSV speichern. Die Datei wird nicht hochgeladen.
+- [camt.053 in Excel umwandeln: XML-Datei öffnen, gratis](https://plainkitbin.com/camt053-in-excel-umwandeln.html): CAMT-Datei in Excel umwandeln: camt.053-XML im Browser lesen und als CSV speichern, ohne Upload.
+- [MT940-bestand openen in Excel: MT940 naar Excel, gratis](https://plainkitbin.com/mt940-naar-excel.html): MT940-bestand openen zonder boekhoudpakket: in de browser omzetten naar CSV voor Excel. Geen upload.
+- [CAMT.053-bestand openen: camt naar Excel, gratis](https://plainkitbin.com/camt053-naar-excel.html): Een camt-bestand lezen zonder boekhoudpakket: camt.053 in de browser omzetten naar CSV voor Excel.
+- [Fichier CODA vers Excel : ouvrir et lire un CODA, gratuit](https://plainkitbin.com/coda-vers-excel.html): Lire un fichier CODA d'une banque belge et l'exporter en CSV pour Excel, dans le navigateur, sans envoi du fichier.
+- [Rabobank MT940- of CAMT.053-bestand downloaden en openen in Excel](https://plainkitbin.com/rabobank-mt940-excel.html): Waar Rabobank de MT940-download zet, wat u over CAMT.053 moet weten en hoe u het bestand gratis in de browser omzet voor Excel.
+- [ABN AMRO MT940 format en afschriften in Excel openen](https://plainkitbin.com/abn-amro-mt940-excel.html): ABN AMRO geeft zelf een xls-download. Hebt u al een MT940- of camt.053-bestand, zet dat dan gratis in de browser om voor Excel.
+- [bunq CSV export, or open a bunq MT940 file in Excel](https://plainkitbin.com/bunq-mt940-excel.html): bunq gives CSV in its app, which Excel opens. If you already have a bunq MT940 file, turn it into a table in your browser, free.
 - [MT940 sample file download, camt.053 example XML, BAI2 sample file](https://plainkitbin.com/bank-statement-sample-files.html): MT940 sample file download, camt.053 example XML and BAI2 sample file, with OFX, Norma 43 and CODA examples. Invented data, every part explained.
 
 ## Bank statement code lookup (one page per code list, in your browser)
@@ -28,14 +36,14 @@
 - Description: Company, school & contract registers via Apify MCP: US, EU, UK, France, Norway, Taiwan, Spain, LEI.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 - Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts,plainkitbin/pd-france-company,plainkitbin/norway-brreg-companies,plainkitbin/taiwan-gcis-companies,plainkitbin/pd-spain-borme,plainkitbin/pd-us-congress,plainkitbin/gleif-lei-company-registry,plainkitbin/fdic-bank-institutions,plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders,plainkitbin/eu-ted-procurement-tenders,plainkitbin/pd-us-education,plainkitbin/pd-uae-business,plainkitbin/pd-ucc-lien,plainkitbin/pd-company-employee,plainkitbin/pd-colorado-entities,plainkitbin/pd-ny-corporations,plainkitbin/pd-us-ofac-sanctions,plainkitbin/sec-10k-sections,plainkitbin/pd-fmcsa-carriers,plainkitbin/pd-us-sled-bids
-- Server: `com.plainkitbin/dev-packages-and-earth-data` (version `1.3.0`)
+- Server: `com.plainkitbin/dev-packages-and-earth-data` (version `1.4.0`)
 - Description: PyPI, RubyGems, England planning, NOAA space weather, USGS, and MODIS fire data via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
-- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pypi-packages,plainkitbin/rubygems-packages,plainkitbin/pd-england-planning-scraper,plainkitbin/noaa-space-weather-data,plainkitbin/usgs-water-instantaneous-values,plainkitbin/usgs-earthquake-hazards-feeds,plainkitbin/modis-active-fire-data,plainkitbin/pd-icon,plainkitbin/pd-gb-grid,plainkitbin/pd-github-marketplace,plainkitbin/pd-us-building-permits
-- Server: `com.plainkitbin/jobs-seo-and-web-tools` (version `1.2.0`)
-- Description: Jobs, e-commerce, SEO audits, sitemaps, articles, PDFs, and email validation via Apify MCP.
+- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/pypi-packages,plainkitbin/rubygems-packages,plainkitbin/pd-england-planning-scraper,plainkitbin/noaa-space-weather-data,plainkitbin/usgs-water-instantaneous-values,plainkitbin/usgs-earthquake-hazards-feeds,plainkitbin/modis-active-fire-data,plainkitbin/pd-icon,plainkitbin/pd-gb-grid,plainkitbin/pd-us-building-permits
+- Server: `com.plainkitbin/jobs-seo-and-web-tools` (version `1.3.0`)
+- Description: Jobs, e-commerce, SEO audits, sitemaps, markdown, PDFs, CSV/JSON checks, RSS feeds via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
-- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/greenhouse-jobs-scraper,plainkitbin/shopify-woocommerce-products,plainkitbin/seo-onpage-audit,plainkitbin/sitemap-extract,plainkitbin/article-extract,plainkitbin/markdown-convert,plainkitbin/pdf-extract,plainkitbin/csv-json-integrity,plainkitbin/email-syntax-mx-validator,plainkitbin/rss-feed-json,plainkitbin/career-scraper,plainkitbin/pd-uk-visa-sponsors
+- Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/greenhouse-jobs-scraper,plainkitbin/shopify-woocommerce-products,plainkitbin/seo-onpage-audit,plainkitbin/sitemap-extract,plainkitbin/markdown-convert,plainkitbin/pdf-extract,plainkitbin/csv-json-integrity,plainkitbin/rss-feed-json,plainkitbin/pd-uk-visa-sponsors
 - Server: `com.plainkitbin/pharma-and-research-data` (version `1.3.0`)
 - Description: Recalls, drug data, NPI providers, bioactivity, and scholarly papers via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin

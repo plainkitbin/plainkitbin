@@ -5,10 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V9kz85QqeWbnPwzPJbpzTssO84o/6HMZZgVGdjALdtI=' 'sha256-OjLWpQHFuZ+WJjT27HfJZzLdi1Y0vB6NeCWkpJN+Rrw='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CODA-bestand openen en naar Excel omzetten, gratis</title>
-<meta name="description" content="CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet geüpload. Aussi en français.">
+<meta name="description" content="CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet geüpload.">
 <link rel="canonical" href="https://plainkitbin.com/coda-naar-excel.html">
+<link rel="alternate" hreflang="nl" href="https://plainkitbin.com/coda-naar-excel.html">
+<link rel="alternate" hreflang="fr" href="https://plainkitbin.com/coda-vers-excel.html">
 <link rel="icon" href="data:,">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet ge\u00fcpload. Aussi en fran\u00e7ais.", "inLanguage": "nl", "name": "CODA-bestand openen en naar Excel omzetten", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/coda-naar-excel.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet ge\u00fcpload.", "inLanguage": "nl", "name": "CODA-bestand openen en naar Excel omzetten", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/coda-naar-excel.html"}</script>
 <style>
 :root {
   color-scheme: light dark;
@@ -208,7 +210,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <h2>Zelf nagaan dat er niets wordt verstuurd</h2>
 <p>Open de ontwikkelaarstools, tabblad Netwerk, en laad een CODA-bestand: er verschijnt geen nieuwe regel. U kunt ook na het laden van de pagina de internetverbinding verbreken en toch omzetten.</p>
 <h2>Voorbeeld: CODA-regels van 128 tekens en de tabel</h2>
-<p>Links een verzonnen afschrift met een betaling en een ontvangst zoals de bank het aanlevert, rechts wat deze pagina ervan maakt.</p>
+<p>Links een verzonnen rekeninguittreksel met een betaling en een ontvangst zoals de bank het aanlevert, rechts wat deze pagina ervan maakt.</p>
 <div class="compare"><div><pre tabindex="0">0000031122600005                                                                                                               2
 10012000123456748 EUR                     0000000002500000011226VOORBEELD BV                                                 012
 2100010000REF0000000001        1000000000121000081226001500000HUUR KANTOOR DECEMBER                                08122601201 0
@@ -242,11 +244,11 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <tr><td><code>9</code></td><td>Einde met aantal records en totalen debet en credit.</td></tr>
 </tbody></table></div>
 <h2>Veelvoorkomende problemen met CODA</h2>
-<h3>Kladblok toont alleen onleesbare kolommen</h3>
+<h3>Kladblok toont alleen reeksen cijfers en letters</h3>
 <p>CODA is een vaste opmaak: elke positie heeft een betekenis. Open het bestand niet in een tekstverwerker en bewaar het niet opnieuw, maar zet het hier om.</p>
 <h3>Bedragen zijn duizend keer te groot</h3>
 <p>CODA schrijft drie decimalen zonder komma, en het teken is 0 voor credit en 1 voor debet. De omzetter plaatst de komma en het minteken.</p>
-<h3>Een verzamelbetaling telt dubbel</h3>
+<h3>Geglobaliseerde verrichtingen tellen dubbel</h3>
 <p>Een globalisatie heeft een totaalregel en detailregels. Alleen het totaal komt in de tabel; de details blijven eraan gekoppeld.</p>
 <h3>Regels zijn korter of afgebroken</h3>
 <p>Sommige mailprogramma&#x27;s knippen spaties aan het einde af of breken lange regels. Vraag het bestand dan opnieuw op bij de bank of het boekhoudpakket.</p>
@@ -259,18 +261,16 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>Geen boeking in uw boekhouding en geen koppeling met de bank.</li>
 <li>Geen PDF-rekeninguittreksels.</li>
 </ul>
-<section lang="fr">
-<h2>En français : lire un fichier CODA</h2>
-<p>Pour ouvrir un fichier CODA dans Excel, choisissez-le dans le cadre en haut de la page puis téléchargez le CSV. La lecture se fait dans votre navigateur : le fichier reste sur votre ordinateur et n&#x27;est jamais envoyé.</p>
-<p>La page vérifie que l&#x27;ancien solde augmenté des mouvements donne le nouveau solde. Les montants à trois décimales, le signe débit ou crédit et la communication structurée +++123/4567/89002+++ sont traduits dans le tableau. Choisissez la langue Français en haut du convertisseur.</p>
-</section>
-<!-- PAID_EDITION {"link": "Bekijk de betalende CODA-versie", "sentence": "Veel CODA-bestanden te verwerken? Er is een betalende versie die een hele map tot één Excel samenvoegt."} -->
+<p>Veel CODA-bestanden te verwerken? Er is een betalende versie die een hele map tot één Excel samenvoegt. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1">Bekijk de betalende CODA-versie</a></p>
 <nav class="sisters" aria-label="Converters">
+<a href="mt940-naar-excel.html">MT940 naar Excel</a>
 <a href="mt940-to-excel.html">MT940 to Excel</a>
+<a href="camt053-naar-excel.html">CAMT.053 naar Excel</a>
 <a href="camt053-to-excel.html">camt.053 to Excel</a>
 <a href="bai2-to-excel.html">BAI2 to Excel</a>
 <a href="ofx-to-excel.html">OFX to Excel</a>
 <a href="norma-43-a-excel.html">Norma 43 a Excel</a>
+<a href="coda-vers-excel.html" hreflang="fr" lang="fr">CODA vers Excel (Français)</a>
 <a href="bank-statement-sample-files.html">Voorbeeldbestanden</a>
 <a href="index.html">PlainKitBin</a>
 </nav>

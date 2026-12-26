@@ -15,6 +15,10 @@ Open a bank statement file in your browser and download it as CSV for Excel. The
 
 Code lookups: [BAI2 codes](https://plainkitbin.com/bai2-code-list.html?d=github) · [MT940 codes](https://plainkitbin.com/mt940-transaction-codes.html?d=github) · [camt.053 codes](https://plainkitbin.com/camt053-transaction-codes.html?d=github)
 
+In German, Dutch and French: [MT940 in Excel (Deutsch)](https://plainkitbin.com/mt940-in-excel-umwandeln.html?d=github) · [camt.053 in Excel (Deutsch)](https://plainkitbin.com/camt053-in-excel-umwandeln.html?d=github) · [MT940 naar Excel (Nederlands)](https://plainkitbin.com/mt940-naar-excel.html?d=github) · [CAMT.053 naar Excel (Nederlands)](https://plainkitbin.com/camt053-naar-excel.html?d=github) · [CODA vers Excel (Français)](https://plainkitbin.com/coda-vers-excel.html?d=github)
+
+By bank: [Rabobank (Nederlands)](https://plainkitbin.com/rabobank-mt940-excel.html?d=github) · [ABN AMRO (Nederlands)](https://plainkitbin.com/abn-amro-mt940-excel.html?d=github) · [bunq (English)](https://plainkitbin.com/bunq-mt940-excel.html?d=github)
+
 Sample files to try: [Sample bank statement files](https://plainkitbin.com/bank-statement-sample-files.html?d=github)
 
 ## Public-data Actors and developer tools
@@ -89,12 +93,12 @@ Each server runs through Apify's hosted MCP endpoint and uses your own Apify acc
 - `com.plainkitbin/company-and-contract-registers` v1.6.0, 21 tools
   - Company, school & contract registers via Apify MCP: US, EU, UK, France, Norway, Taiwan, Spain, LEI.
   - Streamable HTTP endpoint: https://mcp.apify.com?tools=plainkitbin/pd-gov-contracts,plainkitbin/pd-france-company,plainkitbin/norway-brreg-companies,plainkitbin/taiwan-gcis-companies,plainkitbin/pd-spain-borme,plainkitbin/pd-us-congress,plainkitbin/gleif-lei-company-registry,plainkitbin/fdic-bank-institutions,plainkitbin/sec-form-d-funding-leads,plainkitbin/uk-contracts-finder-tenders,plainkitbin/eu-ted-procurement-tenders,plainkitbin/pd-us-education,plainkitbin/pd-uae-business,plainkitbin/pd-ucc-lien,plainkitbin/pd-company-employee,plainkitbin/pd-colorado-entities,plainkitbin/pd-ny-corporations,plainkitbin/pd-us-ofac-sanctions,plainkitbin/sec-10k-sections,plainkitbin/pd-fmcsa-carriers,plainkitbin/pd-us-sled-bids
-- `com.plainkitbin/dev-packages-and-earth-data` v1.3.0, 11 tools
+- `com.plainkitbin/dev-packages-and-earth-data` v1.4.0, 10 tools
   - PyPI, RubyGems, England planning, NOAA space weather, USGS, and MODIS fire data via Apify MCP.
-  - Streamable HTTP endpoint: https://mcp.apify.com?tools=plainkitbin/pypi-packages,plainkitbin/rubygems-packages,plainkitbin/pd-england-planning-scraper,plainkitbin/noaa-space-weather-data,plainkitbin/usgs-water-instantaneous-values,plainkitbin/usgs-earthquake-hazards-feeds,plainkitbin/modis-active-fire-data,plainkitbin/pd-icon,plainkitbin/pd-gb-grid,plainkitbin/pd-github-marketplace,plainkitbin/pd-us-building-permits
-- `com.plainkitbin/jobs-seo-and-web-tools` v1.2.0, 12 tools
-  - Jobs, e-commerce, SEO audits, sitemaps, articles, PDFs, and email validation via Apify MCP.
-  - Streamable HTTP endpoint: https://mcp.apify.com?tools=plainkitbin/greenhouse-jobs-scraper,plainkitbin/shopify-woocommerce-products,plainkitbin/seo-onpage-audit,plainkitbin/sitemap-extract,plainkitbin/article-extract,plainkitbin/markdown-convert,plainkitbin/pdf-extract,plainkitbin/csv-json-integrity,plainkitbin/email-syntax-mx-validator,plainkitbin/rss-feed-json,plainkitbin/career-scraper,plainkitbin/pd-uk-visa-sponsors
+  - Streamable HTTP endpoint: https://mcp.apify.com?tools=plainkitbin/pypi-packages,plainkitbin/rubygems-packages,plainkitbin/pd-england-planning-scraper,plainkitbin/noaa-space-weather-data,plainkitbin/usgs-water-instantaneous-values,plainkitbin/usgs-earthquake-hazards-feeds,plainkitbin/modis-active-fire-data,plainkitbin/pd-icon,plainkitbin/pd-gb-grid,plainkitbin/pd-us-building-permits
+- `com.plainkitbin/jobs-seo-and-web-tools` v1.3.0, 9 tools
+  - Jobs, e-commerce, SEO audits, sitemaps, markdown, PDFs, CSV/JSON checks, RSS feeds via Apify MCP.
+  - Streamable HTTP endpoint: https://mcp.apify.com?tools=plainkitbin/greenhouse-jobs-scraper,plainkitbin/shopify-woocommerce-products,plainkitbin/seo-onpage-audit,plainkitbin/sitemap-extract,plainkitbin/markdown-convert,plainkitbin/pdf-extract,plainkitbin/csv-json-integrity,plainkitbin/rss-feed-json,plainkitbin/pd-uk-visa-sponsors
 - `com.plainkitbin/pharma-and-research-data` v1.3.0, 14 tools
   - Recalls, drug data, NPI providers, bioactivity, and scholarly papers via Apify MCP.
   - Streamable HTTP endpoint: https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry,plainkitbin/pubmed-research-articles,plainkitbin/pd-ny-nursing

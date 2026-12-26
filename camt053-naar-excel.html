@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lk0D68w4bK0k21gcHPMcHWgeiQ86FBDFEB0Lbp90ZTw=' 'sha256-OjLWpQHFuZ+WJjT27HfJZzLdi1Y0vB6NeCWkpJN+Rrw='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAMT.053-bestand openen: camt naar Excel, gratis</title>
+<meta name="description" content="Een camt-bestand lezen zonder boekhoudpakket: camt.053 in de browser omzetten naar CSV voor Excel.">
+<link rel="canonical" href="https://plainkitbin.com/camt053-naar-excel.html">
+<link rel="alternate" hreflang="en" href="https://plainkitbin.com/camt053-to-excel.html">
+<link rel="alternate" hreflang="de" href="https://plainkitbin.com/camt053-in-excel-umwandeln.html">
+<link rel="alternate" hreflang="nl" href="https://plainkitbin.com/camt053-naar-excel.html">
+<link rel="alternate" hreflang="x-default" href="https://plainkitbin.com/camt053-to-excel.html">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "Een camt-bestand lezen zonder boekhoudpakket: camt.053 in de browser omzetten naar CSV voor Excel.", "inLanguage": "nl", "name": "CAMT.053 naar Excel omzetten", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/camt053-naar-excel.html"}</script>
+<style>
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: 1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.drop {
+  border: 2px dashed currentColor;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0.75rem 0;
+}
+
+.drop .bar {
+  justify-content: center;
+}
+
+button,
+select,
+input[type="search"] {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+}
+
+:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #8888;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+td {
+  min-width: 4rem;
+}
+
+th button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.good::before {
+  content: "\2713\00a0";
+}
+
+.bad {
+  font-weight: bold;
+}
+
+.bad::before {
+  content: "\26a0\00a0";
+}
+
+#warning-list {
+  padding-left: 1.25rem;
+}
+
+#column-choice label {
+  white-space: nowrap;
+}
+
+.quiet {
+  opacity: 0.8;
+}
+
+h1 { line-height: 1.15; }
+main > section, main > p, main > ul, main > h2, main > h3, main > nav { max-width: 60rem; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.compare > div { min-width: 0; }
+pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8rem; }
+#tool { max-width: none; }
+#files th, #files td { min-width: 6rem; }
+#files td:last-child { min-width: 12rem; }
+.compare th, .compare td { overflow-wrap: normal; }
+.sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
+@media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<h1>CAMT.053 naar Excel omzetten</h1>
+<p>Zo kunt u een CAMT-bestand lezen: kies de XML hieronder, sla de CSV op en open die in Excel. De pagina leest camt.052, camt.053 en camt.054 in uw eigen browser en stuurt niets door.</p>
+<section id="tool" aria-label="CAMT.053 naar Excel omzetten">
+<div class="bar">
+<label><span data-t="language"></span> <select id="language">
+<option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option>
+<option value="nl">Nederlands</option><option value="fr">Français</option></select></label>
+<label><span data-t="date"></span> <select id="date-form">
+<option value="iso">2026-12-31</option><option value="dmy">31/12/2026</option>
+<option value="dmy.">31.12.2026</option><option value="mdy">12/31/2026</option></select></label>
+<label><span data-t="decimal"></span> <select id="decimal-mark">
+<option value="." data-t="point"></option><option value="," data-t="comma"></option></select></label>
+<label><span data-t="separator"></span> <select id="separator">
+<option value="," data-t="comma"></option><option value=";" data-t="semicolon"></option><option value="	" data-t="tab"></option></select></label>
+</div>
+<div class="bar" id="qif-options" hidden>
+<label><span data-t="qifDate"></span> <select id="qif-date">
+<option value="" data-t="automatic"></option><option value="DMY" data-t="dayFirst"></option><option value="MDY" data-t="monthFirst"></option></select></label>
+<label><span data-t="qifMark"></span> <select id="qif-mark">
+<option value="" data-t="automatic"></option><option value="." data-t="point"></option><option value="," data-t="comma"></option></select></label>
+</div>
+<div class="drop">
+<p data-t="drop"></p>
+<div class="bar">
+<button type="button" id="choose" data-t="choose"></button>
+<button type="button" id="folder" class="full-only" data-t="folder" hidden></button>
+<button type="button" id="clear" data-t="clear" hidden></button>
+</div>
+<div class="bar"><button type="button" id="sample">Verzonnen CAMT.053-voorbeeld laden</button></div>
+<input type="file" id="pick-files" hidden>
+<input type="file" id="pick-folder" webkitdirectory hidden>
+</div>
+<p id="status" role="status"></p>
+<div id="results" hidden>
+<h2 data-t="files"></h2>
+<div class="scroll" tabindex="0">
+<table id="files"><thead><tr>
+<th scope="col" data-t="file"></th><th scope="col" data-t="format"></th><th scope="col" data-t="account"></th>
+<th scope="col" data-t="period"></th><th scope="col" data-t="count"></th><th scope="col" data-t="check"></th>
+</tr></thead><tbody id="file-rows"></tbody></table>
+</div>
+<h2 data-t="warnings"></h2>
+<p class="quiet" data-t="warningsNote"></p>
+<p id="no-warnings" data-t="none"></p>
+<ul id="warning-list"></ul>
+<h2 data-t="download"></h2>
+<div class="bar free-only" hidden>
+<button type="button" id="save-free" data-t="freeDownload"></button>
+</div>
+<h2 data-t="table"></h2>
+<div class="bar">
+<label><span data-t="search"></span> <input type="search" id="search"></label>
+<span id="shown" role="status"></span>
+</div>
+<details><summary data-t="columns"></summary><div class="bar" id="column-choice"></div></details>
+<div class="scroll" tabindex="0">
+<table id="transactions"><thead><tr id="head-row"></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</div>
+</section>
+<h2>Zien dat het camt-bestand bij u blijft</h2>
+<p>Houd het tabblad Netwerk van de ontwikkelaarstools open terwijl u een camt.053-bestand kiest: er gaat geen enkel verzoek uit. Zonder internet werkt het na het laden ook.</p>
+<h2>Voorbeeld: CAMT.053-XML en de tabel</h2>
+<p>Een verzonnen afschrift met een ontvangst en een betaling, als XML en als gelezen tabel.</p>
+<div class="compare"><div><pre tabindex="0">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;Document xmlns=&quot;urn:iso:std:iso:20022:tech:xsd:camt.053.001.02&quot;&gt;
+&lt;BkToCstmrStmt&gt;&lt;Stmt&gt;&lt;Id&gt;VOORBEELD-12&lt;/Id&gt;
+&lt;Acct&gt;&lt;Id&gt;&lt;IBAN&gt;NL02ABNA0123456789&lt;/IBAN&gt;&lt;/Id&gt;&lt;Ccy&gt;EUR&lt;/Ccy&gt;&lt;/Acct&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;OPBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;980.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-01&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;CLBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;1327.55&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-31&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;423.50&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Sts&gt;BOOK&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-09&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-09&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;Refs&gt;&lt;EndToEndId&gt;INV-2026-052&lt;/EndToEndId&gt;&lt;/Refs&gt;
+&lt;RltdPties&gt;&lt;Dbtr&gt;&lt;Nm&gt;Bedachte Bloemist BV&lt;/Nm&gt;&lt;/Dbtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;&lt;Ustrd&gt;Factuur 2026-052&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;75.95&lt;/Amt&gt;&lt;CdtDbtInd&gt;DBIT&lt;/CdtDbtInd&gt;&lt;Sts&gt;BOOK&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-17&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-17&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;Refs&gt;&lt;EndToEndId&gt;TEL-12-2026&lt;/EndToEndId&gt;&lt;/Refs&gt;
+&lt;RltdPties&gt;&lt;Cdtr&gt;&lt;Nm&gt;Verzonnen Telecom BV&lt;/Nm&gt;&lt;/Cdtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;&lt;Ustrd&gt;Abonnement december&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;/Stmt&gt;&lt;/BkToCstmrStmt&gt;
+&lt;/Document&gt;
+</pre></div><div>
+<div class="scroll" tabindex="0"><table><thead><tr>
+<th>Boekdatum</th>
+<th>Valutadatum</th>
+<th>Bedrag</th>
+<th>Omschrijving</th>
+<th>Tegenpartij</th>
+<th>Betalingskenmerk</th>
+</tr></thead><tbody>
+<tr><td>09/12/2026</td><td>09/12/2026</td><td>423,50</td><td>Factuur 2026-052</td><td>Bedachte Bloemist BV</td><td>INV-2026-052</td></tr>
+<tr><td>17/12/2026</td><td>17/12/2026</td><td>-75,95</td><td>Abonnement december</td><td>Verzonnen Telecom BV</td><td>TEL-12-2026</td></tr>
+</tbody></table></div>
+</div></div>
+<p>980,00 plus 423,50 min 75,95 geeft het vermelde eindsaldo 1327,55.</p>
+<h2>De onderdelen van CAMT.053</h2>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Element</th><th>Inhoud</th></tr></thead><tbody>
+<tr><td><code>Acct/Id</code></td><td>De rekening, meestal als IBAN.</td></tr>
+<tr><td><code>Bal met OPBD / CLBD</code></td><td>Geboekt saldo bij het begin en aan het eind.</td></tr>
+<tr><td><code>Ntry</code></td><td>Eén boeking met bedrag Amt en CdtDbtInd.</td></tr>
+<tr><td><code>CdtDbtInd</code></td><td>CRDT is bij, DBIT is af; het bedrag zelf heeft geen minteken.</td></tr>
+<tr><td><code>EndToEndId</code></td><td>Het kenmerk dat de betaler heeft meegegeven.</td></tr>
+<tr><td><code>RmtInf/Ustrd</code></td><td>De omschrijving als vrije tekst.</td></tr>
+</tbody></table></div>
+<h2>Vragen die mensen over camt-bestanden hebben</h2>
+<h3>Tegenpartij of naam ontbreekt na omzetting</h3>
+<p>Nieuwere CAMT.053-versies zetten de naam dieper in het bestand, onder Pty/Nm. Oudere omzetters laten die kolom leeg; deze pagina leest beide plekken uit.</p>
+<h3>Excel toont een wirwar van XML-kolommen</h3>
+<p>Het bestand is geneste XML, geen lijst. Hier wordt het een tabel met een rij per boeking.</p>
+<h3>Batchboekingen met meerdere details in één post</h3>
+<p>Bij een batch staat er één Ntry-post met meerdere TxDtls-blokken. Sommige pakketten lopen daarop vast; hier blijft één rij met het geboekte totaal staan, zodat de saldocontrole blijft kloppen.</p>
+<h3>Het boekhoudpakket weigert versie 001.08</h3>
+<p>De help van AFAS meldde dat AFAS SB CAMT.053.001.08 niet kon importeren en om 001.02 vroeg; vraag dus welke versie uw pakket leest. Deze pagina leest beide.</p>
+<p>Wij zijn met geen enkele bank verbonden; een bank wordt hier alleen genoemd als herkomst van een bestand.</p>
+<h2>Is het camt-afschrift volledig?</h2>
+<p>De pagina neemt OPBD of PRCD, telt alle geboekte posten in de valuta van de rekening op en vergelijkt met CLBD. Posten in behandeling staan wel in de tabel maar tellen niet mee.</p>
+<h2>Grenzen van de camt-pagina</h2>
+<ul>
+<li>Eén XML-bestand per keer, en de gratis CSV stopt na 50 boekingen.</li>
+<li>Er is geen controle tegen het XSD-schema van uw bank.</li>
+<li>Omzetten van CAMT.053 terug naar MT940 kan niet.</li>
+<li>Er is geen koppeling met uw rekening.</li>
+</ul>
+<p>Krijgt u elke dag camt-bestanden? De betaalde versie zet een hele map in één XLSX. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1">Bekijk de betaalde camt-versie</a></p>
+<p class="bank-pages">Per bank: <a href="abn-amro-mt940-excel.html">ABN AMRO</a></p>
+<nav class="sisters" aria-label="Andere omzetters">
+<a href="mt940-naar-excel.html">MT940 naar Excel</a>
+<a href="bai2-to-excel.html">BAI2 to Excel</a>
+<a href="ofx-to-excel.html">OFX to Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
+<a href="coda-naar-excel.html">CODA naar Excel</a>
+<a href="camt053-to-excel.html" hreflang="en" lang="en">camt.053 to Excel (English)</a>
+<a href="camt053-in-excel-umwandeln.html" hreflang="de" lang="de">camt.053 in Excel (Deutsch)</a>
+<a href="camt053-transaction-codes.html">CAMT.053-transactiecodes (Engels)</a>
+<a href="bank-statement-sample-files.html">Voorbeeldbestanden</a>
+<a href="index.html">PlainKitBin</a>
+</nav>
+<p>Gemaakt met hulp van AI en uitgebracht onder menselijk toezicht.</p>
+<p class="visit-note">Deze pagina telt bezoeken zonder cookies (GoatCounter). Het bestand dat u opent wordt niet verstuurd.</p>
+</main>
+<script>
+const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code": "Transactiecode", "Booking date": "Boekdatum", "Counterparty": "Tegenpartij", "Currency": "Valuta", "Description": "Omschrijving", "File": "Bestand", "Reference": "Betalingskenmerk", "Source line": "Regel in bestand", "Statement": "Afschrift", "Status": "Boekingsstatus", "Value date": "Valutadatum"}, "language": "nl", "sample": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\n\u003cDocument xmlns=\"urn:iso:std:iso:20022:tech:xsd:camt.053.001.02\"\u003e\n\u003cBkToCstmrStmt\u003e\u003cStmt\u003e\u003cId\u003eVOORBEELD-12\u003c/Id\u003e\n\u003cAcct\u003e\u003cId\u003e\u003cIBAN\u003eNL02ABNA0123456789\u003c/IBAN\u003e\u003c/Id\u003e\u003cCcy\u003eEUR\u003c/Ccy\u003e\u003c/Acct\u003e\n\u003cBal\u003e\u003cTp\u003e\u003cCdOrPrtry\u003e\u003cCd\u003eOPBD\u003c/Cd\u003e\u003c/CdOrPrtry\u003e\u003c/Tp\u003e\u003cAmt Ccy=\"EUR\"\u003e980.00\u003c/Amt\u003e\u003cCdtDbtInd\u003eCRDT\u003c/CdtDbtInd\u003e\u003cDt\u003e\u003cDt\u003e2026-12-01\u003c/Dt\u003e\u003c/Dt\u003e\u003c/Bal\u003e\n\u003cBal\u003e\u003cTp\u003e\u003cCdOrPrtry\u003e\u003cCd\u003eCLBD\u003c/Cd\u003e\u003c/CdOrPrtry\u003e\u003c/Tp\u003e\u003cAmt Ccy=\"EUR\"\u003e1327.55\u003c/Amt\u003e\u003cCdtDbtInd\u003eCRDT\u003c/CdtDbtInd\u003e\u003cDt\u003e\u003cDt\u003e2026-12-31\u003c/Dt\u003e\u003c/Dt\u003e\u003c/Bal\u003e\n\u003cNtry\u003e\u003cAmt Ccy=\"EUR\"\u003e423.50\u003c/Amt\u003e\u003cCdtDbtInd\u003eCRDT\u003c/CdtDbtInd\u003e\u003cSts\u003eBOOK\u003c/Sts\u003e\n\u003cBookgDt\u003e\u003cDt\u003e2026-12-09\u003c/Dt\u003e\u003c/BookgDt\u003e\u003cValDt\u003e\u003cDt\u003e2026-12-09\u003c/Dt\u003e\u003c/ValDt\u003e\n\u003cNtryDtls\u003e\u003cTxDtls\u003e\u003cRefs\u003e\u003cEndToEndId\u003eINV-2026-052\u003c/EndToEndId\u003e\u003c/Refs\u003e\n\u003cRltdPties\u003e\u003cDbtr\u003e\u003cNm\u003eBedachte Bloemist BV\u003c/Nm\u003e\u003c/Dbtr\u003e\u003c/RltdPties\u003e\n\u003cRmtInf\u003e\u003cUstrd\u003eFactuur 2026-052\u003c/Ustrd\u003e\u003c/RmtInf\u003e\u003c/TxDtls\u003e\u003c/NtryDtls\u003e\u003c/Ntry\u003e\n\u003cNtry\u003e\u003cAmt Ccy=\"EUR\"\u003e75.95\u003c/Amt\u003e\u003cCdtDbtInd\u003eDBIT\u003c/CdtDbtInd\u003e\u003cSts\u003eBOOK\u003c/Sts\u003e\n\u003cBookgDt\u003e\u003cDt\u003e2026-12-17\u003c/Dt\u003e\u003c/BookgDt\u003e\u003cValDt\u003e\u003cDt\u003e2026-12-17\u003c/Dt\u003e\u003c/ValDt\u003e\n\u003cNtryDtls\u003e\u003cTxDtls\u003e\u003cRefs\u003e\u003cEndToEndId\u003eTEL-12-2026\u003c/EndToEndId\u003e\u003c/Refs\u003e\n\u003cRltdPties\u003e\u003cCdtr\u003e\u003cNm\u003eVerzonnen Telecom BV\u003c/Nm\u003e\u003c/Cdtr\u003e\u003c/RltdPties\u003e\n\u003cRmtInf\u003e\u003cUstrd\u003eAbonnement december\u003c/Ustrd\u003e\u003c/RmtInf\u003e\u003c/TxDtls\u003e\u003c/NtryDtls\u003e\u003c/Ntry\u003e\n\u003c/Stmt\u003e\u003c/BkToCstmrStmt\u003e\n\u003c/Document\u003e\n", "sampleName": "voorbeeld-camt053.xml", "slug": "camt053-naar-excel", "status": {"BOOKED": "geboekt", "PENDING": "in behandeling"}};
+(function (root) {
+  'use strict';
+
+  // ---------------------------------------------------------------------------------------------
+  // Limits (each one comes from a definition, not from taste)
+  // ---------------------------------------------------------------------------------------------
+  // ISO 20022 amounts have at most 18 digits; twice that leaves room for any bank habit.
+  const MAX_AMOUNT_DIGITS = 36;
+  // camt documents nest about a dozen levels; far deeper input is not a statement.
+  const MAX_XML_DEPTH = 200;
+  // Keeps memory bounded for a broken file in which every line is unreadable.
+  const MAX_LISTED_WARNINGS = 10000;
+  // Worksheet limits of ECMA-376 as applied by spreadsheet programs.
+  const MAX_SHEET_ROWS = 1048576;
+  const MAX_CELL_CHARS = 32767;
+  // A spreadsheet number keeps 15 significant digits; longer amounts are written as text.
+  const MAX_SHEET_DIGITS = 15;
+
+  // ISO 4217 minor units that are not 2.
+  const NO_DECIMALS = 'BIF CLP DJF GNF ISK JPY KMF KRW PYG RWF UGX UYI VND VUV XAF XOF XPF';
+  const THREE_DECIMALS = 'BHD IQD JOD KWD LYD OMR TND';
+  const FOUR_DECIMALS = 'CLF UYW';
+
+  // ISO 4217 numeric codes, used by Norma 43.
+  const NUMERIC_CURRENCIES = {
+    '008': 'ALL', '012': 'DZD', '032': 'ARS', '036': 'AUD', '048': 'BHD', '124': 'CAD', '152': 'CLP', '156': 'CNY',
+    '170': 'COP', '203': 'CZK', '208': 'DKK', '344': 'HKD', '348': 'HUF', '352': 'ISK', '356': 'INR', '360': 'IDR',
+    '376': 'ILS', '392': 'JPY', '400': 'JOD', '410': 'KRW', '414': 'KWD', '484': 'MXN', '504': 'MAD', '512': 'OMR',
+    '554': 'NZD', '578': 'NOK', '604': 'PEN', '608': 'PHP', '634': 'QAR', '643': 'RUB', '682': 'SAR', '702': 'SGD',
+    '710': 'ZAR', '752': 'SEK', '756': 'CHF', '764': 'THB', '784': 'AED', '788': 'TND', '818': 'EGP', '826': 'GBP',
+    '840': 'USD', '901': 'TWD', '933': 'BYN', '946': 'RON', '949': 'TRY', '975': 'BGN', '978': 'EUR', '980': 'UAH',
+    '985': 'PLN', '986': 'BRL', '950': 'XAF', '952': 'XOF', '953': 'XPF'
+  };
+
+  // ---------------------------------------------------------------------------------------------
+  // Amounts
+  // ---------------------------------------------------------------------------------------------
+  function minorUnits(currency) {
+    if (!currency) return null;
+    const code = currency.toUpperCase();
+    if (NO_DECIMALS.indexOf(code) >= 0 && code.length === 3) return 0;
+    if (THREE_DECIMALS.indexOf(code) >= 0 && code.length === 3) return 3;
+    if (FOUR_DECIMALS.indexOf(code) >= 0 && code.length === 3) return 4;
+    return 2;
+  }
+
+  // Reads "[+-]digits[mark digits]". Returns {units, scale} or null when the text is not exactly that.
+  function readDecimal(text, mark) {
+    if (typeof text !== 'string') return null;
+    const pattern = mark === ',' ? /^([+-])?(\d*)(?:,(\d*))?$/ : /^([+-])?(\d*)(?:\.(\d*))?$/;
+    const match = pattern.exec(text.trim());
+    if (!match) return null;
+    const whole = match[2];
+    const fraction = match[3] || '';
+    if (whole.length + fraction.length === 0) return null;
+    if (whole.length + fraction.length > MAX_AMOUNT_DIGITS) return null;
+    let units = BigInt(whole + fraction);
+    if (match[1] === '-') units = -units;
+    return { units: units, scale: fraction.length };
+  }
+
+  // Unsigned digit text with a fixed number of implied decimals.
+  function readImplied(text, scale) {
+    if (!/^\d+$/.test(text) || text.length > MAX_AMOUNT_DIGITS) return null;
+    return { units: BigInt(text), scale: scale };
+  }
+
+  function negate(value) {
+    return { units: -value.units, scale: value.scale };
+  }
+
+  function rescale(value, scale) {
+    return value.units * 10n ** BigInt(scale - value.scale);
+  }
+
+  function add(a, b) {
+    const scale = Math.max(a.scale, b.scale);
+    return { units: rescale(a, scale) + rescale(b, scale), scale: scale };
+  }
+
+  function subtract(a, b) {
+    return add(a, negate(b));
+  }
+
+  function amountText(value, currency) {
+    let units = value.units;
+    let scale = value.scale;
+    const wanted = minorUnits(currency);
+    if (wanted !== null) {
+      while (scale > wanted && units % 10n === 0n) {
+        units /= 10n;
+        scale -= 1;
+      }
+      if (scale < wanted) {
+        units *= 10n ** BigInt(wanted - scale);
+        scale = wanted;
+      }
+    }
+    const negative = units < 0n;
+    let digits = (negative ? -units : units).toString();
+    if (scale > 0) {
+      digits = digits.padStart(scale + 1, '0');
+      digits = digits.slice(0, -scale) + '.' + digits.slice(-scale);
+    }
+    return negative ? '-' + digits : digits;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Dates
+  // ---------------------------------------------------------------------------------------------
+  function isoDate(year, month, day) {
+    if (!(month >= 1 && month <= 12 && day >= 1 && year >= 1)) return null;
+    const leap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+    const days = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+    if (day > days) return null;
+    return String(year).padStart(4, '0') + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+  }
+
+  // Two digit years: electronic statements do not predate 1980, so 80..99 is 19xx.
+  function fullYear(two) {
+    return two >= 80 ? 1900 + two : 2000 + two;
+  }
+
+  function dateYYMMDD(text) {
+    if (!/^\d{6}$/.test(text)) return null;
+    return isoDate(fullYear(+text.slice(0, 2)), +text.slice(2, 4), +text.slice(4, 6));
+  }
+
+  function dateDDMMYY(text) {
+    if (!/^\d{6}$/.test(text)) return null;
+    return isoDate(fullYear(+text.slice(4, 6)), +text.slice(2, 4), +text.slice(0, 2));
+  }
+
+  function dateYYYYMMDD(text) {
+    const match = /^(\d{4})(\d{2})(\d{2})/.exec(text || '');
+    return match ? isoDate(+match[1], +match[2], +match[3]) : null;
+  }
+
+  function dateISO(text) {
+    const match = /^\s*(\d{4})-(\d{2})-(\d{2})/.exec(text || '');
+    return match ? isoDate(+match[1], +match[2], +match[3]) : null;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Decoding
+  // ---------------------------------------------------------------------------------------------
+  const WINDOWS_1252_HIGH = [
+    0x20AC, 0x81, 0x201A, 0x192, 0x201E, 0x2026, 0x2020, 0x2021, 0x2C6, 0x2030, 0x160, 0x2039, 0x152, 0x8D, 0x17D, 0x8F,
+    0x90, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x2DC, 0x2122, 0x161, 0x203A, 0x153, 0x9D, 0x17E, 0x178
+  ];
+  const LATIN9 = { 0xA4: 0x20AC, 0xA6: 0x160, 0xA8: 0x161, 0xB4: 0x17D, 0xB8: 0x17E, 0xBC: 0x152, 0xBD: 0x153, 0xBE: 0x178 };
+
+  // Windows-1252 is a superset of the printable part of ISO 8859-1.
+  function decodeSingleByte(bytes, latin9) {
+    const parts = [];
+    const step = 8192;
+    for (let start = 0; start < bytes.length; start += step) {
+      const codes = Array.from(bytes.subarray(start, start + step));
+      for (let i = 0; i < codes.length; i++) {
+        const byte = codes[i];
+        if (byte >= 0x80 && byte <= 0x9F) codes[i] = WINDOWS_1252_HIGH[byte - 0x80];
+        else if (latin9 && LATIN9[byte]) codes[i] = LATIN9[byte];
+      }
+      parts.push(String.fromCharCode.apply(null, codes));
+    }
+    return parts.join('');
+  }
+
+  function decodeUtf16(bytes, bigEndian) {
+    let data = bytes;
+    if (bigEndian) {
+      data = new Uint8Array(bytes.length - (bytes.length % 2));
+      for (let i = 0; i < data.length; i += 2) {
+        data[i] = bytes[i + 1];
+        data[i + 1] = bytes[i];
+      }
+    }
+    return new TextDecoder('utf-16le').decode(data);
+  }
+
+  function decode(bytes, warn) {
+    if (bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) return new TextDecoder('utf-8').decode(bytes.subarray(3));
+    if (bytes[0] === 0xFF && bytes[1] === 0xFE) return decodeUtf16(bytes.subarray(2), false);
+    if (bytes[0] === 0xFE && bytes[1] === 0xFF) return decodeUtf16(bytes.subarray(2), true);
+    if (bytes.length >= 4 && bytes[1] === 0 && bytes[3] === 0 && bytes[0] !== 0) return decodeUtf16(bytes, false);
+    if (bytes.length >= 4 && bytes[0] === 0 && bytes[2] === 0 && bytes[1] !== 0) return decodeUtf16(bytes, true);
+    const head = decodeSingleByte(bytes.subarray(0, 600), false);
+    const declared = /encoding\s*=\s*["']([A-Za-z0-9_-]+)["']/.exec(head);
+    const encoding = declared ? declared[1].toLowerCase() : '';
+    if (encoding === 'iso-8859-15') return decodeSingleByte(bytes, true);
+    if (encoding === 'iso-8859-1' || encoding === 'windows-1252') return decodeSingleByte(bytes, false);
+    try {
+      return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    } catch (error) {
+      if (encoding === 'utf-8') warn(0, 'The file says it is UTF-8 but holds bytes that are not; it was read as Windows-1252.');
+      return decodeSingleByte(bytes, false);
+    }
+  }
+
+  function splitLines(text) {
+    const lines = text.split(/\r\n|\r|\n/);
+    while (lines.length && lines[lines.length - 1].replace(/[\s\u001a]/g, '') === '') lines.pop();
+    return lines;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Result building
+  // ---------------------------------------------------------------------------------------------
+  function newContext() {
+    const context = { statements: [], warnings: [], unlisted: 0, sourceTransactions: 0, droppedTransactions: 0 };
+    context.warn = function (line, message) {
+      if (context.warnings.length < MAX_LISTED_WARNINGS) context.warnings.push({ line: line, message: message });
+      else context.unlisted += 1;
+    };
+    context.drop = function (line, message) {
+      context.droppedTransactions += 1;
+      context.warn(line, 'Transaction not converted: ' + message);
+    };
+    return context;
+  }
+
+  function newStatement(context, line) {
+    const statement = { account: '', currency: '', id: '', opening: null, closing: null, transactions: [], info: [], line: line };
+    context.statements.push(statement);
+    return statement;
+  }
+
+  function newTransaction(line) {
+    return {
+      bookingDate: null, valueDate: null, amount: null, currency: '', description: '', counterparty: '',
+      reference: '', bankCode: '', line: line, status: 'BOOKED'
+    };
+  }
+
+  // A balance proof only covers what stands in the file. These checks say when a part of an account is absent.
+  function markGap(context, statement, message) {
+    context.warn(statement.line, message);
+    statement.gap = true;
+  }
+
+  function pageOf(statement) {
+    const match = /^(\d+)\/(\d+)$/.exec(statement.id);
+    return match ? { number: match[1], page: +match[2] } : null;
+  }
+
+  function follows(before, after) {
+    const first = pageOf(before);
+    const second = pageOf(after);
+    // Some banks write the same page number on every part; only a jump shows that a part is absent.
+    return !first || !second || first.number !== second.number || second.page <= first.page + 1;
+  }
+
+  // Intermediate balances mean that the statement goes on: every such end needs its other half.
+  function linkPages(context, group) {
+    const taken = new Set();
+    for (const statement of group) {
+      if (statement.pageNumber || !statement.closing || !statement.closing.part) continue;
+      const next = group.find(function (other) {
+        return other !== statement && !taken.has(other) && other.opening && other.opening.part
+          && subtract(other.opening.value, statement.closing.value).units === 0n && follows(statement, other);
+      });
+      if (next) taken.add(next);
+      else markGap(context, statement, 'This statement goes on (its last balance is an intermediate one) and the part after it is not in this file.');
+    }
+    for (const statement of group) {
+      if (statement.pageNumber || !statement.opening || !statement.opening.part || taken.has(statement)) continue;
+      markGap(context, statement, 'This statement continues an earlier part (its first balance is an intermediate one) and that part is not in this file.');
+    }
+  }
+
+  function linkNumberedPages(context, group) {
+    const numbers = new Set(group.map(function (statement) { return statement.pageNumber; }));
+    for (const statement of group) {
+      if (!statement.pageNumber) continue;
+      if (statement.pageNumber > 1 && !numbers.has(statement.pageNumber - 1)) {
+        markGap(context, statement, 'This is page ' + statement.pageNumber + ' of a statement; page ' + (statement.pageNumber - 1) + ' is not in this file.');
+      }
+      if (!statement.lastPage && !numbers.has(statement.pageNumber + 1)) {
+        markGap(context, statement, 'This is page ' + statement.pageNumber + ' of a statement and not the last one; the next page is not in this file.');
+      }
+    }
+  }
+
+  // The closing balance of one day must be the opening balance of the next one.
+  function linkPeriods(context, group) {
+    const whole = group.filter(function (statement) {
+      return statement.opening && statement.closing && statement.opening.date && statement.closing.date;
+    });
+    whole.sort(function (a, b) { return a.closing.date.localeCompare(b.closing.date); });
+    for (let i = 1; i < whole.length; i++) {
+      const before = whole[i - 1];
+      const after = whole[i];
+      if (before.closing.part || after.opening.part) continue;
+      // Reports of the same day or of overlapping periods do not follow one another.
+      if (before.closing.date >= after.closing.date || before.closing.date > after.opening.date) continue;
+      if (subtract(after.opening.value, before.closing.value).units === 0n) continue;
+      const message = 'The balance changes between the statement that ends on ' + before.closing.date + ' and the one that ends on '
+        + after.closing.date + ' without any transaction: a statement of this account may be missing.';
+      markGap(context, after, message);
+      before.gap = true;
+    }
+  }
+
+  function linkStatements(context, format) {
+    const groups = new Map();
+    for (const statement of context.statements) {
+      const key = statement.account + '\u0001' + statement.currency;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(statement);
+    }
+    for (const group of groups.values()) {
+      linkPages(context, group);
+      linkNumberedPages(context, group);
+      // camt.052 reports are taken during the day; their balances are not meant to chain.
+      if (format !== 'camt.052') linkPeriods(context, group);
+    }
+  }
+
+  // Turns the internal amounts into text and runs the balance proof of every statement.
+  function finish(context, format) {
+    linkStatements(context, format);
+    context.statements.forEach(function (statement, index) {
+      let sum = { units: 0n, scale: 0 };
+      for (const transaction of statement.transactions) {
+        const value = transaction.amount;
+        const currency = transaction.currency || statement.currency;
+        transaction.currency = currency;
+        transaction.amount = amountText(value, currency);
+        if (transaction.status !== 'BOOKED') continue;
+        if (statement.currency && currency !== statement.currency) {
+          context.warn(transaction.line, 'Amount is in ' + currency + ', the account is in ' + statement.currency + '; it is not part of the balance proof.');
+          continue;
+        }
+        sum = add(sum, value);
+      }
+      let check = { statement: index, status: 'NO_BALANCE', difference: null };
+      if (statement.opening && statement.closing) {
+        const difference = subtract(statement.closing.value, add(statement.opening.value, sum));
+        check = difference.units === 0n
+          ? { statement: index, status: 'OK', difference: null }
+          : { statement: index, status: 'DIFFERENCE', difference: amountText(difference, statement.currency) };
+      }
+      // The arithmetic of this part agrees, but a part of the account is absent: that is not "complete".
+      if (statement.gap && check.status === 'OK') check.status = 'GAP';
+      delete statement.gap;
+      delete statement.pageNumber;
+      delete statement.lastPage;
+      statement.check = check;
+      for (const key of ['opening', 'closing']) {
+        const balance = statement[key];
+        if (balance) statement[key] = { amount: amountText(balance.value, statement.currency), date: balance.date };
+      }
+    });
+    if (context.unlisted) context.warnings.push({ line: 0, message: context.unlisted + ' more warnings are not listed.' });
+    let table = 0;
+    for (const statement of context.statements) table += statement.transactions.length;
+    if (table + context.droppedTransactions !== context.sourceTransactions) {
+      context.warnings.push({
+        line: 0,
+        message: 'The source holds ' + context.sourceTransactions + ' transaction records, the table ' + table + '.'
+      });
+    }
+    return {
+      format: format,
+      statements: context.statements,
+      warnings: context.warnings,
+      checks: context.statements.map(function (statement) { return statement.check; }),
+      sourceTransactions: context.sourceTransactions,
+      droppedTransactions: context.droppedTransactions
+    };
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // MT940 and MT942
+  // ---------------------------------------------------------------------------------------------
+  const SWIFT_KEYWORDS = /(?=\/(?:TRTP|IBAN|BIC|NAME|REMI|EREF|CNTP|ORDP|BENM|MARF|CSID|IREF|PREF|TRCD|RTRN|ISDT|ULTC|ULTD|ULTB|PURP|KREF|MREF|CRED|SVWZ|OCMT|CHGS|EXCH)\/)/;
+
+  function readBalance(text) {
+    // Some banks leave the currency out of the closing balance; the caller then needs the one already known.
+    const match = /^([CD])(\d{6})([A-Z]{3})?(\d+,\d*)\s*$/.exec(text);
+    if (!match) return null;
+    const value = readDecimal(match[4], ',');
+    const date = dateYYMMDD(match[2]);
+    if (!value || !date) return null;
+    return { value: match[1] === 'D' ? negate(value) : value, date: date, currency: match[3] || '' };
+  }
+
+  // Field 86: ?nn subfields (German banks), /WORD/ subfields (Dutch and others) or free text.
+  function apply86(transaction, lines) {
+    const joined = lines.join('');
+    // The whole text of the bank stays with the transaction (JSON), whatever the columns take from it.
+    transaction.narrative = joined;
+    const structured = /^\s*(\d{3})?([?~^<>\u00a7])(?=\d{2})/.exec(joined);
+    if (structured) {
+      const mark = '\\' + structured[2];
+      const pieces = joined.slice(structured[0].length - 1).split(new RegExp(mark + '(\\d{2})'));
+      const fields = {};
+      for (let i = 1; i < pieces.length; i += 2) fields[+pieces[i]] = (fields[+pieces[i]] || '') + pieces[i + 1];
+      const purpose = [];
+      for (let key = 20; key <= 63; key++) {
+        if (key <= 29 || key >= 60) purpose.push(fields[key] || '');
+      }
+      const text = purpose.join('');
+      transaction.description = [fields[0] || '', text].filter(Boolean).join(' ').trim();
+      transaction.counterparty = ((fields[32] || '') + (fields[33] || '')).trim();
+      if (fields[31]) transaction.counterpartyAccount = fields[31].trim();
+      const marker = text.indexOf('EREF+');
+      if (marker >= 0) {
+        const endToEnd = text.slice(marker + 5).split(/[A-Z]{4}\+/)[0].trim();
+        if (endToEnd && endToEnd !== 'NOTPROVIDED') transaction.reference = endToEnd;
+      }
+      return;
+    }
+    if (/^\s*\/[A-Z]{3,4}\//.test(joined)) {
+      const words = {};
+      for (const piece of joined.trim().split(SWIFT_KEYWORDS)) {
+        const match = /^\/([A-Z]{3,4})\/(.*)$/.exec(piece);
+        if (!match) continue;
+        let end = match[2].length;
+        while (end > 0 && match[2][end - 1] === '/') end -= 1;
+        words[match[1]] = match[2].slice(0, end);
+      }
+      const remittance = (words.REMI || '').replace(/^(USTD\/+|STRD\/+[A-Z]*\/+)/, '');
+      transaction.description = remittance || joined.trim();
+      let name = words.NAME || '';
+      if (!name && words.CNTP) name = words.CNTP.split('/')[2] || '';
+      if (!name) {
+        const party = /\/NAME\/([^/]*)/.exec(words.ORDP || words.BENM || '');
+        name = party ? party[1] : '';
+      }
+      transaction.counterparty = name.trim();
+      if (words.EREF && words.EREF !== 'NOTPROVIDED') transaction.reference = words.EREF.trim();
+      return;
+    }
+    transaction.description = lines.map(function (line) { return line.trim(); }).filter(Boolean).join(' ');
+  }
+
+  function parseMT(text, context) {
+    const lines = splitLines(text);
+    const messages = [];
+    let fields = [];
+    let current = null;
+    function endMessage() {
+      if (fields.length) messages.push(fields);
+      fields = [];
+      current = null;
+    }
+    for (let i = 0; i < lines.length; i++) {
+      let line = lines[i];
+      const number = i + 1;
+      if (line.indexOf('{') >= 0 && /^\s*(\u0001)?\{[1-5]:/.test(line)) {
+        const start = line.indexOf('{4:');
+        endMessage();
+        if (start < 0) continue;
+        line = line.slice(start + 3);
+        if (line.trim() === '') continue;
+      }
+      const trimmed = line.trim();
+      if (trimmed === '-' || trimmed === '-\u0003' || trimmed.startsWith('-}')) {
+        endMessage();
+        continue;
+      }
+      const tag = /^:(\d{2}[A-Z]?|NS):(.*)$/.exec(line);
+      if (tag) {
+        if (tag[1] === '20' && fields.length) endMessage();
+        current = { tag: tag[1], lines: [tag[2]], line: number };
+        fields.push(current);
+        if (tag[1] === '61') context.sourceTransactions += 1;
+      } else if (current) {
+        current.lines.push(line);
+      } else if (trimmed !== '' && !/^(\d{3}|[A-Z0-9]{8}([A-Z0-9]{3,4})?)$/.test(trimmed)) {
+        // Bank transport headers are a three digit message type or a BIC; anything else is reported.
+        context.warn(number, 'Line outside any statement was not read: ' + trimmed.slice(0, 60));
+      }
+    }
+    endMessage();
+
+    const marked = lines.filter(function (line) { return line.indexOf(':61:') >= 0; }).length;
+    if (marked > context.sourceTransactions) {
+      const missed = marked - context.sourceTransactions;
+      context.sourceTransactions += missed;
+      context.droppedTransactions += missed;
+      context.warn(0, missed + ' lines hold ":61:" in a place where it cannot be read as a transaction; they were not converted.');
+    }
+
+    for (const message of messages) {
+      const statement = newStatement(context, message[0].line);
+      let pending = null;
+      const totals = [];
+      let closed = false;
+      const balancesSeen = new Set();
+      for (const field of message) {
+        const value = field.lines[0].trim();
+        const tag = field.tag;
+        if (tag !== '86' && tag !== 'NS') pending = null;
+        if (tag === '20' || tag === '21') {
+          continue;
+        } else if (tag === '25' || tag === '25P') {
+          statement.account = value;
+          const withCurrency = /^([A-Z]{2}\d{2}[A-Z0-9]{8,30}?)\s*([A-Z]{3})$/.exec(value);
+          if (withCurrency && minorUnits(withCurrency[2]) !== null) statement.account = withCurrency[1];
+        } else if (tag === '28C' || tag === '28') {
+          statement.id = value;
+        } else if (tag === '60F' || tag === '60M' || tag === '62F' || tag === '62M') {
+          const balance = readBalance(value);
+          if (!balance || !(balance.currency || statement.currency)) {
+            context.warn(field.line, 'Balance field :' + tag + ': cannot be read.');
+            continue;
+          }
+          if (!balance.currency) context.warn(field.line, 'Balance field :' + tag + ': has no currency code; ' + statement.currency + ' was taken from the statement.');
+          statement.currency = balance.currency || statement.currency;
+          const side = tag[1] === '0' ? 'opening' : 'closing';
+          if (balancesSeen.has(side)) context.warn(field.line, 'A second ' + side + ' balance stands in one statement; a line may be doubled or a statement header missing.');
+          balancesSeen.add(side);
+          statement[side] = { value: balance.value, date: balance.date, part: tag[2] === 'M' };
+          if (tag[1] === '2') closed = true;
+        } else if (tag === '34F') {
+          const limit = /^([A-Z]{3})/.exec(value);
+          if (limit) statement.currency = limit[1];
+        } else if (tag === '13D' || tag === '13' || tag === '64' || tag === '65') {
+          statement.info.push(':' + tag + ':' + value);
+        } else if (tag === '90D' || tag === '90C') {
+          totals.push(field);
+        } else if (tag === '61') {
+          const match = /^(\d{6})(\d{4})?\s*(RC|RD|EC|ED|C|D)([A-Z])?(\d+,\d*|\d+(?=[NFS][A-Z0-9]{3}))([A-Z][A-Z0-9]{3})?(.*)$/.exec(value);
+          const amount = match ? readDecimal(match[5], ',') : null;
+          const valueDate = match ? dateYYMMDD(match[1]) : null;
+          if (!amount) {
+            context.drop(field.line, ':61: line cannot be read: ' + value.slice(0, 60));
+            continue;
+          }
+          const mark = match[3];
+          if (match[5].indexOf(',') < 0) context.warn(field.line, 'The amount ' + match[5] + ' has no decimal comma; it was read as a whole amount.');
+          const transaction = newTransaction(field.line);
+          transaction.amount = mark === 'D' || mark === 'RC' || mark === 'ED' ? negate(amount) : amount;
+          transaction.valueDate = valueDate;
+          // An impossible date (30 February) does not remove the money from the table.
+          if (!valueDate) context.warn(field.line, 'Value date ' + match[1] + ' is not a date; the transaction is kept without it.');
+          if (match[2]) {
+            const month = +match[2].slice(0, 2);
+            let year = fullYear(+match[1].slice(0, 2));
+            const valueMonth = +match[1].slice(2, 4);
+            // The entry date has no year; it lies next to the value date.
+            if (month - valueMonth > 6) year -= 1;
+            if (valueMonth - month > 6) year += 1;
+            transaction.bookingDate = isoDate(year, month, +match[2].slice(2, 4));
+            if (!transaction.bookingDate) context.warn(field.line, 'Entry date ' + match[2] + ' is not a date.');
+          }
+          if (!transaction.bookingDate && !valueDate) transaction.dateText = match[1];
+          if (mark === 'EC' || mark === 'ED') transaction.status = 'EXPECTED';
+          if (mark === 'RC' || mark === 'RD') transaction.reversal = true;
+          transaction.bankCode = match[6] || '';
+          const references = match[7].split('//');
+          const own = references[0].trim();
+          const bank = (references.slice(1).join('//') || '').trim();
+          transaction.reference = own && own !== 'NONREF' ? own : bank;
+          if (field.lines.length > 2) context.warn(field.line, 'More than one line of details follows this :61: line; check it against the source.');
+          transaction.supplement = field.lines.slice(1).map(function (line) { return line.trim(); }).join(' ').trim();
+          transaction.description = transaction.supplement;
+          statement.transactions.push(transaction);
+          pending = transaction;
+        } else if (tag === 'NS') {
+          // Not a SWIFT field: German and Hungarian banks put the details of a :61: line here. A following :86: wins.
+          if (pending) {
+            apply86(pending, field.lines);
+          } else {
+            statement.info.push(field.lines.join(' ').trim());
+          }
+        } else if (tag === '86') {
+          if (pending) {
+            apply86(pending, field.lines);
+            if (!pending.description) pending.description = pending.supplement || '';
+            pending = null;
+          } else {
+            statement.info.push(field.lines.join(' ').trim());
+          }
+        } else {
+          context.warn(field.line, 'Field :' + tag + ': is not known and was not used.');
+        }
+      }
+      for (const transaction of statement.transactions) delete transaction.supplement;
+      for (const field of totals) {
+        const match = /^(\d+)([A-Z]{3})(\d+,\d*)/.exec(field.lines[0].trim());
+        if (!match) {
+          context.warn(field.line, 'Total field :' + field.tag + ': cannot be read.');
+          continue;
+        }
+        const debit = field.tag === '90D';
+        let count = 0;
+        let sum = { units: 0n, scale: 0 };
+        for (const transaction of statement.transactions) {
+          if ((transaction.amount.units < 0n) !== debit) continue;
+          count += 1;
+          sum = add(sum, debit ? negate(transaction.amount) : transaction.amount);
+        }
+        if (count !== +match[1] || subtract(sum, readDecimal(match[3], ',')).units !== 0n) {
+          context.warn(field.line, 'Total :' + field.tag + ': of the bank (' + match[1] + ' entries, ' + match[3] + ') differs from the lines read (' + count + ').');
+        }
+      }
+      const isReport = message.some(function (field) { return field.tag === '34F' || field.tag === '13D'; });
+      if (isReport && !totals.length) context.warn(statement.line, 'This interim report states no totals of the bank (:90D:, :90C:), so a missing line cannot be noticed.');
+      if (!isReport && (!statement.opening || !closed)) context.warn(statement.line, 'This statement lacks its opening or closing balance; the file may be cut off.');
+    }
+    if (!context.statements.length) throw new Error('No MT940 or MT942 statement was found in the file.');
+    const report = messages.some(function (message) {
+      return message.some(function (field) { return field.tag === '34F' || field.tag === '13D'; });
+    });
+    return report ? 'MT942' : 'MT940';
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // XML
+  // ---------------------------------------------------------------------------------------------
+  function xmlText(raw, line) {
+    if (raw.indexOf('&') < 0) return raw;
+    return raw.replace(/&([^;&\s]{0,10});?/g, function (whole, name) {
+      if (whole.endsWith(';')) {
+        const known = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'" };
+        if (Object.prototype.hasOwnProperty.call(known, name)) return known[name];
+        const number = /^#(?:x([0-9A-Fa-f]{1,6})|(\d{1,7}))$/.exec(name);
+        const code = number ? parseInt(number[1] || number[2], number[1] ? 16 : 10) : -1;
+        if (code >= 0 && code <= 0x10FFFF) return String.fromCodePoint(code);
+      }
+      throw new Error('XML entity ' + whole + ' near line ' + line + ' is not allowed.');
+    });
+  }
+
+  // A small, linear XML reader. DOCTYPE and entity declarations are refused.
+  function parseXML(text) {
+    const top = { name: '', children: [], text: '', line: 1, attributes: '' };
+    const stack = [top];
+    let position = 0;
+    let line = 1;
+    let counted = 0;
+    const tagPattern = /<([^\s/<>!?]+)((?:\s+[^\s=/<>]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>/y;
+    const closePattern = /<\/([^\s<>]+)\s*>/y;
+    function lineAt(index) {
+      let next = text.indexOf('\n', counted);
+      while (next >= 0 && next < index) {
+        line += 1;
+        next = text.indexOf('\n', next + 1);
+      }
+      counted = index;
+      return line;
+    }
+    function skipPast(marker, from) {
+      const end = text.indexOf(marker, from);
+      if (end < 0) throw new Error('The XML file is cut off (no "' + marker + '" after line ' + lineAt(from) + ').');
+      return end + marker.length;
+    }
+    while (position < text.length) {
+      const open = text.indexOf('<', position);
+      const chunk = text.slice(position, open < 0 ? text.length : open);
+      if (chunk.trim() !== '') {
+        if (stack.length === 1) throw new Error('Text outside the XML document near line ' + lineAt(position) + '.');
+        stack[stack.length - 1].text += xmlText(chunk, lineAt(position));
+      }
+      if (open < 0) break;
+      const second = text[open + 1];
+      if (second === '?') {
+        position = skipPast('?>', open);
+      } else if (second === '!') {
+        if (text.startsWith('<!--', open)) {
+          position = skipPast('-->', open + 4);
+        } else if (text.startsWith('<![CDATA[', open)) {
+          position = skipPast(']]>', open + 9);
+          stack[stack.length - 1].text += text.slice(open + 9, position - 3);
+        } else {
+          throw new Error('The XML file holds a DOCTYPE or entity declaration and is refused.');
+        }
+      } else if (second === '/') {
+        closePattern.lastIndex = open;
+        const match = closePattern.exec(text);
+        const node = stack[stack.length - 1];
+        if (!match || stack.length === 1 || localName(match[1]) !== node.name) {
+          throw new Error('The XML file is broken: unexpected closing tag near line ' + lineAt(open) + '.');
+        }
+        stack.pop();
+        position = closePattern.lastIndex;
+      } else {
+        tagPattern.lastIndex = open;
+        const match = tagPattern.exec(text);
+        if (!match) throw new Error('The XML file is broken near line ' + lineAt(open) + '.');
+        const node = { name: localName(match[1]), children: [], text: '', line: lineAt(open), attributes: match[2] };
+        stack[stack.length - 1].children.push(node);
+        if (match[3] !== '/') {
+          stack.push(node);
+          if (stack.length > MAX_XML_DEPTH) throw new Error('The XML file is nested too deeply.');
+        }
+        position = tagPattern.lastIndex;
+      }
+    }
+    if (stack.length !== 1) throw new Error('The XML file is cut off: <' + stack[stack.length - 1].name + '> is not closed.');
+    return top;
+  }
+
+  function localName(name) {
+    return name.slice(name.indexOf(':') + 1);
+  }
+
+  function children(node, name) {
+    return node ? node.children.filter(function (child) { return child.name === name; }) : [];
+  }
+
+  function at(node, path) {
+    let current = node;
+    for (const name of path.split('/')) {
+      if (!current) return null;
+      current = current.children.find(function (child) { return child.name === name; }) || null;
+    }
+    return current;
+  }
+
+  function textAt(node, path) {
+    const found = at(node, path);
+    return found ? found.text.trim() : '';
+  }
+
+  function attribute(node, name) {
+    const match = new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')').exec(node ? node.attributes : '');
+    return match ? xmlText(match[1] !== undefined ? match[1] : match[2], node.line) : '';
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // camt.052, camt.053, camt.054
+  // ---------------------------------------------------------------------------------------------
+  function camtDate(node) {
+    return dateISO(textAt(node, 'Dt') || textAt(node, 'DtTm')) || dateISO(node ? node.text : '');
+  }
+
+  function camtSigned(node, context) {
+    const amountNode = at(node, 'Amt');
+    const value = amountNode ? readDecimal(amountNode.text.trim(), '.') : null;
+    const direction = textAt(node, 'CdtDbtInd');
+    if (!value || value.units < 0n || (direction !== 'CRDT' && direction !== 'DBIT')) return null;
+    return { value: direction === 'DBIT' ? negate(value) : value, currency: attribute(amountNode, 'Ccy') };
+  }
+
+  function partyName(parties, role) {
+    return textAt(parties, role + '/Nm') || textAt(parties, role + '/Pty/Nm') || textAt(parties, role + '/Agt/FinInstnId/Nm');
+  }
+
+  function camtEntry(entry, statement, context) {
+    context.sourceTransactions += 1;
+    const signed = camtSigned(entry, context);
+    if (!signed) {
+      context.drop(entry.line, 'entry without a readable amount and CRDT/DBIT mark.');
+      return;
+    }
+    const transaction = newTransaction(entry.line);
+    transaction.amount = signed.value;
+    transaction.currency = signed.currency;
+    transaction.bookingDate = camtDate(at(entry, 'BookgDt'));
+    transaction.valueDate = camtDate(at(entry, 'ValDt'));
+    const state = textAt(entry, 'Sts/Cd') || textAt(entry, 'Sts/Prtry') || textAt(entry, 'Sts');
+    if (state && state !== 'BOOK') {
+      transaction.status = state === 'PDNG' ? 'PENDING' : state;
+      context.warn(entry.line, 'Entry with status ' + state + ' is listed but not part of the balance proof.');
+    }
+    // CdtDbtInd already states the direction as booked; RvslInd only says that the entry undoes another one.
+    const reversal = /^(true|1)$/.test(textAt(entry, 'RvslInd'));
+    if (reversal) transaction.reversal = true;
+
+    let details = [];
+    for (const group of children(entry, 'NtryDtls')) details = details.concat(children(group, 'TxDtls'));
+    details = details.concat(children(entry, 'TxDtls'));
+    const texts = [];
+    const names = [];
+    const references = [];
+    const incoming = (textAt(entry, 'CdtDbtInd') === 'CRDT') !== reversal;
+    for (const detail of details) {
+      const parties = at(detail, 'RltdPties');
+      const name = incoming
+        ? partyName(parties, 'Dbtr') || partyName(parties, 'UltmtDbtr')
+        : partyName(parties, 'Cdtr') || partyName(parties, 'UltmtCdtr');
+      if (name && names.indexOf(name) < 0) names.push(name);
+      for (const remittance of children(detail, 'RmtInf')) {
+        for (const part of children(remittance, 'Ustrd')) texts.push(part.text.trim());
+        for (const part of children(remittance, 'Strd')) {
+          const creditorReference = textAt(part, 'CdtrRefInf/Ref');
+          if (creditorReference) texts.push(creditorReference);
+          for (const info of children(part, 'AddtlRmtInf')) texts.push(info.text.trim());
+        }
+      }
+      const additional = textAt(detail, 'AddtlTxInf');
+      if (additional) texts.push(additional);
+      const endToEnd = textAt(detail, 'Refs/EndToEndId');
+      if (endToEnd && endToEnd !== 'NOTPROVIDED') references.push(endToEnd);
+    }
+    const note = textAt(entry, 'AddtlNtryInf');
+    if (note) texts.push(note);
+    transaction.description = texts.join(' ');
+    transaction.counterparty = names.join('; ');
+    transaction.reference = (references.length === 1 ? references[0] : '') || textAt(entry, 'AcctSvcrRef') || textAt(entry, 'NtryRef') || references.join('; ');
+    const domain = at(entry, 'BkTxCd/Domn');
+    transaction.bankCode = domain
+      ? [textAt(domain, 'Cd'), textAt(domain, 'Fmly/Cd'), textAt(domain, 'Fmly/SubFmlyCd')].join('-')
+      : textAt(entry, 'BkTxCd/Prtry/Cd');
+    if (details.length > 1) transaction.batchCount = details.length;
+    statement.transactions.push(transaction);
+  }
+
+  function camtBalances(node, statement, context) {
+    const found = {};
+    for (const balance of children(node, 'Bal')) {
+      const code = textAt(balance, 'Tp/CdOrPrtry/Cd') || textAt(balance, 'Tp/Cd');
+      if (['OPBD', 'PRCD', 'CLBD', 'ITBD'].indexOf(code) < 0) continue;
+      const signed = camtSigned(balance, context);
+      if (!signed) {
+        context.warn(balance.line, 'Balance ' + code + ' cannot be read.');
+        continue;
+      }
+      if (!statement.currency) statement.currency = signed.currency;
+      (found[code] = found[code] || []).push({ value: signed.value, date: camtDate(at(balance, 'Dt')) });
+    }
+    const interim = (found.ITBD || []).map(function (balance) { return { value: balance.value, date: balance.date, part: true }; });
+    let opening = (found.OPBD || [])[0] || (found.PRCD || [])[0] || null;
+    let closing = (found.CLBD || [])[0] || null;
+    // Split statements carry interim booked balances in place of the opening or closing one.
+    if (!opening && interim.length && (closing || interim.length > 1)) opening = interim.shift();
+    // A single interim balance with no opening one is not a closing balance.
+    if (!closing && interim.length && opening) closing = interim.pop();
+    else if (!closing && interim.length) context.warn(node.line, 'The only balance is an interim one (ITBD); it is not shown as a closing balance.');
+    statement.opening = opening;
+    statement.closing = closing;
+  }
+
+  // An interim balance only means "goes on" in an end of day statement; reports of the day use it for "so far".
+  function dropDayMarks(statement) {
+    for (const balance of [statement.opening, statement.closing]) {
+      if (balance) balance.part = false;
+    }
+  }
+
+  function camtMessagePages(messages, context) {
+    const pages = [];
+    for (const pair of messages) {
+      const paging = at(pair[0], 'GrpHdr/MsgPgntn');
+      if (paging) pages.push({ number: +textAt(paging, 'PgNb'), last: textAt(paging, 'LastPgInd') !== 'false', line: paging.line });
+    }
+    const numbers = new Set(pages.map(function (page) { return page.number; }));
+    for (const page of pages) {
+      if ((page.number > 1 && !numbers.has(page.number - 1)) || (!page.last && !numbers.has(page.number + 1))) {
+        context.warn(page.line, 'This is page ' + page.number + ' of a message in several pages and a page next to it is not in this file.');
+      }
+    }
+  }
+
+  function parseCamt(tree, context) {
+    const kinds = { BkToCstmrStmt: ['Stmt', 'camt.053'], BkToCstmrAcctRpt: ['Rpt', 'camt.052'], BkToCstmrDbtCdtNtfctn: ['Ntfctn', 'camt.054'] };
+    let format = '';
+    const messages = [];
+    for (const document of tree.children) {
+      for (const message of [document].concat(document.children)) {
+        const base = message.name.replace(/V\d+$/, '');
+        if (kinds[base]) messages.push([message, kinds[base]]);
+      }
+    }
+    for (const pair of messages) {
+      format = pair[1][1];
+      for (const node of children(pair[0], pair[1][0])) {
+        const statement = newStatement(context, node.line);
+        const account = at(node, 'Acct');
+        statement.account = textAt(account, 'Id/IBAN') || textAt(account, 'Id/Othr/Id') || textAt(account, 'Id/PrtryAcct/Id') || textAt(account, 'Id/BBAN');
+        statement.currency = textAt(account, 'Ccy');
+        statement.id = textAt(node, 'Id');
+        camtBalances(node, statement, context);
+        if (format !== 'camt.053') dropDayMarks(statement);
+        const paging = at(node, 'StmtPgntn') || at(node, 'RptPgntn') || at(node, 'NtfctnPgntn');
+        if (paging) {
+          statement.pageNumber = +textAt(paging, 'PgNb');
+          statement.lastPage = textAt(paging, 'LastPgInd') !== 'false';
+        }
+        const seen = new Set();
+        for (const entry of children(node, 'Ntry')) {
+          camtEntry(entry, statement, context);
+          if (textAt(entry, 'AcctSvcrRef')) {
+            const whole = JSON.stringify(entry, function (key, value) { return key === 'line' ? undefined : value; });
+            if (seen.has(whole)) context.warn(entry.line, 'Two entries are the same in every field, bank reference included; the file may repeat one.');
+            seen.add(whole);
+          }
+        }
+        if (!statement.currency && statement.transactions.length) statement.currency = statement.transactions[0].currency;
+        const declared = textAt(node, 'TxsSummry/TtlNtries/NbOfNtries');
+        if (declared && +declared !== children(node, 'Ntry').length) {
+          context.warn(node.line, 'The bank announces ' + declared + ' entries, the file holds ' + children(node, 'Ntry').length + '.');
+        }
+      }
+    }
+    camtMessagePages(messages, context);
+    if (!context.statements.length) throw new Error('No camt.052, camt.053 or camt.054 statement was found in the file.');
+    const outside = findAll(tree, ['Ntry'], []).length - context.sourceTransactions;
+    if (outside > 0) {
+      context.sourceTransactions += outside;
+      context.droppedTransactions += outside;
+      context.warn(0, outside + ' entries stand outside any statement and were not converted.');
+    }
+    return format;
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // OFX and QFX (SGML and XML)
+  // ---------------------------------------------------------------------------------------------
+  function ofxEntities(value) {
+    return value.replace(/&(amp|lt|gt|quot|apos|nbsp|#\d{1,7});/g, function (whole, name) {
+      const known = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+      if (known[name] !== undefined) return known[name];
+      const code = +name.slice(1);
+      return code <= 0x10FFFF ? String.fromCodePoint(code) : whole;
+    });
+  }
+
+  // SGML OFX leaves out the closing tag of values; aggregates are always closed.
+  function parseSGML(text, firstLine) {
+    const top = { name: '', children: [], text: '', line: 1, attributes: '' };
+    const stack = [top];
+    const open = new Map();
+    const token = /<(\/?)([A-Za-z0-9_.]+)\s*>([^<]*)/g;
+    let line = firstLine;
+    let counted = 0;
+    let match = token.exec(text);
+    while (match) {
+      let next = text.indexOf('\n', counted);
+      while (next >= 0 && next < match.index) {
+        line += 1;
+        next = text.indexOf('\n', next + 1);
+      }
+      counted = match.index;
+      const name = match[2].toUpperCase();
+      const value = match[3].trim();
+      if (match[1] === '/') {
+        if (open.get(name)) {
+          let node = stack.pop();
+          while (node.name !== name) {
+            open.set(node.name, open.get(node.name) - 1);
+            // A tag that was never closed was an empty value: what follows it belongs to its parent.
+            const parent = stack[stack.length - 1];
+            for (const child of node.children) parent.children.push(child);
+            node.children = [];
+            node = stack.pop();
+          }
+          open.set(name, open.get(name) - 1);
+        }
+      } else {
+        const node = { name: name, children: [], text: value ? ofxEntities(value) : '', line: line, attributes: '' };
+        stack[stack.length - 1].children.push(node);
+        if (!value) {
+          stack.push(node);
+          open.set(name, (open.get(name) || 0) + 1);
+          if (stack.length > MAX_XML_DEPTH) throw new Error('The OFX file is nested too deeply.');
+        }
+      }
+      match = token.exec(text);
+    }
+    if (stack.length !== 1) throw new Error('The OFX file is cut off: <' + stack[1].name + '> is not closed.');
+    return top;
+  }
+
+  // Some banks announce XML OFX and leave out closing tags as in the SGML form; that is read with a warning.
+  function ofxTree(text, kind, context) {
+    if (text.indexOf('<!DOCTYPE') >= 0 || text.indexOf('<!ENTITY') >= 0) throw new Error('The file holds a DOCTYPE or entity declaration and is refused.');
+    if (kind === 'ofx-xml') {
+      try {
+        return parseXML(text.replace(/^\s+/, ''));
+      } catch (error) {
+        context.warn(0, 'The file is not well-formed XML; it was read like the older SGML form of OFX.');
+      }
+    }
+    const start = text.search(/<OFX>/i);
+    if (start < 0) throw new Error('The OFX file holds no <OFX> element.');
+    return parseSGML(text.slice(start), text.slice(0, start).split('\n').length);
+  }
+
+  function findAll(node, names, found) {
+    for (const child of node.children) {
+      if (names.indexOf(child.name) >= 0) found.push(child);
+      else findAll(child, names, found);
+    }
+    return found;
+  }
+
+  function ofxAmount(text) {
+    return readDecimal(text, text.indexOf(',') >= 0 && text.indexOf('.') < 0 ? ',' : '.');
+  }
+
+  function ofxTransaction(node, statement, context, status) {
+    context.sourceTransactions += 1;
+    const amount = ofxAmount(textAt(node, 'TRNAMT'));
+    const posted = dateYYYYMMDD(textAt(node, 'DTPOSTED'));
+    if (!amount || !posted) {
+      context.drop(node.line, 'STMTTRN without a readable TRNAMT and DTPOSTED.');
+      return;
+    }
+    const transaction = newTransaction(node.line);
+    transaction.amount = amount;
+    transaction.bookingDate = posted;
+    transaction.valueDate = dateYYYYMMDD(textAt(node, 'DTAVAIL'));
+    transaction.currency = textAt(node, 'CURRENCY/CURSYM');
+    transaction.counterparty = textAt(node, 'NAME') || textAt(node, 'PAYEE/NAME');
+    transaction.description = textAt(node, 'MEMO') || transaction.counterparty;
+    transaction.reference = textAt(node, 'CHECKNUM') || textAt(node, 'REFNUM') || textAt(node, 'FITID');
+    transaction.bankCode = textAt(node, 'TRNTYPE');
+    transaction.id = textAt(node, 'FITID');
+    transaction.status = status;
+    statement.transactions.push(transaction);
+  }
+
+  function parseOFX(tree, context, marked) {
+    const responses = findAll(tree, ['STMTRS', 'CCSTMTRS', 'INVSTMTRS'], []);
+    for (const response of responses) {
+      const statement = newStatement(context, response.line);
+      statement.currency = textAt(response, 'CURDEF');
+      if (!statement.currency) context.warn(response.line, 'The statement states no currency (CURDEF); check the file and the amounts.');
+      const account = at(response, 'BANKACCTFROM') || at(response, 'CCACCTFROM') || at(response, 'INVACCTFROM');
+      statement.account = textAt(account, 'ACCTID');
+      const identifiers = new Set();
+      for (const node of findAll(response, ['STMTTRN'], [])) {
+        ofxTransaction(node, statement, context, 'BOOKED');
+        const identifier = textAt(node, 'FITID');
+        if (identifier && identifiers.has(identifier)) {
+          context.warn(node.line, 'Two transactions carry the same bank identifier (FITID ' + identifier.slice(0, 40) + '); the file may repeat one.');
+        }
+        identifiers.add(identifier);
+      }
+      for (const node of findAll(response, ['STMTTRNP'], [])) {
+        context.warn(node.line, 'Pending transaction is not converted: ' + textAt(node, 'NAME'));
+      }
+      if (response.name === 'INVSTMTRS') {
+        for (const list of findAll(response, ['INVTRANLIST'], [])) {
+          for (const node of list.children) {
+            if (/^(DTSTART|DTEND|INVBANKTRAN)$/.test(node.name)) continue;
+            context.warn(node.line, 'Investment record ' + node.name + ' is not converted.');
+          }
+        }
+      }
+      const ledger = at(response, 'LEDGERBAL');
+      const balance = ledger ? ofxAmount(textAt(ledger, 'BALAMT')) : null;
+      // OFX states no opening balance, so the statement cannot be proved.
+      if (balance) statement.closing = { value: balance, date: dateYYYYMMDD(textAt(ledger, 'DTASOF')) };
+    }
+    if (!context.statements.length) throw new Error('No bank or card statement was found in the OFX file.');
+    if (marked > context.sourceTransactions) {
+      const missed = marked - context.sourceTransactions;
+      context.sourceTransactions += missed;
+      context.droppedTransactions += missed;
+      context.warn(0, missed + ' STMTTRN records are nested wrongly or stand outside any statement and were not converted.');
+    }
+    return 'OFX';
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // BAI2
+  // ---------------------------------------------------------------------------------------------
+  // Some senders put several records on one line, each after the "/" that ends the one before.
+  const BAI_NEXT_RECORD = /(?<=\/)\s+(?=(?:(?:01|02|88),|03,[^,]*,[A-Z]{0,3},|16,\d{3},\d*,[A-Z0-9]?,|49,-?\d*,\d+\/|(?:98|99),-?\d*,\d+,\d+\/))/;
+
+  function baiRecords(text, context) {
+    const records = [];
+    const lines = [];
+    const numbers = [];
+    splitLines(text).forEach(function (whole, index) {
+      const pieces = whole.split(BAI_NEXT_RECORD);
+      if (pieces.length > 1) context.warn(index + 1, pieces.length + ' records stand on one line; they were read one by one.');
+      for (const piece of pieces) {
+        lines.push(piece);
+        numbers.push(index + 1);
+      }
+    });
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trimEnd();
+      if (line === '') continue;
+      const match = /^(\d{2}),(.*)$/.exec(line);
+      if (!match) {
+        context.warn(numbers[i], 'Line is not a BAI2 record: ' + line.slice(0, 60));
+      } else if (match[1] === '88') {
+        if (records.length) records[records.length - 1].parts.push(match[2]);
+        else context.warn(numbers[i], 'Continuation record without a record before it.');
+      } else {
+        records.push({ code: match[1], parts: [match[2]], line: numbers[i] });
+      }
+    }
+    return records;
+  }
+
+  // Reads the fields of one logical record; "/" ends a physical record, text may run over several.
+  function baiReader(parts) {
+    let part = 0;
+    let position = 0;
+    let pushed = null;
+    function nextPart() {
+      part += 1;
+      position = 0;
+    }
+    return {
+      done: function () { return pushed === null && part >= parts.length; },
+      push: function (value) { pushed = value; },
+      next: function () {
+        if (pushed !== null) {
+          const value = pushed;
+          pushed = null;
+          return value;
+        }
+        if (part >= parts.length) return '';
+        const current = parts[part];
+        let end = position;
+        while (end < current.length && current[end] !== ',' && current[end] !== '/') end += 1;
+        const value = current.slice(position, end).trim();
+        if (end >= current.length || current[end] === '/') nextPart();
+        else position = end + 1;
+        return value;
+      },
+      rest: function () {
+        const pieces = [];
+        while (part < parts.length) {
+          const piece = parts[part].slice(position).trim();
+          if (piece !== '' && !(piece === '/' && pieces.length === 0)) pieces.push(piece);
+          nextPart();
+        }
+        return pieces.join(' ');
+      }
+    };
+  }
+
+  // Reads the funds type and the fields that belong to it; returns the value date of type V.
+  function baiFunds(reader) {
+    const type = reader.next();
+    if (type === 'S') {
+      reader.next();
+      reader.next();
+      reader.next();
+    } else if (type === 'V') {
+      const date = reader.next();
+      reader.next();
+      return dateYYMMDD(date);
+    } else if (type === 'D') {
+      const count = +reader.next() || 0;
+      for (let i = 0; i < count && !reader.done(); i++) {
+        reader.next();
+        reader.next();
+      }
+    } else if (/^\d{3}$/.test(type)) {
+      reader.push(type);
+    }
+    return null;
+  }
+
+  // Direction of a detail type code: +1 credit, -1 debit, 0 not defined.
+  function baiDirection(code) {
+    if ((code >= 101 && code <= 399) || (code >= 720 && code <= 728) || (code >= 920 && code <= 959)) return 1;
+    if ((code >= 401 && code <= 699) || (code >= 960 && code <= 999)) return -1;
+    return 0;
+  }
+
+  function parseBAI2(text, context) {
+    const records = baiRecords(text, context);
+    let group = null;
+    let account = null;
+    let file = { total: 0n, groups: 0, records: 0 };
+    let sawTrailer = false;
+    function number(value) {
+      return /^[+-]?\d{1,36}$/.test(value) ? BigInt(value) : null;
+    }
+    function compare(line, what, found, stated) {
+      const value = number(stated);
+      if (value === null || value !== found) context.warn(line, what + ' of the file is ' + stated + ', the records read give ' + found + '.');
+    }
+    for (const record of records) {
+      const reader = baiReader(record.parts);
+      const size = record.parts.length;
+      file.records += size;
+      if (group) group.records += size;
+      if (account) account.records += size;
+      if (record.code === '01') {
+        file = { total: 0n, groups: 0, records: size };
+      } else if (record.code === '02') {
+        reader.next();
+        reader.next();
+        const status = reader.next();
+        const date = dateYYMMDD(reader.next());
+        reader.next();
+        group = { date: date, currency: reader.next() || 'USD', total: 0n, accounts: 0, records: size };
+        file.groups += 1;
+        if (status === '2') context.warn(record.line, 'This group is marked as a deletion by the sender.');
+        if (status === '4') context.warn(record.line, 'This group is marked as test only by the sender.');
+      } else if (record.code === '03') {
+        if (!group) {
+          context.warn(record.line, 'Account record before any group header.');
+          group = { date: null, currency: 'USD', total: 0n, accounts: 0, records: size };
+        }
+        const statement = newStatement(context, record.line);
+        statement.account = reader.next();
+        statement.currency = reader.next() || group.currency;
+        statement.id = group.date || '';
+        account = { statement: statement, total: 0n, records: size };
+        group.accounts += 1;
+        const scale = minorUnits(statement.currency);
+        const summaries = [];
+        while (!reader.done()) {
+          const code = reader.next();
+          if (code === '') continue;
+          const amount = reader.next();
+          reader.next();
+          baiFunds(reader);
+          if (amount === '') continue;
+          const units = number(amount);
+          if (!/^\d{3}$/.test(code) || units === null) {
+            context.warn(record.line, 'Status or summary "' + code + ',' + amount + '" cannot be read.');
+            continue;
+          }
+          account.total += units;
+          const value = { units: units, scale: scale };
+          if (code === '010') statement.opening = { value: value, date: group.date };
+          else if (code === '015') statement.closing = { value: value, date: group.date };
+          else if (code === '100' || code === '400') summaries.push({ code: code, value: value });
+          else statement.info.push(code + ' ' + amountText(value, statement.currency));
+        }
+        account.summaries = summaries;
+      } else if (record.code === '16') {
+        context.sourceTransactions += 1;
+        if (!account) {
+          context.drop(record.line, 'detail record before any account record.');
+          continue;
+        }
+        const code = reader.next();
+        const amount = reader.next();
+        const valueDate = baiFunds(reader);
+        const bankReference = reader.next();
+        const customerReference = reader.next();
+        const description = reader.rest();
+        const units = amount === '' ? null : number(amount);
+        if (units !== null) account.total += units;
+        const direction = /^\d{3}$/.test(code) ? baiDirection(+code) : 0;
+        if (code === '890') {
+          context.drop(record.line, 'type 890 is a message without money: ' + description.slice(0, 80));
+          continue;
+        }
+        if (units === null || units < 0n || direction === 0) {
+          context.drop(record.line, 'type code "' + code + '" with amount "' + amount + '" has no defined amount or direction.');
+          continue;
+        }
+        const statement = account.statement;
+        const transaction = newTransaction(record.line);
+        transaction.amount = { units: direction < 0 ? -units : units, scale: minorUnits(statement.currency) };
+        transaction.bookingDate = group.date;
+        transaction.valueDate = valueDate;
+        transaction.description = description;
+        transaction.reference = customerReference || bankReference;
+        transaction.bankReference = bankReference;
+        transaction.bankCode = code;
+        statement.transactions.push(transaction);
+      } else if (record.code === '49') {
+        if (!account) {
+          context.warn(record.line, 'Account trailer without an account.');
+          continue;
+        }
+        compare(record.line, 'Account control total', account.total, reader.next());
+        compare(record.line, 'Account record count', BigInt(account.records), reader.next());
+        for (const summary of account.summaries || []) {
+          const credit = summary.code === '100';
+          let sum = 0n;
+          for (const transaction of account.statement.transactions) {
+            const units = transaction.amount.units;
+            if ((units > 0n) === credit) sum += units < 0n ? -units : units;
+          }
+          if (sum !== summary.value.units) {
+            context.warn(record.line, 'Summary ' + summary.code + ' of the bank differs from the detail lines (a file may carry summaries only).');
+          }
+        }
+        if (group) group.total += account.total;
+        account = null;
+      } else if (record.code === '98') {
+        if (group) {
+          compare(record.line, 'Group control total', group.total, reader.next());
+          compare(record.line, 'Group account count', BigInt(group.accounts), reader.next());
+          compare(record.line, 'Group record count', BigInt(group.records), reader.next());
+          file.total += group.total;
+        }
+        group = null;
+        account = null;
+      } else if (record.code === '99') {
+        compare(record.line, 'File control total', file.total, reader.next());
+        compare(record.line, 'File group count', BigInt(file.groups), reader.next());
+        compare(record.line, 'File record count', BigInt(file.records), reader.next());
+        sawTrailer = true;
+      } else {
+        context.warn(record.line, 'Record code ' + record.code + ' is not known.');
+      }
+    }
+    if (!sawTrailer) context.warn(0, 'The file trailer (99) is missing; the file may be cut off.');
+    if (!context.statements.length) throw new Error('No BAI2 account record (03) was found in the file.');
+    return 'BAI2';
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Fixed width formats
+  // ---------------------------------------------------------------------------------------------
+  // Some systems deliver fixed width records without line ends.
+  function fixedLines(text, width) {
+    let lines = splitLines(text);
+    if (lines.length === 1 && lines[0].length > width && lines[0].length % width === 0) {
+      lines = [];
+      const whole = splitLines(text)[0];
+      for (let i = 0; i < whole.length; i += width) lines.push(whole.slice(i, i + width));
+    }
+    return lines;
+  }
+
+  // Positions are 1-based and inclusive, as the standards print them.
+  function cut(line, from, to) {
+    return line.slice(from - 1, to);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Norma 43 (Spain)
+  // ---------------------------------------------------------------------------------------------
+  function parseN43(text, context) {
+    const lines = fixedLines(text, 80);
+    let statement = null;
+    let transaction = null;
+    let records = 0;
+    let sawEnd = false;
+    function signed(sign, digits) {
+      const value = readImplied(digits, 2);
+      if (!value || (sign !== '1' && sign !== '2')) return null;
+      return sign === '1' ? negate(value) : value;
+    }
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].replace(/\u001a/g, '').padEnd(80, ' ');
+      const number = i + 1;
+      if (line.trim() === '') continue;
+      const code = cut(line, 1, 2);
+      if (code !== '00' && code !== '88') records += 1;
+      if (code === '00') {
+        continue;
+      } else if (code === '11') {
+        statement = newStatement(context, number);
+        transaction = null;
+        statement.account = cut(line, 3, 6) + '-' + cut(line, 7, 10) + '-' + cut(line, 11, 20);
+        const currency = cut(line, 48, 50);
+        statement.currency = NUMERIC_CURRENCIES[currency] || currency;
+        if (!NUMERIC_CURRENCIES[currency]) context.warn(number, 'Currency number ' + currency + ' is not known.');
+        statement.id = cut(line, 21, 26) + '-' + cut(line, 27, 32);
+        statement.periodEnd = dateYYMMDD(cut(line, 27, 32));
+        const value = signed(cut(line, 33, 33), cut(line, 34, 47));
+        if (value) statement.opening = { value: value, date: dateYYMMDD(cut(line, 21, 26)) };
+        else context.warn(number, 'Opening balance cannot be read.');
+      } else if (code === '22') {
+        context.sourceTransactions += 1;
+        transaction = null;
+        const value = signed(cut(line, 28, 28), cut(line, 29, 42));
+        const booked = dateYYMMDD(cut(line, 11, 16));
+        if (!statement || !value || !booked) {
+          context.drop(number, 'record 22 without account header, readable amount or date.');
+          continue;
+        }
+        transaction = newTransaction(number);
+        transaction.amount = value;
+        transaction.bookingDate = booked;
+        transaction.valueDate = dateYYMMDD(cut(line, 17, 22));
+        transaction.bankCode = cut(line, 23, 24) + '-' + cut(line, 25, 27);
+        const documentNumber = cut(line, 43, 52).replace(/^0+/, '').trim();
+        const first = cut(line, 53, 64).replace(/^0+$/, '').trim();
+        const second = cut(line, 65, 80).trim();
+        transaction.reference = first || second || documentNumber;
+        transaction.description = second;
+        transaction.concepts = [];
+        statement.transactions.push(transaction);
+      } else if (code === '23') {
+        const left = cut(line, 5, 42);
+        const right = cut(line, 43, 80);
+        // Text that fills the first field to its end runs on into the second one, often inside a word.
+        const runsOn = !/ $/.test(left) && !/^ /.test(right);
+        const concept = runsOn ? (left + right).trim() : [left.trim(), right.trim()].filter(Boolean).join(' ');
+        if (transaction) transaction.concepts.push(concept);
+        else context.warn(number, 'Additional record 23 without a transaction: ' + concept);
+      } else if (code === '24') {
+        const currency = cut(line, 5, 7);
+        const value = readImplied(cut(line, 8, 21), 2);
+        if (transaction && value) {
+          transaction.originalCurrency = NUMERIC_CURRENCIES[currency] || currency;
+          transaction.originalAmount = amountText(value, transaction.originalCurrency);
+        } else {
+          context.warn(number, 'Equivalence record 24 cannot be read.');
+        }
+      } else if (code === '33') {
+        transaction = null;
+        if (!statement) {
+          context.warn(number, 'Account end record without account header.');
+          continue;
+        }
+        const value = signed(cut(line, 59, 59), cut(line, 60, 73));
+        if (value) statement.closing = { value: value, date: statement.periodEnd };
+        else context.warn(number, 'Closing balance cannot be read.');
+        for (const side of [['debit', 21, 26, -1n], ['credit', 40, 45, 1n]]) {
+          let count = 0;
+          let sum = 0n;
+          for (const item of statement.transactions) {
+            if ((item.amount.units < 0n) !== (side[3] < 0n)) continue;
+            count += 1;
+            sum += item.amount.units * side[3];
+          }
+          const statedCount = cut(line, side[1], side[1] + 4);
+          const statedSum = readImplied(cut(line, side[2], side[2] + 13), 2);
+          if (+statedCount !== count || !statedSum || statedSum.units !== sum) {
+            context.warn(number, 'The bank\u2019s ' + side[0] + ' count or total differs from the lines read (' + count + ' lines).');
+          }
+        }
+        statement = null;
+      } else if (code === '88') {
+        const stated = +cut(line, 21, 26);
+        if (stated !== records) context.warn(number, 'The file end record states ' + stated + ' records, ' + records + ' were read.');
+        sawEnd = true;
+      } else {
+        records -= 1;
+        context.warn(number, 'Record ' + code + ' is not known.');
+      }
+    }
+    for (const item of context.statements) {
+      if (!item.closing) context.warn(item.line, 'Account end record 33 is missing; the file may be cut off.');
+      delete item.periodEnd;
+      for (const entry of item.transactions) {
+        const concept = entry.concepts.filter(Boolean).join(' ');
+        if (concept) entry.description = [concept, entry.description].filter(Boolean).join(' ');
+        delete entry.concepts;
+      }
+    }
+    if (!sawEnd) context.warn(0, 'The file end record (88) is missing.');
+    if (!context.statements.length) throw new Error('No Norma 43 account header (record 11) was found.');
+    return 'NORMA43';
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // CODA (Belgium)
+  // ---------------------------------------------------------------------------------------------
+  function codaAccount(field, structure) {
+    if (structure === '0') return { account: cut(field, 1, 12).trim(), currency: cut(field, 14, 16).trim() };
+    if (structure === '2') return { account: cut(field, 1, 31).trim(), currency: cut(field, 35, 37).trim() };
+    return { account: cut(field, 1, 34).trim(), currency: cut(field, 35, 37).trim() };
+  }
+
+  function codaCommunication(structured, text) {
+    if (structured !== '1') return { text: text.trim(), reference: '' };
+    const type = text.slice(0, 3);
+    const body = text.slice(3);
+    if (type === '101' || type === '102') {
+      const digits = body.slice(0, 12);
+      if (/^\d{12}$/.test(digits)) {
+        const reference = '+++' + digits.slice(0, 3) + '/' + digits.slice(3, 7) + '/' + digits.slice(7) + '+++';
+        return { text: (reference + ' ' + body.slice(12).trim()).trim(), reference: reference };
+      }
+    }
+    return { text: (type + ' ' + body.trim()).trim(), reference: '' };
+  }
+
+  function parseCODA(text, context) {
+    const lines = fixedLines(text, 128);
+    let statement = null;
+    let movements = new Map();
+    let file = null;
+    let breakdown = 0;
+    function newFile() {
+      return { records: 0, debit: 0n, credit: 0n };
+    }
+    function signed(sign, digits) {
+      const value = readImplied(digits, 3);
+      if (!value || (sign !== '0' && sign !== '1')) return null;
+      return sign === '1' ? negate(value) : value;
+    }
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].replace(/\u001a/g, '').padEnd(128, ' ');
+      const number = i + 1;
+      if (line.trim() === '') continue;
+      const code = line[0];
+      const article = line[1];
+      if (!file) file = newFile();
+      // The trailer counts the records 1, 2, 3 and 8.
+      if ('1238'.indexOf(code) >= 0) file.records += 1;
+      const key = cut(line, 3, 10);
+      if (code === '0') {
+        file = newFile();
+        statement = null;
+        if (line[127] !== '2') context.warn(number, 'CODA version code is "' + line[127] + '"; this reader follows version 2.');
+      } else if (code === '1') {
+        statement = newStatement(context, number);
+        movements = new Map();
+        const account = codaAccount(cut(line, 6, 42), article);
+        statement.account = account.account;
+        statement.currency = account.currency || 'EUR';
+        statement.id = cut(line, 3, 5) + '/' + cut(line, 126, 128);
+        const value = signed(line[42], cut(line, 44, 58));
+        if (value) statement.opening = { value: value, date: dateDDMMYY(cut(line, 59, 64)) };
+        else context.warn(number, 'Old balance cannot be read.');
+      } else if (code === '2' && article === '1') {
+        const value = signed(line[31], cut(line, 33, 47));
+        const detail = cut(line, 7, 10);
+        const isTotal = detail === '0000';
+        const parent = movements.get(cut(line, 3, 6));
+        const communication = codaCommunication(line[61], cut(line, 63, 115));
+        if (!isTotal && parent) {
+          // A breakdown line of a globalised movement: its money is already in the total.
+          breakdown += 1;
+          if (!value) context.warn(number, 'Amount of a breakdown line cannot be read.');
+          const part = {
+            line: number, amount: value ? amountText(value, statement.currency) : null,
+            description: communication.text, counterparty: '', reference: communication.reference
+          };
+          (parent.details = parent.details || []).push(part);
+          movements.set(key, part);
+          continue;
+        }
+        context.sourceTransactions += 1;
+        if (value && isTotal) {
+          if (value.units < 0n) file.debit -= value.units;
+          else file.credit += value.units;
+        }
+        if (!statement || !value) {
+          context.drop(number, 'movement record without old balance record or readable amount.');
+          movements.delete(cut(line, 3, 6));
+          continue;
+        }
+        if (!isTotal) context.warn(number, 'Detail ' + detail + ' has no total line; it is listed as a transaction of its own.');
+        const transaction = newTransaction(number);
+        transaction.amount = value;
+        transaction.valueDate = dateDDMMYY(cut(line, 48, 53));
+        transaction.bookingDate = dateDDMMYY(cut(line, 116, 121));
+        transaction.bankCode = cut(line, 54, 61);
+        transaction.description = communication.text;
+        transaction.reference = communication.reference;
+        transaction.bankReference = cut(line, 11, 31).trim();
+        statement.transactions.push(transaction);
+        movements.set(cut(line, 3, 6), transaction);
+        movements.set(key, transaction);
+      } else if (code === '2' && (article === '2' || article === '3')) {
+        const target = movements.get(key);
+        if (!target) {
+          context.warn(number, 'Record 2' + article + ' without its movement record was not used.');
+        } else if (article === '2') {
+          target.description = joinRun(target.description, cut(line, 11, 63));
+          const customer = cut(line, 64, 98).trim();
+          if (customer && !target.reference) target.reference = customer;
+        } else {
+          target.counterpartyAccount = cut(line, 11, 47).trim();
+          target.counterparty = cut(line, 48, 82).trim();
+          target.description = joinRun(target.description, cut(line, 83, 125));
+        }
+      } else if (code === '3') {
+        const target = movements.get(key);
+        const piece = article === '1' ? codaCommunication(line[39], cut(line, 41, 113)).text : cut(line, 11, article === '2' ? 115 : 100).trim();
+        if (target) target.information = joinRun(target.information || '', piece);
+        else context.warn(number, 'Information record without its movement: ' + piece);
+      } else if (code === '4') {
+        if (statement) statement.info.push(cut(line, 33, 112).trim());
+        else context.warn(number, 'Free message outside a statement was not used.');
+      } else if (code === '8') {
+        const value = signed(line[41], cut(line, 43, 57));
+        if (statement && value) statement.closing = { value: value, date: dateDDMMYY(cut(line, 58, 63)) };
+        else context.warn(number, 'New balance cannot be read.');
+      } else if (code === '9') {
+        const count = +cut(line, 17, 22);
+        const debit = readImplied(cut(line, 23, 37), 3);
+        const credit = readImplied(cut(line, 38, 52), 3);
+        if (count !== file.records) context.warn(number, 'The trailer states ' + count + ' records, ' + file.records + ' were read.');
+        if (!debit || debit.units !== file.debit) context.warn(number, 'The debit total of the trailer differs from the movements read.');
+        if (!credit || credit.units !== file.credit) context.warn(number, 'The credit total of the trailer differs from the movements read.');
+        file = null;
+        statement = null;
+      } else {
+        context.warn(number, 'Record ' + code + article + ' is not known.');
+      }
+    }
+    if (file) context.warn(0, 'The trailer record (9) is missing; the file may be cut off.');
+    for (const item of context.statements) {
+      if (!item.closing) context.warn(item.line, 'New balance record (8) is missing.');
+      for (const transaction of item.transactions) {
+        transaction.description = (transaction.description || transaction.information || '').trim();
+        if (!transaction.reference) transaction.reference = transaction.bankReference;
+      }
+    }
+    if (breakdown) context.warn(0, breakdown + ' breakdown lines of globalised movements are kept under their total (field "details").');
+    if (!context.statements.length) throw new Error('No CODA old balance record (1) was found.');
+    return 'CODA';
+  }
+
+  // Continuation zones split words at the zone edge, so they are joined as they stand.
+  function joinRun(before, after) {
+    const next = after.trimEnd();
+    if (!next) return before;
+    return before ? before + (next.startsWith(' ') ? ' ' : '') + next.trim() : next.trim();
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // QIF
+  // ---------------------------------------------------------------------------------------------
+  function qifDecimalMark(text) {
+    // "1,234,567": a repeated separator groups thousands, so the other one marks decimals.
+    const repeated = /([.,])\d{3}\1\d{3}$/.exec(text);
+    if (repeated) return repeated[1] === ',' ? '.' : ',';
+    const both = /([.,])\d{3}(?!\1)([.,])\d*$/.exec(text);
+    if (both) return both[2];
+    const short = /([.,])\d{1,2}$/.exec(text);
+    if (short) return short[1];
+    return '';
+  }
+
+  function qifAmount(text, mark) {
+    const clean = text.replace(/[\s\u00a0$\u20ac\u00a3']/g, '');
+    const separators = clean.match(/[.,]/g) || [];
+    let decimal = qifDecimalMark(clean) || mark;
+    if (!separators.length) decimal = '.';
+    if (!decimal) return null;
+    const group = decimal === '.' ? ',' : '.';
+    const parts = clean.split(decimal);
+    if (parts.length > 2) return null;
+    if (parts[0].indexOf(group) >= 0 && !new RegExp('^[+-]?\\d{1,3}(\\' + group + '\\d{3})+$').test(parts[0])) return null;
+    const whole = parts[0].split(group).join('');
+    return readDecimal(parts.length > 1 ? whole + '.' + parts[1] : whole, '.');
+  }
+
+  function qifDateParts(text) {
+    const clean = text.replace(/\s/g, '');
+    let match = /^(\d{4})[-./](\d{1,2})[-./](\d{1,2})$/.exec(clean);
+    if (match) return { iso: isoDate(+match[1], +match[2], +match[3]) };
+    match = /^(\d{1,2})[-./](\d{1,2})([-./'])(\d{1,2}|\d{4})$/.exec(clean);
+    if (!match) return null;
+    let year = +match[4];
+    // Quicken writes an apostrophe before years from 2000 on.
+    if (match[4].length <= 2) year = match[3] === "'" ? 2000 + year : fullYear(year);
+    return { first: +match[1], second: +match[2], year: year };
+  }
+
+  function parseQIF(text, context, options) {
+    const lines = splitLines(text);
+    const records = [];
+    let section = '';
+    let account = '';
+    let inAccount = false;
+    let fields = [];
+    let start = 0;
+    const skipped = new Set();
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (line.trim() === '') continue;
+      if (line[0] === '!') {
+        if (fields.length && !inAccount && /^(bank|cash|ccard|oth a|oth l|invst)$/i.test(section)) {
+          context.sourceTransactions += 1;
+          context.drop(start, 'a record has no closing "^" before the next header.');
+        }
+        const header = line.slice(1).trim();
+        if (/^type:/i.test(header)) {
+          section = header.slice(5).trim();
+          inAccount = false;
+        } else if (/^account$/i.test(header)) {
+          inAccount = true;
+        } else if (!/^(option|clear):/i.test(header)) {
+          context.warn(i + 1, 'Header ' + line.trim() + ' is not known.');
+        }
+        fields = [];
+        continue;
+      }
+      if (line[0] === '^') {
+        const date = fields.find(function (field) { return field[0] === 'D'; });
+        const money = fields.find(function (field) { return field[0] === 'T'; });
+        if (inAccount && date && money && qifDateParts(date.slice(1)) && /\d/.test(money)) {
+          // An account entry has no date and amount: this is a booking whose list header is gone.
+          context.sourceTransactions += 1;
+          context.drop(start, 'a booking stands in the account list; a "!Type" line may be missing.');
+        } else if (inAccount) {
+          const name = fields.find(function (field) { return field[0] === 'N'; });
+          account = name ? name.slice(1).trim() : '';
+        } else if (/^(bank|cash|ccard|oth a|oth l|invst)$/i.test(section)) {
+          if (fields.length) records.push({ fields: fields, line: start, account: account, section: section });
+        } else if (fields.length) {
+          skipped.add(section || 'records before any !Type header');
+        }
+        fields = [];
+        continue;
+      }
+      if (!fields.length) start = i + 1;
+      fields.push(line);
+    }
+    if (fields.length) {
+      context.sourceTransactions += 1;
+      context.drop(start, 'the last record has no closing "^"; the file may be cut off.');
+    }
+    for (const name of skipped) context.warn(0, 'List "' + name + '" holds no transactions and was not converted.');
+
+    let order = options.dateOrder || '';
+    let mark = options.decimalMark || '';
+    let dayFirst = false;
+    let monthFirst = false;
+    const marks = new Set();
+    for (const record of records) {
+      for (const field of record.fields) {
+        if (field[0] === 'D') {
+          const date = qifDateParts(field.slice(1));
+          if (date && date.first > 12) dayFirst = true;
+          if (date && date.second > 12) monthFirst = true;
+        } else if (field[0] === 'T' || field[0] === '$') {
+          const found = qifDecimalMark(field.slice(1).trim());
+          if (found) marks.add(found);
+        }
+      }
+    }
+    if (!order && dayFirst !== monthFirst) order = dayFirst ? 'DMY' : 'MDY';
+    if (!mark && marks.size === 1) mark = marks.values().next().value;
+
+    const statements = new Map();
+    let ambiguousDates = 0;
+    for (const record of records) {
+      context.sourceTransactions += 1;
+      let statement = statements.get(record.account);
+      if (!statement) {
+        statement = newStatement(context, record.line);
+        statement.account = record.account;
+        statements.set(record.account, statement);
+      }
+      const values = {};
+      const address = [];
+      const splits = [];
+      for (const field of record.fields) {
+        const letter = field[0];
+        const value = field.slice(1).trim();
+        if (letter === 'A') address.push(value);
+        else if (letter === 'S') splits.push({ category: value, memo: '', amount: '' });
+        else if (letter === 'E' && splits.length) splits[splits.length - 1].memo = value;
+        else if (letter === '$' && splits.length) splits[splits.length - 1].amount = value;
+        else if (letter === 'T' && values.T !== undefined && values.T !== value) {
+          context.sourceTransactions += 1;
+          context.drop(record.line, 'a second amount (' + value.slice(0, 30) + ') stands in one record; a "^" line may be missing.');
+        } else if ('DTUPMNLCYQIO'.indexOf(letter) >= 0 && values[letter] !== undefined) {
+          context.warn(record.line, 'QIF field "' + letter + '" stands twice in one record; the first one was used.');
+        } else if ('DTUPMNLCYQIO'.indexOf(letter) >= 0) values[letter] = value;
+        else context.warn(record.line, 'QIF field "' + letter + '" is not known.');
+      }
+      const amountSource = values.T !== undefined ? values.T : values.U;
+      const investment = /^invst$/i.test(record.section);
+      const amount = amountSource === undefined ? null : qifAmount(amountSource, mark);
+      if (!amount) {
+        context.drop(record.line, amountSource === undefined ? 'no amount line.' : 'amount "' + amountSource + '" is not clear.');
+        continue;
+      }
+      const transaction = newTransaction(record.line);
+      // Investment records give the size of the trade; the direction follows from the action and is not guessed.
+      if (investment) {
+        transaction.status = 'INVESTMENT';
+        context.warn(record.line, 'Investment record (' + (values.N || 'no action') + '): the amount has the sign of the file.');
+      }
+      transaction.amount = amount;
+      const date = qifDateParts(values.D || '');
+      if (date && date.iso !== undefined) {
+        transaction.bookingDate = date.iso;
+      } else if (date) {
+        if (order) transaction.bookingDate = isoDate(date.year, order === 'DMY' ? date.second : date.first, order === 'DMY' ? date.first : date.second);
+        else if (date.first === date.second) transaction.bookingDate = isoDate(date.year, date.first, date.second);
+        else ambiguousDates += 1;
+      }
+      if (!transaction.bookingDate) {
+        transaction.dateText = values.D || '';
+        context.warn(record.line, 'Date "' + (values.D || '') + '" cannot be read for certain.');
+      }
+      transaction.counterparty = values.P || '';
+      transaction.description = values.M || values.P || '';
+      transaction.reference = investment ? '' : values.N || '';
+      transaction.bankCode = values.L || '';
+      if (splits.length) transaction.splits = splits;
+      if (address.length) transaction.address = address.join(', ');
+      statement.transactions.push(transaction);
+    }
+    if (ambiguousDates) context.warn(0, 'Day and month order cannot be told from this file; give the option dateOrder "DMY" or "MDY".');
+    if (!context.statements.length) {
+      if (!section && !inAccount) throw new Error('No QIF section was found in the file.');
+      newStatement(context, 1);
+    }
+    return 'QIF';
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Recognition and entry point
+  // ---------------------------------------------------------------------------------------------
+  function recognise(text, name) {
+    const head = text.slice(0, 20000).replace(/^[\s\u0001]+/, '');
+    const extension = (/\.([A-Za-z0-9]+)$/.exec(name || '') || ['', ''])[1].toLowerCase();
+    if (head.startsWith('OFXHEADER') || /^<OFX>/i.test(head)) return 'ofx-sgml';
+    if (head.startsWith('<')) return /<\?OFX|<OFX[\s>]/.test(head) ? 'ofx-xml' : 'xml';
+    if (/^!(Type|Account|Option|Clear)/i.test(head)) return 'qif';
+    if (/^01,[^,\n]*,[^,\n]*,\d{6},/.test(head)) return 'bai2';
+    if (/^0{5}\d{6}\d{3}05/.test(head)) return 'coda';
+    if (/^(00\d{4}\d{6}|11\d{18}\d{12}[12])/.test(head)) return 'n43';
+    if (/(^|\n|\{4:)[ \t]*:20:/.test(head) || /(^|\n):(25|60F|60M|61):/.test(head)) return 'mt';
+    const byExtension = { sta: 'mt', mt940: 'mt', mt942: 'mt', '940': 'mt', bai: 'bai2', bai2: 'bai2', ofx: 'ofx-sgml', qfx: 'ofx-sgml', qif: 'qif', n43: 'n43', q43: 'n43', c43: 'n43', cod: 'coda', coda: 'coda', xml: 'xml' };
+    return byExtension[extension] || '';
+  }
+
+  function parse(bytes, name, options) {
+    if (bytes instanceof ArrayBuffer) bytes = new Uint8Array(bytes);
+    if (!(bytes instanceof Uint8Array)) throw new Error('parse() needs the bytes of the file.');
+    if (!bytes.length) throw new Error('The file is empty.');
+    if (bytes[0] === 0x50 && bytes[1] === 0x4B) throw new Error('This is a zip archive; unpack it and convert the files inside.');
+    const context = newContext();
+    const text = decode(bytes, context.warn);
+    if (text.slice(0, 4000).indexOf('\u0000') >= 0) throw new Error('This is not a text statement file.');
+    const kind = recognise(text, name);
+    let format;
+    function marked() {
+      // A record that lost its opening line still has its closing one.
+      return Math.max((text.match(/<STMTTRN>/g) || []).length, (text.match(/<\/STMTTRN>/g) || []).length);
+    }
+    if (kind === 'mt') {
+      format = parseMT(text, context);
+    } else if (kind === 'xml') {
+      format = parseCamt(parseXML(text.replace(/^\s+/, '')), context);
+    } else if (kind === 'ofx-xml' || kind === 'ofx-sgml') {
+      format = parseOFX(ofxTree(text, kind, context), context, marked());
+    } else if (kind === 'bai2') {
+      format = parseBAI2(text, context);
+    } else if (kind === 'n43') {
+      format = parseN43(text, context);
+    } else if (kind === 'coda') {
+      format = parseCODA(text, context);
+    } else if (kind === 'qif') {
+      format = parseQIF(text, context, options || {});
+    } else {
+      throw new Error('The file is not a statement format this program knows.');
+    }
+    return finish(context, format);
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Writers
+  // ---------------------------------------------------------------------------------------------
+  const COLUMNS = ['Account', 'Currency', 'Statement', 'Booking date', 'Value date', 'Amount', 'Description', 'Counterparty', 'Reference', 'Bank code', 'Status', 'Source line'];
+
+  // Kind (how a spreadsheet keeps it) and worksheet width of every column, and how to read it.
+  const COLUMN_DATA = {
+    'File': ['text', 28, function (s) { return s.file || ''; }],
+    'Account': ['text', 28, function (s) { return s.account; }],
+    'Currency': ['text', 9, function (s, t) { return t.currency; }],
+    'Statement': ['text', 14, function (s) { return s.id; }],
+    'Booking date': ['date', 13, function (s, t) { return t.bookingDate || t.dateText || ''; }],
+    'Value date': ['date', 13, function (s, t) { return t.valueDate || ''; }],
+    'Amount': ['number', 16, function (s, t) { return t.amount; }],
+    'Description': ['text', 60, function (s, t) { return t.description; }],
+    'Counterparty': ['text', 30, function (s, t) { return t.counterparty; }],
+    'Reference': ['text', 24, function (s, t) { return t.reference; }],
+    'Bank code': ['text', 14, function (s, t) { return t.bankCode; }],
+    'Status': ['text', 10, function (s, t) { return t.status; }],
+    'Source line': ['number', 11, function (s, t) { return String(t.line); }]
+  };
+
+  // The values of the chosen columns, one row for each transaction, as text.
+  function rows(result, names) {
+    const out = [];
+    for (const statement of result.statements) {
+      for (const t of statement.transactions) {
+        out.push((names || COLUMNS).map(function (name) { return COLUMN_DATA[name][2](statement, t); }));
+      }
+    }
+    return out;
+  }
+
+  function harmless(text) {
+    return /^[=+\-@\t\r]/.test(text) ? "'" + text : text;
+  }
+
+  function toCSV(result, options) {
+    const settings = Object.assign({ separator: ',', decimal: '.', date: 'iso', bom: false }, options || {});
+    function date(value) {
+      const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+      if (!match || settings.date === 'iso') return value;
+      if (settings.date === 'dmy') return match[3] + '/' + match[2] + '/' + match[1];
+      if (settings.date === 'mdy') return match[2] + '/' + match[3] + '/' + match[1];
+      if (settings.date === 'dmy.') return match[3] + '.' + match[2] + '.' + match[1];
+      throw new Error('Unknown date form: ' + settings.date);
+    }
+    function quote(value) {
+      if (value.indexOf(settings.separator) >= 0 || /["\r\n]|^ | $/.test(value)) return '"' + value.replace(/"/g, '""') + '"';
+      return value;
+    }
+    const names = settings.columns || COLUMNS;
+    const lines = [names.map(quote).join(settings.separator)];
+    for (const row of rows(result, names)) {
+      lines.push(row.map(function (value, column) {
+        const text = String(value === undefined || value === null ? '' : value);
+        if (names[column] === 'Amount') return quote(text.replace('.', settings.decimal));
+        if (COLUMN_DATA[names[column]][0] === 'date') return quote(harmless(date(text)));
+        return quote(harmless(text));
+      }).join(settings.separator));
+    }
+    return (settings.bom ? '\ufeff' : '') + lines.join('\r\n') + '\r\n';
+  }
+
+  function toJSON(result) {
+    return JSON.stringify(result, null, 2);
+  }
+
+  function crc32(data) {
+    if (!crc32.table) {
+      crc32.table = new Uint32Array(256);
+      for (let n = 0; n < 256; n++) {
+        let c = n;
+        for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+        crc32.table[n] = c >>> 0;
+      }
+    }
+    let crc = 0xFFFFFFFF;
+    for (let i = 0; i < data.length; i++) crc = crc32.table[(crc ^ data[i]) & 0xFF] ^ (crc >>> 8);
+    return (crc ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  // A zip archive with stored (uncompressed) entries, dated 1980-01-01 so that output is repeatable.
+  function zip(files) {
+    const encoder = new TextEncoder();
+    const chunks = [];
+    const directory = [];
+    let offset = 0;
+    function header(size, values) {
+      const view = new DataView(new ArrayBuffer(size));
+      let position = 0;
+      for (const value of values) {
+        if (value[0] === 2) view.setUint16(position, value[1], true);
+        else view.setUint32(position, value[1], true);
+        position += value[0];
+      }
+      return new Uint8Array(view.buffer);
+    }
+    for (const file of files) {
+      const name = encoder.encode(file[0]);
+      const data = typeof file[1] === 'string' ? encoder.encode(file[1]) : file[1];
+      const crc = crc32(data);
+      const common = [[2, 20], [2, 0x0800], [2, 0], [2, 0], [2, 0x21], [4, crc], [4, data.length], [4, data.length], [2, name.length], [2, 0]];
+      const local = header(30, [[4, 0x04034b50]].concat(common));
+      chunks.push(local, name, data);
+      directory.push(header(46, [[4, 0x02014b50], [2, 20]].concat(common, [[2, 0], [2, 0], [2, 0], [4, 0], [4, offset]])), name);
+      offset += local.length + name.length + data.length;
+    }
+    let directorySize = 0;
+    for (const chunk of directory) directorySize += chunk.length;
+    const end = header(22, [[4, 0x06054b50], [2, 0], [2, 0], [2, files.length], [2, files.length], [4, directorySize], [4, offset], [2, 0]]);
+    const all = chunks.concat(directory, [end]);
+    const out = new Uint8Array(offset + directorySize + end.length);
+    let position = 0;
+    for (const chunk of all) {
+      out.set(chunk, position);
+      position += chunk.length;
+    }
+    return out;
+  }
+
+  function xmlEscape(text) {
+    return text
+      // In a workbook "_x0041_" means "A" (ECMA-376, ST_Xstring); such a run in the bank's text is escaped to stay as it is.
+      .replace(/_(?=x[0-9A-Fa-f]{4}_)/g, '_x005F_')
+      .replace(/[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, '\ufffd')
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\r/g, '&#13;');
+  }
+
+  function textCell(reference, value, style) {
+    let text = String(value === undefined || value === null ? '' : value);
+    if (text === '') return '';
+    if (text.length > MAX_CELL_CHARS) text = text.slice(0, MAX_CELL_CHARS - 6) + ' [cut]';
+    return '<c r="' + reference + '" t="inlineStr"' + (style ? ' s="' + style + '"' : '') + '><is><t xml:space="preserve">' + xmlEscape(text) + '</t></is></c>';
+  }
+
+  function dateCell(reference, value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+    // Day numbers of the 1900 date system are only right from 1 March 1900 on.
+    if (!match || value < '1900-03-01') return textCell(reference, value);
+    const serial = (Date.UTC(+match[1], +match[2] - 1, +match[3]) - Date.UTC(1899, 11, 30)) / 86400000;
+    return '<c r="' + reference + '" s="1"><v>' + serial + '</v></c>';
+  }
+
+  function numberCell(reference, value) {
+    if (value === null || value === undefined || value === '') return '';
+    if (value.replace(/[-.]/g, '').replace(/^0+/, '').length > MAX_SHEET_DIGITS) return textCell(reference, value);
+    const decimals = value.indexOf('.') < 0 ? 0 : value.length - value.indexOf('.') - 1;
+    const style = decimals === 0 ? 3 : decimals === 2 ? 2 : decimals === 3 ? 4 : 0;
+    return '<c r="' + reference + '"' + (style ? ' s="' + style + '"' : '') + '><v>' + value + '</v></c>';
+  }
+
+  function sheet(header, body, widths) {
+    if (body.length + 1 > MAX_SHEET_ROWS) throw new Error('Too many rows for one worksheet; use CSV for this file.');
+    const out = ['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+      '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>'];
+    widths.forEach(function (width, i) {
+      out.push('<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + width + '" customWidth="1"/>');
+    });
+    out.push('</cols><sheetData><row r="1">');
+    header.forEach(function (title, i) { out.push(textCell(String.fromCharCode(65 + i) + '1', title, 5)); });
+    out.push('</row>');
+    body.forEach(function (cells, index) {
+      const number = index + 2;
+      out.push('<row r="' + number + '">');
+      cells.forEach(function (cell, i) {
+        const reference = String.fromCharCode(65 + i) + number;
+        if (cell[0] === 'date') out.push(dateCell(reference, cell[1]));
+        else if (cell[0] === 'number') out.push(numberCell(reference, cell[1]));
+        else out.push(textCell(reference, cell[1]));
+      });
+      out.push('</row>');
+    });
+    out.push('</sheetData></worksheet>');
+    return out.join('');
+  }
+
+  function toXLSX(result, options) {
+    const names = (options && options.columns) || COLUMNS;
+    const transactions = rows(result, names).map(function (row) {
+      return row.map(function (value, i) { return [COLUMN_DATA[names[i]][0], value]; });
+    });
+    const withFile = result.statements.some(function (s) { return s.file; });
+    const checks = result.statements.map(function (s) {
+      const cells = [['text', s.account], ['text', s.currency], ['text', s.id],
+        ['date', s.opening && s.opening.date], ['number', s.opening && s.opening.amount],
+        ['date', s.closing && s.closing.date], ['number', s.closing && s.closing.amount],
+        ['number', String(s.transactions.length)], ['text', s.check.status], ['number', s.check.difference]];
+      return withFile ? cells.concat([['text', s.file]]) : cells;
+    });
+    const warnings = result.warnings.map(function (w) {
+      const cells = [['number', String(w.line)], ['text', w.message]];
+      return withFile ? cells.concat([['text', w.file]]) : cells;
+    });
+    const checkTitles = ['Account', 'Currency', 'Statement', 'Opening date', 'Opening balance', 'Closing date', 'Closing balance', 'Transactions', 'Check', 'Difference'];
+    const checkWidths = [28, 9, 14, 13, 18, 13, 18, 13, 13, 16];
+    const widths = names.map(function (name) { return COLUMN_DATA[name][1]; });
+    const sheets = [
+      ['Transactions', sheet(names, transactions, widths)],
+      ['Checks', sheet(withFile ? checkTitles.concat(['File']) : checkTitles, checks, withFile ? checkWidths.concat([28]) : checkWidths)],
+      ['Warnings', sheet(withFile ? ['Source line', 'Warning', 'File'] : ['Source line', 'Warning'], warnings, withFile ? [12, 100, 28] : [12, 100])]
+    ];
+    const head = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+    const office = 'application/vnd.openxmlformats-officedocument.spreadsheetml.';
+    const relations = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+    const packageRelations = 'http://schemas.openxmlformats.org/package/2006/relationships';
+    const types = head + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="' + office + 'sheet.main+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="' + office + 'styles+xml"/>' +
+      sheets.map(function (s, i) { return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="' + office + 'worksheet+xml"/>'; }).join('') +
+      '</Types>';
+    const rootRelations = head + '<Relationships xmlns="' + packageRelations + '"><Relationship Id="rId1" Type="' + relations + '/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    const workbook = head + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="' + relations + '"><sheets>' +
+      sheets.map(function (s, i) { return '<sheet name="' + s[0] + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>'; }).join('') +
+      '</sheets></workbook>';
+    const workbookRelations = head + '<Relationships xmlns="' + packageRelations + '">' +
+      sheets.map(function (s, i) { return '<Relationship Id="rId' + (i + 1) + '" Type="' + relations + '/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>'; }).join('') +
+      '<Relationship Id="rId' + (sheets.length + 1) + '" Type="' + relations + '/styles" Target="styles.xml"/></Relationships>';
+    const styles = head + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0.000"/></numFmts>' +
+      '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+      '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+      '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+      [14, 4, 3, 164].map(function (id) { return '<xf numFmtId="' + id + '" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'; }).join('') +
+      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs>' +
+      '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+    const files = [['[Content_Types].xml', types], ['_rels/.rels', rootRelations], ['xl/workbook.xml', workbook],
+      ['xl/_rels/workbook.xml.rels', workbookRelations], ['xl/styles.xml', styles]];
+    sheets.forEach(function (s, i) { files.push(['xl/worksheets/sheet' + (i + 1) + '.xml', s[1]]); });
+    return zip(files);
+  }
+
+  const api = { parse: parse, toCSV: toCSV, toXLSX: toXLSX, toJSON: toJSON, rows: rows, zip: zip, columns: Object.keys(COLUMN_DATA) };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.StatementCore = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+// Page code of the statement file converter. It uses StatementCore (statement_core.js) and no network.
+(function () {
+  'use strict';
+
+  // build.py writes 'free' here for the edition on the web site.
+  const EDITION = 'free';
+  const FREE = EDITION === 'free';
+  // Enough to check one real month of a small account against the bank's paper, too few to do bookkeeping with.
+  const FREE_EXPORT_LIMIT = 50;
+  // Rows drawn on the screen: keeps every redraw short. Search, sorting and downloads always use all rows.
+  const SCREEN_ROWS = 1000;
+  const STORE_KEY = 'statement-file-converter:' + PAGE.slug;
+
+  const core = globalThis.StatementCore;
+
+  const TEXTS = {
+    en: {
+      title: 'Statement file converter', lead: 'Bank statement files to one table. Nothing is sent anywhere: the files stay on this computer.',
+      drop: 'Drop statement files or a folder here', dropOne: 'Drop one statement file here', choose: 'Choose files', chooseOne: 'Choose a file', folder: 'Choose folder', clear: 'Remove all',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. No PDF.',
+      language: 'Language', date: 'Date form', decimal: 'Decimal mark', separator: 'CSV separator', comma: 'comma', point: 'point', semicolon: 'semicolon', tab: 'tab',
+      qifDate: 'QIF day and month', qifMark: 'QIF decimal mark', automatic: 'from the file', dayFirst: 'day first', monthFirst: 'month first',
+      files: 'Files', file: 'File', format: 'Format', account: 'Account', period: 'Period', count: 'Transactions', check: 'Balance check',
+      ok: 'Complete: opening + {n} transactions = closing', okMany: 'Complete: {s} statements, opening + {n} transactions = closing',
+      difference: 'Difference: closing minus (opening + {n} transactions) = {d}', noBalance: 'Not checked: the file does not state both an opening and a closing balance',
+      gap: 'Only a part is in this file: opening + {n} transactions = closing for what is here (see warnings)',
+      lost: 'Attention: {k} records could not be converted (see warnings)', uncounted: '{k} listed but not counted (pending, other currency)',
+      warnings: 'Warnings', warningsNote: 'Reader messages are in English. Check each one against your file.', line: 'line', none: 'No warnings.',
+      table: 'All transactions', search: 'Search', columns: 'Columns', shown: '{a} of {b} transactions shown', capped: 'The screen shows the first {a} of {b}; downloads hold all.',
+      download: 'Download', allInOne: 'One file for all', perFile: 'One per source file (zip)', everything: 'Downloads hold all transactions, also those the search hides. JSON holds every field.',
+      freeDownload: 'Download CSV (first {n} transactions)', paid: 'The paid edition adds: many files at once, Excel (XLSX) and JSON, all transactions.',
+      reading: 'Reading {name} ...', same: 'Same content as {name}; not added again.', result: 'Result', failed: 'Not converted'
+    },
+    de: {
+      title: 'Kontoauszugsdateien umwandeln', lead: 'Kontoauszugsdateien in eine Tabelle. Nichts wird gesendet: die Dateien bleiben auf diesem Computer.',
+      drop: 'Dateien oder einen Ordner hier ablegen', dropOne: 'Eine Datei hier ablegen', choose: 'Dateien wählen', chooseOne: 'Datei wählen', folder: 'Ordner wählen', clear: 'Alle entfernen',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Kein PDF.',
+      language: 'Sprache', date: 'Datumsform', decimal: 'Dezimalzeichen', separator: 'CSV-Trennzeichen', comma: 'Komma', point: 'Punkt', semicolon: 'Semikolon', tab: 'Tabulator',
+      qifDate: 'QIF Tag und Monat', qifMark: 'QIF Dezimalzeichen', automatic: 'aus der Datei', dayFirst: 'Tag zuerst', monthFirst: 'Monat zuerst',
+      files: 'Dateien', file: 'Datei', format: 'Format', account: 'Konto', period: 'Zeitraum', count: 'Umsätze', check: 'Saldoprüfung',
+      ok: 'Vollständig: Anfangssaldo + {n} Umsätze = Endsaldo', okMany: 'Vollständig: {s} Auszüge, Anfangssaldo + {n} Umsätze = Endsaldo',
+      difference: 'Differenz: Endsaldo minus (Anfangssaldo + {n} Umsätze) = {d}', noBalance: 'Nicht geprüft: die Datei nennt nicht Anfangs- und Endsaldo',
+      gap: 'Die Datei enthält nur einen Teil: Für das Vorhandene gilt Anfangssaldo + {n} Umsätze = Endsaldo (siehe Hinweise)',
+      lost: 'Achtung: {k} Sätze konnten nicht umgewandelt werden (siehe Hinweise)', uncounted: '{k} aufgeführt, aber nicht gezählt (vorgemerkt, andere Währung)',
+      warnings: 'Hinweise', warningsNote: 'Meldungen des Lesers sind auf Englisch. Bitte jede mit der Datei vergleichen.', line: 'Zeile', none: 'Keine Hinweise.',
+      table: 'Alle Umsätze', search: 'Suchen', columns: 'Spalten', shown: '{a} von {b} Umsätzen', capped: 'Angezeigt werden die ersten {a} von {b}; Downloads enthalten alle.',
+      download: 'Herunterladen', allInOne: 'Eine Datei für alle', perFile: 'Eine je Quelldatei (zip)', everything: 'Downloads enthalten alle Umsätze, auch von der Suche ausgeblendete. JSON enthält alle Felder.',
+      freeDownload: 'CSV herunterladen (erste {n} Umsätze)', paid: 'Die Bezahlversion ergänzt: viele Dateien auf einmal, Excel (XLSX) und JSON, alle Umsätze.',
+      reading: 'Lese {name} ...', same: 'Gleicher Inhalt wie {name}; nicht erneut hinzugefügt.', result: 'Ergebnis', failed: 'Nicht umgewandelt'
+    },
+    es: {
+      title: 'Convertidor de extractos bancarios', lead: 'Archivos de extracto en una sola tabla. No se envía nada: los archivos quedan en este ordenador.',
+      drop: 'Suelte aquí archivos o una carpeta', dropOne: 'Suelte aquí un archivo', choose: 'Elegir archivos', chooseOne: 'Elegir un archivo', folder: 'Elegir carpeta', clear: 'Quitar todo',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. No PDF.',
+      language: 'Idioma', date: 'Formato de fecha', decimal: 'Signo decimal', separator: 'Separador CSV', comma: 'coma', point: 'punto', semicolon: 'punto y coma', tab: 'tabulador',
+      qifDate: 'QIF día y mes', qifMark: 'QIF signo decimal', automatic: 'según el archivo', dayFirst: 'primero el día', monthFirst: 'primero el mes',
+      files: 'Archivos', file: 'Archivo', format: 'Formato', account: 'Cuenta', period: 'Periodo', count: 'Movimientos', check: 'Cuadre de saldo',
+      ok: 'Completo: saldo inicial + {n} movimientos = saldo final', okMany: 'Completo: {s} extractos, saldo inicial + {n} movimientos = saldo final',
+      difference: 'Diferencia: saldo final menos (saldo inicial + {n} movimientos) = {d}', noBalance: 'Sin comprobar: el archivo no indica saldo inicial y final',
+      gap: 'El archivo solo contiene una parte: en lo que hay, saldo inicial + {n} movimientos = saldo final (vea los avisos)',
+      lost: 'Atención: {k} registros no se pudieron convertir (vea los avisos)', uncounted: '{k} en la lista pero no contados (pendientes, otra moneda)',
+      warnings: 'Avisos', warningsNote: 'Los mensajes del lector están en inglés. Compruebe cada uno en su archivo.', line: 'línea', none: 'Sin avisos.',
+      table: 'Todos los movimientos', search: 'Buscar', columns: 'Columnas', shown: '{a} de {b} movimientos', capped: 'En pantalla los primeros {a} de {b}; las descargas los incluyen todos.',
+      download: 'Descargar', allInOne: 'Un archivo para todo', perFile: 'Uno por archivo de origen (zip)', everything: 'Las descargas incluyen todos los movimientos, también los que oculta la búsqueda. JSON incluye todos los campos.',
+      freeDownload: 'Descargar CSV (primeros {n} movimientos)', paid: 'La edición de pago añade: muchos archivos a la vez, Excel (XLSX) y JSON, todos los movimientos.',
+      reading: 'Leyendo {name} ...', same: 'Mismo contenido que {name}; no se ha añadido otra vez.', result: 'Resultado', failed: 'No convertido'
+    },
+    nl: {
+      title: 'Bankafschriftbestanden omzetten', lead: 'Afschriftbestanden in één tabel. Er wordt niets verzonden: de bestanden blijven op deze computer.',
+      drop: 'Zet hier bestanden of een map neer', dropOne: 'Zet hier één bestand neer', choose: 'Bestanden kiezen', chooseOne: 'Bestand kiezen', folder: 'Map kiezen', clear: 'Alles verwijderen',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Geen PDF.',
+      language: 'Taal', date: 'Datumnotatie', decimal: 'Decimaalteken', separator: 'CSV-scheidingsteken', comma: 'komma', point: 'punt', semicolon: 'puntkomma', tab: 'tab',
+      qifDate: 'QIF dag en maand', qifMark: 'QIF decimaalteken', automatic: 'uit het bestand', dayFirst: 'dag eerst', monthFirst: 'maand eerst',
+      files: 'Bestanden', file: 'Bestand', format: 'Formaat', account: 'Rekening', period: 'Periode', count: 'Transacties', check: 'Saldocontrole',
+      ok: 'Volledig: beginsaldo + {n} transacties = eindsaldo', okMany: 'Volledig: {s} afschriften, beginsaldo + {n} transacties = eindsaldo',
+      difference: 'Verschil: eindsaldo min (beginsaldo + {n} transacties) = {d}', noBalance: 'Niet gecontroleerd: het bestand noemt niet zowel begin- als eindsaldo',
+      gap: 'Het bestand bevat maar een deel: voor wat er is, klopt beginsaldo + {n} transacties = eindsaldo (zie waarschuwingen)',
+      lost: 'Let op: {k} records konden niet worden omgezet (zie waarschuwingen)', uncounted: '{k} vermeld maar niet meegeteld (in behandeling, andere valuta)',
+      warnings: 'Waarschuwingen', warningsNote: 'Meldingen van de lezer zijn in het Engels. Controleer ze in uw bestand.', line: 'regel', none: 'Geen waarschuwingen.',
+      table: 'Alle transacties', search: 'Zoeken', columns: 'Kolommen', shown: '{a} van {b} transacties', capped: 'Op het scherm de eerste {a} van {b}; downloads bevatten alles.',
+      download: 'Downloaden', allInOne: 'Eén bestand voor alles', perFile: 'Eén per bronbestand (zip)', everything: 'Downloads bevatten alle transacties, ook die de zoekfunctie verbergt. JSON bevat alle velden.',
+      freeDownload: 'CSV downloaden (eerste {n} transacties)', paid: 'De betaalde versie voegt toe: veel bestanden tegelijk, Excel (XLSX) en JSON, alle transacties.',
+      reading: '{name} wordt gelezen ...', same: 'Zelfde inhoud als {name}; niet opnieuw toegevoegd.', result: 'Resultaat', failed: 'Niet omgezet'
+    },
+    fr: {
+      title: 'Convertisseur de relevés bancaires', lead: 'Des fichiers de relevé vers un seul tableau. Rien n’est envoyé : les fichiers restent sur cet ordinateur.',
+      drop: 'Déposez ici des fichiers ou un dossier', dropOne: 'Déposez ici un fichier', choose: 'Choisir des fichiers', chooseOne: 'Choisir un fichier', folder: 'Choisir un dossier', clear: 'Tout retirer',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Pas de PDF.',
+      language: 'Langue', date: 'Format de date', decimal: 'Signe décimal', separator: 'Séparateur CSV', comma: 'virgule', point: 'point', semicolon: 'point-virgule', tab: 'tabulation',
+      qifDate: 'QIF jour et mois', qifMark: 'QIF signe décimal', automatic: 'selon le fichier', dayFirst: 'jour d’abord', monthFirst: 'mois d’abord',
+      files: 'Fichiers', file: 'Fichier', format: 'Format', account: 'Compte', period: 'Période', count: 'Opérations', check: 'Contrôle du solde',
+      ok: 'Complet : solde initial + {n} opérations = solde final', okMany: 'Complet : {s} relevés, solde initial + {n} opérations = solde final',
+      difference: 'Écart : solde final moins (solde initial + {n} opérations) = {d}', noBalance: 'Non contrôlé : le fichier n’indique pas les deux soldes, initial et final',
+      gap: 'Le fichier ne contient qu’une partie : pour ce qui est présent, solde initial + {n} opérations = solde final (voir les avertissements)',
+      lost: 'Attention : {k} enregistrements n’ont pas pu être convertis (voir les avertissements)', uncounted: '{k} listées mais non comptées (en attente, autre devise)',
+      warnings: 'Avertissements', warningsNote: 'Les messages du lecteur sont en anglais. Vérifiez chacun dans votre fichier.', line: 'ligne', none: 'Aucun avertissement.',
+      table: 'Toutes les opérations', search: 'Rechercher', columns: 'Colonnes', shown: '{a} opérations sur {b}', capped: 'L’écran montre les {a} premières sur {b} ; les téléchargements contiennent tout.',
+      download: 'Télécharger', allInOne: 'Un seul fichier', perFile: 'Un par fichier source (zip)', everything: 'Les téléchargements contiennent toutes les opérations, même masquées par la recherche. Le JSON contient tous les champs.',
+      freeDownload: 'Télécharger en CSV ({n} premières opérations)', paid: 'L’édition payante ajoute : plusieurs fichiers à la fois, Excel (XLSX) et JSON, toutes les opérations.',
+      reading: 'Lecture de {name} ...', same: 'Même contenu que {name} ; non ajouté à nouveau.', result: 'Résultat', failed: 'Non converti'
+    }
+  };
+
+  // Date form, decimal mark and CSV separator that spreadsheets of each language usually expect.
+  const DEFAULTS = {
+    en: { date: 'iso', decimal: '.', separator: ',' },
+    de: { date: 'dmy.', decimal: ',', separator: ';' },
+    es: { date: 'dmy', decimal: ',', separator: ';' },
+    nl: { date: 'dmy', decimal: ',', separator: ';' },
+    fr: { date: 'dmy', decimal: ',', separator: ';' }
+  };
+
+  const element = function (id) { return document.getElementById(id); };
+
+  function loadSettings() {
+    try {
+      return JSON.parse(localStorage.getItem(STORE_KEY)) || {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  const chosen = loadSettings();
+
+  function saveSettings() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(chosen));
+    } catch (error) {
+      // A browser that forbids storage only forgets the choices.
+    }
+  }
+
+  function browserLanguage() {
+    for (const tag of navigator.languages || [navigator.language || 'en']) {
+      const short = String(tag).slice(0, 2).toLowerCase();
+      if (TEXTS[short]) return short;
+    }
+    return 'en';
+  }
+
+  function language() {
+    return TEXTS[chosen.language] ? chosen.language : PAGE.language;
+  }
+
+  function setting(name) {
+    return chosen[name] !== undefined ? chosen[name] : DEFAULTS[language()][name];
+  }
+
+  function columns() {
+    const picked = core.columns.filter(function (name) { return !chosen.hidden || chosen.hidden.indexOf(name) < 0; });
+    return picked.length ? picked : ['Amount'];
+  }
+
+  function text(key, values) {
+    return TEXTS[language()][key].replace(/\{(\w+)\}/g, function (whole, name) { return values[name]; });
+  }
+
+  // Each entry: { name, bytes, result } or { name, bytes, error } or { name, note }.
+  const loaded = [];
+  let sortColumn = '';
+  let sortDirection = 1;
+
+  function make(tag, content, className) {
+    const node = document.createElement(tag);
+    if (content !== undefined) node.textContent = content;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function showDate(value) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    const form = setting('date');
+    if (!match || form === 'iso') return value;
+    if (form === 'mdy') return match[2] + '/' + match[3] + '/' + match[1];
+    const mark = form === 'dmy.' ? '.' : '/';
+    return match[3] + mark + match[2] + mark + match[1];
+  }
+
+  function showAmount(value) {
+    return String(value).replace('.', setting('decimal'));
+  }
+
+  function converted() {
+    return loaded.filter(function (entry) { return entry.result; });
+  }
+
+  // All files as one result; every statement and warning names its file.
+  function combined(entries) {
+    const all = { statements: [], warnings: [] };
+    for (const entry of entries) {
+      for (const statement of entry.result.statements) all.statements.push(Object.assign({ file: entry.name }, statement));
+      for (const warning of entry.result.warnings) all.warnings.push(Object.assign({ file: entry.name }, warning));
+    }
+    return all;
+  }
+
+  // A file that could not be read must not be absent from a download without a word.
+  function failures() {
+    return loaded.filter(function (entry) { return entry.error; }).map(function (entry) {
+      return { file: entry.name, line: 0, message: 'File not converted: ' + entry.error };
+    });
+  }
+
+  function readOptions() {
+    return { dateOrder: chosen.qifDate || '', decimalMark: chosen.qifMark || '' };
+  }
+
+  function read(entry) {
+    delete entry.result;
+    delete entry.error;
+    try {
+      entry.result = core.parse(entry.bytes, entry.name, readOptions());
+    } catch (error) {
+      entry.error = error.message;
+    }
+  }
+
+  function sameBytes(a, b) {
+    if (a.length !== b.length) return false;
+    for (let i = 0; i < a.length; i++) {
+      if (a[i] !== b[i]) return false;
+    }
+    return true;
+  }
+
+  function pause() {
+    return new Promise(function (resolve) { setTimeout(resolve, 0); });
+  }
+
+  let queue = Promise.resolve();
+
+  function add(files) {
+    let list = Array.from(files).filter(function (item) { return item.file.name.charAt(0) !== '.'; });
+    if (!list.length) return;
+    if (FREE) {
+      list = list.slice(0, 1);
+      loaded.length = 0;
+    }
+    queue = queue.then(async function () {
+      for (const item of list) {
+        element('status').textContent = text('reading', { name: item.path });
+        await pause();
+        const entry = { name: item.path };
+        try {
+          entry.bytes = new Uint8Array(await item.file.arrayBuffer());
+        } catch (error) {
+          entry.error = error.message;
+          loaded.push(entry);
+          continue;
+        }
+        const twin = loaded.find(function (other) { return other.bytes && sameBytes(other.bytes, entry.bytes); });
+        if (twin) {
+          loaded.push({ name: entry.name, note: twin.name });
+          continue;
+        }
+        read(entry);
+        loaded.push(entry);
+      }
+      element('status').textContent = '';
+      render();
+    });
+  }
+
+  function plainFiles(files) {
+    return Array.from(files).map(function (file) { return { file: file, path: file.webkitRelativePath || file.name }; });
+  }
+
+  async function walk(entry, out) {
+    if (entry.isFile) {
+      const file = await new Promise(function (resolve, reject) { entry.file(resolve, reject); });
+      out.push({ file: file, path: entry.fullPath.replace(/^\//, '') });
+      return;
+    }
+    const reader = entry.createReader();
+    let batch;
+    do {
+      batch = await new Promise(function (resolve, reject) { reader.readEntries(resolve, reject); });
+      for (const child of batch) await walk(child, out);
+    } while (batch.length);
+  }
+
+  async function dropped(transfer) {
+    const entries = Array.from(transfer.items || [])
+      .map(function (item) { return item.webkitGetAsEntry ? item.webkitGetAsEntry() : null; })
+      .filter(Boolean);
+    const plain = plainFiles(transfer.files);
+    if (!entries.some(function (entry) { return entry.isDirectory; })) return plain;
+    const out = [];
+    for (const entry of entries) await walk(entry, out);
+    return out;
+  }
+
+  function countedTransactions(statement) {
+    return statement.transactions.filter(function (t) {
+      return t.status === 'BOOKED' && (!statement.currency || t.currency === statement.currency);
+    }).length;
+  }
+
+  // The balance check in words, one line for each thing the reader has to say.
+  function checkLines(result) {
+    const statements = result.statements;
+    const lines = [];
+    let counted = 0;
+    let total = 0;
+    for (const statement of statements) {
+      counted += countedTransactions(statement);
+      total += statement.transactions.length;
+    }
+    const allAgree = statements.every(function (s) { return s.check.status === 'OK'; });
+    if (statements.length && allAgree) {
+      // "Complete" is only said when no record was left out.
+      if (!result.droppedTransactions) {
+        lines.push({ kind: 'good', words: statements.length === 1 ? text('ok', { n: counted }) : text('okMany', { s: statements.length, n: counted }) });
+      }
+    } else {
+      for (const statement of statements) {
+        const who = statements.length > 1 ? (statement.account || '?') + ' ' + statement.id + ': ' : '';
+        const status = statement.check.status;
+        const n = countedTransactions(statement);
+        if (status === 'OK') lines.push({ kind: 'good', words: who + text('ok', { n: n }) });
+        else if (status === 'GAP') lines.push({ kind: 'bad', words: who + text('gap', { n: n }) });
+        else if (status === 'DIFFERENCE') lines.push({ kind: 'bad', words: who + text('difference', { n: n, d: showAmount(statement.check.difference) + ' ' + statement.currency }) });
+        else lines.push({ kind: 'unknown', words: who + text('noBalance', {}) });
+      }
+    }
+    if (result.droppedTransactions) lines.push({ kind: 'bad', words: text('lost', { k: result.droppedTransactions }) });
+    if (total > counted) lines.push({ kind: 'unknown', words: text('uncounted', { k: total - counted }) });
+    return lines;
+  }
+
+  function period(result) {
+    const dates = [];
+    for (const statement of result.statements) {
+      for (const balance of [statement.opening, statement.closing]) {
+        if (balance && balance.date) dates.push(balance.date);
+      }
+      for (const t of statement.transactions) {
+        const date = t.bookingDate || t.valueDate;
+        if (date) dates.push(date);
+      }
+    }
+    if (!dates.length) return '';
+    dates.sort();
+    return showDate(dates[0]) + ' – ' + showDate(dates[dates.length - 1]);
+  }
+
+  function renderFiles() {
+    const body = element('file-rows');
+    body.textContent = '';
+    for (const entry of loaded) {
+      const row = make('tr');
+      row.appendChild(make('th', entry.name)).scope = 'row';
+      if (entry.note) {
+        row.appendChild(make('td', text('same', { name: entry.note }))).colSpan = 5;
+      } else if (entry.error) {
+        row.appendChild(make('td', text('failed', {}) + ': ' + entry.error, 'bad')).colSpan = 5;
+      } else {
+        const result = entry.result;
+        const accounts = Array.from(new Set(result.statements.map(function (s) { return s.account; }).filter(Boolean)));
+        const count = result.statements.reduce(function (sum, s) { return sum + s.transactions.length; }, 0);
+        row.appendChild(make('td', result.format));
+        row.appendChild(make('td', accounts.join(', ')));
+        row.appendChild(make('td', period(result)));
+        row.appendChild(make('td', String(count), 'number'));
+        const cell = row.appendChild(make('td'));
+        for (const line of checkLines(result)) cell.appendChild(make('div', line.words, line.kind));
+      }
+      body.appendChild(row);
+    }
+  }
+
+  function renderWarnings() {
+    const list = element('warning-list');
+    list.textContent = '';
+    const warnings = combined(converted()).warnings;
+    for (const warning of warnings) {
+      const where = warning.line ? warning.file + ', ' + text('line', {}) + ' ' + warning.line : warning.file;
+      list.appendChild(make('li', where + ': ' + warning.message));
+    }
+    element('no-warnings').hidden = warnings.length > 0;
+  }
+
+  function shownValue(name, value) {
+    if (name === 'Booking date' || name === 'Value date') return showDate(value);
+    if (name === 'Amount') return showAmount(value);
+    if (name === 'Status') return PAGE.status[value] || value;
+    return value === undefined || value === null ? '' : String(value);
+  }
+
+  function renderTable() {
+    const names = columns();
+    const all = core.rows(combined(converted()), names);
+    const wanted = element('search').value.trim().toLowerCase();
+    let found = all.map(function (raw) {
+      return { raw: raw, shown: raw.map(function (value, i) { return shownValue(names[i], value); }) };
+    });
+    if (wanted) {
+      found = found.filter(function (row) {
+        return row.raw.concat(row.shown).join('\u0001').toLowerCase().indexOf(wanted) >= 0;
+      });
+    }
+    const at = names.indexOf(sortColumn);
+    if (at >= 0) {
+      const numeric = sortColumn === 'Amount' || sortColumn === 'Source line';
+      found.sort(function (a, b) {
+        const left = a.raw[at] || '';
+        const right = b.raw[at] || '';
+        const order = numeric ? Number(left) - Number(right) : String(left).localeCompare(String(right));
+        return order * sortDirection;
+      });
+    }
+    const head = element('head-row');
+    head.textContent = '';
+    for (const name of names) {
+      const cell = head.appendChild(make('th'));
+      cell.scope = 'col';
+      if (name === sortColumn) cell.setAttribute('aria-sort', sortDirection > 0 ? 'ascending' : 'descending');
+      const button = cell.appendChild(make('button', (PAGE.columns[name] || name) + (name === sortColumn ? (sortDirection > 0 ? ' ▲' : ' ▼') : '')));
+      button.type = 'button';
+      button.dataset.column = name;
+    }
+    const body = element('rows');
+    body.textContent = '';
+    const fragment = document.createDocumentFragment();
+    for (const row of found.slice(0, SCREEN_ROWS)) {
+      const line = fragment.appendChild(make('tr'));
+      row.shown.forEach(function (value, i) {
+        line.appendChild(make('td', value, names[i] === 'Amount' ? 'number' : ''));
+      });
+    }
+    body.appendChild(fragment);
+    let note = text('shown', { a: found.length, b: all.length });
+    if (found.length > SCREEN_ROWS) note += '. ' + text('capped', { a: SCREEN_ROWS, b: found.length });
+    element('shown').textContent = note;
+  }
+
+  function renderColumnChoice() {
+    const box = element('column-choice');
+    box.textContent = '';
+    const names = columns();
+    for (const name of core.columns) {
+      const label = box.appendChild(make('label'));
+      const input = label.appendChild(document.createElement('input'));
+      input.type = 'checkbox';
+      input.value = name;
+      input.checked = names.indexOf(name) >= 0;
+      label.appendChild(document.createTextNode(' ' + (PAGE.columns[name] || name)));
+    }
+  }
+
+  function render() {
+    const any = loaded.length > 0;
+    element('results').hidden = !any;
+    element('clear').hidden = !any;
+    element('qif-options').hidden = !loaded.some(function (entry) { return /\.qif$/i.test(entry.name) || (entry.result && entry.result.format === 'QIF'); });
+    renderFiles();
+    renderWarnings();
+    renderTable();
+  }
+
+  function save(name, data, type) {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([data], { type: type }));
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    // The browser needs a moment to take over the data before the address is given up.
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 60000);
+  }
+
+  const TYPES = {
+    xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    csv: 'text/csv;charset=utf-8',
+    json: 'application/json'
+  };
+
+  function csv(result) {
+    return core.toCSV(result, { columns: columns(), separator: setting('separator'), decimal: setting('decimal'), date: setting('date'), bom: true });
+  }
+
+  function write(kind, entries, failed) {
+    if (kind === 'csv') return csv(combined(entries));
+    if (kind === 'xlsx') {
+      const all = combined(entries);
+      all.warnings = all.warnings.concat(failed);
+      return core.toXLSX(all, { columns: columns() });
+    }
+    const files = entries.map(function (entry) { return Object.assign({ file: entry.name }, entry.result); });
+    return core.toJSON(failed.length ? { files: files, notConverted: failed } : { files: files });
+  }
+
+  function download(kind) {
+    const entries = converted();
+    if (!entries.length) return;
+    if (!element('per-file').checked || entries.length === 1) {
+      save('statements.' + kind, write(kind, entries, failures()), TYPES[kind]);
+      return;
+    }
+    const used = new Set();
+    const encoder = new TextEncoder();
+    const files = entries.map(function (entry) {
+      const stem = entry.name.replace(/[\\/]/g, '_').replace(/\.[^.]*$/, '');
+      let name = stem + '.' + kind;
+      for (let number = 2; used.has(name.toLowerCase()); number++) name = stem + '-' + number + '.' + kind;
+      used.add(name.toLowerCase());
+      const data = write(kind, [entry], []);
+      return [name, typeof data === 'string' ? encoder.encode(data) : data];
+    });
+    const failed = failures();
+    if (failed.length) {
+      const lines = failed.map(function (one) { return one.file + ': ' + one.message; });
+      files.push(['not-converted.txt', encoder.encode(lines.join('\r\n') + '\r\n')]);
+    }
+    save('statements-' + kind + '.zip', core.zip(files), 'application/zip');
+  }
+
+  // The first transactions of the loaded file, for the free edition.
+  function limited(result) {
+    let left = FREE_EXPORT_LIMIT;
+    const statements = result.statements.map(function (statement) {
+      const transactions = statement.transactions.slice(0, left);
+      left -= transactions.length;
+      return Object.assign({}, statement, { transactions: transactions });
+    });
+    return { statements: statements, warnings: result.warnings };
+  }
+
+  function downloadFree() {
+    const entries = converted();
+    if (entries.length) save('statements.csv', csv(limited(combined(entries))), TYPES.csv);
+  }
+
+  function translate() {
+            for (const node of document.querySelectorAll('[data-t]')) {
+      let key = node.getAttribute('data-t');
+      if (FREE && key === 'drop') key = 'dropOne';
+      if (FREE && key === 'choose') key = 'chooseOne';
+      node.textContent = text(key, { n: FREE_EXPORT_LIMIT });
+    }
+    element('language').value = language();
+    element('date-form').value = setting('date');
+    element('decimal-mark').value = setting('decimal');
+    element('separator').value = setting('separator');
+    element('qif-date').value = chosen.qifDate || '';
+    element('qif-mark').value = chosen.qifMark || '';
+  }
+
+  function choose(id, name, after) {
+    element(id).addEventListener('change', function (event) {
+      chosen[name] = event.target.value;
+      saveSettings();
+      after();
+    });
+  }
+
+  function reread() {
+    for (const entry of loaded) {
+      if (entry.bytes) read(entry);
+    }
+    render();
+  }
+
+  function start() {
+    for (const node of document.querySelectorAll('.full-only')) node.hidden = FREE;
+    for (const node of document.querySelectorAll('.free-only')) node.hidden = !FREE;
+    element('pick-files').multiple = !FREE;
+    element('choose').addEventListener('click', function () { element('pick-files').click(); });
+    element('folder').addEventListener('click', function () { element('pick-folder').click(); });
+    for (const id of ['pick-files', 'pick-folder']) {
+      element(id).addEventListener('change', function (event) {
+        add(plainFiles(event.target.files));
+        event.target.value = '';
+      });
+    }
+    // The whole page takes a drop, so that a file that misses the box does not open in the browser.
+    document.addEventListener('dragover', function (event) { event.preventDefault(); });
+    document.addEventListener('drop', function (event) {
+      event.preventDefault();
+      dropped(event.dataTransfer).then(add);
+    });
+    element('clear').addEventListener('click', function () {
+      loaded.length = 0;
+      render();
+    });
+    choose('language', 'language', function () { translate(); render(); });
+    choose('date-form', 'date', render);
+    choose('decimal-mark', 'decimal', render);
+    choose('separator', 'separator', render);
+    choose('qif-date', 'qifDate', reread);
+    choose('qif-mark', 'qifMark', reread);
+    element('search').addEventListener('input', renderTable);
+    element('head-row').addEventListener('click', function (event) {
+      const column = event.target.dataset.column;
+      if (!column) return;
+      sortDirection = column === sortColumn ? -sortDirection : 1;
+      sortColumn = column;
+      renderTable();
+      element('head-row').querySelector('[data-column="' + column + '"]').focus();
+    });
+    element('column-choice').addEventListener('change', function () {
+      chosen.hidden = Array.from(element('column-choice').querySelectorAll('input')).filter(function (box) { return !box.checked; }).map(function (box) { return box.value; });
+      saveSettings();
+      renderTable();
+    });
+    if (!FREE) {
+      for (const kind of ['xlsx', 'csv', 'json']) {
+        element('save-' + kind).addEventListener('click', function () { download(kind); });
+      }
+    }
+    element('save-free').addEventListener('click', downloadFree);
+    translate();
+    renderColumnChoice();
+    render();
+  }
+
+  element('sample').addEventListener('click', function () {
+    add([{ file: new File([PAGE.sample], PAGE.sampleName), path: PAGE.sampleName }]);
+  });
+  start();
+})();
+</script>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad"].indexOf(door) >= 0) count("door-" + door, true);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
+</body>
+</html>

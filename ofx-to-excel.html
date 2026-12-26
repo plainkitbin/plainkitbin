@@ -146,7 +146,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <body>
 <main>
 <h1>OFX to Excel converter (also QFX to CSV)</h1>
-<p>To use OFX in Excel, choose the .ofx or .qfx download below and save it as CSV, the format Excel opens with a double click. The converter understands both the old SGML and the XML form of OFX in your browser, keeps the file on your computer and your file is never sent.</p>
+<p>To use OFX in Excel, choose the .ofx or .qfx download below and save it as CSV, the format Excel opens with a double click. The converter understands both the old SGML and the XML form of OFX in your browser, so the file stays on your computer and is never sent anywhere.</p>
 <section id="tool" aria-label="OFX to Excel converter (also QFX to CSV)">
 <div class="bar">
 <label><span data-t="language"></span> <select id="language">
@@ -253,8 +253,8 @@ CHARSET:1252
 <h2>Common OFX and QFX troubles</h2>
 <h3>&quot;XML parsing error&quot; in another program</h3>
 <p>OFX 1.x is SGML and leaves most tags open, so strict XML tools reject it. This page reads that form directly.</p>
-<h3>Accented payee names turn into strange symbols</h3>
-<p>Banks often declare one character set and send another. The reader tries UTF-8 and falls back to Windows-1252, and warns when the header was wrong.</p>
+<h3>Transaction dates shift by a day</h3>
+<p>Some banks write timestamps such as 20201208120000[0:GMT] in DTPOSTED, which causes other programs to shift the date by your time zone. This reader keeps the YYYYMMDD date written in the file.</p>
 <h3>The same payment is imported twice</h3>
 <p>Downloads with overlapping dates repeat rows. The FITID column of the raw file identifies a payment; compare it before you book.</p>
 <h3>Pending card payments are missing</h3>
@@ -268,7 +268,7 @@ CHARSET:1252
 <li>No QuickBooks import file is produced.</li>
 <li>No direct connection to your bank.</li>
 </ul>
-<!-- PAID_EDITION {"link": "About the paid OFX edition", "sentence": "Collecting years of OFX and QFX downloads? A paid edition merges many files into one workbook."} -->
+<p>Collecting years of OFX and QFX downloads? A paid edition merges many files into one workbook. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1">About the paid OFX edition</a></p>
 <nav class="sisters" aria-label="Converters">
 <a href="mt940-to-excel.html">MT940 to Excel</a>
 <a href="camt053-to-excel.html">camt.053 to Excel</a>

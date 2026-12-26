@@ -7,6 +7,10 @@
 <title>MT940 to Excel converter online, free, in your browser</title>
 <meta name="description" content="Convert an MT940 bank statement to a table that Excel opens. Runs in your browser; the file is not uploaded.">
 <link rel="canonical" href="https://plainkitbin.com/mt940-to-excel.html">
+<link rel="alternate" hreflang="en" href="https://plainkitbin.com/mt940-to-excel.html">
+<link rel="alternate" hreflang="de" href="https://plainkitbin.com/mt940-in-excel-umwandeln.html">
+<link rel="alternate" hreflang="nl" href="https://plainkitbin.com/mt940-naar-excel.html">
+<link rel="alternate" hreflang="x-default" href="https://plainkitbin.com/mt940-to-excel.html">
 <link rel="icon" href="data:,">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "Convert an MT940 bank statement to a table that Excel opens. Runs in your browser; the file is not uploaded.", "inLanguage": "en", "name": "MT940 to Excel converter", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/mt940-to-excel.html"}</script>
 <style>
@@ -146,7 +150,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <body>
 <main>
 <h1>MT940 to Excel converter</h1>
-<p>To convert MT940 to Excel, choose your statement in the box below and download the table as CSV, which Excel opens directly. This converter reads SWIFT MT940 and MT942 text files (.sta, .mt940, .940, .txt) inside your browser, so the file stays on your machine and your file is never sent.</p>
+<p>To convert MT940 to Excel, choose your statement in the box below and download the table as CSV, which Excel opens directly. This converter reads SWIFT MT940 and MT942 text files (.sta, .mt940, .940, .txt) inside your browser, so the file stays on your computer and is never sent anywhere.</p>
 <section id="tool" aria-label="MT940 to Excel converter">
 <div class="bar">
 <label><span data-t="language"></span> <select id="language">
@@ -250,8 +254,8 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <p>German banks split field :86: into numbered parts. The converter joins parts 20 to 29 and 60 to 63 into the description and uses 32 and 33 as the counterparty.</p>
 <h3>One statement arrives in several pieces</h3>
 <p>Long MT940 files are cut into pages that use :60M: and :62M: instead of the final tags. Load the whole file; every message is checked against its own pair of balances.</p>
-<h3>A booking in early January shows the wrong year</h3>
-<p>The entry date in :61: has only month and day. The year is taken from the value date, and moved across New Year when the two lie more than six months apart.</p>
+<h3>One MT940 file holds several accounts</h3>
+<p>Some banks combine transactions from more than one account in a single MT940 file. Each message keeps its own :25: account in the Account column and is checked against its own balances.</p>
 <h2>How the MT940 balance check works</h2>
 <p>For each message the converter adds every booked :61: amount to the :60F: or :60M: balance and compares the result with :62F: or :62M:. Entries marked expected (EC, ED) are listed but not added. A mismatch is shown with the exact difference.</p>
 <h2>What this page does not do</h2>
@@ -261,13 +265,16 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>It reads no PDF statements or scanned pages.</li>
 <li>It does not post anything into accounting software.</li>
 </ul>
-<!-- PAID_EDITION {"link": "See the paid offline edition", "sentence": "Many MT940 files to convert at once, or need .xlsx? A paid edition handles folders and keeps every transaction."} -->
+<p>Many MT940 files to convert at once, or need .xlsx? A paid edition handles folders and keeps every transaction. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1">See the paid offline edition</a></p>
+<p class="bank-pages">By bank: <a href="bunq-mt940-excel.html">bunq</a></p>
 <nav class="sisters" aria-label="Converters">
 <a href="camt053-to-excel.html">camt.053 to Excel</a>
 <a href="bai2-to-excel.html">BAI2 to Excel</a>
 <a href="ofx-to-excel.html">OFX to Excel</a>
 <a href="norma-43-a-excel.html">Norma 43 a Excel</a>
 <a href="coda-naar-excel.html">CODA naar Excel</a>
+<a href="mt940-in-excel-umwandeln.html" hreflang="de" lang="de">MT940 in Excel (Deutsch)</a>
+<a href="mt940-naar-excel.html" hreflang="nl" lang="nl">MT940 naar Excel (Nederlands)</a>
 <a href="mt940-transaction-codes.html">MT940 transaction codes</a>
 <a href="bank-statement-sample-files.html">Sample bank statement files</a>
 <a href="index.html">PlainKitBin</a>
