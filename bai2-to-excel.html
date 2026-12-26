@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UE98+u46UIp70nRP75q7Wk+8bJiZ2Ul6gvvr8LjGd3A=' 'sha256-6brBdU3hbJEP2wHp3HAuTve8ZF/jHccKC3Dnus994n8='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ywNL+XOsEEf7w992PPRnRp3yMeks6/2vjXoRC0Qvqgg=' 'sha256-6brBdU3hbJEP2wHp3HAuTve8ZF/jHccKC3Dnus994n8='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BAI2 to Excel and CSV converter, free in the browser</title>
 <meta name="description" content="Read a BAI2 cash management file as a table and save CSV for Excel. The bank file is not uploaded anywhere.">
@@ -454,21 +454,69 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     return new TextDecoder('utf-16le').decode(data);
   }
 
+  // Names that a TextDecoder reads as Windows-1252 (WHATWG), so they are read the same way here without a word.
+  const LATIN1_NAMES = /^(iso-?8859-1|8859-1|latin1|l1|windows-1252|cp1252|1252)$/;
+  // ASCII says that no byte above 127 is there; a decoder would take such a byte for Windows-1252 without a word.
+  const ASCII_NAMES = /^(us-ascii|ascii|usascii|ansi_x3\.4-1968)$/;
+
+  // The character set an XML declaration or an OFX header names, in lower case; '' when there is none.
+  function namedEncoding(head) {
+    const xml = /^[\s\u00ef\u00bb\u00bf]*<\?xml[^>]*?encoding\s*=\s*["']([A-Za-z0-9_.-]+)["']/.exec(head);
+    if (xml) return { name: xml[1].toLowerCase(), xml: true };
+    if (!/^\s*OFXHEADER/.test(head)) return { name: '', xml: false };
+    if (/ENCODING:\s*UTF-?8/i.test(head)) return { name: 'utf-8', xml: false };
+    const charset = /CHARSET:[ \t]*([A-Za-z0-9_.-]+)/i.exec(head);
+    let name = charset ? charset[1].toLowerCase() : '';
+    if (name === 'none') name = '';
+    else if (/^125\d$/.test(name)) name = 'windows-' + name;
+    else if (/^8859-\d+$/.test(name)) name = 'iso-' + name;
+    return { name: name, xml: false };
+  }
+
+  function notUtf8(warn) {
+    warn(0, 'The file says it is UTF-8 but holds bytes that are not; it was read as Windows-1252.', 'w_notUtf8');
+  }
+
   function decode(bytes, warn) {
-    if (bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) return new TextDecoder('utf-8').decode(bytes.subarray(3));
+    if (bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+      try {
+        return new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(3));
+      } catch (error) {
+        notUtf8(warn);
+        return decodeSingleByte(bytes.subarray(3), false);
+      }
+    }
     if (bytes[0] === 0xFF && bytes[1] === 0xFE) return decodeUtf16(bytes.subarray(2), false);
     if (bytes[0] === 0xFE && bytes[1] === 0xFF) return decodeUtf16(bytes.subarray(2), true);
     if (bytes.length >= 4 && bytes[1] === 0 && bytes[3] === 0 && bytes[0] !== 0) return decodeUtf16(bytes, false);
     if (bytes.length >= 4 && bytes[0] === 0 && bytes[2] === 0 && bytes[1] !== 0) return decodeUtf16(bytes, true);
     const head = decodeSingleByte(bytes.subarray(0, 600), false);
-    const declared = /encoding\s*=\s*["']([A-Za-z0-9_-]+)["']/.exec(head);
-    const encoding = declared ? declared[1].toLowerCase() : '';
-    if (encoding === 'iso-8859-15') return decodeSingleByte(bytes, true);
-    if (encoding === 'iso-8859-1' || encoding === 'windows-1252') return decodeSingleByte(bytes, false);
+    const named = namedEncoding(head);
+    const encoding = named.name;
+    // Banks often put a 1252 header on UTF-8 bytes, so only an XML declaration goes before the UTF-8 test.
+    if (named.xml && encoding === 'iso-8859-15') return decodeSingleByte(bytes, true);
+    if (named.xml && LATIN1_NAMES.test(encoding)) return decodeSingleByte(bytes, false);
     try {
       return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
     } catch (error) {
-      if (encoding === 'utf-8') warn(0, 'The file says it is UTF-8 but holds bytes that are not; it was read as Windows-1252.');
+      if (encoding === 'iso-8859-15') return decodeSingleByte(bytes, true);
+      if (LATIN1_NAMES.test(encoding)) return decodeSingleByte(bytes, false);
+      if (encoding === 'utf-8') {
+        notUtf8(warn);
+      } else if (encoding) {
+        if (!ASCII_NAMES.test(encoding)) {
+          try {
+            return new TextDecoder(encoding, { fatal: true }).decode(bytes);
+          } catch (unusable) {
+            // Unknown name, or bytes that do not fit it: the warning below says what was done.
+          }
+        }
+        warn(0, 'The file names the character set ' + encoding + ', which could not be used; it was read as Windows-1252, so accented letters and currency signs may be wrong.',
+          'w_charsetUnusable', { name: encoding });
+      } else {
+        warn(0, 'The file names no character set and is neither ASCII nor UTF-8; it was read as Windows-1252, so names and currency signs may be wrong.',
+          'w_charsetAssumed');
+      }
       return decodeSingleByte(bytes, false);
     }
   }
@@ -484,9 +532,11 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
   // ---------------------------------------------------------------------------------------------
   function newContext() {
     const context = { statements: [], warnings: [], unlisted: 0, sourceTransactions: 0, droppedTransactions: 0 };
-    context.warn = function (line, message) {
-      if (context.warnings.length < MAX_LISTED_WARNINGS) context.warnings.push({ line: line, message: message });
-      else context.unlisted += 1;
+    // "key" and "values" let the page say the same thing in its own languages.
+    context.warn = function (line, message, key, values) {
+      if (context.warnings.length >= MAX_LISTED_WARNINGS) context.unlisted += 1;
+      else if (key) context.warnings.push({ line: line, message: message, key: key, values: values || {} });
+      else context.warnings.push({ line: line, message: message });
     };
     context.drop = function (line, message) {
       context.droppedTransactions += 1;
@@ -616,6 +666,10 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
           ? { statement: index, status: 'OK', difference: null }
           : { statement: index, status: 'DIFFERENCE', difference: amountText(difference, statement.currency) };
       }
+      // Two currencies or two different balances of one kind: "agrees" can never be said, and a difference has no figure.
+      if (statement.unclear && check.status === 'OK') check.status = 'NOT_COMPARABLE';
+      if (statement.unclear) check.difference = null;
+      delete statement.unclear;
       // The arithmetic of this part agrees, but a part of the account is absent: that is not "complete".
       if (statement.gap && check.status === 'OK') check.status = 'GAP';
       delete statement.gap;
@@ -769,6 +823,10 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         const value = field.lines[0].trim();
         const tag = field.tag;
         if (tag !== '86' && tag !== 'NS') pending = null;
+        // These fields are one line long (25P adds the BIC on a second one).
+        if (['61', '86', 'NS', '25P'].indexOf(tag) < 0 && field.lines.slice(1).some(function (rest) { return rest.trim() !== ''; })) {
+          context.warn(field.line, 'Lines after field :' + tag + ': were not read.', 'w_afterField', { tag: tag });
+        }
         if (tag === '20' || tag === '21') {
           continue;
         } else if (tag === '25' || tag === '25P') {
@@ -784,7 +842,12 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
             continue;
           }
           if (!balance.currency) context.warn(field.line, 'Balance field :' + tag + ': has no currency code; ' + statement.currency + ' was taken from the statement.');
-          statement.currency = balance.currency || statement.currency;
+          if (statement.currency && balance.currency && balance.currency !== statement.currency) {
+            context.warn(field.line, 'Balance field :' + tag + ': is in ' + balance.currency + ' and the statement is in ' + statement.currency + '; the balances cannot be compared.',
+              'w_currencyMix', { found: balance.currency, account: statement.currency });
+            statement.unclear = true;
+          }
+          statement.currency = statement.currency || balance.currency;
           const side = tag[1] === '0' ? 'opening' : 'closing';
           if (balancesSeen.has(side)) context.warn(field.line, 'A second ' + side + ' balance stands in one statement; a line may be doubled or a statement header missing.');
           balancesSeen.add(side);
@@ -901,8 +964,31 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     });
   }
 
+  // The characters XML 1.0 allows (production 2), and the form of a name, roughly as production 5 has it.
+  const XML_FORBIDDEN = /[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/u;
+  const XML_NAME = /^[A-Za-z_:\u00c0-\u{effff}][-.0-9A-Za-z_:\u00b7\u00c0-\u{effff}]*$/u;
+
+  // Attribute values hold no "<", only known references, and no name stands twice.
+  function checkAttributes(source, line) {
+    const seen = new Set();
+    const pattern = /\s+([^\s=/<>]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+    let match = pattern.exec(source);
+    while (match) {
+      const value = match[2] !== undefined ? match[2] : match[3];
+      if (!XML_NAME.test(match[1]) || seen.has(match[1]) || value.indexOf('<') >= 0) {
+        throw new Error('The XML file is broken: bad or repeated attribute near line ' + line + '.');
+      }
+      seen.add(match[1]);
+      const read = xmlText(value, line);
+      if (XML_FORBIDDEN.test(read)) throw new Error('The XML file is broken: a character XML does not allow near line ' + line + '.');
+      match = pattern.exec(source);
+    }
+  }
+
   // A small, linear XML reader. DOCTYPE and entity declarations are refused.
   function parseXML(text) {
+    const forbidden = XML_FORBIDDEN.exec(text);
+    if (forbidden) throw new Error('The XML file is broken: a character XML does not allow near line ' + text.slice(0, forbidden.index).split('\n').length + '.');
     const top = { name: '', children: [], text: '', line: 1, attributes: '' };
     const stack = [top];
     let position = 0;
@@ -929,16 +1015,23 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       const chunk = text.slice(position, open < 0 ? text.length : open);
       if (chunk.trim() !== '') {
         if (stack.length === 1) throw new Error('Text outside the XML document near line ' + lineAt(position) + '.');
-        stack[stack.length - 1].text += xmlText(chunk, lineAt(position));
+        if (chunk.indexOf(']]>') >= 0) throw new Error('The XML file is broken: "]]>" in text near line ' + lineAt(position) + '.');
+        const read = xmlText(chunk, lineAt(position));
+        if (XML_FORBIDDEN.test(read)) throw new Error('The XML file is broken: a character XML does not allow near line ' + lineAt(position) + '.');
+        stack[stack.length - 1].text += read;
       }
       if (open < 0) break;
       const second = text[open + 1];
       if (second === '?') {
+        if (open > 0 && /^<\?xml[\s?]/i.test(text.slice(open, open + 6))) throw new Error('The XML file is broken: a second XML declaration near line ' + lineAt(open) + '.');
         position = skipPast('?>', open);
       } else if (second === '!') {
         if (text.startsWith('<!--', open)) {
           position = skipPast('-->', open + 4);
+          const comment = text.slice(open + 4, position - 3);
+          if (comment.indexOf('--') >= 0 || comment.endsWith('-')) throw new Error('The XML file is broken: "--" in a comment near line ' + lineAt(open) + '.');
         } else if (text.startsWith('<![CDATA[', open)) {
+          if (stack.length === 1) throw new Error('Text outside the XML document near line ' + lineAt(open) + '.');
           position = skipPast(']]>', open + 9);
           stack[stack.length - 1].text += text.slice(open + 9, position - 3);
         } else {
@@ -948,7 +1041,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         closePattern.lastIndex = open;
         const match = closePattern.exec(text);
         const node = stack[stack.length - 1];
-        if (!match || stack.length === 1 || localName(match[1]) !== node.name) {
+        if (!match || stack.length === 1 || match[1] !== node.tag) {
           throw new Error('The XML file is broken: unexpected closing tag near line ' + lineAt(open) + '.');
         }
         stack.pop();
@@ -958,6 +1051,11 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         const match = tagPattern.exec(text);
         if (!match) throw new Error('The XML file is broken near line ' + lineAt(open) + '.');
         const node = { name: localName(match[1]), children: [], text: '', line: lineAt(open), attributes: match[2] };
+        // The full name is only needed to match the closing tag; it is not part of what an entry holds.
+        Object.defineProperty(node, 'tag', { value: match[1] });
+        if (!XML_NAME.test(match[1])) throw new Error('The XML file is broken: bad element name near line ' + node.line + '.');
+        checkAttributes(match[2], node.line);
+        if (stack.length === 1 && top.children.length) throw new Error('The XML file is broken: a second document starts near line ' + node.line + '.');
         stack[stack.length - 1].children.push(node);
         if (match[3] !== '/') {
           stack.push(node);
@@ -1087,7 +1185,18 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         continue;
       }
       if (!statement.currency) statement.currency = signed.currency;
-      (found[code] = found[code] || []).push({ value: signed.value, date: camtDate(at(balance, 'Dt')) });
+      (found[code] = found[code] || []).push({ value: signed.value, date: camtDate(at(balance, 'Dt')), currency: signed.currency, line: balance.line });
+    }
+    // One statement has one booked opening and one booked closing balance; a second, different one cannot be chosen between.
+    for (const code of ['OPBD', 'CLBD']) {
+      const list = found[code] || [];
+      const other = list.find(function (balance) {
+        return subtract(balance.value, list[0].value).units !== 0n || balance.currency !== list[0].currency;
+      });
+      if (other) {
+        context.warn(other.line, 'Two different ' + code + ' balances stand in one statement; the balances cannot be compared.', 'w_twoBalances', { code: code });
+        statement.unclear = true;
+      }
     }
     const interim = (found.ITBD || []).map(function (balance) { return { value: balance.value, date: balance.date, part: true }; });
     let opening = (found.OPBD || [])[0] || (found.PRCD || [])[0] || null;
@@ -1097,6 +1206,13 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     // A single interim balance with no opening one is not a closing balance.
     if (!closing && interim.length && opening) closing = interim.pop();
     else if (!closing && interim.length) context.warn(node.line, 'The only balance is an interim one (ITBD); it is not shown as a closing balance.');
+    for (const balance of [opening, closing]) {
+      if (balance && balance.currency && statement.currency && balance.currency !== statement.currency) {
+        context.warn(balance.line, 'A balance is in ' + balance.currency + ' and the account is in ' + statement.currency + '; the balances cannot be compared.',
+          'w_currencyMix', { found: balance.currency, account: statement.currency });
+        statement.unclear = true;
+      }
+    }
     statement.opening = opening;
     statement.closing = closing;
   }
@@ -1186,14 +1302,30 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     });
   }
 
+  // A CDATA section becomes ordinary text, so that names and memos in it are not lost.
+  function ofxCdata(text, context) {
+    const plain = text.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, function (whole, body) {
+      return body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    });
+    if (plain.indexOf('<![CDATA[') >= 0) context.warn(0, 'A CDATA section is not closed; names or memos may be empty.', 'w_cdataOpen');
+    return plain;
+  }
+
   // SGML OFX leaves out the closing tag of values; aggregates are always closed.
-  function parseSGML(text, firstLine) {
+  function parseSGML(source, firstLine, context) {
+    const text = ofxCdata(source, context);
     const top = { name: '', children: [], text: '', line: 1, attributes: '' };
     const stack = [top];
     const open = new Map();
     const token = /<(\/?)([A-Za-z0-9_.]+)\s*>([^<]*)/g;
     let line = firstLine;
     let counted = 0;
+    let read = 0;
+    // What stands between two tags is read by no one: comments, instructions and empty elements hold nothing.
+    function skipped(from, to, at) {
+      const rest = text.slice(from, to).replace(/<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<[A-Za-z0-9_.:-]+\s*\/>/g, '').trim();
+      if (rest) context.warn(at, 'Text that is not a tag was not read: ' + rest.slice(0, 60), 'w_skippedText', { text: rest.slice(0, 60) });
+    }
     let match = token.exec(text);
     while (match) {
       let next = text.indexOf('\n', counted);
@@ -1202,9 +1334,14 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         next = text.indexOf('\n', next + 1);
       }
       counted = match.index;
+      skipped(read, match.index, line);
+      read = token.lastIndex;
       const name = match[2].toUpperCase();
       const value = match[3].trim();
       if (match[1] === '/') {
+        // An end-of-file mark or padding zeros are not text.
+        const after = value.replace(/[\u0000\u001a]/g, '').trim();
+        if (after) context.warn(line, 'Text after a closing tag was not read: ' + after.slice(0, 60), 'w_afterTag', { text: after.slice(0, 60) });
         if (open.get(name)) {
           let node = stack.pop();
           while (node.name !== name) {
@@ -1228,6 +1365,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       }
       match = token.exec(text);
     }
+    skipped(read, text.length, line);
     if (stack.length !== 1) throw new Error('The OFX file is cut off: <' + stack[1].name + '> is not closed.');
     return top;
   }
@@ -1244,7 +1382,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     }
     const start = text.search(/<OFX>/i);
     if (start < 0) throw new Error('The OFX file holds no <OFX> element.');
-    return parseSGML(text.slice(start), text.slice(0, start).split('\n').length);
+    return parseSGML(text.slice(start), text.slice(0, start).split('\n').length, context);
   }
 
   function findAll(node, names, found) {
@@ -1255,13 +1393,45 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     return found;
   }
 
-  function ofxAmount(text) {
-    return readDecimal(text, text.indexOf(',') >= 0 && text.indexOf('.') < 0 ? ',' : '.');
+  // "1,234" or "1.234": one mark before exactly three digits, which may group thousands or mark decimals.
+  const OFX_TWO_WAYS = /^([+-]?[1-9]\d{0,2})([.,])(\d{3})$/;
+
+  // The marks that the other amounts of a file show to stand before decimals.
+  function ofxDecimalMarks(tree) {
+    const marks = new Set();
+    for (const node of findAll(tree, ['TRNAMT', 'BALAMT'], [])) {
+      const amount = node.text.trim().replace(/^[+-]/, '');
+      const found = amount.match(/[.,]/g);
+      if (!found || OFX_TWO_WAYS.test(amount)) continue;
+      const last = found[found.length - 1];
+      // A mark that stands twice groups thousands, so the other one marks decimals.
+      if (found.length > 1 && found.every(function (mark) { return mark === last; })) marks.add(last === ',' ? '.' : ',');
+      else marks.add(last);
+    }
+    return marks;
   }
 
-  function ofxTransaction(node, statement, context, status) {
+  function ofxAmount(text, line, currency, marks, context) {
+    const clean = text.trim();
+    const two = OFX_TWO_WAYS.exec(clean);
+    if (two && minorUnits(currency) !== 3) {
+      const mark = two[2];
+      const same = marks.has(mark);
+      const other = marks.has(mark === ',' ? '.' : ',');
+      if (other && !same) return readDecimal(two[1] + two[3], '.');
+      // OFX writes no thousands marks, so decimals is the reading; only a point is the usual mark for them.
+      if (!same && mark === ',' || same && other) {
+        const decimal = two[1] + '.' + two[3];
+        context.warn(line, 'The amount ' + clean + ' can mean ' + two[1] + two[3] + ' or ' + decimal + '; it was read as ' + decimal + '. Check this line.',
+          'w_ofxAmount', { amount: clean, whole: two[1] + two[3], read: decimal });
+      }
+    }
+    return readDecimal(clean, clean.indexOf(',') >= 0 && clean.indexOf('.') < 0 ? ',' : '.');
+  }
+
+  function ofxTransaction(node, statement, context, status, marks) {
     context.sourceTransactions += 1;
-    const amount = ofxAmount(textAt(node, 'TRNAMT'));
+    const amount = ofxAmount(textAt(node, 'TRNAMT'), node.line, textAt(node, 'CURRENCY/CURSYM') || statement.currency, marks, context);
     const posted = dateYYYYMMDD(textAt(node, 'DTPOSTED'));
     if (!amount || !posted) {
       context.drop(node.line, 'STMTTRN without a readable TRNAMT and DTPOSTED.');
@@ -1283,6 +1453,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
 
   function parseOFX(tree, context, marked) {
     const responses = findAll(tree, ['STMTRS', 'CCSTMTRS', 'INVSTMTRS'], []);
+    const marks = ofxDecimalMarks(tree);
     for (const response of responses) {
       const statement = newStatement(context, response.line);
       statement.currency = textAt(response, 'CURDEF');
@@ -1291,7 +1462,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       statement.account = textAt(account, 'ACCTID');
       const identifiers = new Set();
       for (const node of findAll(response, ['STMTTRN'], [])) {
-        ofxTransaction(node, statement, context, 'BOOKED');
+        ofxTransaction(node, statement, context, 'BOOKED', marks);
         const identifier = textAt(node, 'FITID');
         if (identifier && identifiers.has(identifier)) {
           context.warn(node.line, 'Two transactions carry the same bank identifier (FITID ' + identifier.slice(0, 40) + '); the file may repeat one.');
@@ -1310,7 +1481,9 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         }
       }
       const ledger = at(response, 'LEDGERBAL');
-      const balance = ledger ? ofxAmount(textAt(ledger, 'BALAMT')) : null;
+      const stated = textAt(ledger, 'BALAMT');
+      const balance = stated ? ofxAmount(stated, ledger.line, statement.currency, marks, context) : null;
+      if (stated && !balance) context.warn(ledger.line, 'The balance (BALAMT ' + stated.slice(0, 40) + ') cannot be read.', 'w_ledger', { text: stated.slice(0, 40) });
       // OFX states no opening balance, so the statement cannot be proved.
       if (balance) statement.closing = { value: balance, date: dateYYYYMMDD(textAt(ledger, 'DTASOF')) };
     }
@@ -1799,6 +1972,8 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         transaction.amount = value;
         transaction.valueDate = dateDDMMYY(cut(line, 48, 53));
         transaction.bookingDate = dateDDMMYY(cut(line, 116, 121));
+        // The entry date is mandatory; without it the record is cut off or damaged.
+        if (!transaction.bookingDate) context.warn(number, 'Record 21 has no readable entry date; the line may be cut off, so its text and dates may be incomplete.', 'w_codaNoDate');
         transaction.bankCode = cut(line, 54, 61);
         transaction.description = communication.text;
         transaction.reference = communication.reference;
@@ -2162,6 +2337,12 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         return quote(harmless(text));
       }).join(settings.separator));
     }
+    // A table on its own must not look sound when the reader had something to say: one row for each warning.
+    for (const warning of result.warnings || []) {
+      const where = [warning.file, warning.line ? 'line ' + warning.line : ''].filter(Boolean).join(', ');
+      const words = 'WARNING' + (where ? ' (' + where + ')' : '') + ': ' + warning.message;
+      lines.push(names.map(function (name, column) { return column === 0 ? quote(words) : ''; }).join(settings.separator));
+    }
     return (settings.bom ? '\ufeff' : '') + lines.join('\r\n') + '\r\n';
   }
 
@@ -2362,16 +2543,27 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       title: 'Statement file converter', lead: 'Bank statement files to one table. Nothing is sent anywhere: the files stay on this computer.',
       drop: 'Drop statement files or a folder here', dropOne: 'Drop one statement file here', choose: 'Choose files', chooseOne: 'Choose a file', folder: 'Choose folder', clear: 'Remove all',
       formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. No PDF.',
-      language: 'Language', date: 'Date form', decimal: 'Decimal mark', separator: 'CSV separator', comma: 'comma', point: 'point', semicolon: 'semicolon', tab: 'tab',
+      language: 'Language', date: 'Date format', decimal: 'Decimal mark', separator: 'CSV separator', comma: 'comma', point: 'point', semicolon: 'semicolon', tab: 'tab',
       qifDate: 'QIF day and month', qifMark: 'QIF decimal mark', automatic: 'from the file', dayFirst: 'day first', monthFirst: 'month first',
       files: 'Files', file: 'File', format: 'Format', account: 'Account', period: 'Period', count: 'Transactions', check: 'Balance check',
       ok: 'Complete: opening + {n} transactions = closing', okMany: 'Complete: {s} statements, opening + {n} transactions = closing',
       difference: 'Difference: closing minus (opening + {n} transactions) = {d}', noBalance: 'Not checked: the file does not state both an opening and a closing balance',
       gap: 'Only a part is in this file: opening + {n} transactions = closing for what is here (see warnings)',
       lost: 'Attention: {k} records could not be converted (see warnings)', uncounted: '{k} listed but not counted (pending, other currency)',
-      warnings: 'Warnings', warningsNote: 'Reader messages are in English. Check each one against your file.', line: 'line', none: 'No warnings.',
+      warnings: 'Warnings', warningsNote: 'Some reader messages are in English. Check each one against your file.', line: 'line', none: 'No warnings.',
+      notComparable: 'Not checked: the balances cannot be compared (see warnings)',
+      w_ofxAmount: 'The amount {amount} can mean {whole} or {read}; it was read as {read}. Check this line.',
+      w_charsetAssumed: 'The file names no character set and is neither ASCII nor UTF-8; it was read as Windows-1252, so names and currency signs may be wrong.',
+      w_charsetUnusable: 'The file names the character set {name}, which could not be used; it was read as Windows-1252, so accented letters and currency signs may be wrong.',
+      w_notUtf8: 'The file says it is UTF-8 but holds bytes that are not; it was read as Windows-1252.',
+      w_currencyMix: 'A balance is in {found} and the statement is in {account}; the balances cannot be compared.',
+      w_twoBalances: 'Two different {code} balances stand in one statement; the balances cannot be compared.',
+      w_codaNoDate: 'Record 21 has no readable entry date; the line may be cut off, so its text and dates may be incomplete.',
+      w_afterField: 'Lines after field :{tag}: were not read.', w_afterTag: 'Text after a closing tag was not read: {text}',
+      w_skippedText: 'Text that is not a tag was not read: {text}', w_cdataOpen: 'A CDATA section is not closed; names or memos may be empty.',
+      w_ledger: 'The balance (BALAMT {text}) cannot be read.',
       table: 'All transactions', search: 'Search', columns: 'Columns', shown: '{a} of {b} transactions shown', capped: 'The screen shows the first {a} of {b}; downloads hold all.',
-      download: 'Download', allInOne: 'One file for all', perFile: 'One per source file (zip)', everything: 'Downloads hold all transactions, also those the search hides. JSON holds every field.',
+      download: 'Download', allInOne: 'One file for all', perFile: 'One per source file (zip)', everything: 'Downloads hold all transactions, including those hidden by the search. JSON holds every field.',
       freeDownload: 'Download CSV (first {n} transactions)', paid: 'The paid edition adds: many files at once, Excel (XLSX) and JSON, all transactions.',
       reading: 'Reading {name} ...', same: 'Same content as {name}; not added again.', result: 'Result', failed: 'Not converted'
     },
@@ -2379,14 +2571,25 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       title: 'Kontoauszugsdateien umwandeln', lead: 'Kontoauszugsdateien in eine Tabelle. Nichts wird gesendet: die Dateien bleiben auf diesem Computer.',
       drop: 'Dateien oder einen Ordner hier ablegen', dropOne: 'Eine Datei hier ablegen', choose: 'Dateien wählen', chooseOne: 'Datei wählen', folder: 'Ordner wählen', clear: 'Alle entfernen',
       formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Kein PDF.',
-      language: 'Sprache', date: 'Datumsform', decimal: 'Dezimalzeichen', separator: 'CSV-Trennzeichen', comma: 'Komma', point: 'Punkt', semicolon: 'Semikolon', tab: 'Tabulator',
+      language: 'Sprache', date: 'Datumsformat', decimal: 'Dezimalzeichen', separator: 'CSV-Trennzeichen', comma: 'Komma', point: 'Punkt', semicolon: 'Semikolon', tab: 'Tabulator',
       qifDate: 'QIF Tag und Monat', qifMark: 'QIF Dezimalzeichen', automatic: 'aus der Datei', dayFirst: 'Tag zuerst', monthFirst: 'Monat zuerst',
       files: 'Dateien', file: 'Datei', format: 'Format', account: 'Konto', period: 'Zeitraum', count: 'Umsätze', check: 'Saldoprüfung',
       ok: 'Vollständig: Anfangssaldo + {n} Umsätze = Endsaldo', okMany: 'Vollständig: {s} Auszüge, Anfangssaldo + {n} Umsätze = Endsaldo',
-      difference: 'Differenz: Endsaldo minus (Anfangssaldo + {n} Umsätze) = {d}', noBalance: 'Nicht geprüft: die Datei nennt nicht Anfangs- und Endsaldo',
+      difference: 'Differenz: Endsaldo minus (Anfangssaldo + {n} Umsätze) = {d}', noBalance: 'Nicht geprüft: Die Datei enthält nicht sowohl Anfangs- als auch Endsaldo',
       gap: 'Die Datei enthält nur einen Teil: Für das Vorhandene gilt Anfangssaldo + {n} Umsätze = Endsaldo (siehe Hinweise)',
-      lost: 'Achtung: {k} Sätze konnten nicht umgewandelt werden (siehe Hinweise)', uncounted: '{k} aufgeführt, aber nicht gezählt (vorgemerkt, andere Währung)',
-      warnings: 'Hinweise', warningsNote: 'Meldungen des Lesers sind auf Englisch. Bitte jede mit der Datei vergleichen.', line: 'Zeile', none: 'Keine Hinweise.',
+      lost: 'Achtung: {k} Datensätze konnten nicht umgewandelt werden (siehe Hinweise)', uncounted: '{k} aufgeführt, aber nicht gezählt (vorgemerkt, andere Währung)',
+      warnings: 'Hinweise', warningsNote: 'Einige Systemmeldungen sind auf Englisch. Bitte jede Meldung anhand der Datei prüfen.', line: 'Zeile', none: 'Keine Hinweise.',
+      notComparable: 'Nicht geprüft: Die Salden lassen sich nicht vergleichen (siehe Hinweise)',
+      w_ofxAmount: 'Der Betrag {amount} kann {whole} oder {read} bedeuten; er wurde als {read} gelesen. Bitte diese Zeile prüfen.',
+      w_charsetAssumed: 'Die Datei nennt keinen Zeichensatz und ist weder ASCII noch UTF-8; sie wurde als Windows-1252 gelesen. Namen und Währungszeichen können falsch sein.',
+      w_charsetUnusable: 'Die Datei nennt den Zeichensatz {name}, der nicht verwendet werden konnte; sie wurde als Windows-1252 gelesen. Umlaute und Währungszeichen können falsch sein.',
+      w_notUtf8: 'Die Datei gibt UTF-8 an, enthält aber andere Bytes; sie wurde als Windows-1252 gelesen.',
+      w_currencyMix: 'Ein Saldo ist in {found}, der Auszug in {account}; die Salden lassen sich nicht vergleichen.',
+      w_twoBalances: 'In einem Auszug stehen zwei verschiedene {code}-Salden; die Salden lassen sich nicht vergleichen.',
+      w_codaNoDate: 'Satz 21 hat kein lesbares Buchungsdatum; die Zeile ist vielleicht abgeschnitten, Text und Daten können unvollständig sein.',
+      w_afterField: 'Zeilen nach dem Feld :{tag}: wurden nicht gelesen.', w_afterTag: 'Text nach einem schließenden Tag wurde nicht gelesen: {text}',
+      w_skippedText: 'Text, der kein Tag ist, wurde nicht gelesen: {text}', w_cdataOpen: 'Ein CDATA-Abschnitt ist nicht geschlossen; Namen oder Verwendungszwecke können leer sein.',
+      w_ledger: 'Der Saldo (BALAMT {text}) kann nicht gelesen werden.',
       table: 'Alle Umsätze', search: 'Suchen', columns: 'Spalten', shown: '{a} von {b} Umsätzen', capped: 'Angezeigt werden die ersten {a} von {b}; Downloads enthalten alle.',
       download: 'Herunterladen', allInOne: 'Eine Datei für alle', perFile: 'Eine je Quelldatei (zip)', everything: 'Downloads enthalten alle Umsätze, auch von der Suche ausgeblendete. JSON enthält alle Felder.',
       freeDownload: 'CSV herunterladen (erste {n} Umsätze)', paid: 'Die Bezahlversion ergänzt: viele Dateien auf einmal, Excel (XLSX) und JSON, alle Umsätze.',
@@ -2395,15 +2598,26 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     es: {
       title: 'Convertidor de extractos bancarios', lead: 'Archivos de extracto en una sola tabla. No se envía nada: los archivos quedan en este ordenador.',
       drop: 'Suelte aquí archivos o una carpeta', dropOne: 'Suelte aquí un archivo', choose: 'Elegir archivos', chooseOne: 'Elegir un archivo', folder: 'Elegir carpeta', clear: 'Quitar todo',
-      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. No PDF.',
-      language: 'Idioma', date: 'Formato de fecha', decimal: 'Signo decimal', separator: 'Separador CSV', comma: 'coma', point: 'punto', semicolon: 'punto y coma', tab: 'tabulador',
-      qifDate: 'QIF día y mes', qifMark: 'QIF signo decimal', automatic: 'según el archivo', dayFirst: 'primero el día', monthFirst: 'primero el mes',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Sin PDF.',
+      language: 'Idioma', date: 'Formato de fecha', decimal: 'Separador decimal', separator: 'Separador CSV', comma: 'coma', point: 'punto', semicolon: 'punto y coma', tab: 'tabulador',
+      qifDate: 'QIF día y mes', qifMark: 'Separador decimal QIF', automatic: 'según el archivo', dayFirst: 'primero el día', monthFirst: 'primero el mes',
       files: 'Archivos', file: 'Archivo', format: 'Formato', account: 'Cuenta', period: 'Periodo', count: 'Movimientos', check: 'Cuadre de saldo',
       ok: 'Completo: saldo inicial + {n} movimientos = saldo final', okMany: 'Completo: {s} extractos, saldo inicial + {n} movimientos = saldo final',
       difference: 'Diferencia: saldo final menos (saldo inicial + {n} movimientos) = {d}', noBalance: 'Sin comprobar: el archivo no indica saldo inicial y final',
       gap: 'El archivo solo contiene una parte: en lo que hay, saldo inicial + {n} movimientos = saldo final (vea los avisos)',
-      lost: 'Atención: {k} registros no se pudieron convertir (vea los avisos)', uncounted: '{k} en la lista pero no contados (pendientes, otra moneda)',
-      warnings: 'Avisos', warningsNote: 'Los mensajes del lector están en inglés. Compruebe cada uno en su archivo.', line: 'línea', none: 'Sin avisos.',
+      lost: 'Atención: {k} registros no se pudieron convertir (vea los avisos)', uncounted: '{k} en la lista pero no contados (pendientes, otra divisa)',
+      warnings: 'Avisos', warningsNote: 'Algunos mensajes del sistema están en inglés. Compruebe cada uno en su archivo.', line: 'línea', none: 'Sin avisos.',
+      notComparable: 'Sin comprobar: los saldos no se pueden comparar (vea los avisos)',
+      w_ofxAmount: 'El importe {amount} puede significar {whole} o {read}; se ha leído como {read}. Compruebe esta línea.',
+      w_charsetAssumed: 'El archivo no indica juego de caracteres y no es ASCII ni UTF-8; se ha leído como Windows-1252. Los nombres y símbolos de divisa pueden estar mal.',
+      w_charsetUnusable: 'El archivo indica el juego de caracteres {name}, que no se pudo usar; se ha leído como Windows-1252. Las letras acentuadas y los símbolos de divisa pueden estar mal.',
+      w_notUtf8: 'El archivo dice ser UTF-8 pero contiene bytes que no lo son; se ha leído como Windows-1252.',
+      w_currencyMix: 'Un saldo está en {found} y el extracto en {account}; los saldos no se pueden comparar.',
+      w_twoBalances: 'En un extracto hay dos saldos {code} distintos; los saldos no se pueden comparar.',
+      w_codaNoDate: 'El registro 21 no tiene una fecha de asiento legible; la línea puede estar cortada y el texto y las fechas incompletos.',
+      w_afterField: 'No se han leído las líneas posteriores al campo :{tag}:.', w_afterTag: 'No se ha leído el texto tras una etiqueta de cierre: {text}',
+      w_skippedText: 'No se ha leído un texto que no es una etiqueta: {text}', w_cdataOpen: 'Una sección CDATA no está cerrada; los nombres o conceptos pueden quedar vacíos.',
+      w_ledger: 'No se puede leer el saldo (BALAMT {text}).',
       table: 'Todos los movimientos', search: 'Buscar', columns: 'Columnas', shown: '{a} de {b} movimientos', capped: 'En pantalla los primeros {a} de {b}; las descargas los incluyen todos.',
       download: 'Descargar', allInOne: 'Un archivo para todo', perFile: 'Uno por archivo de origen (zip)', everything: 'Las descargas incluyen todos los movimientos, también los que oculta la búsqueda. JSON incluye todos los campos.',
       freeDownload: 'Descargar CSV (primeros {n} movimientos)', paid: 'La edición de pago añade: muchos archivos a la vez, Excel (XLSX) y JSON, todos los movimientos.',
@@ -2417,10 +2631,21 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       qifDate: 'QIF dag en maand', qifMark: 'QIF decimaalteken', automatic: 'uit het bestand', dayFirst: 'dag eerst', monthFirst: 'maand eerst',
       files: 'Bestanden', file: 'Bestand', format: 'Formaat', account: 'Rekening', period: 'Periode', count: 'Transacties', check: 'Saldocontrole',
       ok: 'Volledig: beginsaldo + {n} transacties = eindsaldo', okMany: 'Volledig: {s} afschriften, beginsaldo + {n} transacties = eindsaldo',
-      difference: 'Verschil: eindsaldo min (beginsaldo + {n} transacties) = {d}', noBalance: 'Niet gecontroleerd: het bestand noemt niet zowel begin- als eindsaldo',
+      difference: 'Verschil: eindsaldo min (beginsaldo + {n} transacties) = {d}', noBalance: 'Niet gecontroleerd: begin- of eindsaldo ontbreekt in het bestand',
       gap: 'Het bestand bevat maar een deel: voor wat er is, klopt beginsaldo + {n} transacties = eindsaldo (zie waarschuwingen)',
       lost: 'Let op: {k} records konden niet worden omgezet (zie waarschuwingen)', uncounted: '{k} vermeld maar niet meegeteld (in behandeling, andere valuta)',
-      warnings: 'Waarschuwingen', warningsNote: 'Meldingen van de lezer zijn in het Engels. Controleer ze in uw bestand.', line: 'regel', none: 'Geen waarschuwingen.',
+      warnings: 'Waarschuwingen', warningsNote: 'Sommige meldingen bij het inlezen zijn in het Engels. Controleer ze in uw bestand.', line: 'regel', none: 'Geen waarschuwingen.',
+      notComparable: 'Niet gecontroleerd: de saldi kunnen niet worden vergeleken (zie waarschuwingen)',
+      w_ofxAmount: 'Het bedrag {amount} kan {whole} of {read} betekenen; het is gelezen als {read}. Controleer deze regel.',
+      w_charsetAssumed: 'Het bestand noemt geen tekenset en is geen ASCII en geen UTF-8; het is gelezen als Windows-1252. Namen en valutatekens kunnen fout zijn.',
+      w_charsetUnusable: 'Het bestand noemt de tekenset {name}, die niet kon worden gebruikt; het is gelezen als Windows-1252. Letters met accenten en valutatekens kunnen fout zijn.',
+      w_notUtf8: 'Het bestand zegt UTF-8 te zijn maar bevat andere bytes; het is gelezen als Windows-1252.',
+      w_currencyMix: 'Een saldo staat in {found} en het afschrift in {account}; de saldi kunnen niet worden vergeleken.',
+      w_twoBalances: 'In één afschrift staan twee verschillende {code}-saldi; de saldi kunnen niet worden vergeleken.',
+      w_codaNoDate: 'Record 21 heeft geen leesbare boekingsdatum; de regel is mogelijk afgekapt, tekst en datums kunnen onvolledig zijn.',
+      w_afterField: 'Regels na veld :{tag}: zijn niet gelezen.', w_afterTag: 'Tekst na een afsluitende tag is niet gelezen: {text}',
+      w_skippedText: 'Tekst die geen tag is, is niet gelezen: {text}', w_cdataOpen: 'Een CDATA-sectie is niet afgesloten; namen of omschrijvingen kunnen leeg zijn.',
+      w_ledger: 'Het saldo (BALAMT {text}) kan niet worden gelezen.',
       table: 'Alle transacties', search: 'Zoeken', columns: 'Kolommen', shown: '{a} van {b} transacties', capped: 'Op het scherm de eerste {a} van {b}; downloads bevatten alles.',
       download: 'Downloaden', allInOne: 'Eén bestand voor alles', perFile: 'Eén per bronbestand (zip)', everything: 'Downloads bevatten alle transacties, ook die de zoekfunctie verbergt. JSON bevat alle velden.',
       freeDownload: 'CSV downloaden (eerste {n} transacties)', paid: 'De betaalde versie voegt toe: veel bestanden tegelijk, Excel (XLSX) en JSON, alle transacties.',
@@ -2430,14 +2655,25 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
       title: 'Convertisseur de relevés bancaires', lead: 'Des fichiers de relevé vers un seul tableau. Rien n’est envoyé : les fichiers restent sur cet ordinateur.',
       drop: 'Déposez ici des fichiers ou un dossier', dropOne: 'Déposez ici un fichier', choose: 'Choisir des fichiers', chooseOne: 'Choisir un fichier', folder: 'Choisir un dossier', clear: 'Tout retirer',
       formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Pas de PDF.',
-      language: 'Langue', date: 'Format de date', decimal: 'Signe décimal', separator: 'Séparateur CSV', comma: 'virgule', point: 'point', semicolon: 'point-virgule', tab: 'tabulation',
-      qifDate: 'QIF jour et mois', qifMark: 'QIF signe décimal', automatic: 'selon le fichier', dayFirst: 'jour d’abord', monthFirst: 'mois d’abord',
+      language: 'Langue', date: 'Format de date', decimal: 'Séparateur décimal', separator: 'Séparateur CSV', comma: 'virgule', point: 'point', semicolon: 'point-virgule', tab: 'tabulation',
+      qifDate: 'QIF jour et mois', qifMark: 'Séparateur décimal QIF', automatic: 'selon le fichier', dayFirst: 'jour d’abord', monthFirst: 'mois d’abord',
       files: 'Fichiers', file: 'Fichier', format: 'Format', account: 'Compte', period: 'Période', count: 'Opérations', check: 'Contrôle du solde',
       ok: 'Complet : solde initial + {n} opérations = solde final', okMany: 'Complet : {s} relevés, solde initial + {n} opérations = solde final',
       difference: 'Écart : solde final moins (solde initial + {n} opérations) = {d}', noBalance: 'Non contrôlé : le fichier n’indique pas les deux soldes, initial et final',
       gap: 'Le fichier ne contient qu’une partie : pour ce qui est présent, solde initial + {n} opérations = solde final (voir les avertissements)',
-      lost: 'Attention : {k} enregistrements n’ont pas pu être convertis (voir les avertissements)', uncounted: '{k} listées mais non comptées (en attente, autre devise)',
-      warnings: 'Avertissements', warningsNote: 'Les messages du lecteur sont en anglais. Vérifiez chacun dans votre fichier.', line: 'ligne', none: 'Aucun avertissement.',
+      lost: 'Attention : {k} enregistrements n’ont pas pu être convertis (voir les avertissements)', uncounted: '{k} affichées mais non comptabilisées (en attente, autre devise)',
+      warnings: 'Avertissements', warningsNote: 'Certains messages d’analyse sont en anglais. Vérifiez chacun d’eux dans votre fichier.', line: 'ligne', none: 'Aucun avertissement.',
+      notComparable: 'Non contrôlé : les soldes ne peuvent pas être comparés (voir les avertissements)',
+      w_ofxAmount: 'Le montant {amount} peut signifier {whole} ou {read} ; il a été lu comme {read}. Vérifiez cette ligne.',
+      w_charsetAssumed: 'Le fichier n’indique aucun jeu de caractères et n’est ni ASCII ni UTF-8 ; il a été lu en Windows-1252. Les noms et symboles monétaires peuvent être faux.',
+      w_charsetUnusable: 'Le fichier indique le jeu de caractères {name}, qui n’a pas pu être utilisé ; il a été lu en Windows-1252. Les accents et symboles monétaires peuvent être faux.',
+      w_notUtf8: 'Le fichier se dit en UTF-8 mais contient des octets qui ne le sont pas ; il a été lu en Windows-1252.',
+      w_currencyMix: 'Un solde est en {found} et le relevé en {account} ; les soldes ne peuvent pas être comparés.',
+      w_twoBalances: 'Un relevé contient deux soldes {code} différents ; les soldes ne peuvent pas être comparés.',
+      w_codaNoDate: 'L’enregistrement 21 n’a pas de date comptable lisible ; la ligne est peut-être coupée, le texte et les dates peuvent être incomplets.',
+      w_afterField: 'Les lignes après le champ :{tag}: n’ont pas été lues.', w_afterTag: 'Le texte après une balise fermante n’a pas été lu : {text}',
+      w_skippedText: 'Un texte qui n’est pas une balise n’a pas été lu : {text}', w_cdataOpen: 'Une section CDATA n’est pas fermée ; les noms ou libellés peuvent être vides.',
+      w_ledger: 'Le solde (BALAMT {text}) ne peut pas être lu.',
       table: 'Toutes les opérations', search: 'Rechercher', columns: 'Colonnes', shown: '{a} opérations sur {b}', capped: 'L’écran montre les {a} premières sur {b} ; les téléchargements contiennent tout.',
       download: 'Télécharger', allInOne: 'Un seul fichier', perFile: 'Un par fichier source (zip)', everything: 'Les téléchargements contiennent toutes les opérations, même masquées par la recherche. Le JSON contient tous les champs.',
       freeDownload: 'Télécharger en CSV ({n} premières opérations)', paid: 'L’édition payante ajoute : plusieurs fichiers à la fois, Excel (XLSX) et JSON, toutes les opérations.',
@@ -2533,7 +2769,11 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     const all = { statements: [], warnings: [] };
     for (const entry of entries) {
       for (const statement of entry.result.statements) all.statements.push(Object.assign({ file: entry.name }, statement));
-      for (const warning of entry.result.warnings) all.warnings.push(Object.assign({ file: entry.name }, warning));
+      for (const warning of entry.result.warnings) {
+        const copy = Object.assign({ file: entry.name }, warning);
+        if (warning.key && TEXTS[language()][warning.key]) copy.message = text(warning.key, warning.values);
+        all.warnings.push(copy);
+      }
     }
     return all;
   }
@@ -2663,6 +2903,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
         const n = countedTransactions(statement);
         if (status === 'OK') lines.push({ kind: 'good', words: who + text('ok', { n: n }) });
         else if (status === 'GAP') lines.push({ kind: 'bad', words: who + text('gap', { n: n }) });
+        else if (status === 'NOT_COMPARABLE' || status === 'DIFFERENCE' && statement.check.difference === null) lines.push({ kind: 'bad', words: who + text('notComparable', {}) });
         else if (status === 'DIFFERENCE') lines.push({ kind: 'bad', words: who + text('difference', { n: n, d: showAmount(statement.check.difference) + ' ' + statement.currency }) });
         else lines.push({ kind: 'unknown', words: who + text('noBalance', {}) });
       }
@@ -2823,7 +3064,11 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
   }
 
   function write(kind, entries, failed) {
-    if (kind === 'csv') return csv(combined(entries));
+    if (kind === 'csv') {
+      const all = combined(entries);
+      all.warnings = all.warnings.concat(failed);
+      return csv(all);
+    }
     if (kind === 'xlsx') {
       const all = combined(entries);
       all.warnings = all.warnings.concat(failed);
