@@ -96,7 +96,7 @@
   }
   count(location.pathname, false);
   var door = new URLSearchParams(location.search).get("d");
-  if (["github", "gumroad"].indexOf(door) >= 0) count("door-" + door, true);
+  if (["github", "gumroad", "pypi"].indexOf(door) >= 0) count("door-" + door, true);
   var links = document.querySelectorAll('a[data-paid-link]');
   for (var i = 0; i < links.length; i++) {
     links[i].addEventListener("click", function () { count("paid_link", true); });

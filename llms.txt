@@ -48,6 +48,9 @@
 - Description: Recalls, drug data, NPI providers, bioactivity, and scholarly papers via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 - Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry,plainkitbin/pubmed-research-articles,plainkitbin/pd-ny-nursing
+- Server: `com.plainkitbin/plainkitbin-statements` (version `1.0.0`)
+- Description: Read bank statement files (MT940, camt, BAI2, CODA, Norma 43, OFX) and convert them to CSV or XLSX.
+- Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 
 ## Live Public Apify Actors
 

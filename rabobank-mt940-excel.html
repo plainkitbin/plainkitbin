@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RJLW0SlzcVYl6Kzn1B/nhBo/WlkzG+fzYjSEdKo1cVM=' 'sha256-OjLWpQHFuZ+WJjT27HfJZzLdi1Y0vB6NeCWkpJN+Rrw='; style-src 'sha256-sVGRKpVVafEbRw/OpMIPtUuLIR8QE5nRQoyIgXq+o6o='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RJLW0SlzcVYl6Kzn1B/nhBo/WlkzG+fzYjSEdKo1cVM=' 'sha256-6brBdU3hbJEP2wHp3HAuTve8ZF/jHccKC3Dnus994n8='; style-src 'sha256-sVGRKpVVafEbRw/OpMIPtUuLIR8QE5nRQoyIgXq+o6o='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rabobank MT940- of CAMT.053-bestand downloaden en openen in Excel</title>
 <meta name="description" content="Waar Rabobank de MT940-download zet, wat u over CAMT.053 moet weten en hoe u het bestand gratis in de browser omzet voor Excel.">
@@ -2974,7 +2974,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
   }
   count(location.pathname, false);
   var door = new URLSearchParams(location.search).get("d");
-  if (["github", "gumroad"].indexOf(door) >= 0) count("door-" + door, true);
+  if (["github", "gumroad", "pypi"].indexOf(door) >= 0) count("door-" + door, true);
   var links = document.querySelectorAll('a[data-paid-link]');
   for (var i = 0; i < links.length; i++) {
     links[i].addEventListener("click", function () { count("paid_link", true); });

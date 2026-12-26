@@ -24,7 +24,7 @@ Sample files to try: [Sample bank statement files](https://plainkitbin.com/bank-
 ## Public-data Actors and developer tools
 
 - **60 live public Apify Actors**: https://apify.com/plainkitbin
-- **5 Official MCP Registry servers** for AI agents, starting with `com.plainkitbin/public-data-actors`
+- **6 Official MCP Registry servers** for AI agents, starting with `com.plainkitbin/public-data-actors`
 - **Python CLI tools** on PyPI: `plainkitbin`, `contextpack`, `sqlitemd`, `csv2md`, `reqextract`, `secret-scan-cli`
 
 Website: https://plainkitbin.com/?d=github
@@ -102,6 +102,8 @@ Each server runs through Apify's hosted MCP endpoint and uses your own Apify acc
 - `com.plainkitbin/pharma-and-research-data` v1.3.0, 14 tools
   - Recalls, drug data, NPI providers, bioactivity, and scholarly papers via Apify MCP.
   - Streamable HTTP endpoint: https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry,plainkitbin/pubmed-research-articles,plainkitbin/pd-ny-nursing
+- `com.plainkitbin/plainkitbin-statements` v1.0.0, 0 tools
+  - Read bank statement files (MT940, camt, BAI2, CODA, Norma 43, OFX) and convert them to CSV or XLSX.
 
 - MCP Registry lookup: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 - Glama directory listing: https://glama.ai/mcp/connectors/com.plainkitbin/public-data-actors

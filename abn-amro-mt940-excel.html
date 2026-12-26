@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NwbzySTaY8PXw3z+R8HiGIzM0vdEvvD0wzI/nK8z22w=' 'sha256-OjLWpQHFuZ+WJjT27HfJZzLdi1Y0vB6NeCWkpJN+Rrw='; style-src 'sha256-sVGRKpVVafEbRw/OpMIPtUuLIR8QE5nRQoyIgXq+o6o='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NwbzySTaY8PXw3z+R8HiGIzM0vdEvvD0wzI/nK8z22w=' 'sha256-6brBdU3hbJEP2wHp3HAuTve8ZF/jHccKC3Dnus994n8='; style-src 'sha256-sVGRKpVVafEbRw/OpMIPtUuLIR8QE5nRQoyIgXq+o6o='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ABN AMRO MT940 format en afschriften in Excel openen</title>
 <meta name="description" content="ABN AMRO geeft zelf een xls-download. Hebt u al een MT940- of camt.053-bestand, zet dat dan gratis in de browser om voor Excel.">
@@ -2973,7 +2973,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
   }
   count(location.pathname, false);
   var door = new URLSearchParams(location.search).get("d");
-  if (["github", "gumroad"].indexOf(door) >= 0) count("door-" + door, true);
+  if (["github", "gumroad", "pypi"].indexOf(door) >= 0) count("door-" + door, true);
   var links = document.querySelectorAll('a[data-paid-link]');
   for (var i = 0; i < links.length; i++) {
     links[i].addEventListener("click", function () { count("paid_link", true); });
