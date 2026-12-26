@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tIW9rCtBmuUJ3skPmEGGGyiHYexHOx5QsIbLrewCwLM=' 'sha256-6brBdU3hbJEP2wHp3HAuTve8ZF/jHccKC3Dnus994n8='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Bh+hUMpqinzNcwW4RCK88cxxjeFMaES7e85fQSB9rBQ=' 'sha256-6brBdU3hbJEP2wHp3HAuTve8ZF/jHccKC3Dnus994n8='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CODA-bestand openen en naar Excel omzetten, gratis</title>
 <meta name="description" content="CODA-bestand lezen in uw browser en als tabel voor Excel bewaren. Het bestand wordt niet geüpload.">
@@ -291,6 +291,8 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
   const MAX_XML_DEPTH = 200;
   // Keeps memory bounded for a broken file in which every line is unreadable.
   const MAX_LISTED_WARNINGS = 10000;
+  // A warning quotes the raw text of the file, cut to one screen line of 60 characters.
+  const MAX_QUOTED = 60;
   // Worksheet limits of ECMA-376 as applied by spreadsheet programs.
   const MAX_SHEET_ROWS = 1048576;
   const MAX_CELL_CHARS = 32767;
@@ -447,7 +449,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     return parts.join('');
   }
 
-  function decodeUtf16(bytes, bigEndian) {
+  function decodeUtf16(bytes, bigEndian, warn) {
     let data = bytes;
     if (bigEndian) {
       data = new Uint8Array(bytes.length - (bytes.length % 2));
@@ -456,7 +458,13 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         data[i + 1] = bytes[i];
       }
     }
-    return new TextDecoder('utf-16le').decode(data);
+    const text = new TextDecoder('utf-16le').decode(data);
+    const replaced = text.indexOf('\ufffd');
+    if (replaced >= 0) {
+      warn(text.slice(0, replaced).split(/\r\n|\r|\n/).length,
+        'Some characters could not be decoded and show as "\ufffd"; check names and texts.', 'w_replaced');
+    }
+    return text;
   }
 
   // Names that a TextDecoder reads as Windows-1252 (WHATWG), so they are read the same way here without a word.
@@ -491,10 +499,10 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         return decodeSingleByte(bytes.subarray(3), false);
       }
     }
-    if (bytes[0] === 0xFF && bytes[1] === 0xFE) return decodeUtf16(bytes.subarray(2), false);
-    if (bytes[0] === 0xFE && bytes[1] === 0xFF) return decodeUtf16(bytes.subarray(2), true);
-    if (bytes.length >= 4 && bytes[1] === 0 && bytes[3] === 0 && bytes[0] !== 0) return decodeUtf16(bytes, false);
-    if (bytes.length >= 4 && bytes[0] === 0 && bytes[2] === 0 && bytes[1] !== 0) return decodeUtf16(bytes, true);
+    if (bytes[0] === 0xFF && bytes[1] === 0xFE) return decodeUtf16(bytes.subarray(2), false, warn);
+    if (bytes[0] === 0xFE && bytes[1] === 0xFF) return decodeUtf16(bytes.subarray(2), true, warn);
+    if (bytes.length >= 4 && bytes[1] === 0 && bytes[3] === 0 && bytes[0] !== 0) return decodeUtf16(bytes, false, warn);
+    if (bytes.length >= 4 && bytes[0] === 0 && bytes[2] === 0 && bytes[1] !== 0) return decodeUtf16(bytes, true, warn);
     const head = decodeSingleByte(bytes.subarray(0, 600), false);
     const named = namedEncoding(head);
     const encoding = named.name;
@@ -538,16 +546,72 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
   function newContext() {
     const context = { statements: [], warnings: [], unlisted: 0, sourceTransactions: 0, droppedTransactions: 0 };
     // "key" and "values" let the page say the same thing in its own languages.
-    context.warn = function (line, message, key, values) {
-      if (context.warnings.length >= MAX_LISTED_WARNINGS) context.unlisted += 1;
-      else if (key) context.warnings.push({ line: line, message: message, key: key, values: values || {} });
-      else context.warnings.push({ line: line, message: message });
+    // Warnings with the same "kind" are shown as one line with a count (see mergeWarnings).
+    context.warn = function (line, message, key, values, kind) {
+      if (context.warnings.length >= MAX_LISTED_WARNINGS) {
+        context.unlisted += 1;
+        return;
+      }
+      const warning = { line: line, message: message };
+      if (key) {
+        warning.key = key;
+        warning.values = values || {};
+      }
+      if (kind) warning.kind = kind;
+      context.warnings.push(warning);
+    };
+    // "note" names the translation of the warnings of the rule below; the page reads it like "key".
+    context.note = function (line, message, note, values, kind) {
+      const before = context.warnings.length;
+      context.warn(line, message, undefined, undefined, kind);
+      if (context.warnings.length > before) {
+        context.warnings[before].note = note;
+        context.warnings[before].values = values || {};
+      }
     };
     context.drop = function (line, message) {
       context.droppedTransactions += 1;
       context.warn(line, 'Transaction not converted: ' + message);
     };
+    // The one rule of this reader: what stands in the file is used, or it is named here.
+    context.unread = function (line, what, raw) {
+      const text = String(raw).slice(0, MAX_QUOTED);
+      context.note(line, what + ' cannot be read: "' + text + '".', 'w_unread', { what: what, text: text }, 'unread ' + what);
+    };
+    context.unused = function (line, what, raw) {
+      const text = String(raw).trim().slice(0, MAX_QUOTED);
+      context.note(line, 'Not used: ' + what + ' "' + text + '".', 'w_unused', { what: what, text: text }, 'unused ' + what);
+    };
+    context.twice = function (line, what) {
+      context.note(line, what + ' stands twice; check that no line is doubled.', 'w_twice', { what: what }, 'twice ' + what);
+    };
     return context;
+  }
+
+  // Many warnings of one kind become one line: the first one, with the number of all of them.
+  function mergeWarnings(warnings) {
+    const first = new Map();
+    const merged = [];
+    for (const warning of warnings) {
+      const kind = warning.kind || warning.message;
+      delete warning.kind;
+      const known = first.get(kind);
+      if (known) {
+        known.times += 1;
+      } else {
+        const entry = { warning: warning, times: 1 };
+        first.set(kind, entry);
+        merged.push(entry);
+      }
+    }
+    return merged.map(function (entry) {
+      const warning = entry.warning;
+      if (entry.times > 1) {
+        warning.times = entry.times;
+        warning.message += ' (' + entry.times + ' times; the first one is shown)';
+      }
+      return warning;
+    });
   }
 
   function newStatement(context, line) {
@@ -686,6 +750,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         if (balance) statement[key] = { amount: amountText(balance.value, statement.currency), date: balance.date };
       }
     });
+    context.warnings = mergeWarnings(context.warnings);
     if (context.unlisted) context.warnings.push({ line: 0, message: context.unlisted + ' more warnings are not listed.' });
     let table = 0;
     for (const statement of context.statements) table += statement.transactions.length;
@@ -704,6 +769,23 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       droppedTransactions: context.droppedTransactions
     };
   }
+
+  // ---------------------------------------------------------------------------------------------
+  // What carries nothing for the buyer. Everything else is used or gets a warning.
+  // ---------------------------------------------------------------------------------------------
+  const IGNORED = [
+    { format: 'MT', what: ':20: and :21:', reason: 'reference numbers of the message itself, not of any booking' },
+    { format: 'MT', what: 'envelope lines', reason: 'SWIFT blocks {1:} to {5:}, a three digit message type or a BIC: transport only' },
+    { format: 'BAI2', what: '01', reason: 'sender, receiver, creation time, file number and record sizes: they describe the transmission' },
+    { format: 'BAI2', what: '02', reason: 'receiver, originator, time and as-of-date modifier: routing of the group' },
+    { format: 'NORMA43', what: '00', reason: 'envelope record of the transmission' },
+    { format: 'NORMA43', what: '11 51, 23 3-4, 24 3-4', reason: 'information mode and line numbers of the record layout' },
+    { format: 'CODA', what: '0', reason: 'creation date, bank and file numbers, addressee: they describe the transmission' },
+    { format: 'CODA', what: 'sequence and link codes', reason: 'they only say which record follows' },
+    { format: 'OFX', what: 'header lines', reason: 'version and character set of the file, used to decode it' },
+    { format: 'camt', what: 'xmlns and schema attributes, comments, processing instructions', reason: 'they describe the XML form, not the account' },
+    { format: 'QIF', what: '!Option, !Clear, repeated headers and ^', reason: 'separators and settings without a booking' }
+  ];
 
   // ---------------------------------------------------------------------------------------------
   // MT940 and MT942
@@ -824,10 +906,16 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       const totals = [];
       let closed = false;
       const balancesSeen = new Set();
+      const tagsSeen = new Set();
+      let accountCurrency = null;
       for (const field of message) {
         const value = field.lines[0].trim();
         const tag = field.tag;
         if (tag !== '86' && tag !== 'NS') pending = null;
+        if (['25', '25P', '28', '28C', '13', '13D', '90D', '90C'].indexOf(tag) >= 0) {
+          if (tagsSeen.has(tag)) context.twice(field.line, 'Field :' + tag + ':');
+          tagsSeen.add(tag);
+        }
         // These fields are one line long (25P adds the BIC on a second one).
         if (['61', '86', 'NS', '25P'].indexOf(tag) < 0 && field.lines.slice(1).some(function (rest) { return rest.trim() !== ''; })) {
           context.warn(field.line, 'Lines after field :' + tag + ': were not read.', 'w_afterField', { tag: tag });
@@ -837,13 +925,16 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         } else if (tag === '25' || tag === '25P') {
           statement.account = value;
           const withCurrency = /^([A-Z]{2}\d{2}[A-Z0-9]{8,30}?)\s*([A-Z]{3})$/.exec(value);
-          if (withCurrency && minorUnits(withCurrency[2]) !== null) statement.account = withCurrency[1];
+          if (withCurrency && minorUnits(withCurrency[2]) !== null) {
+            statement.account = withCurrency[1];
+            accountCurrency = { code: withCurrency[2], line: field.line };
+          }
         } else if (tag === '28C' || tag === '28') {
           statement.id = value;
         } else if (tag === '60F' || tag === '60M' || tag === '62F' || tag === '62M') {
           const balance = readBalance(value);
           if (!balance || !(balance.currency || statement.currency)) {
-            context.warn(field.line, 'Balance field :' + tag + ': cannot be read.');
+            context.warn(field.line, 'Balance field :' + tag + ': cannot be read: "' + value.slice(0, MAX_QUOTED) + '".');
             continue;
           }
           if (!balance.currency) context.warn(field.line, 'Balance field :' + tag + ': has no currency code; ' + statement.currency + ' was taken from the statement.');
@@ -859,9 +950,20 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
           statement[side] = { value: balance.value, date: balance.date, part: tag[2] === 'M' };
           if (tag[1] === '2') closed = true;
         } else if (tag === '34F') {
-          const limit = /^([A-Z]{3})/.exec(value);
-          if (limit) statement.currency = limit[1];
-        } else if (tag === '13D' || tag === '13' || tag === '64' || tag === '65') {
+          const limit = /^([A-Z]{3})([CD])?(\d+,?\d*)$/.exec(value);
+          if (!limit) context.unread(field.line, 'Field :34F:', value);
+          else if (!statement.currency) statement.currency = limit[1];
+          else if (limit[1] !== statement.currency) {
+            context.warn(field.line, 'Field :34F: is in ' + limit[1] + ' and the statement is in ' + statement.currency + '.',
+              'w_currencyMix', { found: limit[1], account: statement.currency });
+          }
+          statement.info.push(':34F:' + value);
+        } else if (tag === '13D' || tag === '13') {
+          const stamp = /^(\d{6})(\d{4})([+-]\d{4})?$/.exec(value);
+          if (value && !(stamp && dateYYMMDD(stamp[1]))) context.unread(field.line, 'Date in field :' + tag + ':', value);
+          statement.info.push(':' + tag + ':' + value);
+        } else if (tag === '64' || tag === '65') {
+          if (value && !readBalance(value)) context.unread(field.line, 'Balance field :' + tag + ':', value);
           statement.info.push(':' + tag + ':' + value);
         } else if (tag === '90D' || tag === '90C') {
           totals.push(field);
@@ -894,10 +996,15 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
           if (mark === 'EC' || mark === 'ED') transaction.status = 'EXPECTED';
           if (mark === 'RC' || mark === 'RD') transaction.reversal = true;
           transaction.bankCode = match[6] || '';
+          if (match[4]) transaction.fundsCode = match[4];
           const references = match[7].split('//');
           const own = references[0].trim();
           const bank = (references.slice(1).join('//') || '').trim();
           transaction.reference = own && own !== 'NONREF' ? own : bank;
+          if (bank) transaction.bankReference = bank;
+          if (own) transaction.customerReference = own;
+          // A bank's own type code still starts with a capital letter; anything else behind the amount is damage.
+          if (!match[6] && /^[^A-Z/]/.test(match[7].trim())) context.unread(field.line, 'Transaction type in :61:', match[7].trim());
           if (field.lines.length > 2) context.warn(field.line, 'More than one line of details follows this :61: line; check it against the source.');
           transaction.supplement = field.lines.slice(1).map(function (line) { return line.trim(); }).join(' ').trim();
           transaction.description = transaction.supplement;
@@ -906,28 +1013,49 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         } else if (tag === 'NS') {
           // Not a SWIFT field: German and Hungarian banks put the details of a :61: line here. A following :86: wins.
           if (pending) {
-            apply86(pending, field.lines);
+            pending.nsLines = (pending.nsLines || []).concat(field.lines);
+            pending.bankDetails = pending.nsLines.join(' ').trim();
+            apply86(pending, pending.nsLines);
           } else {
             statement.info.push(field.lines.join(' ').trim());
           }
         } else if (tag === '86') {
-          if (pending) {
+          const words = field.lines.join(' ').trim();
+          if (pending && pending.has86) {
+            // A second :86: of one booking is added to the text, never dropped.
+            pending.description = [pending.description, words].filter(Boolean).join(' ');
+            pending.narrative = (pending.narrative || '') + field.lines.join('');
+          } else if (pending) {
             apply86(pending, field.lines);
             if (!pending.description) pending.description = pending.supplement || '';
-            pending = null;
+            pending.has86 = true;
           } else {
-            statement.info.push(field.lines.join(' ').trim());
+            if (!statement.transactions.length && !closed) context.unused(field.line, ':86: before the first :61:', words);
+            statement.info.push(words);
           }
         } else {
           context.warn(field.line, 'Field :' + tag + ': is not known and was not used.');
         }
       }
-      for (const transaction of statement.transactions) delete transaction.supplement;
+      for (const transaction of statement.transactions) {
+        delete transaction.has86;
+        delete transaction.nsLines;
+        if (!transaction.supplement) delete transaction.supplement;
+      }
+      if (accountCurrency && statement.currency && accountCurrency.code !== statement.currency) {
+        context.warn(accountCurrency.line, 'The account field names ' + accountCurrency.code + ' and the statement is in ' + statement.currency + '.',
+          'w_currencyMix', { found: accountCurrency.code, account: statement.currency });
+      }
       for (const field of totals) {
-        const match = /^(\d+)([A-Z]{3})(\d+,\d*)/.exec(field.lines[0].trim());
+        statement.info.push(':' + field.tag + ':' + field.lines[0].trim());
+        const match = /^(\d+)([A-Z]{3})(\d+,\d*)$/.exec(field.lines[0].trim());
         if (!match) {
-          context.warn(field.line, 'Total field :' + field.tag + ': cannot be read.');
+          context.warn(field.line, 'Total field :' + field.tag + ': cannot be read: "' + field.lines[0].trim().slice(0, MAX_QUOTED) + '".');
           continue;
+        }
+        if (statement.currency && match[2] !== statement.currency) {
+          context.warn(field.line, 'Total field :' + field.tag + ': is in ' + match[2] + ' and the statement is in ' + statement.currency + '.',
+            'w_currencyMix', { found: match[2], account: statement.currency });
         }
         const debit = field.tag === '90D';
         let count = 0;
@@ -942,6 +1070,13 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         }
       }
       const isReport = message.some(function (field) { return field.tag === '34F' || field.tag === '13D'; });
+      for (const side of [['90D', true], ['90C', false]]) {
+        const stated = totals.some(function (field) { return field.tag === side[0]; });
+        const booked = statement.transactions.some(function (t) { return (t.amount.units < 0n) === side[1]; });
+        if (totals.length && !stated && booked) {
+          context.warn(statement.line, 'This interim report states no total :' + side[0] + ': although it has such entries, so a missing line cannot be noticed.');
+        }
+      }
       if (isReport && !totals.length) context.warn(statement.line, 'This interim report states no totals of the bank (:90D:, :90C:), so a missing line cannot be noticed.');
       if (!isReport && (!statement.opening || !closed)) context.warn(statement.line, 'This statement lacks its opening or closing balance; the file may be cut off.');
     }
@@ -1100,6 +1235,63 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     return match ? xmlText(match[1] !== undefined ? match[1] : match[2], node.line) : '';
   }
 
+  // Attributes of one element without the ones that only describe the XML form.
+  function attributesOf(node) {
+    const found = [];
+    const pattern = /\s+([^\s=/<>]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+    let match = pattern.exec(node.attributes);
+    while (match) {
+      const name = localName(match[1]);
+      if (match[1] !== 'xmlns' && !/^xmlns:|^xsi:/.test(match[1])) found.push([name, match[2] !== undefined ? match[2] : match[3]]);
+      match = pattern.exec(node.attributes);
+    }
+    return found;
+  }
+
+  // Every value below an element as "path=value", so that what has no column is still in the JSON output.
+  function leaves(node, skip, path, found) {
+    const list = found || [];
+    const here = path || '';
+    for (const child of node.children) {
+      if (skip.indexOf(child.name) >= 0) continue;
+      const name = here ? here + '/' + child.name : child.name;
+      for (const attribute of attributesOf(child)) list.push(name + '/@' + attribute[0] + '=' + attribute[1]);
+      const value = child.text.trim();
+      if (value) list.push(name + '=' + value);
+      leaves(child, skip, name, list);
+    }
+    return list;
+  }
+
+  // One pass over every element: typed values must be readable, a value that stands once must not stand twice.
+  function sweepTree(context, node, check, repeatable) {
+    const seen = new Set();
+    for (const child of node.children) {
+      const value = child.text.trim();
+      if (!child.children.length) {
+        if (seen.has(child.name) && !repeatable.has(child.name)) context.twice(child.line, child.name);
+        seen.add(child.name);
+      }
+      if (value) check(context, child, child.name, value);
+      for (const attribute of attributesOf(child)) check(context, child, attribute[0], attribute[1].trim());
+      sweepTree(context, child, check, repeatable);
+    }
+  }
+
+  const ISO_DATE_TIME = /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?)?(Z|[+-]\d{2}:?\d{2})?$/;
+
+  function checkCamtValue(context, node, name, value) {
+    let readable = true;
+    if (/(Dt|DtTm)$/.test(name)) readable = ISO_DATE_TIME.test(value) && dateISO(value) !== null;
+    else if (/(Amt|Sum|Rate|XchgRate)$/.test(name)) readable = /^[+-]?\d*\.?\d*$/.test(value) && /\d/.test(value);
+    else if (/Ccy$/.test(name)) readable = /^[A-Z]{3}$/.test(value);
+    else if (name === 'CdtDbtInd') readable = value === 'CRDT' || value === 'DBIT';
+    if (!readable) context.unread(node.line, name, value);
+  }
+
+  // Elements that ISO 20022 allows several times.
+  const CAMT_REPEATABLE = new Set(['Ustrd', 'AdrLine', 'AddtlRmtInf', 'AddtlInf']);
+
   // ---------------------------------------------------------------------------------------------
   // camt.052, camt.053, camt.054
   // ---------------------------------------------------------------------------------------------
@@ -1176,6 +1368,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       ? [textAt(domain, 'Cd'), textAt(domain, 'Fmly/Cd'), textAt(domain, 'Fmly/SubFmlyCd')].join('-')
       : textAt(entry, 'BkTxCd/Prtry/Cd');
     if (details.length > 1) transaction.batchCount = details.length;
+    transaction.other = leaves(entry, []);
     statement.transactions.push(transaction);
   }
 
@@ -1193,13 +1386,22 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       (found[code] = found[code] || []).push({ value: signed.value, date: camtDate(at(balance, 'Dt')), currency: signed.currency, line: balance.line });
     }
     // One statement has one booked opening and one booked closing balance; a second, different one cannot be chosen between.
-    for (const code of ['OPBD', 'CLBD']) {
-      const list = found[code] || [];
+    // PRCD (the closing balance of the period before) means the same as OPBD.
+    for (const meaning of [['OPBD', 'PRCD'], ['CLBD']]) {
+      const list = [];
+      for (const code of meaning) {
+        for (const balance of found[code] || []) list.push(balance);
+      }
+      for (const code of meaning) {
+        if ((found[code] || []).length > 1) context.twice(found[code][1].line, 'Balance ' + code);
+      }
       const other = list.find(function (balance) {
         return subtract(balance.value, list[0].value).units !== 0n || balance.currency !== list[0].currency;
       });
       if (other) {
-        context.warn(other.line, 'Two different ' + code + ' balances stand in one statement; the balances cannot be compared.', 'w_twoBalances', { code: code });
+        const code = meaning.filter(function (name) { return found[name]; }).join('/');
+        const say = code.indexOf('PRCD') >= 0 ? context.note : context.warn;
+        say(other.line, 'Two different ' + code + ' balances stand in one statement; the balances cannot be compared.', 'w_twoBalances', { code: code });
         statement.unclear = true;
       }
     }
@@ -1262,6 +1464,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         statement.currency = textAt(account, 'Ccy');
         statement.id = textAt(node, 'Id');
         camtBalances(node, statement, context);
+        statement.other = leaves(node, ['Ntry']);
         if (format !== 'camt.053') dropDayMarks(statement);
         const paging = at(node, 'StmtPgntn') || at(node, 'RptPgntn') || at(node, 'NtfctnPgntn');
         if (paging) {
@@ -1279,13 +1482,16 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         }
         if (!statement.currency && statement.transactions.length) statement.currency = statement.transactions[0].currency;
         const declared = textAt(node, 'TxsSummry/TtlNtries/NbOfNtries');
-        if (declared && +declared !== children(node, 'Ntry').length) {
+        if (declared && statedNumber(declared) !== children(node, 'Ntry').length) {
           context.warn(node.line, 'The bank announces ' + declared + ' entries, the file holds ' + children(node, 'Ntry').length + '.');
         }
       }
     }
     camtMessagePages(messages, context);
     if (!context.statements.length) throw new Error('No camt.052, camt.053 or camt.054 statement was found in the file.');
+    sweepTree(context, tree, checkCamtValue, CAMT_REPEATABLE);
+    const first = context.statements[0];
+    first.other = first.other.concat(leaves(tree, ['Stmt', 'Rpt', 'Ntfctn', 'Ntry']));
     const outside = findAll(tree, ['Ntry'], []).length - context.sourceTransactions;
     if (outside > 0) {
       context.sourceTransactions += outside;
@@ -1316,6 +1522,9 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     return plain;
   }
 
+  // Names of OFX elements that hold other elements and therefore need a closing tag.
+  const OFX_AGGREGATE = /(RS|LIST|MSGSRSV1|ACCTFROM|ACCTTO|BAL|STMTTRN)$|^(SONRS|STATUS|FI|CURRENCY|PAYEE)$/;
+
   // SGML OFX leaves out the closing tag of values; aggregates are always closed.
   function parseSGML(source, firstLine, context) {
     const text = ofxCdata(source, context);
@@ -1326,6 +1535,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     let line = firstLine;
     let counted = 0;
     let read = 0;
+    let lastValue = '';
     // What stands between two tags is read by no one: comments, instructions and empty elements hold nothing.
     function skipped(from, to, at) {
       const rest = text.slice(from, to).replace(/<!--[\s\S]*?-->|<\?[\s\S]*?\?>|<[A-Za-z0-9_.:-]+\s*\/>/g, '').trim();
@@ -1347,9 +1557,16 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         // An end-of-file mark or padding zeros are not text.
         const after = value.replace(/[\u0000\u001a]/g, '').trim();
         if (after) context.warn(line, 'Text after a closing tag was not read: ' + after.slice(0, 60), 'w_afterTag', { text: after.slice(0, 60) });
+        // A closing tag of a value that was just written is normal; any other one without an opening tag is not.
+        if (!open.get(name) && name !== lastValue) context.unused(line, 'closing tag without an opening one', '</' + name + '>');
+        lastValue = '';
         if (open.get(name)) {
           let node = stack.pop();
           while (node.name !== name) {
+            const doubled = node.children.some(function (child) { return child.name === node.name; });
+            if (doubled || (node.children.length && OFX_AGGREGATE.test(node.name))) {
+              context.unused(line, 'tag without a closing one', '<' + node.name + '>');
+            }
             open.set(node.name, open.get(node.name) - 1);
             // A tag that was never closed was an empty value: what follows it belongs to its parent.
             const parent = stack[stack.length - 1];
@@ -1362,6 +1579,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       } else {
         const node = { name: name, children: [], text: value ? ofxEntities(value) : '', line: line, attributes: '' };
         stack[stack.length - 1].children.push(node);
+        lastValue = value ? name : '';
         if (!value) {
           stack.push(node);
           open.set(name, (open.get(name) || 0) + 1);
@@ -1453,6 +1671,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     transaction.bankCode = textAt(node, 'TRNTYPE');
     transaction.id = textAt(node, 'FITID');
     transaction.status = status;
+    transaction.other = leaves(node, []);
     statement.transactions.push(transaction);
   }
 
@@ -1491,6 +1710,14 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       if (stated && !balance) context.warn(ledger.line, 'The balance (BALAMT ' + stated.slice(0, 40) + ') cannot be read.', 'w_ledger', { text: stated.slice(0, 40) });
       // OFX states no opening balance, so the statement cannot be proved.
       if (balance) statement.closing = { value: balance, date: dateYYYYMMDD(textAt(ledger, 'DTASOF')) };
+      for (const other of findAll(response, ['LEDGERBAL'], []).slice(1)) {
+        context.twice(other.line, 'LEDGERBAL');
+        if (textAt(other, 'BALAMT') !== stated) {
+          context.warn(other.line, 'Two different LEDGERBAL balances stand in one statement; the balances cannot be compared.', 'w_twoBalances', { code: 'LEDGERBAL' });
+          statement.unclear = true;
+        }
+      }
+      statement.other = leaves(response, ['STMTTRN']);
     }
     if (!context.statements.length) throw new Error('No bank or card statement was found in the OFX file.');
     if (marked > context.sourceTransactions) {
@@ -1499,7 +1726,21 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       context.droppedTransactions += missed;
       context.warn(0, missed + ' STMTTRN records are nested wrongly or stand outside any statement and were not converted.');
     }
+    sweepTree(context, tree, checkOfxValue, new Set());
+    const first = context.statements[0];
+    first.other = first.other.concat(leaves(tree, ['STMTRS', 'CCSTMTRS', 'INVSTMTRS']));
     return 'OFX';
+  }
+
+  const OFX_DATE_TIME = /^\d{8}(\d{4}(\d{2}([.:]\d+)?)?)?(\s*\[[^\]]*\])?$/;
+
+  // TRNAMT and BALAMT are read, and warned about, where they are used.
+  function checkOfxValue(context, node, name, value) {
+    let readable = true;
+    if (/^DT/.test(name)) readable = OFX_DATE_TIME.test(value) && dateYYYYMMDD(value) !== null;
+    else if (/AMT$/.test(name) && name !== 'TRNAMT' && name !== 'BALAMT') readable = /^[+-]?[\d.,]*\d[\d.,]*$/.test(value);
+    else if (name === 'CURDEF' || name === 'CURSYM') readable = /^[A-Z]{3}$/.test(value);
+    if (!readable) context.unread(node.line, name, value);
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -1537,7 +1778,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
   }
 
   // Reads the fields of one logical record; "/" ends a physical record, text may run over several.
-  function baiReader(parts) {
+  function baiReader(parts, behind, slashInText) {
     let part = 0;
     let position = 0;
     let pushed = null;
@@ -1557,8 +1798,13 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         if (part >= parts.length) return '';
         const current = parts[part];
         let end = position;
-        while (end < current.length && current[end] !== ',' && current[end] !== '/') end += 1;
+        while (end < current.length && current[end] !== ',') {
+          // "/" ends a record; inside a detail record some banks also write it in a reference.
+          if (current[end] === '/' && (!slashInText || current.slice(end + 1).trim() === '')) break;
+          end += 1;
+        }
         const value = current.slice(position, end).trim();
+        if (current[end] === '/' && current.slice(end + 1).trim() !== '') behind(current.slice(end + 1));
         if (end >= current.length || current[end] === '/') nextPart();
         else position = end + 1;
         return value;
@@ -1575,27 +1821,45 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     };
   }
 
-  // Reads the funds type and the fields that belong to it; returns the value date of type V.
-  function baiFunds(reader) {
+  // Reads the funds type and the fields that belong to it.
+  // Returns the value date of type V and all the fields as they stand, for the JSON output.
+  function baiFunds(reader, context, line) {
     const type = reader.next();
+    const fields = [type];
+    let valueDate = null;
+    function take() {
+      const value = reader.next();
+      fields.push(value);
+      return value;
+    }
+    function takeNumber(what) {
+      const value = take();
+      if (value && !/^[+-]?\d+$/.test(value)) context.unread(line, what, value);
+      return value;
+    }
     if (type === 'S') {
-      reader.next();
-      reader.next();
-      reader.next();
+      takeNumber('Available amount');
+      takeNumber('Available amount');
+      takeNumber('Available amount');
     } else if (type === 'V') {
-      const date = reader.next();
-      reader.next();
-      return dateYYMMDD(date);
+      const date = take();
+      const time = take();
+      valueDate = dateYYMMDD(date);
+      if (date && !valueDate) context.unread(line, 'Value date', date);
+      if (time && !/^\d{4}$/.test(time)) context.unread(line, 'Value time', time);
     } else if (type === 'D') {
-      const count = +reader.next() || 0;
+      const count = +takeNumber('Number of availability days') || 0;
       for (let i = 0; i < count && !reader.done(); i++) {
-        reader.next();
-        reader.next();
+        takeNumber('Availability days');
+        takeNumber('Available amount');
       }
     } else if (/^\d{3}$/.test(type)) {
       reader.push(type);
+      fields.length = 0;
+    } else if (type && !/^[0-9Z]$/.test(type)) {
+      context.unread(line, 'Funds type', type);
     }
-    return null;
+    return { valueDate: valueDate, fields: fields.join(',') };
   }
 
   // Direction of a detail type code: +1 credit, -1 debit, 0 not defined.
@@ -1611,6 +1875,16 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     let account = null;
     let file = { total: 0n, groups: 0, records: 0 };
     let sawTrailer = false;
+    let sawHeader = false;
+    function checkDate(line, what, value) {
+      const date = dateYYMMDD(value);
+      if (value && !date) context.unread(line, what, value);
+      return date;
+    }
+    function checkCurrency(line, value) {
+      if (value && !/^[A-Z]{3}$/.test(value)) context.unread(line, 'Currency', value);
+      return value;
+    }
     function number(value) {
       return /^[+-]?\d{1,36}$/.test(value) ? BigInt(value) : null;
     }
@@ -1619,21 +1893,34 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       if (value === null || value !== found) context.warn(line, what + ' of the file is ' + stated + ', the records read give ' + found + '.');
     }
     for (const record of records) {
-      const reader = baiReader(record.parts);
+      const reader = baiReader(record.parts, function (text) {
+        context.unused(record.line, 'text behind the "/" of record ' + record.code, text);
+      }, record.code === '16');
       const size = record.parts.length;
       file.records += size;
       if (group) group.records += size;
       if (account) account.records += size;
       if (record.code === '01') {
+        if (sawHeader) context.twice(record.line, 'Record 01');
+        sawHeader = true;
         file = { total: 0n, groups: 0, records: size };
+        reader.next();
+        reader.next();
+        checkDate(record.line, 'File date', reader.next());
+        const time = reader.next();
+        if (time && !/^\d{2}:?\d{2}(:?\d{2})?$/.test(time)) context.unread(record.line, 'File time', time);
+        for (let field = 0; field < 4; field++) reader.next();
       } else if (record.code === '02') {
         reader.next();
         reader.next();
         const status = reader.next();
-        const date = dateYYMMDD(reader.next());
+        const date = checkDate(record.line, 'Group date', reader.next());
         reader.next();
-        group = { date: date, currency: reader.next() || 'USD', total: 0n, accounts: 0, records: size };
+        const currency = checkCurrency(record.line, reader.next());
+        reader.next();
+        group = { date: date, currency: currency || 'USD', total: 0n, accounts: 0, records: size };
         file.groups += 1;
+        if (status && !/^[1-4]$/.test(status)) context.unread(record.line, 'Group status', status);
         if (status === '2') context.warn(record.line, 'This group is marked as a deletion by the sender.');
         if (status === '4') context.warn(record.line, 'This group is marked as test only by the sender.');
       } else if (record.code === '03') {
@@ -1643,8 +1930,10 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         }
         const statement = newStatement(context, record.line);
         statement.account = reader.next();
-        statement.currency = reader.next() || group.currency;
+        statement.currency = checkCurrency(record.line, reader.next()) || group.currency;
         statement.id = group.date || '';
+        statement.summaries = [];
+        statement.groupCurrency = group.currency;
         account = { statement: statement, total: 0n, records: size };
         group.accounts += 1;
         const scale = minorUnits(statement.currency);
@@ -1653,9 +1942,16 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
           const code = reader.next();
           if (code === '') continue;
           const amount = reader.next();
-          reader.next();
-          baiFunds(reader);
-          if (amount === '') continue;
+          const count = reader.next();
+          if (count && !/^\d+$/.test(count)) context.unread(record.line, 'Item count', count);
+          const funds = baiFunds(reader, context, record.line);
+          statement.summaries.push([code, amount, count, funds.fields].join(','));
+          if (amount === '') {
+            if (code === '010' || code === '015') {
+              context.note(record.line, 'Balance ' + code + ' is stated without an amount.', 'w_noAmount', { code: code }, 'noAmount ' + code);
+            }
+            continue;
+          }
           const units = number(amount);
           if (!/^\d{3}$/.test(code) || units === null) {
             context.warn(record.line, 'Status or summary "' + code + ',' + amount + '" cannot be read.');
@@ -1663,8 +1959,15 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
           }
           account.total += units;
           const value = { units: units, scale: scale };
-          if (code === '010') statement.opening = { value: value, date: group.date };
-          else if (code === '015') statement.closing = { value: value, date: group.date };
+          const side = code === '010' ? 'opening' : code === '015' ? 'closing' : '';
+          if (side && statement[side]) {
+            context.twice(record.line, 'Balance ' + code);
+            if (statement[side].value.units !== units) {
+              context.warn(record.line, 'Two different ' + code + ' balances stand in one statement; the balances cannot be compared.', 'w_twoBalances', { code: code });
+              statement.unclear = true;
+            }
+          }
+          if (side) statement[side] = { value: value, date: group.date };
           else if (code === '100' || code === '400') summaries.push({ code: code, value: value });
           else statement.info.push(code + ' ' + amountText(value, statement.currency));
         }
@@ -1677,7 +1980,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         }
         const code = reader.next();
         const amount = reader.next();
-        const valueDate = baiFunds(reader);
+        const funds = baiFunds(reader, context, record.line);
         const bankReference = reader.next();
         const customerReference = reader.next();
         const description = reader.rest();
@@ -1696,7 +1999,8 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         const transaction = newTransaction(record.line);
         transaction.amount = { units: direction < 0 ? -units : units, scale: minorUnits(statement.currency) };
         transaction.bookingDate = group.date;
-        transaction.valueDate = valueDate;
+        transaction.valueDate = funds.valueDate;
+        transaction.funds = funds.fields;
         transaction.description = description;
         transaction.reference = customerReference || bankReference;
         transaction.bankReference = bankReference;
@@ -1723,6 +2027,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         if (group) group.total += account.total;
         account = null;
       } else if (record.code === '98') {
+        if (!group) context.warn(record.line, 'Group trailer without a group.');
         if (group) {
           compare(record.line, 'Group control total', group.total, reader.next());
           compare(record.line, 'Group account count', BigInt(group.accounts), reader.next());
@@ -1732,12 +2037,18 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         group = null;
         account = null;
       } else if (record.code === '99') {
+        if (sawTrailer) context.twice(record.line, 'Record 99');
         compare(record.line, 'File control total', file.total, reader.next());
         compare(record.line, 'File group count', BigInt(file.groups), reader.next());
         compare(record.line, 'File record count', BigInt(file.records), reader.next());
         sawTrailer = true;
       } else {
         context.warn(record.line, 'Record code ' + record.code + ' is not known.');
+        continue;
+      }
+      if (!reader.done()) {
+        const extra = reader.rest();
+        if (extra && extra !== '/') context.unused(record.line, 'extra fields of record ' + record.code, extra);
       }
     }
     if (!sawTrailer) context.warn(0, 'The file trailer (99) is missing; the file may be cut off.');
@@ -1759,9 +2070,31 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     return lines;
   }
 
+  // A count as the file states it: digits (or blanks around them) only, else NaN.
+  function statedNumber(text) {
+    return /^\s*\d+\s*$/.test(text) ? Number(text) : NaN;
+  }
+
   // Positions are 1-based and inclusive, as the standards print them.
   function cut(line, from, to) {
     return line.slice(from - 1, to);
+  }
+
+  // Positions the standard leaves blank; what stands there all the same is not read, so it is named.
+  function checkBlank(context, line, number, record, ranges) {
+    for (const range of ranges) {
+      const text = cut(line, range[0], range[1]);
+      // Zeros and blanks are filler and hold nothing.
+      if (!/^[0 ]*$/.test(text)) context.unused(number, record + ' positions ' + range[0] + '-' + range[1], text);
+    }
+  }
+
+  // A date field of zeros or blanks states no date.
+  function readFixedDate(context, number, what, text, parser) {
+    if (/^[0 ]*$/.test(text)) return null;
+    const date = parser(text);
+    if (!date) context.unread(number, what, text);
+    return date;
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -1773,6 +2106,10 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     let transaction = null;
     let records = 0;
     let sawEnd = false;
+    let equivalence = false;
+    function checkDigits(number, what, text) {
+      if (text.trim() !== '' && !/^\d+$/.test(text)) context.unread(number, what, text);
+    }
     function signed(sign, digits) {
       const value = readImplied(digits, 2);
       if (!value || (sign !== '1' && sign !== '2')) return null;
@@ -1794,32 +2131,42 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         statement.currency = NUMERIC_CURRENCIES[currency] || currency;
         if (!NUMERIC_CURRENCIES[currency]) context.warn(number, 'Currency number ' + currency + ' is not known.');
         statement.id = cut(line, 21, 26) + '-' + cut(line, 27, 32);
-        statement.periodEnd = dateYYMMDD(cut(line, 27, 32));
+        const start = readFixedDate(context, number, 'Start date', cut(line, 21, 26), dateYYMMDD);
+        statement.periodEnd = readFixedDate(context, number, 'End date', cut(line, 27, 32), dateYYMMDD);
         const value = signed(cut(line, 33, 33), cut(line, 34, 47));
-        if (value) statement.opening = { value: value, date: dateYYMMDD(cut(line, 21, 26)) };
-        else context.warn(number, 'Opening balance cannot be read.');
+        if (value) statement.opening = { value: value, date: start };
+        else context.warn(number, 'Opening balance cannot be read: "' + cut(line, 33, 47) + '".');
+        checkDigits(number, 'Information mode', cut(line, 51, 51));
+        statement.holder = cut(line, 52, 77).trim();
+        checkBlank(context, line, number, 'record 11', [[78, 80]]);
       } else if (code === '22') {
         context.sourceTransactions += 1;
         transaction = null;
         const value = signed(cut(line, 28, 28), cut(line, 29, 42));
         const booked = dateYYMMDD(cut(line, 11, 16));
         if (!statement || !value || !booked) {
-          context.drop(number, 'record 22 without account header, readable amount or date.');
+          context.drop(number, 'record 22 without account header, readable amount or date: "' + cut(line, 11, 42) + '".');
           continue;
         }
         transaction = newTransaction(number);
+        equivalence = false;
         transaction.amount = value;
         transaction.bookingDate = booked;
-        transaction.valueDate = dateYYMMDD(cut(line, 17, 22));
+        transaction.valueDate = readFixedDate(context, number, 'Value date', cut(line, 17, 22), dateYYMMDD);
+        transaction.originBranch = cut(line, 3, 10).trim();
         transaction.bankCode = cut(line, 23, 24) + '-' + cut(line, 25, 27);
         const documentNumber = cut(line, 43, 52).replace(/^0+/, '').trim();
         const first = cut(line, 53, 64).replace(/^0+$/, '').trim();
         const second = cut(line, 65, 80).trim();
+        checkDigits(number, 'Document number', cut(line, 43, 52).trim());
+        transaction.documentNumber = documentNumber;
+        transaction.reference1 = first;
         transaction.reference = first || second || documentNumber;
         transaction.description = second;
         transaction.concepts = [];
         statement.transactions.push(transaction);
       } else if (code === '23') {
+        checkDigits(number, 'Line number of record 23', cut(line, 3, 4));
         const left = cut(line, 5, 42);
         const right = cut(line, 43, 80);
         // Text that fills the first field to its end runs on into the second one, often inside a word.
@@ -1828,7 +2175,12 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         if (transaction) transaction.concepts.push(concept);
         else context.warn(number, 'Additional record 23 without a transaction: ' + concept);
       } else if (code === '24') {
+        checkDigits(number, 'Line number of record 24', cut(line, 3, 4));
+        checkBlank(context, line, number, 'record 24', [[22, 80]]);
+        if (equivalence) context.twice(number, 'Record 24');
+        equivalence = true;
         const currency = cut(line, 5, 7);
+        if (!NUMERIC_CURRENCIES[currency]) context.unread(number, 'Currency number', currency);
         const value = readImplied(cut(line, 8, 21), 2);
         if (transaction && value) {
           transaction.originalCurrency = NUMERIC_CURRENCIES[currency] || currency;
@@ -1844,7 +2196,14 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         }
         const value = signed(cut(line, 59, 59), cut(line, 60, 73));
         if (value) statement.closing = { value: value, date: statement.periodEnd };
-        else context.warn(number, 'Closing balance cannot be read.');
+        else context.warn(number, 'Closing balance cannot be read: "' + cut(line, 59, 73) + '".');
+        const account = cut(line, 3, 6) + '-' + cut(line, 7, 10) + '-' + cut(line, 11, 20);
+        if (account !== statement.account) context.warn(number, 'The account end record names another account: "' + account + '".');
+        const currency = cut(line, 74, 76);
+        if (currency.trim() && (NUMERIC_CURRENCIES[currency] || currency) !== statement.currency) {
+          context.unread(number, 'Currency number', currency);
+        }
+        checkBlank(context, line, number, 'record 33', [[77, 80]]);
         for (const side of [['debit', 21, 26, -1n], ['credit', 40, 45, 1n]]) {
           let count = 0;
           let sum = 0n;
@@ -1855,14 +2214,17 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
           }
           const statedCount = cut(line, side[1], side[1] + 4);
           const statedSum = readImplied(cut(line, side[2], side[2] + 13), 2);
-          if (+statedCount !== count || !statedSum || statedSum.units !== sum) {
-            context.warn(number, 'The bank\u2019s ' + side[0] + ' count or total differs from the lines read (' + count + ' lines).');
+          if (statedNumber(statedCount) !== count || !statedSum || statedSum.units !== sum) {
+            context.warn(number, 'The bank\u2019s ' + side[0] + ' count or total (' + statedCount + ', ' + cut(line, side[2], side[2] + 13) + ') differs from the lines read (' + count + ' lines).');
           }
         }
         statement = null;
       } else if (code === '88') {
-        const stated = +cut(line, 21, 26);
-        if (stated !== records) context.warn(number, 'The file end record states ' + stated + ' records, ' + records + ' were read.');
+        const stated = statedNumber(cut(line, 21, 26));
+        if (stated !== records) context.warn(number, 'The file end record states ' + (Number.isNaN(stated) ? cut(line, 21, 26) : stated) + ' records, ' + records + ' were read.');
+        if (cut(line, 3, 20).trim() && !/^9+$/.test(cut(line, 3, 20).trim())) context.unused(number, 'record 88 positions 3-20', cut(line, 3, 20));
+        checkBlank(context, line, number, 'record 88', [[27, 80]]);
+        if (sawEnd) context.twice(number, 'Record 88');
         sawEnd = true;
       } else {
         records -= 1;
@@ -1893,17 +2255,19 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
   }
 
   function codaCommunication(structured, text) {
-    if (structured !== '1') return { text: text.trim(), reference: '' };
+    if (structured !== '1') return { text: text.trim(), reference: '', bad: '' };
     const type = text.slice(0, 3);
     const body = text.slice(3);
     if (type === '101' || type === '102') {
       const digits = body.slice(0, 12);
       if (/^\d{12}$/.test(digits)) {
         const reference = '+++' + digits.slice(0, 3) + '/' + digits.slice(3, 7) + '/' + digits.slice(7) + '+++';
-        return { text: (reference + ' ' + body.slice(12).trim()).trim(), reference: reference };
+        return { text: (reference + ' ' + body.slice(12).trim()).trim(), reference: reference, bad: '' };
       }
     }
-    return { text: (type + ' ' + body.trim()).trim(), reference: '' };
+    const structuredDigits = type === '101' || type === '102';
+    const bad = !/^\d{3}$/.test(type) || (structuredDigits && body.trim()) ? text.trim() : '';
+    return { text: (type + ' ' + body.trim()).trim(), reference: '', bad: bad };
   }
 
   function parseCODA(text, context) {
@@ -1912,8 +2276,12 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     let movements = new Map();
     let file = null;
     let breakdown = 0;
+    let headerWithoutData = false;
     function newFile() {
       return { records: 0, debit: 0n, credit: 0n };
+    }
+    function date(number, what, value) {
+      return readFixedDate(context, number, what, value, dateDDMMYY);
     }
     function signed(sign, digits) {
       const value = readImplied(digits, 3);
@@ -1931,32 +2299,48 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       if ('1238'.indexOf(code) >= 0) file.records += 1;
       const key = cut(line, 3, 10);
       if (code === '0') {
+        if (headerWithoutData) context.twice(number, 'Record 0');
+        headerWithoutData = true;
         file = newFile();
         statement = null;
+        date(number, 'File date', cut(line, 6, 11));
+        if (line[16] === 'D') context.note(number, 'The sender marks this file as a duplicate of an earlier one.', 'w_duplicate');
         if (line[127] !== '2') context.warn(number, 'CODA version code is "' + line[127] + '"; this reader follows version 2.');
-      } else if (code === '1') {
+        continue;
+      }
+      headerWithoutData = false;
+      if (code === '1') {
         statement = newStatement(context, number);
         movements = new Map();
         const account = codaAccount(cut(line, 6, 42), article);
         statement.account = account.account;
         statement.currency = account.currency || 'EUR';
         statement.id = cut(line, 3, 5) + '/' + cut(line, 126, 128);
+        statement.accountField = cut(line, 6, 42).trim();
+        statement.accountStructure = article;
+        statement.holder = cut(line, 65, 90).trim();
+        statement.accountName = cut(line, 91, 125).trim();
         const value = signed(line[42], cut(line, 44, 58));
-        if (value) statement.opening = { value: value, date: dateDDMMYY(cut(line, 59, 64)) };
-        else context.warn(number, 'Old balance cannot be read.');
+        const day = date(number, 'Old balance date', cut(line, 59, 64));
+        if (value) statement.opening = { value: value, date: day };
+        else context.warn(number, 'Old balance cannot be read: "' + cut(line, 43, 58) + '".');
       } else if (code === '2' && article === '1') {
         const value = signed(line[31], cut(line, 33, 47));
         const detail = cut(line, 7, 10);
         const isTotal = detail === '0000';
         const parent = movements.get(cut(line, 3, 6));
         const communication = codaCommunication(line[61], cut(line, 63, 115));
+        if (line[61] !== '0' && line[61] !== '1') context.unread(number, 'Communication type', line[61]);
+        if (communication.bad) context.unread(number, 'Structured communication', communication.bad);
         if (!isTotal && parent) {
           // A breakdown line of a globalised movement: its money is already in the total.
           breakdown += 1;
-          if (!value) context.warn(number, 'Amount of a breakdown line cannot be read.');
+          if (!value) context.warn(number, 'Amount of a breakdown line cannot be read: "' + cut(line, 32, 47) + '".');
           const part = {
             line: number, amount: value ? amountText(value, statement.currency) : null,
-            description: communication.text, counterparty: '', reference: communication.reference
+            description: communication.text, counterparty: '', reference: communication.reference,
+            valueDate: date(number, 'Value date', cut(line, 48, 53)), bookingDate: date(number, 'Entry date', cut(line, 116, 121)),
+            bankCode: cut(line, 54, 61), bankReference: cut(line, 11, 31).trim(), marks: cut(line, 122, 125).trim()
           };
           (parent.details = parent.details || []).push(part);
           movements.set(key, part);
@@ -1968,15 +2352,18 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
           else file.credit += value.units;
         }
         if (!statement || !value) {
-          context.drop(number, 'movement record without old balance record or readable amount.');
+          context.drop(number, 'movement record without old balance record or readable amount: "' + cut(line, 32, 47) + '".');
           movements.delete(cut(line, 3, 6));
           continue;
         }
         if (!isTotal) context.warn(number, 'Detail ' + detail + ' has no total line; it is listed as a transaction of its own.');
         const transaction = newTransaction(number);
         transaction.amount = value;
-        transaction.valueDate = dateDDMMYY(cut(line, 48, 53));
-        transaction.bookingDate = dateDDMMYY(cut(line, 116, 121));
+        transaction.valueDate = date(number, 'Value date', cut(line, 48, 53));
+        transaction.bookingDate = date(number, 'Entry date', cut(line, 116, 121));
+        transaction.paperNumber = cut(line, 122, 124).trim();
+        transaction.globalisation = cut(line, 125, 125).trim();
+        checkBlank(context, line, number, 'record 21', [[127, 127]]);
         // The entry date is mandatory; without it the record is cut off or damaged.
         if (!transaction.bookingDate) context.warn(number, 'Record 21 has no readable entry date; the line may be cut off, so its text and dates may be incomplete.', 'w_codaNoDate');
         transaction.bankCode = cut(line, 54, 61);
@@ -1989,11 +2376,15 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       } else if (code === '2' && (article === '2' || article === '3')) {
         const target = movements.get(key);
         if (!target) {
-          context.warn(number, 'Record 2' + article + ' without its movement record was not used.');
+          context.warn(number, 'Record 2' + article + ' without its movement record was not used: "' + cut(line, 11, 125).trim().slice(0, MAX_QUOTED) + '".');
         } else if (article === '2') {
           target.description = joinRun(target.description, cut(line, 11, 63));
           const customer = cut(line, 64, 98).trim();
+          if (customer) target.customerReference = customer;
           if (customer && !target.reference) target.reference = customer;
+          const codes = cut(line, 99, 125).trim();
+          if (codes) target.bankAndPurposeCodes = codes;
+          checkBlank(context, line, number, 'record 22', [[127, 127]]);
         } else {
           target.counterpartyAccount = cut(line, 11, 47).trim();
           target.counterparty = cut(line, 48, 82).trim();
@@ -2003,21 +2394,37 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         const target = movements.get(key);
         const piece = article === '1' ? codaCommunication(line[39], cut(line, 41, 113)).text : cut(line, 11, article === '2' ? 115 : 100).trim();
         if (target) target.information = joinRun(target.information || '', piece);
-        else context.warn(number, 'Information record without its movement: ' + piece);
+        else context.warn(number, 'Information record without its movement: ' + (article === '1' ? cut(line, 11, 39).trim() + ' ' : '') + piece);
+        if (target && article === '1') {
+          const code31 = (cut(line, 11, 31).trim() + ' ' + cut(line, 32, 39).trim()).trim();
+          target.informationCodes = (target.informationCodes || []).concat(code31);
+        }
+        checkBlank(context, line, number, 'record 3' + article, [[article === '1' ? 114 : article === '2' ? 116 : 101, 125]]);
       } else if (code === '4') {
+        checkBlank(context, line, number, 'record 4', [[11, 32], [113, 127]]);
         if (statement) statement.info.push(cut(line, 33, 112).trim());
         else context.warn(number, 'Free message outside a statement was not used.');
       } else if (code === '8') {
         const value = signed(line[41], cut(line, 43, 57));
-        if (statement && value) statement.closing = { value: value, date: dateDDMMYY(cut(line, 58, 63)) };
-        else context.warn(number, 'New balance cannot be read.');
+        const day = date(number, 'New balance date', cut(line, 58, 63));
+        checkBlank(context, line, number, 'record 8', [[64, 127]]);
+        if (statement && statement.closing) context.twice(number, 'Record 8');
+        const named = statement ? codaAccount(cut(line, 5, 41), statement.accountStructure) : { account: '', currency: '' };
+        if (named.account && named.account !== statement.account) context.warn(number, 'The new balance record names another account: "' + cut(line, 5, 41).trim() + '".');
+        // Some banks repeat the bare number here; anything more must be what record 1 states.
+        else if (statement && [named.account, statement.accountField].indexOf(cut(line, 5, 41).trim()) < 0) context.unused(number, 'account field of the new balance record', cut(line, 5, 41));
+        if (named.currency && named.currency !== statement.currency) context.unread(number, 'Currency of the new balance record', named.currency);
+        if (statement && cut(line, 2, 4) !== statement.id.slice(0, 3)) statement.closingPaperNumber = cut(line, 2, 4).trim();
+        if (statement && value) statement.closing = { value: value, date: day };
+        else context.warn(number, 'New balance cannot be read: "' + cut(line, 42, 57) + '".');
       } else if (code === '9') {
-        const count = +cut(line, 17, 22);
+        checkBlank(context, line, number, 'record 9', [[2, 16], [53, 127]]);
+        const count = statedNumber(cut(line, 17, 22));
         const debit = readImplied(cut(line, 23, 37), 3);
         const credit = readImplied(cut(line, 38, 52), 3);
-        if (count !== file.records) context.warn(number, 'The trailer states ' + count + ' records, ' + file.records + ' were read.');
-        if (!debit || debit.units !== file.debit) context.warn(number, 'The debit total of the trailer differs from the movements read.');
-        if (!credit || credit.units !== file.credit) context.warn(number, 'The credit total of the trailer differs from the movements read.');
+        if (count !== file.records) context.warn(number, 'The trailer states ' + (Number.isNaN(count) ? cut(line, 17, 22) : count) + ' records, ' + file.records + ' were read.');
+        if (!debit || debit.units !== file.debit) context.warn(number, 'The debit total of the trailer (' + cut(line, 23, 37) + ') differs from the movements read.');
+        if (!credit || credit.units !== file.credit) context.warn(number, 'The credit total of the trailer (' + cut(line, 38, 52) + ') differs from the movements read.');
         file = null;
         statement = null;
       } else {
@@ -2093,10 +2500,16 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     let fields = [];
     let start = 0;
     const skipped = new Set();
+    const accountEntries = [];
+    const skippedRecords = [];
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       if (line.trim() === '') continue;
       if (line[0] === '!') {
+        if (fields.length && !inAccount && !/^(bank|cash|ccard|oth a|oth l|invst)$/i.test(section)) {
+          skipped.add(section || 'records before any !Type header');
+          skippedRecords.push(fields.join(' '));
+        }
         if (fields.length && !inAccount && /^(bank|cash|ccard|oth a|oth l|invst)$/i.test(section)) {
           context.sourceTransactions += 1;
           context.drop(start, 'a record has no closing "^" before the next header.');
@@ -2123,10 +2536,12 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         } else if (inAccount) {
           const name = fields.find(function (field) { return field[0] === 'N'; });
           account = name ? name.slice(1).trim() : '';
+          if (fields.length) accountEntries.push({ account: account, text: fields.join(' ') });
         } else if (/^(bank|cash|ccard|oth a|oth l|invst)$/i.test(section)) {
           if (fields.length) records.push({ fields: fields, line: start, account: account, section: section });
         } else if (fields.length) {
           skipped.add(section || 'records before any !Type header');
+          skippedRecords.push(fields.join(' '));
         }
         fields = [];
         continue;
@@ -2178,8 +2593,16 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
         const value = field.slice(1).trim();
         if (letter === 'A') address.push(value);
         else if (letter === 'S') splits.push({ category: value, memo: '', amount: '' });
-        else if (letter === 'E' && splits.length) splits[splits.length - 1].memo = value;
-        else if (letter === '$' && splits.length) splits[splits.length - 1].amount = value;
+        else if ((letter === 'E' || letter === '$') && splits.length) {
+          const split = splits[splits.length - 1];
+          const name = letter === 'E' ? 'memo' : 'amount';
+          if (split[name]) {
+            context.twice(record.line, 'QIF field "' + letter + '"');
+            split[name] += ' ' + value;
+          } else {
+            split[name] = value;
+          }
+        }
         else if (letter === 'T' && values.T !== undefined && values.T !== value) {
           context.sourceTransactions += 1;
           context.drop(record.line, 'a second amount (' + value.slice(0, 30) + ') stands in one record; a "^" line may be missing.');
@@ -2193,9 +2616,23 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       const amount = amountSource === undefined ? null : qifAmount(amountSource, mark);
       if (!amount) {
         context.drop(record.line, amountSource === undefined ? 'no amount line.' : 'amount "' + amountSource + '" is not clear.');
+        statement.info.push(record.fields.join(' '));
         continue;
       }
       const transaction = newTransaction(record.line);
+      // Fields without a column of their own stay in the JSON output.
+      const spare = values.U !== undefined ? 'CYQIOUT' : 'CYQIO';
+      const other = spare.split('').filter(function (letter) { return values[letter] !== undefined; });
+      if (other.length) transaction.other = other.map(function (letter) { return letter + '=' + values[letter]; });
+      if (values.T !== undefined && values.U !== undefined && values.T !== values.U) {
+        context.note(record.line, 'QIF fields "T" and "U" state different amounts; "T" was used.', 'w_twoAmounts');
+      }
+      for (const letter of 'QIO') {
+        if (values[letter] && !qifAmount(values[letter], mark)) context.unread(record.line, 'QIF field "' + letter + '"', values[letter]);
+      }
+      for (const split of splits) {
+        if (split.amount && !qifAmount(split.amount, mark)) context.unread(record.line, 'Split amount', split.amount);
+      }
       // Investment records give the size of the trade; the direction follows from the action and is not guessed.
       if (investment) {
         transaction.status = 'INVESTMENT';
@@ -2227,6 +2664,12 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       if (!section && !inAccount) throw new Error('No QIF section was found in the file.');
       newStatement(context, 1);
     }
+    // The account list holds no bookings; what it says stays in the JSON output.
+    for (const entry of accountEntries) {
+      const statement = statements.get(entry.account) || context.statements[0];
+      statement.info.push(entry.text);
+    }
+    for (const record of skippedRecords) context.statements[0].info.push(record);
     return 'QIF';
   }
 
@@ -2523,7 +2966,7 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
     return zip(files);
   }
 
-  const api = { parse: parse, toCSV: toCSV, toXLSX: toXLSX, toJSON: toJSON, rows: rows, zip: zip, columns: Object.keys(COLUMN_DATA) };
+  const api = { parse: parse, toCSV: toCSV, toXLSX: toXLSX, toJSON: toJSON, rows: rows, zip: zip, columns: Object.keys(COLUMN_DATA), ignored: IGNORED };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.StatementCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -2567,6 +3010,14 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       w_afterField: 'Lines after field :{tag}: were not read.', w_afterTag: 'Text after a closing tag was not read: {text}',
       w_skippedText: 'Text that is not a tag was not read: {text}', w_cdataOpen: 'A CDATA section is not closed; names or memos may be empty.',
       w_ledger: 'The balance (BALAMT {text}) cannot be read.',
+      w_unread: '{what} cannot be read: "{text}".',
+      w_unused: 'Not used: {what} "{text}".',
+      w_twice: '{what} stands twice; check that no line is doubled.',
+      w_replaced: 'Some characters could not be decoded and show as "\ufffd"; check names and texts.',
+      w_noAmount: 'Balance {code} is stated without an amount.',
+      w_duplicate: 'The sender marks this file as a duplicate of an earlier one.',
+      w_twoAmounts: 'QIF fields "T" and "U" state different amounts; "T" was used.',
+      w_times: '({times} times; the first one is shown)',
       table: 'All transactions', search: 'Search', columns: 'Columns', shown: '{a} of {b} transactions shown', capped: 'The screen shows the first {a} of {b}; downloads hold all.',
       download: 'Download', allInOne: 'One file for all', perFile: 'One per source file (zip)', everything: 'Downloads hold all transactions, including those hidden by the search. JSON holds every field.',
       freeDownload: 'Download CSV (first {n} transactions)', paid: 'The paid edition adds: many files at once, Excel (XLSX) and JSON, all transactions.',
@@ -2595,6 +3046,14 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       w_afterField: 'Zeilen nach dem Feld :{tag}: wurden nicht gelesen.', w_afterTag: 'Text nach einem schließenden Tag wurde nicht gelesen: {text}',
       w_skippedText: 'Text, der kein Tag ist, wurde nicht gelesen: {text}', w_cdataOpen: 'Ein CDATA-Abschnitt ist nicht geschlossen; Namen oder Verwendungszwecke können leer sein.',
       w_ledger: 'Der Saldo (BALAMT {text}) kann nicht gelesen werden.',
+      w_unread: '{what} kann nicht gelesen werden: "{text}".',
+      w_unused: 'Nicht verwendet: {what} "{text}".',
+      w_twice: '{what} steht zweimal da; bitte prüfen, ob eine Zeile doppelt ist.',
+      w_replaced: 'Einige Zeichen konnten nicht entschlüsselt werden und erscheinen als "\ufffd"; bitte Namen und Texte prüfen.',
+      w_noAmount: 'Der Saldo {code} ist ohne Betrag angegeben.',
+      w_duplicate: 'Der Absender kennzeichnet diese Datei als Duplikat einer früheren.',
+      w_twoAmounts: 'Die QIF-Felder "T" und "U" nennen verschiedene Beträge; "T" wurde verwendet.',
+      w_times: '({times}-mal; gezeigt wird das erste)',
       table: 'Alle Umsätze', search: 'Suchen', columns: 'Spalten', shown: '{a} von {b} Umsätzen', capped: 'Angezeigt werden die ersten {a} von {b}; Downloads enthalten alle.',
       download: 'Herunterladen', allInOne: 'Eine Datei für alle', perFile: 'Eine je Quelldatei (zip)', everything: 'Downloads enthalten alle Umsätze, auch von der Suche ausgeblendete. JSON enthält alle Felder.',
       freeDownload: 'CSV herunterladen (erste {n} Umsätze)', paid: 'Die Bezahlversion ergänzt: viele Dateien auf einmal, Excel (XLSX) und JSON, alle Umsätze.',
@@ -2623,6 +3082,14 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       w_afterField: 'No se han leído las líneas posteriores al campo :{tag}:.', w_afterTag: 'No se ha leído el texto tras una etiqueta de cierre: {text}',
       w_skippedText: 'No se ha leído un texto que no es una etiqueta: {text}', w_cdataOpen: 'Una sección CDATA no está cerrada; los nombres o conceptos pueden quedar vacíos.',
       w_ledger: 'No se puede leer el saldo (BALAMT {text}).',
+      w_unread: 'No se puede leer {what}: "{text}".',
+      w_unused: 'No se ha usado: {what} "{text}".',
+      w_twice: '{what} aparece dos veces; compruebe que no haya una línea duplicada.',
+      w_replaced: 'Algunos caracteres no se pudieron descodificar y aparecen como "\ufffd"; compruebe nombres y textos.',
+      w_noAmount: 'El saldo {code} figura sin importe.',
+      w_duplicate: 'El remitente marca este archivo como duplicado de uno anterior.',
+      w_twoAmounts: 'Los campos QIF "T" y "U" indican importes distintos; se ha usado "T".',
+      w_times: '({times} veces; se muestra la primera)',
       table: 'Todos los movimientos', search: 'Buscar', columns: 'Columnas', shown: '{a} de {b} movimientos', capped: 'En pantalla los primeros {a} de {b}; las descargas los incluyen todos.',
       download: 'Descargar', allInOne: 'Un archivo para todo', perFile: 'Uno por archivo de origen (zip)', everything: 'Las descargas incluyen todos los movimientos, también los que oculta la búsqueda. JSON incluye todos los campos.',
       freeDownload: 'Descargar CSV (primeros {n} movimientos)', paid: 'La edición de pago añade: muchos archivos a la vez, Excel (XLSX) y JSON, todos los movimientos.',
@@ -2651,6 +3118,14 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       w_afterField: 'Regels na veld :{tag}: zijn niet gelezen.', w_afterTag: 'Tekst na een afsluitende tag is niet gelezen: {text}',
       w_skippedText: 'Tekst die geen tag is, is niet gelezen: {text}', w_cdataOpen: 'Een CDATA-sectie is niet afgesloten; namen of omschrijvingen kunnen leeg zijn.',
       w_ledger: 'Het saldo (BALAMT {text}) kan niet worden gelezen.',
+      w_unread: '{what} kan niet worden gelezen: "{text}".',
+      w_unused: 'Niet gebruikt: {what} "{text}".',
+      w_twice: '{what} staat er twee keer; controleer of er geen regel dubbel is.',
+      w_replaced: 'Sommige tekens konden niet worden gedecodeerd en staan als "\ufffd"; controleer namen en teksten.',
+      w_noAmount: 'Saldo {code} staat er zonder bedrag.',
+      w_duplicate: 'De afzender markeert dit bestand als duplicaat van een eerder bestand.',
+      w_twoAmounts: 'De QIF-velden "T" en "U" noemen verschillende bedragen; "T" is gebruikt.',
+      w_times: '({times} keer; de eerste wordt getoond)',
       table: 'Alle transacties', search: 'Zoeken', columns: 'Kolommen', shown: '{a} van {b} transacties', capped: 'Op het scherm de eerste {a} van {b}; downloads bevatten alles.',
       download: 'Downloaden', allInOne: 'Eén bestand voor alles', perFile: 'Eén per bronbestand (zip)', everything: 'Downloads bevatten alle transacties, ook die de zoekfunctie verbergt. JSON bevat alle velden.',
       freeDownload: 'CSV downloaden (eerste {n} transacties)', paid: 'De betaalde versie voegt toe: veel bestanden tegelijk, Excel (XLSX) en JSON, alle transacties.',
@@ -2679,6 +3154,14 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       w_afterField: 'Les lignes après le champ :{tag}: n’ont pas été lues.', w_afterTag: 'Le texte après une balise fermante n’a pas été lu : {text}',
       w_skippedText: 'Un texte qui n’est pas une balise n’a pas été lu : {text}', w_cdataOpen: 'Une section CDATA n’est pas fermée ; les noms ou libellés peuvent être vides.',
       w_ledger: 'Le solde (BALAMT {text}) ne peut pas être lu.',
+      w_unread: 'Impossible de lire {what} : "{text}".',
+      w_unused: 'Non utilisé : {what} "{text}".',
+      w_twice: '{what} figure deux fois ; vérifiez qu’aucune ligne n’est doublée.',
+      w_replaced: 'Certains caractères n’ont pas pu être décodés et apparaissent comme "\ufffd" ; vérifiez les noms et les textes.',
+      w_noAmount: 'Le solde {code} est indiqué sans montant.',
+      w_duplicate: 'L’expéditeur signale ce fichier comme doublon d’un fichier antérieur.',
+      w_twoAmounts: 'Les champs QIF "T" et "U" indiquent des montants différents ; "T" a été utilisé.',
+      w_times: '({times} fois ; la première est affichée)',
       table: 'Toutes les opérations', search: 'Rechercher', columns: 'Colonnes', shown: '{a} opérations sur {b}', capped: 'L’écran montre les {a} premières sur {b} ; les téléchargements contiennent tout.',
       download: 'Télécharger', allInOne: 'Un seul fichier', perFile: 'Un par fichier source (zip)', everything: 'Les téléchargements contiennent toutes les opérations, même masquées par la recherche. Le JSON contient tous les champs.',
       freeDownload: 'Télécharger en CSV ({n} premières opérations)', paid: 'L’édition payante ajoute : plusieurs fichiers à la fois, Excel (XLSX) et JSON, toutes les opérations.',
@@ -2776,7 +3259,11 @@ const PAGE = {"language": "nl", "sample": "0000031122600005                     
       for (const statement of entry.result.statements) all.statements.push(Object.assign({ file: entry.name }, statement));
       for (const warning of entry.result.warnings) {
         const copy = Object.assign({ file: entry.name }, warning);
-        if (warning.key && TEXTS[language()][warning.key]) copy.message = text(warning.key, warning.values);
+        const id = warning.key || warning.note;
+        if (id && TEXTS[language()][id]) {
+          copy.message = text(id, warning.values);
+          if (warning.times) copy.message += ' ' + text('w_times', { times: warning.times });
+        }
         all.warnings.push(copy);
       }
     }
