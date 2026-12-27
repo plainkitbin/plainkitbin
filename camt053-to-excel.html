@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-71NWv90rUlp5Qk1FCZoJry0jIKSIGHYkwUUvSaJkGNI=' 'sha256-6brBdU3hbJEP2wHp3HAuTve8ZF/jHccKC3Dnus994n8='; style-src 'sha256-g+2op/3kATwwNbhlTzt1JLIKUZe9K7v70pCXJRRTds4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-71NWv90rUlp5Qk1FCZoJry0jIKSIGHYkwUUvSaJkGNI=' 'sha256-6brBdU3hbJEP2wHp3HAuTve8ZF/jHccKC3Dnus994n8='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>camt.053 to Excel and CSV converter, free and offline</title>
 <meta name="description" content="Turn a camt.053 XML statement into a CSV table for Excel. Works in your browser; the XML is not uploaded.">
@@ -87,11 +87,23 @@ td {
   padding: 0.25rem 0.5rem;
   text-align: left;
   vertical-align: top;
-  overflow-wrap: anywhere;
 }
 
 td {
   min-width: 4rem;
+}
+
+/* A browser may break a line after a hyphen, inside a date or a file name. So the tables of the tool stay on one
+   line per row and scroll sideways in their own frame. */
+#files th,
+#files td,
+#transactions td {
+  white-space: nowrap;
+}
+
+/* On a narrow screen the list scrolls in its own frame, so the file name at the start of a line stays whole. */
+#warning-list li {
+  min-width: 34rem;
 }
 
 th button {
@@ -123,7 +135,13 @@ th button {
 }
 
 #warning-list {
+  overflow-x: auto;
   padding-left: 1.25rem;
+}
+
+/* A list that scrolls keeps its margins even when it is empty. */
+#warning-list:empty {
+  display: none;
 }
 
 #column-choice label {
@@ -142,7 +160,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 #tool { max-width: none; }
 #files th, #files td { min-width: 6rem; }
 #files td:last-child { min-width: 12rem; }
-.compare th, .compare td { overflow-wrap: normal; }
+.compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
 </style>
