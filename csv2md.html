@@ -26,6 +26,20 @@ p{max-width:42rem;color:var(--muted)}
 <p>Pass a source file and write the table to standard output or a file.</p>
 <p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
 </main>
+<h2>Example</h2>
+<p>Input file fruit.csv:</p>
+<pre>item,count
+apple,3
+pear,5</pre>
+<p>Command: python3 csv2md.py fruit.csv</p>
+<p>Exit code: 0</p>
+<p>Output:</p>
+<pre>| item  | count |
+|-------|-------|
+| apple | 3     |
+| pear  | 5     |</pre>
+<p>CSV2MD is for turning a small CSV file into a Markdown table. It writes the table to standard output, or to the file given with -o.</p>
+<p>It works offline and makes no network call.</p>
 <script>(function () {
   if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
   function count(path, event) {

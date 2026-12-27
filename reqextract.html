@@ -26,6 +26,20 @@ p{max-width:42rem;color:var(--muted)}
 <p>It reads syntax trees and leaves version decisions for the project owner.</p>
 <p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
 </main>
+<h2>Example</h2>
+<p>Input file src/app.py:</p>
+<pre>import os
+import requests
+import yaml
+from numpy import array</pre>
+<p>Command: python3 reqextract.py src</p>
+<p>Exit code: 0</p>
+<p>Output:</p>
+<pre>numpy
+requests
+yaml</pre>
+<p>ReqExtract lists the third-party modules that Python files import, as a draft requirements list.</p>
+<p>Standard library modules such as os are left out, and no version numbers are written; choosing versions is left to the project owner.</p>
 <script>(function () {
   if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
   function count(path, event) {

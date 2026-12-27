@@ -25,6 +25,27 @@ p{max-width:42rem;color:var(--muted)}
 <p>DirSnapshot is not for sale at the moment.</p>
 <p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
 </main>
+<h2>Example</h2>
+<p>Input file snap/a.txt:</p>
+<pre>alpha</pre>
+<p>Command: python3 dirsnapshot.py manifest snap -o m.json</p>
+<p>Exit code: 0</p>
+<p>Output:</p>
+<pre>WROTE m.json files 1</pre>
+<p>Then add this line to snap/a.txt:</p>
+<pre>beta</pre>
+<p>Command: python3 dirsnapshot.py verify snap m.json</p>
+<p>Exit code: 2</p>
+<p>Output:</p>
+<pre>DirSnapshot verify report
+intact=0
+added=0
+removed=0
+changed=1
+CHANGED:
+  a.txt</pre>
+<p>DirSnapshot writes a manifest of file hashes, then reports which files were added, removed or changed since then.</p>
+<p>The exit code is 2 when a file changed. It does not decide whether the change is wanted.</p>
 <script>(function () {
   if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
   function count(path, event) {

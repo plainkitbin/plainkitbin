@@ -26,6 +26,24 @@ p{max-width:42rem;color:var(--muted)}
 <p>Read-only schema inspection keeps documentation separate from migration work.</p>
 <p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
 </main>
+<h2>Example</h2>
+<p>Input file shop.db, made with this SQL:</p>
+<pre>CREATE TABLE customer(id INTEGER PRIMARY KEY, name TEXT NOT NULL);</pre>
+<p>Command: python3 sqlitemd.py export shop.db</p>
+<p>Exit code: 0</p>
+<p>Output:</p>
+<pre># SQLite Schema
+
+## customer
+
+| column | type | pk | notnull |
+| --- | --- | --- | --- |
+| id | INTEGER | yes |  |
+| name | TEXT |  | yes |
+
+Indexes: 0</pre>
+<p>SQLiteMD writes a Markdown description of the tables and columns in a SQLite file, with primary key and not-null flags.</p>
+<p>It opens the database read-only and exports the schema only, so no data rows are shown.</p>
 <script>(function () {
   if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
   function count(path, event) {

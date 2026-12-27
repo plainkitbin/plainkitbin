@@ -26,6 +26,35 @@ p{max-width:42rem;color:var(--muted)}
 <p>Use the local output as a reviewable handoff before sharing it.</p>
 <p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
 </main>
+<h2>Example</h2>
+<p>Input file demo/hello.py:</p>
+<pre>print("hi")</pre>
+<p>Input file demo/README.md:</p>
+<pre># Demo</pre>
+<p>Command: python3 contextpack.py demo</p>
+<p>Exit code: 0</p>
+<p>Output:</p>
+<pre># Repository Context
+
+Root: `&lt;dir&gt;/demo`
+
+## README.md
+
+```
+# Demo
+```
+
+## hello.py
+
+```
+print("hi")
+```
+
+---
+Files included: 2</pre>
+<p>ContextPack packs the files of a folder into one Markdown file, for review before the text is shared or pasted into a chat.</p>
+<p>It skips files whose names look like secrets, such as names containing secret or password. It decides on file names only, so check the output before sharing it.</p>
+<p>The Root line shows the folder path; in this example that path is shown as &lt;dir&gt;.</p>
 <script>(function () {
   if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
   function count(path, event) {
