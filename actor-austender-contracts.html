@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AusTender Australian Government Contracts &amp; Tenders Scraper</title>
-<meta name="description" content="Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row.">
+<meta name="description" content="AusTender awarded contract notices as JSON from the official OCDS API, not open tenders, at $0.0018 per row. Set only_new to get only new or changed notices on each run.">
 <link rel="canonical" href="https://plainkitbin.com/actor-austender-contracts.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row.", "name": "AusTender Contracts Scraper: Government Tenders", "offers": {"\u0040type": "Offer", "price": 0.0018, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/austender-contracts", "url": "https://plainkitbin.com/actor-austender-contracts.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "AusTender awarded contract notices as JSON from the official OCDS API, not open tenders, at $0.0018 per row. Set only_new to get only new or changed notices on each run.", "name": "AusTender Contracts Scraper: Government Tenders", "offers": {"\u0040type": "Offer", "price": 0.0018, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/austender-contracts", "url": "https://plainkitbin.com/actor-austender-contracts.html"}</script>
 </head>
 <body>
 <h1>AusTender Contracts Scraper: Government Tenders</h1>
-<p>Extract Australian Government procurement contract notices from AusTender Department of Finance OCDS API as clean structured JSON at $0.0018 per row.</p>
+<p>AusTender awarded contract notices as JSON from the official OCDS API, not open tenders, at $0.0018 per row. Set only_new to get only new or changed notices on each run.</p>
 <h2>Input example</h2>
 <pre>{
   &quot;days_back&quot;: 7,
@@ -30,6 +30,7 @@
 <tr><td><code>min_value_aud</code></td><td>number</td><td>Keep contracts valued at this AUD amount or more. Records without a numeric value are left out.</td></tr>
 <tr><td><code>max_value_aud</code></td><td>number</td><td>Keep contracts valued at this AUD amount or less. Records without a numeric value are left out.</td></tr>
 <tr><td><code>max_items</code></td><td>integer</td><td>Maximum number of contract records to collect and output (1 to 1000).</td></tr>
+<tr><td><code>only_new</code></td><td>boolean</td><td>Skip notices that an earlier only_new run already delivered with the same output values. Each delivered row is charged once; a notice whose output changed is delivered and charged again. Default false.</td></tr>
 </table>
 <h2>Output fields</h2>
 <ul>
@@ -59,12 +60,22 @@
 </table>
 <p>Text is shown as the source published it. This is a dated snapshot, not a live feed.</p>
 <h2>Daily monitoring</h2>
-<p>Create an Apify Schedule for this Actor to watch new notices:</p>
+<p>Create an Apify Schedule for this Actor to watch new notices. Set <code>only_new</code> to <code>true</code> to get, and pay for, only notices that earlier runs did not deliver:</p>
 <ul>
-<li>Daily run: <code>{"days_back": 1, "date_type": "contractPublished", "max_items": 100}</code></li>
-<li>Weekly run: <code>{"days_back": 7, "date_type": "contractPublished", "max_items": 500}</code></li>
+<li>Daily run: <code>{"only_new": true, "days_back": 7, "date_type": "contractPublished", "max_items": 1000}</code></li>
+<li>Watch one agency: <code>{"only_new": true, "days_back": 7, "buyers": ["Department of Defence"], "max_items": 1000}</code></li>
 </ul>
-<p>Leave <code>date_from</code> and <code>date_to</code> empty so the window moves with each run. The window includes the start day, so neighbouring runs overlap. Each run has its own dataset, so remove repeats downstream by the <code>id</code> field; a repeated row in a later run is charged again.</p>
+<p><code>only_new</code> is <code>false</code> by default. Add it in the JSON input tab, an API call or a saved task.</p>
+<p>How <code>only_new</code> works:</p>
+<ul>
+<li>A notice is skipped when an earlier <code>only_new</code> run delivered it with the same output values. A notice with any changed output field is delivered again and charged again.</li>
+<li>The first run has no memory, so it delivers up to <code>max_items</code> notices.</li>
+<li>A run with nothing new ends successfully with an empty dataset and no charge for rows.</li>
+<li>The memory is kept in a dataset named <code>austender-only-new-</code> plus a code for the search, in your Apify account. Runs with the same <code>date_type</code>, <code>search</code>, <code>buyers</code>, <code>suppliers</code> and value limits share it. <code>days_back</code>, the dates and <code>max_items</code> can change without resetting it. To start over, delete that dataset.</li>
+<li>One run reads at least up to 10 API pages (about 1,000 notices) of the window. Notices beyond <code>max_items</code> are not remembered and can arrive in a later run while they are still inside the window, so keep <code>max_items</code> high and the window longer than the schedule interval.</li>
+<li>Do not start two runs of the same search at the same time: both can deliver the same notice.</li>
+</ul>
+<p>Without <code>only_new</code>, the window includes the start day, so neighbouring runs overlap and a repeated row in a later run is charged again. Leave <code>date_from</code> and <code>date_to</code> empty so the window moves with each run.</p>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/austender-contracts</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
