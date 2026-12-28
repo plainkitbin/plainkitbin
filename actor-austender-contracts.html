@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AusTender Australian Government Contracts &amp; Tenders Scraper</title>
+<title>AusTender Australian Government Awarded Contracts Scraper</title>
 <meta name="description" content="AusTender awarded contract notices as JSON from the official OCDS API, not open tenders, at $0.0018 per row. Set only_new to get only new or changed notices on each run.">
 <link rel="canonical" href="https://plainkitbin.com/actor-austender-contracts.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "AusTender awarded contract notices as JSON from the official OCDS API, not open tenders, at $0.0018 per row. Set only_new to get only new or changed notices on each run.", "name": "AusTender Contracts Scraper: Government Tenders", "offers": {"\u0040type": "Offer", "price": 0.0018, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/austender-contracts", "url": "https://plainkitbin.com/actor-austender-contracts.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "AusTender awarded contract notices as JSON from the official OCDS API, not open tenders, at $0.0018 per row. Set only_new to get only new or changed notices on each run.", "name": "AusTender Contracts Scraper: Awarded Government Contracts", "offers": {"\u0040type": "Offer", "price": 0.0018, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/austender-contracts", "url": "https://plainkitbin.com/actor-austender-contracts.html"}</script>
 </head>
 <body>
-<h1>AusTender Contracts Scraper: Government Tenders</h1>
+<h1>AusTender Contracts Scraper: Awarded Government Contracts</h1>
 <p>AusTender awarded contract notices as JSON from the official OCDS API, not open tenders, at $0.0018 per row. Set only_new to get only new or changed notices on each run.</p>
 <h2>Input example</h2>
 <pre>{
@@ -58,7 +58,7 @@
 <tr><td>CN4293992</td><td>2026-12-09T22:52:04Z</td><td>Royal Australian Mint</td><td>Data Tools Pty Ltd</td><td>13750.00</td><td>Kleber CRM Address Validation Renewal</td></tr>
 <tr><td>CN4290001</td><td>2026-12-09T22:44:37Z</td><td>Reserve Bank of Australia</td><td>S&amp;P Global Limited</td><td>703217.00</td><td>Provision of International Banking and Corportate Data Services</td></tr>
 </table>
-<p>Text is shown as the source published it. This is a dated snapshot, not a live feed.</p>
+<p>Text is shown as the source published it, except that e-mail addresses, phone numbers and web addresses are replaced by <code>[email removed]</code>, <code>[phone removed]</code> and <code>[url removed]</code> (see Sample Output Record). This is a dated snapshot, not a live feed.</p>
 <h2>Daily monitoring</h2>
 <p>Create an Apify Schedule for this Actor to watch new notices. Set <code>only_new</code> to <code>true</code> to get, and pay for, only notices that earlier runs did not deliver:</p>
 <ul>
