@@ -20,7 +20,7 @@
 <h2>Input parameters</h2>
 <table>
 <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
-<tr><td><code>days_back</code></td><td>integer</td><td>Look back this many days from today (UTC), 1 to 3650. Applies only when date_from is empty: an explicit date_from wins. With date_from, date_to and days_back all empty, 1 is used (yesterday and today, UTC). Use 1 or 7 for scheduled monitoring.</td></tr>
+<tr><td><code>days_back</code></td><td>integer</td><td>Look back this many days from today (UTC), 1 to 3650. Applies only when date_from is empty: an explicit date_from wins. With date_from, date_to and days_back all empty, yesterday and today (UTC) are read; if AusTender holds no record there, the window starts 14 days before today instead. A value you set here is never widened. Use 1 or 7 for scheduled monitoring.</td></tr>
 <tr><td><code>date_from</code></td><td>string</td><td>Start of the date interval (e.g. 2026-11-01T00:00:00Z). A value here wins over days_back. With date_to empty, the window runs from here to the end of today (UTC), and a start later than now is an input error. With date_from and days_back both empty and date_to set, the window starts 1 day before date_to.</td></tr>
 <tr><td><code>date_to</code></td><td>string</td><td>End of the date interval (e.g. 2026-11-02T00:00:00Z). Empty with date_from set: the window ends today (UTC, 23:59:59). Empty with days_back set, or with all three empty: the window ends the same way.</td></tr>
 <tr><td><code>date_type</code></td><td>string</td><td>Date field used for filtering: contractPublished, contractLastModified, contractStart, or contractEnd.</td></tr>
@@ -75,7 +75,7 @@
 <li>One run reads at least up to 10 API pages (about 1,000 notices) of the window. Notices beyond <code>max_items</code> are not remembered and can arrive in a later run while they are still inside the window, so keep <code>max_items</code> high and the window longer than the schedule interval.</li>
 <li>Do not start two runs of the same search at the same time: both can deliver the same notice.</li>
 </ul>
-<p>Without <code>only_new</code>, the window includes the start day, so neighbouring runs overlap and a repeated row in a later run is charged again. Leave <code>date_from</code> and <code>date_to</code> empty so the window moves with each run.</p>
+<p>Without <code>only_new</code>, the window includes the start day, so neighbouring runs overlap and a repeated row in a later run is charged again. Leave <code>date_from</code> and <code>date_to</code> empty so the window moves with each run, and keep <code>days_back</code> set so the window is never widened.</p>
 <h2>Use as an MCP tool</h2>
 <p>Hosted Streamable HTTP endpoint: <code>https://mcp.apify.com?tools=plainkitbin/austender-contracts</code></p>
 <p>Replace the token placeholder with your own Apify API token.</p>
