@@ -36,9 +36,10 @@ AI crawler index: https://plainkitbin.com/llms.txt
 
 ## PyPI CLI Tools
 
-The umbrella package and five command-line tools install from PyPI:
+The umbrella package and six command-line tools install from PyPI:
 
 ```bash
+pip install plainkitbin-statements
 pip install plainkitbin
 pip install plainkitbin-contextpack
 pip install plainkitbin-sqlitemd
@@ -50,6 +51,7 @@ pip install plainkitbin-secret-scan-cli
 Shortest examples after installation:
 
 ```bash
+plainkitbin-statements march.sta -o march.csv
 contextpack ./myproject -o context.md
 sqlitemd export my.db -o schema.md
 csv2md data.csv -o data.md
