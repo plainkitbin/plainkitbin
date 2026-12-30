@@ -163,7 +163,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <body>
 <main>
 <h1>Sample bank statement files to download</h1>
-<p>Here are an MT940 sample file download, a camt.053 example XML and a BAI2 sample file, followed by OFX, Norma 43 and CODA examples. Everything is invented: the names, companies, amounts and account numbers belong to nobody. Read a sample on this page or save it with its download link, then try it in the converter for its format.</p>
+<p>Here are an MT940 sample file download, a camt.053 example XML and a BAI2 sample file, followed by OFX, Norma 43, CODA, QIF and QBO examples. Everything is invented: the names, companies, amounts and account numbers belong to nobody. Read a sample on this page or save it with its download link, then try it in the converter for its format.</p>
 <nav class="sisters" aria-label="Samples">
 <a href="#mt940">MT940 sample file</a>
 <a href="#camt053">camt.053 example XML</a>
@@ -171,6 +171,8 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <a href="#ofx">OFX sample file (also for QFX)</a>
 <a href="#norma43">Norma 43 example file</a>
 <a href="#coda">CODA example file</a>
+<a href="#qif">QIF sample file</a>
+<a href="#qbo">QBO sample file (Web Connect)</a>
 </nav>
 <section id="mt940">
 <p>The same samples as plain files: <a href="mt940.sta">mt940.sta</a> · <a href="camt053.xml">camt053.xml</a> · <a href="bai2.bai">bai2.bai</a> · <a href="sample-files.md">sample-files.md</a></p>
@@ -440,6 +442,84 @@ CHARSET:1252
 <li><code>9</code> The end of the file: number of records and totals of debits and credits.</li>
 </ul>
 <p class="sisters"><a href="coda-naar-excel.html">CODA converter</a></p>
+</section>
+<section id="qif">
+<h2>QIF sample file</h2>
+<pre tabindex="0" data-file="sample-example.qif">!Type:Bank
+D12/ 3&#x27;26
+T-1,234.50
+N1041
+PInvented Hardware
+MTools and seeds
+LHousehold
+SHousehold
+ETools
+$-1,000.00
+SGarden
+ESeeds
+$-234.50
+^
+D12/21&#x27;26
+T2,500.00
+PExample Client
+MInvoice 14
+LSales
+^
+D12/28&#x27;26
+T-60.00
+PInvented Water Works
+LUtilities
+^
+</pre>
+<p><a download="sample-example.qif" href="data:text/plain;charset=utf-8;base64,IVR5cGU6QmFuawpEMTIvIDMnMjYKVC0xLDIzNC41MApOMTA0MQpQSW52ZW50ZWQgSGFyZHdhcmUKTVRvb2xzIGFuZCBzZWVkcwpMSG91c2Vob2xkClNIb3VzZWhvbGQKRVRvb2xzCiQtMSwwMDAuMDAKU0dhcmRlbgpFU2VlZHMKJC0yMzQuNTAKXgpEMTIvMjEnMjYKVDIsNTAwLjAwClBFeGFtcGxlIENsaWVudApNSW52b2ljZSAxNApMU2FsZXMKXgpEMTIvMjgnMjYKVC02MC4wMApQSW52ZW50ZWQgV2F0ZXIgV29ya3MKTFV0aWxpdGllcwpeCg==">Download sample-example.qif</a></p>
+<h3>What each part means</h3>
+<ul>
+<li><code>!Type:Bank</code> The header line: the entries that follow belong to a bank register.</li>
+<li><code>D and T</code> The date, here month before day, and the signed amount.</li>
+<li><code>N, P and M</code> Check number, payee and memo.</li>
+<li><code>L</code> The category of the entry.</li>
+<li><code>S, E and $</code> One part of a split: category, memo and amount.</li>
+<li><code>^</code> The end of the entry.</li>
+</ul>
+<p class="sisters"><a href="qif-to-csv.html">QIF converter</a></p>
+</section>
+<section id="qbo">
+<h2>QBO sample file (Web Connect)</h2>
+<pre tabindex="0" data-file="sample-example.qbo">OFXHEADER:100
+DATA:OFXSGML
+VERSION:102
+SECURITY:NONE
+ENCODING:USASCII
+CHARSET:1252
+COMPRESSION:NONE
+OLDFILEUID:NONE
+NEWFILEUID:NONE
+
+&lt;OFX&gt;
+&lt;SIGNONMSGSRSV1&gt;&lt;SONRS&gt;&lt;STATUS&gt;&lt;CODE&gt;0&lt;SEVERITY&gt;INFO&lt;/STATUS&gt;&lt;DTSERVER&gt;20261231120000&lt;LANGUAGE&gt;ENG
+&lt;INTU.BID&gt;3000&lt;INTU.USERID&gt;invented-user&lt;/SONRS&gt;&lt;/SIGNONMSGSRSV1&gt;
+&lt;BANKMSGSRSV1&gt;&lt;STMTTRNRS&gt;&lt;TRNUID&gt;1&lt;STATUS&gt;&lt;CODE&gt;0&lt;SEVERITY&gt;INFO&lt;/STATUS&gt;&lt;STMTRS&gt;
+&lt;CURDEF&gt;USD
+&lt;BANKACCTFROM&gt;&lt;BANKID&gt;000000000&lt;ACCTID&gt;000987654&lt;ACCTTYPE&gt;CHECKING&lt;/BANKACCTFROM&gt;
+&lt;BANKTRANLIST&gt;&lt;DTSTART&gt;20261201&lt;DTEND&gt;20261231
+&lt;STMTTRN&gt;&lt;TRNTYPE&gt;DEBIT&lt;DTPOSTED&gt;20261203&lt;TRNAMT&gt;-42.75&lt;FITID&gt;B2001&lt;NAME&gt;Invented Stationer&lt;MEMO&gt;Printer paper&lt;/STMTTRN&gt;
+&lt;STMTTRN&gt;&lt;TRNTYPE&gt;CHECK&lt;DTPOSTED&gt;20261210&lt;TRNAMT&gt;-150.00&lt;FITID&gt;B2002&lt;CHECKNUM&gt;2001&lt;NAME&gt;Invented Cleaner&lt;/STMTTRN&gt;
+&lt;STMTTRN&gt;&lt;TRNTYPE&gt;CREDIT&lt;DTPOSTED&gt;20261219&lt;TRNAMT&gt;900.00&lt;FITID&gt;B2003&lt;NAME&gt;Example Client LLC&lt;MEMO&gt;Invoice 7&lt;/STMTTRN&gt;
+&lt;/BANKTRANLIST&gt;
+&lt;LEDGERBAL&gt;&lt;BALAMT&gt;1707.25&lt;DTASOF&gt;20261231&lt;/LEDGERBAL&gt;
+&lt;/STMTRS&gt;&lt;/STMTTRNRS&gt;&lt;/BANKMSGSRSV1&gt;
+&lt;/OFX&gt;
+</pre>
+<p><a download="sample-example.qbo" href="data:text/plain;charset=utf-8;base64,T0ZYSEVBREVSOjEwMApEQVRBOk9GWFNHTUwKVkVSU0lPTjoxMDIKU0VDVVJJVFk6Tk9ORQpFTkNPRElORzpVU0FTQ0lJCkNIQVJTRVQ6MTI1MgpDT01QUkVTU0lPTjpOT05FCk9MREZJTEVVSUQ6Tk9ORQpORVdGSUxFVUlEOk5PTkUKCjxPRlg+CjxTSUdOT05NU0dTUlNWMT48U09OUlM+PFNUQVRVUz48Q09ERT4wPFNFVkVSSVRZPklORk88L1NUQVRVUz48RFRTRVJWRVI+MjAyNjEyMzExMjAwMDA8TEFOR1VBR0U+RU5HCjxJTlRVLkJJRD4zMDAwPElOVFUuVVNFUklEPmludmVudGVkLXVzZXI8L1NPTlJTPjwvU0lHTk9OTVNHU1JTVjE+CjxCQU5LTVNHU1JTVjE+PFNUTVRUUk5SUz48VFJOVUlEPjE8U1RBVFVTPjxDT0RFPjA8U0VWRVJJVFk+SU5GTzwvU1RBVFVTPjxTVE1UUlM+CjxDVVJERUY+VVNECjxCQU5LQUNDVEZST00+PEJBTktJRD4wMDAwMDAwMDA8QUNDVElEPjAwMDk4NzY1NDxBQ0NUVFlQRT5DSEVDS0lORzwvQkFOS0FDQ1RGUk9NPgo8QkFOS1RSQU5MSVNUPjxEVFNUQVJUPjIwMjYxMjAxPERURU5EPjIwMjYxMjMxCjxTVE1UVFJOPjxUUk5UWVBFPkRFQklUPERUUE9TVEVEPjIwMjYxMjAzPFRSTkFNVD4tNDIuNzU8RklUSUQ+QjIwMDE8TkFNRT5JbnZlbnRlZCBTdGF0aW9uZXI8TUVNTz5QcmludGVyIHBhcGVyPC9TVE1UVFJOPgo8U1RNVFRSTj48VFJOVFlQRT5DSEVDSzxEVFBPU1RFRD4yMDI2MTIxMDxUUk5BTVQ+LTE1MC4wMDxGSVRJRD5CMjAwMjxDSEVDS05VTT4yMDAxPE5BTUU+SW52ZW50ZWQgQ2xlYW5lcjwvU1RNVFRSTj4KPFNUTVRUUk4+PFRSTlRZUEU+Q1JFRElUPERUUE9TVEVEPjIwMjYxMjE5PFRSTkFNVD45MDAuMDA8RklUSUQ+QjIwMDM8TkFNRT5FeGFtcGxlIENsaWVudCBMTEM8TUVNTz5JbnZvaWNlIDc8L1NUTVRUUk4+CjwvQkFOS1RSQU5MSVNUPgo8TEVER0VSQkFMPjxCQUxBTVQ+MTcwNy4yNTxEVEFTT0Y+MjAyNjEyMzE8L0xFREdFUkJBTD4KPC9TVE1UUlM+PC9TVE1UVFJOUlM+PC9CQU5LTVNHU1JTVjE+CjwvT0ZYPgo=">Download sample-example.qbo</a></p>
+<h3>What each part means</h3>
+<ul>
+<li><code>OFXHEADER to NEWFILEUID</code> Header lines of the older OFX style.</li>
+<li><code>INTU.BID and INTU.USERID</code> Two tags of Intuit in the sign-on part; no column is filled from them.</li>
+<li><code>BANKACCTFROM</code> Bank, account number and account type.</li>
+<li><code>STMTTRN</code> One transaction: type, date posted, signed amount, identifier, name and memo.</li>
+<li><code>LEDGERBAL</code> The balance on one date; there is no opening balance, so completeness cannot be proved.</li>
+</ul>
+<p class="sisters"><a href="qbo-to-csv.html">QBO converter</a></p>
 </section>
 <p class="sisters"><a href="index.html">PlainKitBin</a></p>
 <p>Built with AI assistance and released under human oversight.</p>

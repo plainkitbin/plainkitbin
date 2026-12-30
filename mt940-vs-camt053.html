@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MT940 vs camt.053: which message replaces which and what moves</title>
+<meta name="description" content="MT940 vs camt.053 explained: the camt message for each MT message, the field map tag by tag, and one invented account day in both formats.">
+<link rel="canonical" href="https://plainkitbin.com/mt940-vs-camt053.html">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: 1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.drop {
+  border: 2px dashed currentColor;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0.75rem 0;
+}
+
+.drop .bar {
+  justify-content: center;
+}
+
+button,
+select,
+input[type="search"] {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+}
+
+:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #8888;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+td {
+  min-width: 4rem;
+}
+
+/* A browser may break a line after a hyphen, inside a date or a file name. So the tables of the tool stay on one
+   line per row and scroll sideways in their own frame. */
+#files th,
+#files td,
+#transactions td {
+  white-space: nowrap;
+}
+
+/* On a narrow screen the list scrolls in its own frame, so the file name at the start of a line stays whole. */
+#warning-list li {
+  min-width: 34rem;
+}
+
+th button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.good::before {
+  content: "\2713\00a0";
+}
+
+.bad {
+  font-weight: bold;
+}
+
+.bad::before {
+  content: "\26a0\00a0";
+}
+
+#warning-list {
+  overflow-x: auto;
+  padding-left: 1.25rem;
+}
+
+/* A list that scrolls keeps its margins even when it is empty. */
+#warning-list:empty {
+  display: none;
+}
+
+#column-choice label {
+  white-space: nowrap;
+}
+
+.quiet {
+  opacity: 0.8;
+}
+
+h1 { line-height: 1.15; }
+main > section, main > p, main > ul, main > h2, main > h3, main > nav { max-width: 60rem; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.compare > div { min-width: 0; }
+pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8rem; }
+#tool { max-width: none; }
+#files th, #files td { min-width: 6rem; }
+#files td:last-child { min-width: 12rem; }
+.compare th, .compare td { white-space: nowrap; }
+.sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
+@media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<main>
+<h1>MT940 vs camt.053: what moves where when your bank changes the format</h1>
+<p>When a bank changes from MT940 to camt.053, you get an XML file instead of a text file with tags. camt.053 takes the place of the end of day statement MT940, camt.052 takes the place of the intraday report MT942, and camt.054 takes the place of the debit and credit confirmations MT900 and MT910. <a href="#source-db">[4]</a> <a href="#source-jpm54">[3]</a></p>
+<h2>Which camt message replaces which MT message</h2>
+<div class="scroll" tabindex="0"><table><thead><tr>
+<th>Old message</th>
+<th>New message</th>
+<th>What it is for</th>
+<th>When it is sent</th>
+<th>Sources</th>
+</tr></thead><tbody>
+<tr><td>MT940</td><td>camt.053</td><td>The account statement with the booked entries and the balances.</td><td>At the end of the day, after the business day has closed.</td><td><a href="#source-db">[4]</a> <a href="#source-jpm">[2]</a></td></tr>
+<tr><td>MT942</td><td>camt.052</td><td>The interim report of entries and balances during the day.</td><td>During the day; one bank says it can send it as often as every five minutes.</td><td><a href="#source-db">[4]</a> <a href="#source-jpm">[2]</a></td></tr>
+<tr><td>MT900 and MT910</td><td>camt.054</td><td>The confirmation of a debit (MT900) or a credit (MT910). camt.054 says which it is with DBIT or CRDT.</td><td>One bank sends it in real time. Another describes camt.054 as a report on batch bookings and returns after the business day has closed, so ask your bank.</td><td><a href="#source-jpm54">[3]</a> <a href="#source-db">[4]</a></td></tr>
+</tbody></table></div>
+<h2>The field map from MT940 to camt.053</h2>
+<p>Element paths are written from BkToCstmrStmt/Stmt downwards.</p>
+<div class="scroll" tabindex="0"><table><thead><tr>
+<th>MT940</th>
+<th>What it holds</th>
+<th>Where it is in camt.053</th>
+<th>Source</th>
+</tr></thead><tbody>
+<tr><td><code>:20:</code></td><td>Reference of the message</td><td><code>Id</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td><code>:25:</code></td><td>Account</td><td><code>Acct/Id/IBAN or Acct/Id/Othr; the currency in Acct/Ccy</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td><code>:28C:</code></td><td>Statement number and message number</td><td><code>ElctrncSeqNb or LglSeqNb; the message number in StmtPgntn/PgNb</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td><code>:60F:</code></td><td>Opening balance</td><td><code>Bal with Tp/CdOrPrtry/Cd OPBD, with Amt, CdtDbtInd and Dt</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td><code>:61:</code></td><td>One booking, with the parts below</td><td><code>Ntry</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td></td><td>Value date</td><td><code>Ntry/ValDt</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td></td><td>Entry date</td><td><code>Ntry/BookgDt</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td></td><td>Debit or credit mark</td><td><code>Ntry/CdtDbtInd</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td></td><td>Reversal (RC, RD)</td><td><code>Ntry/RvslInd true, with CdtDbtInd showing the direction of this entry</code></td><td><a href="#source-six">[5]</a></td></tr>
+<tr><td></td><td>Funds code</td><td>No equivalent</td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td></td><td>Amount</td><td><code>Ntry/Amt with its Ccy attribute</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td></td><td>Transaction type</td><td><code>Ntry/BkTxCd/Domn/Cd, Domn/Fmly/Cd and Domn/Fmly/SubFmlyCd</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td></td><td>Reference for the account owner</td><td><code>Ntry/NtryDtls/TxDtls/Refs/EndToEndId for credits, Refs/InstrId for debits</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td></td><td>Reference of the bank</td><td><code>Ntry/AcctSvcrRef</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td><code>:86:</code></td><td>Details of the booking above</td><td><code>Ntry/AddtlNtryInf and Ntry/NtryDtls/TxDtls/RmtInf/Ustrd</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td></td><td>Details of the whole statement</td><td><code>AddtlStmtInf</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td><code>:62F:</code></td><td>Closing balance</td><td><code>Bal with the code CLBD</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td><code>:64:</code></td><td>Closing available balance</td><td><code>Bal with the code CLAV</code></td><td><a href="#source-boa">[1]</a></td></tr>
+<tr><td><code>:65:</code></td><td>Forward available balance</td><td><code>Bal with the code FWAV</code></td><td><a href="#source-boa">[1]</a></td></tr>
+</tbody></table></div>
+<p>The intermediate balances :60M: and :62M: use the same codes with Tp/SubTp/Cd INTM. The paths are the ones of one bank guide; your bank may fill fewer of them or other ones. <a href="#source-boa">[1]</a></p>
+<h2>The same account day in both formats</h2>
+<p>The account, the names and the amounts are invented. There are three bookings: a direct debit, an incoming transfer with a later value date, and the reversal of an earlier credit.</p>
+<div class="compare"><div><h3>MT940</h3><pre tabindex="0">:20:DAY-2026-12-15
+:25:DE89370400440532013000
+:28C:241/1
+:60F:C261214EUR1000,00
+:61:2612151215D45,50NDDTINV-2026-301//BANK000301
+:86:105?20Electricity December?32Example Power Ltd
+:61:2612161215C250,00NTRFINV-2026-302//BANK000302
+:86:166?20Invoice 2026-302?32Invented Bakery
+:61:2612151215RC20,00NTRFINV-2026-290//BANK000303
+:86:159?20Returned payment 2026-290?32Invented Florist
+:62F:C261215EUR1184,50
+:64:C261215EUR1184,50
+:65:C261216EUR1184,50
+-
+</pre></div>
+<div><h3>camt.053</h3><pre tabindex="0">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;
+&lt;Document xmlns=&quot;urn:iso:std:iso:20022:tech:xsd:camt.053.001.08&quot;&gt;
+&lt;BkToCstmrStmt&gt;&lt;Stmt&gt;&lt;Id&gt;DAY-2026-12-15&lt;/Id&gt;&lt;LglSeqNb&gt;241&lt;/LglSeqNb&gt;
+&lt;Acct&gt;&lt;Id&gt;&lt;IBAN&gt;DE89370400440532013000&lt;/IBAN&gt;&lt;/Id&gt;&lt;Ccy&gt;EUR&lt;/Ccy&gt;&lt;/Acct&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;OPBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;1000.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-14&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;CLBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;1184.50&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;CLAV&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;1184.50&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;FWAV&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;1184.50&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2026-12-16&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;45.50&lt;/Amt&gt;&lt;CdtDbtInd&gt;DBIT&lt;/CdtDbtInd&gt;&lt;Sts&gt;&lt;Cd&gt;BOOK&lt;/Cd&gt;&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;AcctSvcrRef&gt;BANK000301&lt;/AcctSvcrRef&gt;
+&lt;BkTxCd&gt;&lt;Domn&gt;&lt;Cd&gt;PMNT&lt;/Cd&gt;&lt;Fmly&gt;&lt;Cd&gt;RDDT&lt;/Cd&gt;&lt;SubFmlyCd&gt;ESDD&lt;/SubFmlyCd&gt;&lt;/Fmly&gt;&lt;/Domn&gt;&lt;/BkTxCd&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;Refs&gt;&lt;EndToEndId&gt;INV-2026-301&lt;/EndToEndId&gt;&lt;/Refs&gt;
+&lt;RltdPties&gt;&lt;Cdtr&gt;&lt;Pty&gt;&lt;Nm&gt;Example Power Ltd&lt;/Nm&gt;&lt;/Pty&gt;&lt;/Cdtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;&lt;Ustrd&gt;Electricity December&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;250.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Sts&gt;&lt;Cd&gt;BOOK&lt;/Cd&gt;&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-16&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;AcctSvcrRef&gt;BANK000302&lt;/AcctSvcrRef&gt;
+&lt;BkTxCd&gt;&lt;Domn&gt;&lt;Cd&gt;PMNT&lt;/Cd&gt;&lt;Fmly&gt;&lt;Cd&gt;RCDT&lt;/Cd&gt;&lt;SubFmlyCd&gt;ESCT&lt;/SubFmlyCd&gt;&lt;/Fmly&gt;&lt;/Domn&gt;&lt;/BkTxCd&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;Refs&gt;&lt;EndToEndId&gt;INV-2026-302&lt;/EndToEndId&gt;&lt;/Refs&gt;
+&lt;RltdPties&gt;&lt;Dbtr&gt;&lt;Pty&gt;&lt;Nm&gt;Invented Bakery&lt;/Nm&gt;&lt;/Pty&gt;&lt;/Dbtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;&lt;Ustrd&gt;Invoice 2026-302&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;Ntry&gt;&lt;Amt Ccy=&quot;EUR&quot;&gt;20.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;DBIT&lt;/CdtDbtInd&gt;&lt;RvslInd&gt;true&lt;/RvslInd&gt;&lt;Sts&gt;&lt;Cd&gt;BOOK&lt;/Cd&gt;&lt;/Sts&gt;
+&lt;BookgDt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/BookgDt&gt;&lt;ValDt&gt;&lt;Dt&gt;2026-12-15&lt;/Dt&gt;&lt;/ValDt&gt;
+&lt;AcctSvcrRef&gt;BANK000303&lt;/AcctSvcrRef&gt;
+&lt;BkTxCd&gt;&lt;Domn&gt;&lt;Cd&gt;PMNT&lt;/Cd&gt;&lt;Fmly&gt;&lt;Cd&gt;RCDT&lt;/Cd&gt;&lt;SubFmlyCd&gt;RRTN&lt;/SubFmlyCd&gt;&lt;/Fmly&gt;&lt;/Domn&gt;&lt;/BkTxCd&gt;
+&lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;Refs&gt;&lt;EndToEndId&gt;INV-2026-290&lt;/EndToEndId&gt;&lt;/Refs&gt;
+&lt;RltdPties&gt;&lt;Dbtr&gt;&lt;Pty&gt;&lt;Nm&gt;Invented Florist&lt;/Nm&gt;&lt;/Pty&gt;&lt;/Dbtr&gt;&lt;/RltdPties&gt;
+&lt;RmtInf&gt;&lt;Ustrd&gt;Returned payment 2026-290&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;
+&lt;/Stmt&gt;&lt;/BkToCstmrStmt&gt;
+&lt;/Document&gt;
+</pre></div></div>
+<h3>The one table our reader makes from both</h3>
+<div class="scroll" tabindex="0"><table><thead><tr>
+<th>Account</th>
+<th>Currency</th>
+<th>Statement (MT940)</th>
+<th>Statement (camt.053)</th>
+<th>Booking date</th>
+<th>Value date</th>
+<th>Amount</th>
+<th>Description</th>
+<th>Counterparty</th>
+<th>Reference</th>
+<th>Bank code (MT940)</th>
+<th>Bank code (camt.053)</th>
+<th>Status</th>
+</tr></thead><tbody>
+<tr><td>DE89370400440532013000</td><td>EUR</td><td>241/1</td><td>DAY-2026-12-15</td><td>2026-12-15</td><td>2026-12-15</td><td>-45.50</td><td>Electricity December</td><td>Example Power Ltd</td><td>INV-2026-301</td><td>NDDT</td><td>PMNT-RDDT-ESDD</td><td>BOOKED</td></tr>
+<tr><td>DE89370400440532013000</td><td>EUR</td><td>241/1</td><td>DAY-2026-12-15</td><td>2026-12-15</td><td>2026-12-16</td><td>250.00</td><td>Invoice 2026-302</td><td>Invented Bakery</td><td>INV-2026-302</td><td>NTRF</td><td>PMNT-RCDT-ESCT</td><td>BOOKED</td></tr>
+<tr><td>DE89370400440532013000</td><td>EUR</td><td>241/1</td><td>DAY-2026-12-15</td><td>2026-12-15</td><td>2026-12-15</td><td>-20.00</td><td>Returned payment 2026-290</td><td>Invented Florist</td><td>INV-2026-290</td><td>NTRF</td><td>PMNT-RCDT-RRTN</td><td>BOOKED</td></tr>
+</tbody></table></div>
+<p>Both files close with 1184.50 EUR on 2026-12-15, and in both the opening balance plus the three bookings gives that figure. The other columns are the same in both files.</p>
+<ul>
+<li><strong>Statement</strong>: The Statement column of our reader takes the number in :28C: from MT940 and the text in Stmt/Id from camt.053. In the field map above, :20: corresponds to Stmt/Id and :28C: to the sequence number, so the two files carry both values and the reader shows a different one of them.</li>
+<li><strong>Bank code</strong>: MT940 has a short type code in :61:. camt.053 in this file has the ISO bank transaction code with domain, family and sub family. The two code systems are different, so the reader shows each as it stands.</li>
+</ul>
+<h2>What camt.053 carries that MT940 cannot</h2>
+<ul>
+<li>The details of a batch booking can be reported, in the statement or in a separate camt.054. <a href="#source-db">[4]</a></li>
+<li>It carries more references, such as the end to end ID and the transaction ID. <a href="#source-db">[4]</a></li>
+<li>It has ISO bank transaction codes with domain, family and sub family. <a href="#source-db">[4]</a></li>
+<li>Fields are larger and the text can be Unicode, and the files are larger too. <a href="#source-db">[4]</a></li>
+</ul>
+<h2>What gets lost or changes between the two</h2>
+<ul>
+<li>The funds code of :61: has no equivalent in camt.053. <a href="#source-boa">[1]</a></li>
+<li>One bank guide says the forward available balance (FWAV) is removed to reduce the number of entries to be translated in cross border reporting. <a href="#source-boa">[1]</a></li>
+<li>An MT940 made by a bank from newer payment data may not hold all of it: one bank says the MT940 and MT942 files have no room for the new information. <a href="#source-mbank">[7]</a></li>
+<li>Another bank says that since 23 November 2025 information in its MT formats may be shortened. <a href="#source-coba">[6]</a></li>
+<li>The same bank says that the content of fields changes with the new format and that the daily statements start again at number 1 after the switch. <a href="#source-coba">[6]</a></li>
+</ul>
+<h2>Is MT940 ending?</h2>
+<p>Commerzbank says that the EBICS specification 3.7 in force since November 2025 drops the former MT formats for what the bank sends to customers, that the change to camt happens step by step, and that it would switch the statement format of the EBICS accesses concerned (those of the DATEV change) to camt on 16 November 2026. <a href="#source-coba">[6]</a></p>
+<p>mBank says that it has set no final date for MT940 and MT942 bank statements, and that it does not plan to discontinue those files in two of its business banking systems. <a href="#source-mbank">[7]</a></p>
+<p>The two banks do not give the same answer, so there is no date here that holds for every bank. We give no date from SWIFT, because we read none on a page of SWIFT. Ask your own bank.</p>
+<h2>Your next step</h2>
+<p>Both converters run in your browser and the file you open is not uploaded.</p>
+<ul>
+<li><a href="mt940-to-excel.html">Turn an MT940 file into a table for Excel</a></li>
+<li><a href="camt053-to-excel.html">Turn a camt.053 file into a table for Excel</a></li>
+</ul>
+<p>If you receive camt files every day, the paid edition converts a whole folder into one XLSX. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">View the paid camt edition</a></p>
+<h2>Sources</h2>
+<ol>
+<li id="source-boa"><a href="https://images.em.bankofamerica.com/GTS/ISO_20022/ReferenceGuideBanktoCustomerStatement(CAMT.053).pdf" rel="noopener">Bank of America, SWIFT reference guide, Bank to Customer Statement (camt.053)</a></li>
+<li id="source-jpm"><a href="https://www.jpmorgan.com/content/dam/jpmorgan/documents/payments/ISO-camt052-and-camt053-client-guide.pdf" rel="noopener">J.P. Morgan, client guide for camt.052 and camt.053</a></li>
+<li id="source-jpm54"><a href="https://www.jpmorgan.com/content/dam/jpmorgan/documents/payments/ISO-camt.054-client-guide-worksheet.pdf" rel="noopener">J.P. Morgan, client guide for camt.054</a></li>
+<li id="source-db"><a href="https://corporates.db.com/in-focus/Focus-topics/iso20022/implications-for-corporate-clients/iso-changes-on-account-information-messages" rel="noopener">Deutsche Bank, ISO changes on account information messages</a></li>
+<li id="source-six"><a href="https://www.six-group.com/dam/download/banking-services/standardization/sps/ig-cash-management-v2.0.2-en.pdf" rel="noopener">SIX, Swiss Payment Standards, implementation guidelines for cash management messages</a></li>
+<li id="source-coba"><a href="https://www.commerzbank.de/hilfe/karten-bezahlen/ebics-informationen/" rel="noopener">Commerzbank, information on EBICS (in German)</a></li>
+<li id="source-mbank"><a href="https://www.mbank.pl/en/help/iso/" rel="noopener">mBank, ISO 20022 help page</a></li>
+</ol>
+<p class="sisters"><a href="index.html">PlainKitBin</a></p>
+<p>Built with AI assistance and released under human oversight.</p>
+<p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
+</main>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad", "pypi", "nosignups"].indexOf(door) >= 0) count("door-" + door, true);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
+</body>
+</html>
