@@ -7,7 +7,7 @@ name="viewport"
 content="width=device-width,initial-scale=1"
 >
 <title>Free bank statement converters: MT940, camt.053, BAI2, OFX, Norma 43, CODA | PlainKitBin</title>
-<meta name="description" content="Free converters that turn MT940, camt.053, BAI2, OFX, Norma 43 and CODA bank files into a table inside your browser, plus small offline developer tools.">
+<meta name="description" content="Free converters that turn MT940, camt.053, BAI2, OFX, QIF, QBO, Norma 43 and CODA bank files into a table inside your browser, plus small offline developer tools.">
 <meta name="google-site-verification" content="HcZa19wijOylYw-Hb02GS-Ao5Kia33aBAMf2v7aVtCk" />
 <link rel="canonical" href="https://plainkitbin.com/">
 <style>
@@ -29,7 +29,7 @@ padding:.7rem .9rem;border:1px solid #9db8c6;border-radius:.5rem}
 a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
 footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
 </style>
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "WebSite", "description": "Free converters that turn MT940, camt.053, BAI2, OFX, Norma 43 and CODA bank files into a table inside your browser, plus small offline developer tools.", "name": "PlainKitBin", "url": "https://plainkitbin.com/"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "WebSite", "description": "Free converters that turn MT940, camt.053, BAI2, OFX, QIF, QBO, Norma 43 and CODA bank files into a table inside your browser, plus small offline developer tools.", "name": "PlainKitBin", "url": "https://plainkitbin.com/"}</script>
 </head>
 <body>
 <main>
@@ -65,9 +65,11 @@ sent, and the pages explain each format.</p>
 </nav>
 <h3>Bank statements by bank</h3>
 <nav aria-label="Bank statement pages">
+<a href="ing-mt940-excel.html">ING (Nederlands)</a>
 <a href="rabobank-mt940-excel.html">Rabobank (Nederlands)</a>
 <a href="abn-amro-mt940-excel.html">ABN AMRO (Nederlands)</a>
 <a href="bunq-mt940-excel.html">bunq (English)</a>
+<a href="sparkasse-camt053-excel.html">Sparkasse (Deutsch)</a>
 </nav>
 <h3>Bank code lists</h3>
 <nav aria-label="Code lists">
@@ -90,7 +92,9 @@ sent, and the pages explain each format.</p>
 <section aria-labelledby="tools">
 <h2 id="tools">Free tools</h2>
 <p>Convert bank statement files (MT940, camt.053, BAI2, CODA,
-Norma 43, OFX) to CSV on your own computer, with a balance check.</p>
+Norma 43, OFX, QBO) to CSV on your own computer, with a balance check
+when the file states both balances. This package does not read QIF;
+for a QIF file use the QIF converter above.</p>
 <p>Install: <code>pip install plainkitbin-statements</code><br>
 Example: <code>plainkitbin-statements march.sta -o march.csv</code></p>
 <p>Turn a directory into Markdown, or inspect a SQLite schema

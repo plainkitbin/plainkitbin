@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DvKPgizVZ4BbtpzplMR5r18y2xUYbjmDJLxD9ARg/FI=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0kUiw0pqknj1ZA6iJtjMrnbdDGoccO/cQtDsNleSEdg=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MT940-bestand openen in Excel: MT940 naar Excel, gratis</title>
 <meta name="description" content="MT940-bestand openen zonder boekhoudpakket: in de browser omzetten naar CSV voor Excel. Geen upload.">
@@ -195,6 +195,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <button type="button" id="folder" class="full-only" data-t="folder" hidden></button>
 <button type="button" id="clear" data-t="clear" hidden></button>
 </div>
+<p class="quiet" data-t="formats"></p>
 <div class="bar"><button type="button" id="sample">Verzonnen MT940-voorbeeld laden</button></div>
 <input type="file" id="pick-files" hidden>
 <input type="file" id="pick-folder" webkitdirectory hidden>
@@ -285,7 +286,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>Er wordt niets in uw boekhoudpakket ingelezen.</li>
 </ul>
 <p>Veel MT940-bestanden tegelijk of toch .xlsx nodig? Een betaalde versie verwerkt hele mappen en alle transacties. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Bekijk de betaalde offline versie</a></p>
-<p class="bank-pages">Per bank: <a href="rabobank-mt940-excel.html">Rabobank</a> · <a href="abn-amro-mt940-excel.html">ABN AMRO</a></p>
+<p class="bank-pages">Per bank: <a href="ing-mt940-excel.html">ING</a> · <a href="rabobank-mt940-excel.html">Rabobank</a> · <a href="abn-amro-mt940-excel.html">ABN AMRO</a></p>
 <nav class="sisters" aria-label="Andere omzetters">
 <a href="camt053-naar-excel.html">CAMT.053 naar Excel</a>
 <a href="bai2-to-excel.html">BAI2 to Excel</a>
@@ -3016,7 +3017,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     en: {
       title: 'Statement file converter', lead: 'Bank statement files to one table. Nothing is sent anywhere: the files stay on this computer.',
       drop: 'Drop statement files or a folder here', dropOne: 'Drop one statement file here', choose: 'Choose files', chooseOne: 'Choose a file', folder: 'Choose folder', clear: 'Remove all',
-      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. No PDF.',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. No PDF.',
       language: 'Language', date: 'Date format', decimal: 'Decimal mark', separator: 'CSV separator', comma: 'comma', point: 'point', semicolon: 'semicolon', tab: 'tab',
       qifDate: 'QIF day and month', qifMark: 'QIF decimal mark', automatic: 'from the file', dayFirst: 'day first', monthFirst: 'month first',
       files: 'Files', file: 'File', format: 'Format', account: 'Account', period: 'Period', count: 'Transactions', check: 'Balance check',
@@ -3052,7 +3053,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     de: {
       title: 'Kontoauszugsdateien umwandeln', lead: 'Kontoauszugsdateien in eine Tabelle. Nichts wird gesendet: die Dateien bleiben auf diesem Computer.',
       drop: 'Dateien oder einen Ordner hier ablegen', dropOne: 'Eine Datei hier ablegen', choose: 'Dateien wählen', chooseOne: 'Datei wählen', folder: 'Ordner wählen', clear: 'Alle entfernen',
-      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Kein PDF.',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. Kein PDF.',
       language: 'Sprache', date: 'Datumsformat', decimal: 'Dezimalzeichen', separator: 'CSV-Trennzeichen', comma: 'Komma', point: 'Punkt', semicolon: 'Semikolon', tab: 'Tabulator',
       qifDate: 'QIF Tag und Monat', qifMark: 'QIF Dezimalzeichen', automatic: 'aus der Datei', dayFirst: 'Tag zuerst', monthFirst: 'Monat zuerst',
       files: 'Dateien', file: 'Datei', format: 'Format', account: 'Konto', period: 'Zeitraum', count: 'Umsätze', check: 'Saldoprüfung',
@@ -3088,7 +3089,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     es: {
       title: 'Convertidor de extractos bancarios', lead: 'Archivos de extracto en una sola tabla. No se envía nada: los archivos quedan en este ordenador.',
       drop: 'Suelte aquí archivos o una carpeta', dropOne: 'Suelte aquí un archivo', choose: 'Elegir archivos', chooseOne: 'Elegir un archivo', folder: 'Elegir carpeta', clear: 'Quitar todo',
-      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Sin PDF.',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. Sin PDF.',
       language: 'Idioma', date: 'Formato de fecha', decimal: 'Separador decimal', separator: 'Separador CSV', comma: 'coma', point: 'punto', semicolon: 'punto y coma', tab: 'tabulador',
       qifDate: 'QIF día y mes', qifMark: 'Separador decimal QIF', automatic: 'según el archivo', dayFirst: 'primero el día', monthFirst: 'primero el mes',
       files: 'Archivos', file: 'Archivo', format: 'Formato', account: 'Cuenta', period: 'Periodo', count: 'Movimientos', check: 'Cuadre de saldo',
@@ -3124,7 +3125,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     nl: {
       title: 'Bankafschriftbestanden omzetten', lead: 'Afschriftbestanden in één tabel. Er wordt niets verzonden: de bestanden blijven op deze computer.',
       drop: 'Zet hier bestanden of een map neer', dropOne: 'Zet hier één bestand neer', choose: 'Bestanden kiezen', chooseOne: 'Bestand kiezen', folder: 'Map kiezen', clear: 'Alles verwijderen',
-      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Geen PDF.',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. Geen PDF.',
       language: 'Taal', date: 'Datumnotatie', decimal: 'Decimaalteken', separator: 'CSV-scheidingsteken', comma: 'komma', point: 'punt', semicolon: 'puntkomma', tab: 'tab',
       qifDate: 'QIF dag en maand', qifMark: 'QIF decimaalteken', automatic: 'uit het bestand', dayFirst: 'dag eerst', monthFirst: 'maand eerst',
       files: 'Bestanden', file: 'Bestand', format: 'Formaat', account: 'Rekening', period: 'Periode', count: 'Transacties', check: 'Saldocontrole',
@@ -3160,7 +3161,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     fr: {
       title: 'Convertisseur de relevés bancaires', lead: 'Des fichiers de relevé vers un seul tableau. Rien n’est envoyé : les fichiers restent sur cet ordinateur.',
       drop: 'Déposez ici des fichiers ou un dossier', dropOne: 'Déposez ici un fichier', choose: 'Choisir des fichiers', chooseOne: 'Choisir un fichier', folder: 'Choisir un dossier', clear: 'Tout retirer',
-      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, Norma 43, CODA, QIF. Pas de PDF.',
+      formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. Pas de PDF.',
       language: 'Langue', date: 'Format de date', decimal: 'Séparateur décimal', separator: 'Séparateur CSV', comma: 'virgule', point: 'point', semicolon: 'point-virgule', tab: 'tabulation',
       qifDate: 'QIF jour et mois', qifMark: 'Séparateur décimal QIF', automatic: 'selon le fichier', dayFirst: 'jour d’abord', monthFirst: 'mois d’abord',
       files: 'Fichiers', file: 'Fichier', format: 'Format', account: 'Compte', period: 'Période', count: 'Opérations', check: 'Contrôle du solde',

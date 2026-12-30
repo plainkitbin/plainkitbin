@@ -1,9 +1,10 @@
 # PlainKitBin: free bank statement converters and sample files
 
-Free browser converters for MT940, camt.053, BAI2, OFX/QFX, Norma 43 and CODA bank statement files.
+Free browser converters for MT940, camt.053, BAI2, OFX/QFX, QIF, QBO, Norma 43 and CODA bank statement files.
 The file stays in your browser and is not uploaded.
 For MT940, camt.053, BAI2, Norma 43 and CODA the converter checks that opening balance + transactions = closing balance, when the file states both balances.
 OFX states no opening balance, so the page says that completeness was not checked.
+A .qbo file is read as OFX and states no opening balance either, and a QIF file names no balance, so their pages say the same.
 The first 50 transactions can be downloaded as CSV.
 
 | Format | Converter | Code lookup | Sample file |
@@ -12,6 +13,8 @@ The first 50 transactions can be downloaded as CSV.
 | camt.053 | [camt.053 to Excel](https://plainkitbin.com/camt053-to-excel.html?d=github) | [camt.053 codes](https://plainkitbin.com/camt053-transaction-codes.html?d=github) | [camt053.xml](https://github.com/plainkitbin/plainkitbin/blob/main/camt053.xml) |
 | BAI2 | [BAI2 to Excel](https://plainkitbin.com/bai2-to-excel.html?d=github) | [BAI2 codes](https://plainkitbin.com/bai2-code-list.html?d=github) | [bai2.bai](https://github.com/plainkitbin/plainkitbin/blob/main/bai2.bai) |
 | OFX, QFX | [OFX to Excel](https://plainkitbin.com/ofx-to-excel.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
+| QIF | [QIF to CSV](https://plainkitbin.com/qif-to-csv.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
+| QBO | [QBO to CSV](https://plainkitbin.com/qbo-to-csv.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 | Norma 43 | [Norma 43 a Excel](https://plainkitbin.com/norma-43-a-excel.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 | CODA | [CODA naar Excel](https://plainkitbin.com/coda-naar-excel.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 
@@ -23,7 +26,7 @@ All samples, including the harder ones: [Sample bank statement files](https://pl
 
 In German, Dutch and French: [MT940 in Excel (Deutsch)](https://plainkitbin.com/mt940-in-excel-umwandeln.html?d=github) · [camt.053 in Excel (Deutsch)](https://plainkitbin.com/camt053-in-excel-umwandeln.html?d=github) · [MT940 naar Excel (Nederlands)](https://plainkitbin.com/mt940-naar-excel.html?d=github) · [CAMT.053 naar Excel (Nederlands)](https://plainkitbin.com/camt053-naar-excel.html?d=github) · [CODA vers Excel (Français)](https://plainkitbin.com/coda-vers-excel.html?d=github)
 
-By bank: [Rabobank (Nederlands)](https://plainkitbin.com/rabobank-mt940-excel.html?d=github) · [ABN AMRO (Nederlands)](https://plainkitbin.com/abn-amro-mt940-excel.html?d=github) · [bunq (English)](https://plainkitbin.com/bunq-mt940-excel.html?d=github)
+By bank: [ING (Nederlands)](https://plainkitbin.com/ing-mt940-excel.html?d=github) · [Rabobank (Nederlands)](https://plainkitbin.com/rabobank-mt940-excel.html?d=github) · [ABN AMRO (Nederlands)](https://plainkitbin.com/abn-amro-mt940-excel.html?d=github) · [bunq (English)](https://plainkitbin.com/bunq-mt940-excel.html?d=github) · [Sparkasse (Deutsch)](https://plainkitbin.com/sparkasse-camt053-excel.html?d=github)
 
 [Paid edition of the converter](https://plainkitbin.gumroad.com/l/owvrei)
 
