@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src https://plainkitbin.goatcounter.com">
+<title>Codes opérations CODA : familles, opérations et rubriques</title>
+<meta name="description" content="Cherchez un code opération CODA d&#x27;une banque belge : famille, opération et rubrique, avec le libellé en français.">
+<link rel="canonical" href="https://plainkitbin.com/coda-codes-operations.html">
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 1rem; max-width: 64rem; }
+h1 { line-height: 1.2; }
+pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.9rem; }
+mark { background: #ffe680; padding: 0 0.15rem; }
+input[type=search] { width: min(30rem, 100%); padding: 0.4rem; font-size: 1rem; }
+table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+th, td { border: 1px solid #8888; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #8882; }
+tr:target { background: #ffe680; outline: 2px solid #b08900; }
+td p { margin: 0 0 0.3rem 0; }
+td:first-child { white-space: nowrap; font-family: monospace; }
+</style>
+</head>
+<body>
+<main>
+<h1>Codes CODA : que signifie le code d&#x27;une opération ?</h1>
+<p>Dans un fichier CODA, le code figure dans l&#x27;enregistrement de mouvement (enregistrement 2), sur huit chiffres : 1 chiffre pour le type, 2 pour la famille, 2 pour l&#x27;opération et 3 pour la rubrique. Le type dit si le montant est une écriture seule, un total ou un détail. La famille dit de quel genre d&#x27;opération il s&#x27;agit, l&#x27;opération laquelle exactement, et la rubrique de quel montant il s&#x27;agit. Les familles 01 à 39 sont nationales ou SEPA, 41 à 79 internationales et 80 à 89 les autres.</p>
+<p><a href="coda-transactiecodes.html" hreflang="nl" lang="nl">CODA-transactiecodes in het Nederlands</a></p>
+<p>Convertir un fichier CODA en tableau : <a href="coda-vers-excel.html">CODA vers Excel</a>. Le fichier reste dans votre navigateur.</p>
+<p>Une ligne inventée pour cette page montre la place du code, qui est surligné :</p>
+<pre>21000100000000BANKREF0000000000000001000000000125000<mark>01</mark><mark>50</mark>000</pre>
+<p><label for="find">Chercher dans les codes</label><br><input id="find" type="search" placeholder="Tapez un code ou un mot, par exemple 01-50"></p>
+<p id="count"></p>
+<section class="group">
+<p>Beaucoup de fichiers CODA à traiter ? Une version payante réunit tout un dossier dans un seul classeur. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Voir la version payante pour le CODA</a></p>
+<h2>Famille 01 : Virements nationaux/locaux - SEPA credit transfers</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="01"><td><a href="#01">01</a></td><td><p>Virements nationaux/locaux - SEPA credit transfers [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-01"><td><a href="#01-01">01-01</a></td><td><p>Virement simple [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-02"><td><a href="#01-02">01-02</a></td><td><p>Virement simple initié par la banque [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-03"><td><a href="#01-03">01-03</a></td><td><p>Ordre permanent [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-05"><td><a href="#01-05">01-05</a></td><td><p>Paiement salaire, etc. [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-07"><td><a href="#01-07">01-07</a></td><td><p>Virement collectif [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-13"><td><a href="#01-13">01-13</a></td><td><p>Virement de votre compte [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-17"><td><a href="#01-17">01-17</a></td><td><p>Centralisation financière [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-37"><td><a href="#01-37">01-37</a></td><td><p>Coûts [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-39"><td><a href="#01-39">01-39</a></td><td><p>Votre émission chèque circulaire [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-49"><td><a href="#01-49">01-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-50"><td><a href="#01-50">01-50</a></td><td><p>Virement en votre faveur [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-51"><td><a href="#01-51">01-51</a></td><td><p>Virement en votre faveur initié par la banque [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-52"><td><a href="#01-52">01-52</a></td><td><p>Versement en votre faveur [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-54"><td><a href="#01-54">01-54</a></td><td><p>Virement non exécutable [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-60"><td><a href="#01-60">01-60</a></td><td><p>Chèque circulaire non présenté [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-62"><td><a href="#01-62">01-62</a></td><td><p>Assignation postale impayée [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-64"><td><a href="#01-64">01-64</a></td><td><p>Virement à votre compte [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-66"><td><a href="#01-66">01-66</a></td><td><p>Centralisation financière [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-87"><td><a href="#01-87">01-87</a></td><td><p>Restitution des frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="01-99"><td><a href="#01-99">01-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 02 : Virements SEPA instantanés</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="02"><td><a href="#02">02</a></td><td><p>Virements SEPA instantanés [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-01"><td><a href="#02-01">02-01</a></td><td><p>Virement simple [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-02"><td><a href="#02-02">02-02</a></td><td><p>Virement simple initié par la banque [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-03"><td><a href="#02-03">02-03</a></td><td><p>Ordre permanent [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-05"><td><a href="#02-05">02-05</a></td><td><p>Paiement salaire, etc. [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-07"><td><a href="#02-07">02-07</a></td><td><p>Virement collectif [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-13"><td><a href="#02-13">02-13</a></td><td><p>Virement de votre compte [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-17"><td><a href="#02-17">02-17</a></td><td><p>Centralisation financière [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-37"><td><a href="#02-37">02-37</a></td><td><p>Coûts [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-49"><td><a href="#02-49">02-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-50"><td><a href="#02-50">02-50</a></td><td><p>Virement en votre faveur [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-51"><td><a href="#02-51">02-51</a></td><td><p>Virement en votre faveur initié par la banque [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-52"><td><a href="#02-52">02-52</a></td><td><p>Versement en votre faveur [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-54"><td><a href="#02-54">02-54</a></td><td><p>Virement non exécutable [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-64"><td><a href="#02-64">02-64</a></td><td><p>Virement à votre compte [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-66"><td><a href="#02-66">02-66</a></td><td><p>Centralisation financière [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-87"><td><a href="#02-87">02-87</a></td><td><p>Restitution des frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="02-99"><td><a href="#02-99">02-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 03 : Chèques</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="03"><td><a href="#03">03</a></td><td><p>Chèques [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-01"><td><a href="#03-01">03-01</a></td><td><p>Paiement de votre chèque [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-05"><td><a href="#03-05">03-05</a></td><td><p>Paiement de bon [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-09"><td><a href="#03-09">03-09</a></td><td><p>Bon impayé [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-11"><td><a href="#03-11">03-11</a></td><td><p>Chèque magasin [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-15"><td><a href="#03-15">03-15</a></td><td><p>Confection chèque bancaire [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-17"><td><a href="#03-17">03-17</a></td><td><p>Votre chèque certifié [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-37"><td><a href="#03-37">03-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-38"><td><a href="#03-38">03-38</a></td><td><p>Provisoirement impayé [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-49"><td><a href="#03-49">03-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-52"><td><a href="#03-52">03-52</a></td><td><p>Premier crédit de chèques, bons, chèques repas, assignations postales, crédit sbf [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-58"><td><a href="#03-58">03-58</a></td><td><p>Remise de chèques, bons, etc. crédit après encaissement [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-60"><td><a href="#03-60">03-60</a></td><td><p>Contre-passation d’un bon [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-62"><td><a href="#03-62">03-62</a></td><td><p>Contre-passation chèque [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-63"><td><a href="#03-63">03-63</a></td><td><p>Deuxième crédit d’un chèque impayé [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-66"><td><a href="#03-66">03-66</a></td><td><p>Remise d’un chèque par votre succursale [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-87"><td><a href="#03-87">03-87</a></td><td><p>Restitution des frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="03-99"><td><a href="#03-99">03-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 04 : Cartes</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="04"><td><a href="#04">04</a></td><td><p>Cartes [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-01"><td><a href="#04-01">04-01</a></td><td><p>Chargement carte GSM [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-02"><td><a href="#04-02">04-02</a></td><td><p>Paiement par carte de débit dans l’euro zone [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-03"><td><a href="#04-03">04-03</a></td><td><p>Décompte cartes de crédit [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-04"><td><a href="#04-04">04-04</a></td><td><p>Retrait d’argent via guichet automatique [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-05"><td><a href="#04-05">04-05</a></td><td><p>Chargement Proton [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-06"><td><a href="#04-06">04-06</a></td><td><p>Paiement par carte essence [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-07"><td><a href="#04-07">04-07</a></td><td><p>Paiement par GSM [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-08"><td><a href="#04-08">04-08</a></td><td><p>Paiement par carte de débit en dehors de l’euro zone [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-09"><td><a href="#04-09">04-09</a></td><td><p>Chargement d’une carte prépayée [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-10"><td><a href="#04-10">04-10</a></td><td><p>Correction pour une carte prépayée [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-37"><td><a href="#04-37">04-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-49"><td><a href="#04-49">04-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-50"><td><a href="#04-50">04-50</a></td><td><p>Crédit d’un paiement via terminal [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-51"><td><a href="#04-51">04-51</a></td><td><p>Déchargement Proton [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-52"><td><a href="#04-52">04-52</a></td><td><p>Chargement cartes GSM [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-53"><td><a href="#04-53">04-53</a></td><td><p>Versement d’argent à un guichet automatique [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-54"><td><a href="#04-54">04-54</a></td><td><p>Déchargement d’une carte prépayée [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-55"><td><a href="#04-55">04-55</a></td><td><p>Réceptions paiements par GSM [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-56"><td><a href="#04-56">04-56</a></td><td><p>Correction pour une carte prépayée [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-68"><td><a href="#04-68">04-68</a></td><td><p>Crédit de paiements via Proton [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-87"><td><a href="#04-87">04-87</a></td><td><p>Restitution frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="04-99"><td><a href="#04-99">04-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 05 : Domiciliations – Direct Debit</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="05"><td><a href="#05">05</a></td><td><p>Domiciliations – Direct Debit [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-01"><td><a href="#05-01">05-01</a></td><td><p>Paiement [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-03"><td><a href="#05-03">05-03</a></td><td><p>Recouvrement impayé [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-05"><td><a href="#05-05">05-05</a></td><td><p>Restitution [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-37"><td><a href="#05-37">05-37</a></td><td><p>Coûts [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-49"><td><a href="#05-49">05-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-50"><td><a href="#05-50">05-50</a></td><td><p>Crédit après encaissement [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-52"><td><a href="#05-52">05-52</a></td><td><p>Crédit sauf bonne fin [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-54"><td><a href="#05-54">05-54</a></td><td><p>Remboursement [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-56"><td><a href="#05-56">05-56</a></td><td><p>Remboursement inexécutable [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-58"><td><a href="#05-58">05-58</a></td><td><p>Contre-passation [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-87"><td><a href="#05-87">05-87</a></td><td><p>Remboursement de frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="05-99"><td><a href="#05-99">05-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 07 : Effets de commerce nationaux</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="07"><td><a href="#07">07</a></td><td><p>Effets de commerce nationaux [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-01"><td><a href="#07-01">07-01</a></td><td><p>Paiement effet de commerce [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-05"><td><a href="#07-05">07-05</a></td><td><p>Effet demandé en retour [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-06"><td><a href="#07-06">07-06</a></td><td><p>Prorogation d’échéance [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-07"><td><a href="#07-07">07-07</a></td><td><p>Effet de commerce impayé [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-08"><td><a href="#07-08">07-08</a></td><td><p>Paiement anticipatif [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-09"><td><a href="#07-09">07-09</a></td><td><p>Agios sur effet-fournisseur [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-37"><td><a href="#07-37">07-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-39"><td><a href="#07-39">07-39</a></td><td><p>Renvoi d’un effet irrégulier [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-49"><td><a href="#07-49">07-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-50"><td><a href="#07-50">07-50</a></td><td><p>Remise d’effet de commerce avec crédit après encaissement [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-52"><td><a href="#07-52">07-52</a></td><td><p>Remise effet de commerce avec crédit sbf [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-54"><td><a href="#07-54">07-54</a></td><td><p>Remise d’effet à l’escompte [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-56"><td><a href="#07-56">07-56</a></td><td><p>Remise d’effet-fournisseur avec aval [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-58"><td><a href="#07-58">07-58</a></td><td><p>Remise d’effet-fournisseur sans aval [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-87"><td><a href="#07-87">07-87</a></td><td><p>Remboursement de frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="07-99"><td><a href="#07-99">07-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 09 : Opérations de guichet</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="09"><td><a href="#09">09</a></td><td><p>Opérations de guichet [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-01"><td><a href="#09-01">09-01</a></td><td><p>Retrait en espèces [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-05"><td><a href="#09-05">09-05</a></td><td><p>Achat devises Via le débit du compte [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-07"><td><a href="#09-07">09-07</a></td><td><p>Achat d’or/pièces [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-09"><td><a href="#09-09">09-09</a></td><td><p>Achat bons d’essence [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-13"><td><a href="#09-13">09-13</a></td><td><p>Retrait d’argent par votre succursale/vos agents [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-17"><td><a href="#09-17">09-17</a></td><td><p>Achat de timbres fiscaux [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-19"><td><a href="#09-19">09-19</a></td><td><p>Différence de versement [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-25"><td><a href="#09-25">09-25</a></td><td><p>Achat chèques de voyage [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-37"><td><a href="#09-37">09-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-49"><td><a href="#09-49">09-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-50"><td><a href="#09-50">09-50</a></td><td><p>Versement en espèces [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-52"><td><a href="#09-52">09-52</a></td><td><p>Versement coffre de nuit [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-58"><td><a href="#09-58">09-58</a></td><td><p>Versement par votre succursale/agents [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-60"><td><a href="#09-60">09-60</a></td><td><p>Vente devises [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-62"><td><a href="#09-62">09-62</a></td><td><p>Vente d’or/pièces sbf [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-68"><td><a href="#09-68">09-68</a></td><td><p>Différence de versement [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-70"><td><a href="#09-70">09-70</a></td><td><p>Vente chèques de voyage [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-87"><td><a href="#09-87">09-87</a></td><td><p>Remboursement de frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="09-99"><td><a href="#09-99">09-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 11 : Titres (débit)</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="11"><td><a href="#11">11</a></td><td><p>Titres (débit) [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-01"><td><a href="#11-01">11-01</a></td><td><p>Achat de titres [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-02"><td><a href="#11-02">11-02</a></td><td><p>Adjudication [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-03"><td><a href="#11-03">11-03</a></td><td><p>Souscription de titres [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-04"><td><a href="#11-04">11-04</a></td><td><p>Emissions [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-05"><td><a href="#11-05">11-05</a></td><td><p>Libération souscription partielle [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-06"><td><a href="#11-06">11-06</a></td><td><p>Action plan d’option – exercice d’option [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-09"><td><a href="#11-09">11-09</a></td><td><p>Liquidation de titres [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-11"><td><a href="#11-11">11-11</a></td><td><p>Coupons payables/titres remboursables [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-13"><td><a href="#11-13">11-13</a></td><td><p>Rachat émission [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-15"><td><a href="#11-15">11-15</a></td><td><p>Intérêts intérimaires en cas de souscription [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-17"><td><a href="#11-17">11-17</a></td><td><p>Commission frais de gestion [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-19"><td><a href="#11-19">11-19</a></td><td><p>Frais de régularisation [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-37"><td><a href="#11-37">11-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-49"><td><a href="#11-49">11-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-50"><td><a href="#11-50">11-50</a></td><td><p>Vente de titres [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-51"><td><a href="#11-51">11-51</a></td><td><p>Adjudication [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-52"><td><a href="#11-52">11-52</a></td><td><p>Paiement de coupons en dépôt ou décompte de coupons reçus au guichet - crédit sbf [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-58"><td><a href="#11-58">11-58</a></td><td><p>Titres remboursables provenant d’un dépôt ou remis au guichet - crédit sbf [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-62"><td><a href="#11-62">11-62</a></td><td><p>Intérêts intérimaires en cas de souscription [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-64"><td><a href="#11-64">11-64</a></td><td><p>Votre émission [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-66"><td><a href="#11-66">11-66</a></td><td><p>Rétrocession de commission de souscription [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-68"><td><a href="#11-68">11-68</a></td><td><p>Indemnité pour coupon manquant [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-70"><td><a href="#11-70">11-70</a></td><td><p>Liquidation de titres [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-87"><td><a href="#11-87">11-87</a></td><td><p>Remboursement des frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="11-99"><td><a href="#11-99">11-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 13 : Crédits</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="13"><td><a href="#13">13</a></td><td><p>Crédits [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-01"><td><a href="#13-01">13-01</a></td><td><p>Prêt à court terme [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-02"><td><a href="#13-02">13-02</a></td><td><p>Prêt à long terme [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-05"><td><a href="#13-05">13-05</a></td><td><p>Remboursement avance fixe [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-07"><td><a href="#13-07">13-07</a></td><td><p>Remboursement crédits à tempérament [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-11"><td><a href="#13-11">13-11</a></td><td><p>Remboursement prêt hypothécaire [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-13"><td><a href="#13-13">13-13</a></td><td><p>Liquidation acceptations bancaires [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-15"><td><a href="#13-15">13-15</a></td><td><p>Remboursement leasing et créances similaires [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-19"><td><a href="#13-19">13-19</a></td><td><p>Crédits documentaires importation [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-21"><td><a href="#13-21">13-21</a></td><td><p>Autres crédits [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-37"><td><a href="#13-37">13-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-49"><td><a href="#13-49">13-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-50"><td><a href="#13-50">13-50</a></td><td><p>Paiement crédit à tempérament [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-54"><td><a href="#13-54">13-54</a></td><td><p>Avance fixe – capital et intérêts [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-55"><td><a href="#13-55">13-55</a></td><td><p>Avance fixe – uniquement intérêts [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-56"><td><a href="#13-56">13-56</a></td><td><p>Subvention [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-60"><td><a href="#13-60">13-60</a></td><td><p>Paiement prêt hypothécaire [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-62"><td><a href="#13-62">13-62</a></td><td><p>Prêt à terme [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-68"><td><a href="#13-68">13-68</a></td><td><p>Crédits documentaires exportation [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-70"><td><a href="#13-70">13-70</a></td><td><p>Décompte escompte acceptation bancaire [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-87"><td><a href="#13-87">13-87</a></td><td><p>Remboursement de frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-99"><td><a href="#13-99">13-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 30 : Opérations diverses</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="30"><td><a href="#30">30</a></td><td><p>Opérations diverses [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-01"><td><a href="#30-01">30-01</a></td><td><p>Achat de devises au comptant [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-03"><td><a href="#30-03">30-03</a></td><td><p>Achat de devises à terme [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-05"><td><a href="#30-05">30-05</a></td><td><p>Capital et/ou intérêts placements à terme [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-33"><td><a href="#30-33">30-33</a></td><td><p>Correction application valeur [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-37"><td><a href="#30-37">30-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-39"><td><a href="#30-39">30-39</a></td><td><p>Opération non codifiée [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-49"><td><a href="#30-49">30-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-50"><td><a href="#30-50">30-50</a></td><td><p>Vente de devises au comptant [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-52"><td><a href="#30-52">30-52</a></td><td><p>Vente de devises à terme [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-54"><td><a href="#30-54">30-54</a></td><td><p>Capital et/ou intérêts placements à terme [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-55"><td><a href="#30-55">30-55</a></td><td><p>Intérêts placements à terme [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-83"><td><a href="#30-83">30-83</a></td><td><p>Correction application valeur [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-87"><td><a href="#30-87">30-87</a></td><td><p>Remboursement de frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-89"><td><a href="#30-89">30-89</a></td><td><p>Opération non codifiée [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="30-99"><td><a href="#30-99">30-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 35 : Clôture (il s’agit de décomptes périodiques d’intérêts, frais, ...)</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="35"><td><a href="#35">35</a></td><td><p>Clôture (il s’agit de décomptes périodiques d’intérêts, frais, ...) [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="35-01"><td><a href="#35-01">35-01</a></td><td><p>Clôture [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="35-37"><td><a href="#35-37">35-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="35-49"><td><a href="#35-49">35-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="35-50"><td><a href="#35-50">35-50</a></td><td><p>Clôture [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="35-87"><td><a href="#35-87">35-87</a></td><td><p>Remboursement de frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="35-99"><td><a href="#35-99">35-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 41 : Virements internationaux – non-SEPA credit transfers</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="41"><td><a href="#41">41</a></td><td><p>Virements internationaux – non-SEPA credit transfers [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-01"><td><a href="#41-01">41-01</a></td><td><p>Virement [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-03"><td><a href="#41-03">41-03</a></td><td><p>Ordre permanent [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-05"><td><a href="#41-05">41-05</a></td><td><p>Paiements de salaires collectifs [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-07"><td><a href="#41-07">41-07</a></td><td><p>Virements collectifs [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-13"><td><a href="#41-13">41-13</a></td><td><p>Virement de votre compte [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-17"><td><a href="#41-17">41-17</a></td><td><p>Centralisation financière [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-37"><td><a href="#41-37">41-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-38"><td><a href="#41-38">41-38</a></td><td><p>Frais relatifs aux virements internationaux, non SEPA, entrants [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-49"><td><a href="#41-49">41-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-50"><td><a href="#41-50">41-50</a></td><td><p>Virement [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-64"><td><a href="#41-64">41-64</a></td><td><p>Virement à votre compte [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-66"><td><a href="#41-66">41-66</a></td><td><p>Centralisation financière (crédit) [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-87"><td><a href="#41-87">41-87</a></td><td><p>Remboursement de frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="41-99"><td><a href="#41-99">41-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 43 : Chèques étrangers</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="43"><td><a href="#43">43</a></td><td><p>Chèques étrangers [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-01"><td><a href="#43-01">43-01</a></td><td><p>Paiement chèque étranger [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-07"><td><a href="#43-07">43-07</a></td><td><p>Chèque étranger impayé [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-15"><td><a href="#43-15">43-15</a></td><td><p>Achat chèque bancaire international [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-37"><td><a href="#43-37">43-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-49"><td><a href="#43-49">43-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-52"><td><a href="#43-52">43-52</a></td><td><p>Remise chèque sur l’étranger - crédit sbf [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-58"><td><a href="#43-58">43-58</a></td><td><p>Remise chèque sur l’étranger – crédit après encaissement [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-62"><td><a href="#43-62">43-62</a></td><td><p>Contre-passation chèques [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-87"><td><a href="#43-87">43-87</a></td><td><p>Remboursement de frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="43-99"><td><a href="#43-99">43-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 47 : Effets de commerce étrangers</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="47"><td><a href="#47">47</a></td><td><p>Effets de commerce étrangers [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-01"><td><a href="#47-01">47-01</a></td><td><p>Paiement effet étranger [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-05"><td><a href="#47-05">47-05</a></td><td><p>Effet demandé en retour [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-06"><td><a href="#47-06">47-06</a></td><td><p>Prolongation [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-07"><td><a href="#47-07">47-07</a></td><td><p>Effet étranger impayé [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-11"><td><a href="#47-11">47-11</a></td><td><p>Paiement documents étrangers [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-13"><td><a href="#47-13">47-13</a></td><td><p>Escompte effet fournisseur étranger [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-14"><td><a href="#47-14">47-14</a></td><td><p>Warrant échu [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-37"><td><a href="#47-37">47-37</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-49"><td><a href="#47-49">47-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-50"><td><a href="#47-50">47-50</a></td><td><p>Remise d’effet étr. - crédit après encaiss. [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-52"><td><a href="#47-52">47-52</a></td><td><p>Remise d’effet étranger - crédit sbf [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-54"><td><a href="#47-54">47-54</a></td><td><p>Escompte étranger [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-56"><td><a href="#47-56">47-56</a></td><td><p>Remise d’effet fournisseur étranger avec aval [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-58"><td><a href="#47-58">47-58</a></td><td><p>Idem sans aval [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-60"><td><a href="#47-60">47-60</a></td><td><p>Remise de documents étrangers - crédit sbf [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-62"><td><a href="#47-62">47-62</a></td><td><p>Remise de documents étrangers - crédit après encaissement [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-64"><td><a href="#47-64">47-64</a></td><td><p>Warrant [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-87"><td><a href="#47-87">47-87</a></td><td><p>Remboursement de frais [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="47-99"><td><a href="#47-99">47-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Famille 80 : Frais et commissions pris séparément (débit)</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="80"><td><a href="#80">80</a></td><td><p>Frais et commissions pris séparément (débit) [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>famille</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-02"><td><a href="#80-02">80-02</a></td><td><p>Frais output électronique [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-04"><td><a href="#80-04">80-04</a></td><td><p>Frais détention crédit de caisse [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-06"><td><a href="#80-06">80-06</a></td><td><p>Dommages effets et chèques [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-07"><td><a href="#80-07">80-07</a></td><td><p>Frais d’assurance [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-08"><td><a href="#80-08">80-08</a></td><td><p>Indemnité de classement pour comptes d’épargne [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-09"><td><a href="#80-09">80-09</a></td><td><p>Frais de port [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-10"><td><a href="#80-10">80-10</a></td><td><p>Achat smartcard [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-11"><td><a href="#80-11">80-11</a></td><td><p>Frais de garde de correspondance [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-12"><td><a href="#80-12">80-12</a></td><td><p>Frais ouverture garantie bancaire [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-13"><td><a href="#80-13">80-13</a></td><td><p>Location de coffre-fort [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-14"><td><a href="#80-14">80-14</a></td><td><p>Frais dossier crédit à tempérament [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-15"><td><a href="#80-15">80-15</a></td><td><p>Coffre de nuit [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-16"><td><a href="#80-16">80-16</a></td><td><p>Déclaration bancaire au réviseur ou à l’expert-comptable [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-17"><td><a href="#80-17">80-17</a></td><td><p>Droit de garde [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-18"><td><a href="#80-18">80-18</a></td><td><p>Informations sur effets de commerce [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-19"><td><a href="#80-19">80-19</a></td><td><p>Droit de garde spécial [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-20"><td><a href="#80-20">80-20</a></td><td><p>Confection attestation [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-21"><td><a href="#80-21">80-21</a></td><td><p>Frais enveloppe appointements [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-22"><td><a href="#80-22">80-22</a></td><td><p>Gestion/garde [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-23"><td><a href="#80-23">80-23</a></td><td><p>Frais de recherche [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-24"><td><a href="#80-24">80-24</a></td><td><p>Adhésion et gestion système ristourne d’intérêts [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-25"><td><a href="#80-25">80-25</a></td><td><p>Location de boîte postale [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-26"><td><a href="#80-26">80-26</a></td><td><p>Prime assistance de voyage [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-27"><td><a href="#80-27">80-27</a></td><td><p>Frais d’abonnement [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-29"><td><a href="#80-29">80-29</a></td><td><p>Frais de renseignements [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-31"><td><a href="#80-31">80-31</a></td><td><p>Frais d’huissier [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-33"><td><a href="#80-33">80-33</a></td><td><p>Commission et frais divers [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-35"><td><a href="#80-35">80-35</a></td><td><p>Frais [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-37"><td><a href="#80-37">80-37</a></td><td><p>Droit d’accès banque de données [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-39"><td><a href="#80-39">80-39</a></td><td><p>Commission cautionnement [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-41"><td><a href="#80-41">80-41</a></td><td><p>Frais d’étude [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-43"><td><a href="#80-43">80-43</a></td><td><p>Confection de formulaires [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-45"><td><a href="#80-45">80-45</a></td><td><p>Frais de crédit documentaire [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-47"><td><a href="#80-47">80-47</a></td><td><p>Tarification d’opérations [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-49"><td><a href="#80-49">80-49</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>débit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="80-99"><td><a href="#80-99">80-99</a></td><td><p>Annulation ou correction [<a href="#src-1">1</a>]</p></td><td>crédit</td><td>opération</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<section class="group">
+<h2>Rubriques (les trois derniers chiffres)</h2>
+<table class="codes">
+<thead><tr><th>Code</th><th>Libellé</th><th>Débit ou crédit</th><th>Niveau</th><th>Sources</th></tr></thead>
+<tbody>
+<tr id="000"><td><a href="#000">000</a></td><td><p>Montant net [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="001"><td><a href="#001">001</a></td><td><p>Intérêts crédités [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="002"><td><a href="#002">002</a></td><td><p>Intérêts débités [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="003"><td><a href="#003">003</a></td><td><p>Commission de crédit [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="004"><td><a href="#004">004</a></td><td><p>Frais de port [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="005"><td><a href="#005">005</a></td><td><p>Loyer boîte courrier [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="006"><td><a href="#006">006</a></td><td><p>Commissions et frais divers [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="007"><td><a href="#007">007</a></td><td><p>Droit d’accès banque de données [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="008"><td><a href="#008">008</a></td><td><p>Frais pour renseignements [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="009"><td><a href="#009">009</a></td><td><p>Frais de déplacement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="010"><td><a href="#010">010</a></td><td><p>Frais d’huissier [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="011"><td><a href="#011">011</a></td><td><p>TVA [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="012"><td><a href="#012">012</a></td><td><p>Commission de change [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="013"><td><a href="#013">013</a></td><td><p>Commission de paiement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="014"><td><a href="#014">014</a></td><td><p>Commission d’encaissement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="015"><td><a href="#015">015</a></td><td><p>Frais correspondant [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="016"><td><a href="#016">016</a></td><td><p>Intérêt négatif [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="017"><td><a href="#017">017</a></td><td><p>Frais d’étude [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="018"><td><a href="#018">018</a></td><td><p>Frais pour garantie locative [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="019"><td><a href="#019">019</a></td><td><p>Taxe livraison matérielle [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="020"><td><a href="#020">020</a></td><td><p>Coûts livraison matérielle [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="021"><td><a href="#021">021</a></td><td><p>Frais confection chèque bancaire [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="022"><td><a href="#022">022</a></td><td><p>Frais de priorité [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="023"><td><a href="#023">023</a></td><td><p>Commission d’exercice [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="024"><td><a href="#024">024</a></td><td><p>Prime de croissance [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="025"><td><a href="#025">025</a></td><td><p>Comptab. indiv. de frais de change [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="026"><td><a href="#026">026</a></td><td><p>Commission de manipulation [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="027"><td><a href="#027">027</a></td><td><p>Frais traites impayées [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="028"><td><a href="#028">028</a></td><td><p>Prime de fidélité [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="029"><td><a href="#029">029</a></td><td><p>Frais de protêt [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="030"><td><a href="#030">030</a></td><td><p>Assurance compte [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="031"><td><a href="#031">031</a></td><td><p>Frais chèque étranger [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="032"><td><a href="#032">032</a></td><td><p>Confection chèque circulaire [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="033"><td><a href="#033">033</a></td><td><p>Frais effet étranger [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="034"><td><a href="#034">034</a></td><td><p>Indemnité de remploi [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="035"><td><a href="#035">035</a></td><td><p>Frais effet documentaire étranger [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="036"><td><a href="#036">036</a></td><td><p>Frais chèque refusé [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="037"><td><a href="#037">037</a></td><td><p>Commission pour frais de dossier [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="039"><td><a href="#039">039</a></td><td><p>Télécommunications [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="041"><td><a href="#041">041</a></td><td><p>Frais carte de crédit [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="042"><td><a href="#042">042</a></td><td><p>Frais carte de paiement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="043"><td><a href="#043">043</a></td><td><p>Frais d’assurance [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="045"><td><a href="#045">045</a></td><td><p>Frais de dossier [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="047"><td><a href="#047">047</a></td><td><p>Frais de prolongation d’un effet [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="049"><td><a href="#049">049</a></td><td><p>Timbres fiscaux/droit de timbre [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="050"><td><a href="#050">050</a></td><td><p>Capital placement à terme [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="051"><td><a href="#051">051</a></td><td><p>Précompte mobilier [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="053"><td><a href="#053">053</a></td><td><p>Confection de formulaires [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="055"><td><a href="#055">055</a></td><td><p>Amortis. capital d’un prêt ou d’un crédit [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="057"><td><a href="#057">057</a></td><td><p>Subvention en intérêts [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="058"><td><a href="#058">058</a></td><td><p>Prime de capital [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="059"><td><a href="#059">059</a></td><td><p>Intérêts moratoires [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="061"><td><a href="#061">061</a></td><td><p>Tarification d’opérations [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="063"><td><a href="#063">063</a></td><td><p>Différences d’arrondi [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="065"><td><a href="#065">065</a></td><td><p>Avis de bonification [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="066"><td><a href="#066">066</a></td><td><p>Acompte fixe crédits – remboursement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="067"><td><a href="#067">067</a></td><td><p>Acompte fixe crédits – prolongation [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="068"><td><a href="#068">068</a></td><td><p>Contre-valeur d’une écriture [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="069"><td><a href="#069">069</a></td><td><p>Contrats à terme arbitrage : somme à payer par le client [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="070"><td><a href="#070">070</a></td><td><p>Contrats à terme arbitrage : somme à payer par la banque [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="071"><td><a href="#071">071</a></td><td><p>Acompte fixe crédits – mise à disposition [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="072"><td><a href="#072">072</a></td><td><p>Contre-valeur commissions à des tiers [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="073"><td><a href="#073">073</a></td><td><p>Coûts guichets automatiques étrangers [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="074"><td><a href="#074">074</a></td><td><p>Coûts de courrier [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="100"><td><a href="#100">100</a></td><td><p>Montant brut [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="200"><td><a href="#200">200</a></td><td><p>Frais de crédit documentaire global [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="201"><td><a href="#201">201</a></td><td><p>Commission de préavis [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="202"><td><a href="#202">202</a></td><td><p>Commission de notification Commission de notification additionnelle [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="203"><td><a href="#203">203</a></td><td><p>Commission de confirmation Commission de confirmation additionnelle Commission d’engagement Commission flat Commission de réservation de confirmation Commission de réservation additionnelle [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="204"><td><a href="#204">204</a></td><td><p>Commission de modification [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="205"><td><a href="#205">205</a></td><td><p>Commission de paiement documentaire Commission documentaire Commission d’utilisation Commission de négociation [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="206"><td><a href="#206">206</a></td><td><p>Commission pour garanties/paiement sous réserve [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="207"><td><a href="#207">207</a></td><td><p>Commission pour divergences [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="208"><td><a href="#208">208</a></td><td><p>Commission d’engagement paiement différé [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="209"><td><a href="#209">209</a></td><td><p>Commission de transfert [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="210"><td><a href="#210">210</a></td><td><p>Commission de mise à disposition [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="211"><td><a href="#211">211</a></td><td><p>Commission d’ouverture de crédit Commission d’ouverture de crédit additionnelle [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="212"><td><a href="#212">212</a></td><td><p>Commission de d’entreposage [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="213"><td><a href="#213">213</a></td><td><p>Commission de financement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="214"><td><a href="#214">214</a></td><td><p>Commission d’émission (laissez-suivre) [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="400"><td><a href="#400">400</a></td><td><p>Commission d’acceptation [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="401"><td><a href="#401">401</a></td><td><p>Frais de visa [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="402"><td><a href="#402">402</a></td><td><p>Frais de certification [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="403"><td><a href="#403">403</a></td><td><p>Droit minimum d’escompte [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="404"><td><a href="#404">404</a></td><td><p>Commission d’escompte [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="405"><td><a href="#405">405</a></td><td><p>Commission d’aval [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="406"><td><a href="#406">406</a></td><td><p>Frais de recouvrement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="407"><td><a href="#407">407</a></td><td><p>Frais d’article 45 [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="408"><td><a href="#408">408</a></td><td><p>Commission de couverture [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="409"><td><a href="#409">409</a></td><td><p>Frais de garde [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="410"><td><a href="#410">410</a></td><td><p>Frais de retour [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="411"><td><a href="#411">411</a></td><td><p>Droit fixe d’encaissement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="412"><td><a href="#412">412</a></td><td><p>Frais d’avis d’expiration [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="413"><td><a href="#413">413</a></td><td><p>Frais d’acceptation [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="414"><td><a href="#414">414</a></td><td><p>Frais de régularisation [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="415"><td><a href="#415">415</a></td><td><p>Commission de cautionnement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="416"><td><a href="#416">416</a></td><td><p>Frais de dépôt de caution [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="418"><td><a href="#418">418</a></td><td><p>Commission d’endossement [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="419"><td><a href="#419">419</a></td><td><p>Commission d’intervention [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="420"><td><a href="#420">420</a></td><td><p>Frais de retenue [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="425"><td><a href="#425">425</a></td><td><p>Courtage étranger [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="426"><td><a href="#426">426</a></td><td><p>Courtage belge [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="427"><td><a href="#427">427</a></td><td><p>Taxe boursière belge [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="428"><td><a href="#428">428</a></td><td><p>Intérêts courus [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="429"><td><a href="#429">429</a></td><td><p>Taxe boursière étrangère [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="430"><td><a href="#430">430</a></td><td><p>Récupération taxe étrangère [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="431"><td><a href="#431">431</a></td><td><p>Livraison copie [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="435"><td><a href="#435">435</a></td><td><p>Taxe sur les titres au porteur [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="436"><td><a href="#436">436</a></td><td><p>Cotisation supplémentaire [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="437"><td><a href="#437">437</a></td><td><p>Taxe de spéculation [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="438"><td><a href="#438">438</a></td><td><p>Taxe sur les comptes titres [<a href="#src-1">1</a>]</p></td><td>débit ou crédit</td><td>rubrique</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+</tbody>
+</table>
+</section>
+<h2>Sources</h2>
+<ol>
+<li id="src-1"><a href="https://downloads-cdn.tryton.org/standards/coda-2.6.pdf">https://downloads-cdn.tryton.org/standards/coda-2.6.pdf</a><br>Libellés : Febelfin, Extrait de compte codifié (CODA), version 2.6 de février 2018, copie publiée par Tryton.</li>
+<li id="src-2"><a href="https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf">https://febelfin.be/media/pages/publicaties/2023/febelfin-standaarden-voor-online-bankieren/5d601609cd-1754302976/standard-coda-2.7-en.pdf</a><br>Liste des codes : Febelfin, norme CODA 2.7, version anglaise.</li>
+</ol>
+<h2>Ce que cette liste ne couvre pas</h2>
+<ul>
+<li>Les libellés français viennent de la version 2.6 ; les versions françaises plus récentes n&#x27;ont pas été lues.</li>
+<li>Les codes que chaque banque définit elle-même ne sont pas dans la liste.</li>
+</ul>
+<p class="visit-note">Cette page compte les visites sans cookies (GoatCounter).</p>
+</main>
+<script>var COUNT_TEXT = "{shown} codes affichés sur {all}";
+(function () {
+  var box = document.getElementById('find');
+  var rows = document.querySelectorAll('table.codes tbody tr');
+  var groups = document.querySelectorAll('section.group');
+  var count = document.getElementById('count');
+  box.addEventListener('input', function () {
+    var q = box.value.trim().toLowerCase();
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var hit = q === '' || rows[i].textContent.toLowerCase().indexOf(q) !== -1;
+      rows[i].hidden = !hit;
+      if (hit) { shown += 1; }
+    }
+    for (var g = 0; g < groups.length; g++) {
+      groups[g].hidden = !groups[g].querySelector('tbody tr:not([hidden])');
+    }
+    count.textContent = COUNT_TEXT.replace('{shown}', shown).replace('{all}', rows.length);
+  });
+})();
+</script>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad", "pypi", "nosignups"].indexOf(door) >= 0) count("door-" + door, true);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
+</body>
+</html>

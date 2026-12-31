@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src https://plainkitbin.goatcounter.com">
+<title>Conceptos comunes de la Norma 43: códigos del Cuaderno 43</title>
+<meta name="description" content="Consulte qué significa un código de concepto común de la Norma 43 (Cuaderno 43) y los tipos de registro del fichero.">
+<link rel="canonical" href="https://plainkitbin.com/norma-43-conceptos.html">
+<style>
+body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 1rem; max-width: 64rem; }
+h1 { line-height: 1.2; }
+pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.9rem; }
+mark { background: #ffe680; padding: 0 0.15rem; }
+input[type=search] { width: min(30rem, 100%); padding: 0.4rem; font-size: 1rem; }
+table { border-collapse: collapse; width: 100%; margin-top: 0.5rem; }
+th, td { border: 1px solid #8888; padding: 0.3rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #8882; }
+tr:target { background: #ffe680; outline: 2px solid #b08900; }
+td p { margin: 0 0 0.3rem 0; }
+td:first-child { white-space: nowrap; font-family: monospace; }
+</style>
+</head>
+<body>
+<main>
+<h1>Norma 43: qué significa cada código de concepto</h1>
+<p>En un fichero Norma 43 (Cuaderno 43), el concepto común son dos cifras del registro principal de movimientos (registro 22). El concepto propio, que va a continuación, lo define cada entidad.</p>
+<p>Convierta un fichero Norma 43 en una tabla: <a href="norma-43-a-excel.html">Norma 43 a Excel</a>. El fichero no sale de su navegador.</p>
+<p>Una línea inventada para esta página muestra el lugar, con el código marcado:</p>
+<pre>22    0001261203261203<mark>04</mark>001200000000012500</pre>
+<p><label for="find">Buscar en los códigos</label><br><input id="find" type="search" placeholder="Escriba un código o una palabra, por ejemplo 04"></p>
+<p id="count"></p>
+<table class="codes">
+<thead><tr><th>Código</th><th>Concepto común</th><th>Cargo o abono</th><th>Nivel</th><th>Fuentes</th></tr></thead>
+<tbody>
+<tr id="01"><td><a href="#01">01</a></td><td><p>Talones - reintegros [<a href="#src-1">1</a>]</p></td><td>cargo</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="02"><td><a href="#02">02</a></td><td><p>Abonarés - entregas - ingresos [<a href="#src-1">1</a>]</p></td><td>abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="03"><td><a href="#03">03</a></td><td><p>Domiciliados - recibos - letras - pagos por su cta. [<a href="#src-1">1</a>]</p></td><td>cargo</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="04"><td><a href="#04">04</a></td><td><p>Giros - transferencias - traspasos - cheques [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="05"><td><a href="#05">05</a></td><td><p>Amortizaciones préstamos, créditos, etc. [<a href="#src-1">1</a>]</p></td><td>cargo</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="06"><td><a href="#06">06</a></td><td><p>Remesas efectos [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="07"><td><a href="#07">07</a></td><td><p>Suscripciones - div. pasivos - canjes. [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="08"><td><a href="#08">08</a></td><td><p>Div. cupones - prima junta - amortizaciones [<a href="#src-1">1</a>]</p></td><td>abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="09"><td><a href="#09">09</a></td><td><p>Operaciones de bolsa y/o compra /venta valores [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="10"><td><a href="#10">10</a></td><td><p>Cheques gasolina [<a href="#src-1">1</a>]</p></td><td>cargo</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="11"><td><a href="#11">11</a></td><td><p>Cajero automático [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="12"><td><a href="#12">12</a></td><td><p>Tarjetas de crédito - tarjetas débito [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="13"><td><a href="#13">13</a></td><td><p>Operaciones extranjero [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="14"><td><a href="#14">14</a></td><td><p>Devoluciones e impagados [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="15"><td><a href="#15">15</a></td><td><p>Nóminas - seguros sociales [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="16"><td><a href="#16">16</a></td><td><p>Timbres - corretaje - póliza [<a href="#src-1">1</a>]</p></td><td>cargo</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="17"><td><a href="#17">17</a></td><td><p>Intereses - comisiones – custodia - gastos e impuestos [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="98"><td><a href="#98">98</a></td><td><p>Anulaciones - correcciones asiento [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+<tr id="99"><td><a href="#99">99</a></td><td><p>Varios [<a href="#src-1">1</a>]</p></td><td>cargo o abono</td><td>concepto común</td><td><a href="#src-1">1</a></td></tr>
+</tbody>
+</table>
+<p>Si trabaja con muchos ficheros del Cuaderno 43, hay una edición de pago que los reúne en un solo libro Excel. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Ver la edición de pago para Norma 43</a></p>
+<h2>Tipos de registro del fichero</h2>
+<table>
+<tr><th>Registro</th><th>Contenido</th></tr>
+<tr><td>11</td><td>Registro de cabecera de cuenta</td></tr>
+<tr><td>22</td><td>Registro principal de movimientos (obligatorio)</td></tr>
+<tr><td>23</td><td>Registros complementarios de concepto (opcionales, hasta un máximo de 5)</td></tr>
+<tr><td>24</td><td>Registro complementario de información de equivalencia del importe del apunte (opcional)</td></tr>
+<tr><td>33</td><td>Registro final de cuenta</td></tr>
+<tr><td>88</td><td>Registro de fin de fichero</td></tr>
+</table>
+<h2>Fuentes</h2>
+<ol>
+<li id="src-1"><a href="https://laboralkutxa.com/pdf/es/gestion-ficheros/informacion-normalizada.pdf">https://laboralkutxa.com/pdf/es/gestion-ficheros/informacion-normalizada.pdf</a><br>AEB, Información normalizada de cuenta corriente, cuaderno 43, julio de 2001 (anexo 2), copia publicada por Laboral Kutxa.</li>
+</ol>
+<h2>Lo que esta lista no cubre</h2>
+<ul>
+<li>Las ediciones posteriores a julio de 2001 no se han leído.</li>
+<li>El anexo citado define los conceptos 01 a 17, 98 y 99; los demás números no tienen significado en él.</li>
+</ul>
+<p class="visit-note">Esta página cuenta las visitas sin cookies (GoatCounter).</p>
+</main>
+<script>var COUNT_TEXT = "{shown} de {all} códigos visibles";
+(function () {
+  var box = document.getElementById('find');
+  var rows = document.querySelectorAll('table.codes tbody tr');
+  var groups = document.querySelectorAll('section.group');
+  var count = document.getElementById('count');
+  box.addEventListener('input', function () {
+    var q = box.value.trim().toLowerCase();
+    var shown = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var hit = q === '' || rows[i].textContent.toLowerCase().indexOf(q) !== -1;
+      rows[i].hidden = !hit;
+      if (hit) { shown += 1; }
+    }
+    for (var g = 0; g < groups.length; g++) {
+      groups[g].hidden = !groups[g].querySelector('tbody tr:not([hidden])');
+    }
+    count.textContent = COUNT_TEXT.replace('{shown}', shown).replace('{all}', rows.length);
+  });
+})();
+</script>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad", "pypi", "nosignups"].indexOf(door) >= 0) count("door-" + door, true);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
+</body>
+</html>

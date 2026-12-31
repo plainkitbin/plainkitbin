@@ -15,8 +15,8 @@ The first 50 transactions can be downloaded as CSV.
 | OFX, QFX | [OFX to Excel](https://plainkitbin.com/ofx-to-excel.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 | QIF | [QIF to CSV](https://plainkitbin.com/qif-to-csv.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 | QBO | [QBO to CSV](https://plainkitbin.com/qbo-to-csv.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
-| Norma 43 | [Norma 43 a Excel](https://plainkitbin.com/norma-43-a-excel.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
-| CODA | [CODA naar Excel](https://plainkitbin.com/coda-naar-excel.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
+| Norma 43 | [Norma 43 a Excel](https://plainkitbin.com/norma-43-a-excel.html?d=github) | [Norma 43 codes (Spanish)](https://plainkitbin.com/norma-43-conceptos.html?d=github) | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
+| CODA | [CODA naar Excel](https://plainkitbin.com/coda-naar-excel.html?d=github) | [CODA codes (Dutch)](https://plainkitbin.com/coda-transactiecodes.html?d=github) | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 
 All data in the sample files is invented. The repository is under the MIT licence (see LICENSE).
 

@@ -30,6 +30,9 @@
 - [BAI2 transaction codes: what each code means](https://plainkitbin.com/bai2-code-list.html): Look up a BAI2 bank code such as 495 and see its meaning, whether it is a debit or a credit, and its sources. Searchable list.
 - [MT940 transaction codes: what each code means](https://plainkitbin.com/mt940-transaction-codes.html): Look up an MT940 transaction type code and see its meaning, whether it is a debit or a credit, and its sources. Searchable list.
 - [camt.053 bank transaction codes: what each code means](https://plainkitbin.com/camt053-transaction-codes.html): Look up a camt.053 bank transaction code such as PMNT-RCDT-ESCT and see its meaning, its sign and its sources. Searchable list.
+- [CODA-transactiecodes: betekenis per familie en rubriek](https://plainkitbin.com/coda-transactiecodes.html): Zoek een CODA-transactiecode van een Belgische bank op: familie, verrichting en rubriek, met de omschrijving in het Nederlands.
+- [Codes opérations CODA : familles, opérations et rubriques](https://plainkitbin.com/coda-codes-operations.html): Cherchez un code opération CODA d'une banque belge : famille, opération et rubrique, avec le libellé en français.
+- [Conceptos comunes de la Norma 43: códigos del Cuaderno 43](https://plainkitbin.com/norma-43-conceptos.html): Consulte qué significa un código de concepto común de la Norma 43 (Cuaderno 43) y los tipos de registro del fichero.
 
 ## Official MCP Registry
 
