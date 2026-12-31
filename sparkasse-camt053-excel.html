@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ovizw1EEUFevT8mtL2C1SHllB3CoV2CBLqonimfVgoE=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E/KYj6Uk40Um1KNUl5wwxRAt0IkL69dX3kh0lps9hyo=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sparkasse: camt.053 in Excel öffnen, auch alte MT940-Dateien</title>
 <meta name="description" content="Ab wann die Sparkasse Freiburg MT940 abschaltete und was folgt, wie der CSV-Export geht und wie Sie eine camt.053- oder MT940-Datei im Browser für Excel öffnen.">
@@ -212,6 +212,11 @@ main a { overflow-wrap: anywhere; }
 <input type="file" id="pick-folder" webkitdirectory hidden>
 </div>
 <p id="status" role="status"></p>
+<div class="bar" id="batch-bar" hidden>
+<span data-t="batchLabel"></span>
+<label><input type="radio" name="batch-rows" id="batch-payment" value="payment"> <span data-t="batchPayment"></span></label>
+<label><input type="radio" name="batch-rows" id="batch-booking" value="booking"> <span data-t="batchBooking"></span></label>
+</div>
 <div id="results" hidden>
 <h2 data-t="files"></h2>
 <div class="scroll" tabindex="0">
@@ -301,7 +306,7 @@ main a { overflow-wrap: anywhere; }
 <p class="visit-note">Diese Seite zählt Besuche ohne Cookies (GoatCounter). Die geöffnete Datei wird nicht gesendet.</p>
 </main>
 <script>
-const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "Buchungscode", "Booking date": "Buchungstag", "Counterparty": "Auftraggeber oder Empf\u00e4nger", "Currency": "W\u00e4hrung", "Description": "Verwendungszweck", "File": "Datei", "Reference": "Referenz", "Source line": "Zeile in der Datei", "Statement": "Auszug", "Status": "Buchungsstatus", "Value date": "Wertstellung"}, "language": "de", "sample": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\n\u003cDocument xmlns=\"urn:iso:std:iso:20022:tech:xsd:camt.053.001.08\"\u003e\n\u003cBkToCstmrStmt\u003e\u003cStmt\u003e\u003cId\u003eBEISPIEL-SPK-12\u003c/Id\u003e\n\u003cAcct\u003e\u003cId\u003e\u003cIBAN\u003eDE00000000000000000000\u003c/IBAN\u003e\u003c/Id\u003e\u003cCcy\u003eEUR\u003c/Ccy\u003e\u003c/Acct\u003e\n\u003cBal\u003e\u003cTp\u003e\u003cCdOrPrtry\u003e\u003cCd\u003eOPBD\u003c/Cd\u003e\u003c/CdOrPrtry\u003e\u003c/Tp\u003e\u003cAmt Ccy=\"EUR\"\u003e850.00\u003c/Amt\u003e\u003cCdtDbtInd\u003eCRDT\u003c/CdtDbtInd\u003e\u003cDt\u003e\u003cDt\u003e2026-12-01\u003c/Dt\u003e\u003c/Dt\u003e\u003c/Bal\u003e\n\u003cBal\u003e\u003cTp\u003e\u003cCdOrPrtry\u003e\u003cCd\u003eCLBD\u003c/Cd\u003e\u003c/CdOrPrtry\u003e\u003c/Tp\u003e\u003cAmt Ccy=\"EUR\"\u003e1019.20\u003c/Amt\u003e\u003cCdtDbtInd\u003eCRDT\u003c/CdtDbtInd\u003e\u003cDt\u003e\u003cDt\u003e2026-12-31\u003c/Dt\u003e\u003c/Dt\u003e\u003c/Bal\u003e\n\u003cNtry\u003e\u003cAmt Ccy=\"EUR\"\u003e310.40\u003c/Amt\u003e\u003cCdtDbtInd\u003eCRDT\u003c/CdtDbtInd\u003e\u003cSts\u003e\u003cCd\u003eBOOK\u003c/Cd\u003e\u003c/Sts\u003e\n\u003cBookgDt\u003e\u003cDt\u003e2026-12-07\u003c/Dt\u003e\u003c/BookgDt\u003e\u003cValDt\u003e\u003cDt\u003e2026-12-07\u003c/Dt\u003e\u003c/ValDt\u003e\n\u003cNtryDtls\u003e\u003cTxDtls\u003e\u003cRefs\u003e\u003cEndToEndId\u003eHM-2026-12\u003c/EndToEndId\u003e\u003c/Refs\u003e\n\u003cRltdPties\u003e\u003cDbtr\u003e\u003cPty\u003e\u003cNm\u003eErdachter Sportverein e.V.\u003c/Nm\u003e\u003c/Pty\u003e\u003c/Dbtr\u003e\u003c/RltdPties\u003e\n\u003cRmtInf\u003e\u003cUstrd\u003eErstattung Hallenmiete\u003c/Ustrd\u003e\u003c/RmtInf\u003e\u003c/TxDtls\u003e\u003c/NtryDtls\u003e\u003c/Ntry\u003e\n\u003cNtry\u003e\u003cAmt Ccy=\"EUR\"\u003e96.20\u003c/Amt\u003e\u003cCdtDbtInd\u003eDBIT\u003c/CdtDbtInd\u003e\u003cSts\u003e\u003cCd\u003eBOOK\u003c/Cd\u003e\u003c/Sts\u003e\n\u003cBookgDt\u003e\u003cDt\u003e2026-12-15\u003c/Dt\u003e\u003c/BookgDt\u003e\u003cValDt\u003e\u003cDt\u003e2026-12-15\u003c/Dt\u003e\u003c/ValDt\u003e\n\u003cNtryDtls\u003e\u003cTxDtls\u003e\u003cRefs\u003e\u003cEndToEndId\u003eABSCHLAG-12\u003c/EndToEndId\u003e\u003c/Refs\u003e\n\u003cRltdPties\u003e\u003cCdtr\u003e\u003cPty\u003e\u003cNm\u003eAusgedachte Stadtwerke\u003c/Nm\u003e\u003c/Pty\u003e\u003c/Cdtr\u003e\u003c/RltdPties\u003e\n\u003cRmtInf\u003e\u003cUstrd\u003eAbschlag Strom Dezember\u003c/Ustrd\u003e\u003c/RmtInf\u003e\u003c/TxDtls\u003e\u003c/NtryDtls\u003e\u003c/Ntry\u003e\n\u003cNtry\u003e\u003cAmt Ccy=\"EUR\"\u003e45.00\u003c/Amt\u003e\u003cCdtDbtInd\u003eDBIT\u003c/CdtDbtInd\u003e\u003cSts\u003e\u003cCd\u003eBOOK\u003c/Cd\u003e\u003c/Sts\u003e\n\u003cBookgDt\u003e\u003cDt\u003e2026-12-22\u003c/Dt\u003e\u003c/BookgDt\u003e\u003cValDt\u003e\u003cDt\u003e2026-12-22\u003c/Dt\u003e\u003c/ValDt\u003e\n\u003cNtryDtls\u003e\u003cTxDtls\u003e\u003cRefs\u003e\u003cEndToEndId\u003eB-7781\u003c/EndToEndId\u003e\u003c/Refs\u003e\n\u003cRltdPties\u003e\u003cCdtr\u003e\u003cPty\u003e\u003cNm\u003eErfundener Buchladen\u003c/Nm\u003e\u003c/Pty\u003e\u003c/Cdtr\u003e\u003c/RltdPties\u003e\n\u003cRmtInf\u003e\u003cUstrd\u003eBestellung 7781\u003c/Ustrd\u003e\u003c/RmtInf\u003e\u003c/TxDtls\u003e\u003c/NtryDtls\u003e\u003c/Ntry\u003e\n\u003c/Stmt\u003e\u003c/BkToCstmrStmt\u003e\n\u003c/Document\u003e\n", "sampleName": "beispiel-sparkasse-camt053.xml", "slug": "sparkasse-camt053-excel", "status": {"BOOKED": "gebucht", "PENDING": "vorgemerkt"}};
+const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "Buchungscode", "Batch reference": "Sammlerreferenz", "Booking date": "Buchungstag", "Counterparty": "Auftraggeber oder Empf\u00e4nger", "Currency": "W\u00e4hrung", "Description": "Verwendungszweck", "File": "Datei", "Reference": "Referenz", "Source line": "Zeile in der Datei", "Statement": "Auszug", "Status": "Buchungsstatus", "Value date": "Wertstellung"}, "language": "de", "sample": "\u003c?xml version=\"1.0\" encoding=\"UTF-8\"?\u003e\n\u003cDocument xmlns=\"urn:iso:std:iso:20022:tech:xsd:camt.053.001.08\"\u003e\n\u003cBkToCstmrStmt\u003e\u003cStmt\u003e\u003cId\u003eBEISPIEL-SPK-12\u003c/Id\u003e\n\u003cAcct\u003e\u003cId\u003e\u003cIBAN\u003eDE00000000000000000000\u003c/IBAN\u003e\u003c/Id\u003e\u003cCcy\u003eEUR\u003c/Ccy\u003e\u003c/Acct\u003e\n\u003cBal\u003e\u003cTp\u003e\u003cCdOrPrtry\u003e\u003cCd\u003eOPBD\u003c/Cd\u003e\u003c/CdOrPrtry\u003e\u003c/Tp\u003e\u003cAmt Ccy=\"EUR\"\u003e850.00\u003c/Amt\u003e\u003cCdtDbtInd\u003eCRDT\u003c/CdtDbtInd\u003e\u003cDt\u003e\u003cDt\u003e2026-12-01\u003c/Dt\u003e\u003c/Dt\u003e\u003c/Bal\u003e\n\u003cBal\u003e\u003cTp\u003e\u003cCdOrPrtry\u003e\u003cCd\u003eCLBD\u003c/Cd\u003e\u003c/CdOrPrtry\u003e\u003c/Tp\u003e\u003cAmt Ccy=\"EUR\"\u003e1019.20\u003c/Amt\u003e\u003cCdtDbtInd\u003eCRDT\u003c/CdtDbtInd\u003e\u003cDt\u003e\u003cDt\u003e2026-12-31\u003c/Dt\u003e\u003c/Dt\u003e\u003c/Bal\u003e\n\u003cNtry\u003e\u003cAmt Ccy=\"EUR\"\u003e310.40\u003c/Amt\u003e\u003cCdtDbtInd\u003eCRDT\u003c/CdtDbtInd\u003e\u003cSts\u003e\u003cCd\u003eBOOK\u003c/Cd\u003e\u003c/Sts\u003e\n\u003cBookgDt\u003e\u003cDt\u003e2026-12-07\u003c/Dt\u003e\u003c/BookgDt\u003e\u003cValDt\u003e\u003cDt\u003e2026-12-07\u003c/Dt\u003e\u003c/ValDt\u003e\n\u003cNtryDtls\u003e\u003cTxDtls\u003e\u003cRefs\u003e\u003cEndToEndId\u003eHM-2026-12\u003c/EndToEndId\u003e\u003c/Refs\u003e\n\u003cRltdPties\u003e\u003cDbtr\u003e\u003cPty\u003e\u003cNm\u003eErdachter Sportverein e.V.\u003c/Nm\u003e\u003c/Pty\u003e\u003c/Dbtr\u003e\u003c/RltdPties\u003e\n\u003cRmtInf\u003e\u003cUstrd\u003eErstattung Hallenmiete\u003c/Ustrd\u003e\u003c/RmtInf\u003e\u003c/TxDtls\u003e\u003c/NtryDtls\u003e\u003c/Ntry\u003e\n\u003cNtry\u003e\u003cAmt Ccy=\"EUR\"\u003e96.20\u003c/Amt\u003e\u003cCdtDbtInd\u003eDBIT\u003c/CdtDbtInd\u003e\u003cSts\u003e\u003cCd\u003eBOOK\u003c/Cd\u003e\u003c/Sts\u003e\n\u003cBookgDt\u003e\u003cDt\u003e2026-12-15\u003c/Dt\u003e\u003c/BookgDt\u003e\u003cValDt\u003e\u003cDt\u003e2026-12-15\u003c/Dt\u003e\u003c/ValDt\u003e\n\u003cNtryDtls\u003e\u003cTxDtls\u003e\u003cRefs\u003e\u003cEndToEndId\u003eABSCHLAG-12\u003c/EndToEndId\u003e\u003c/Refs\u003e\n\u003cRltdPties\u003e\u003cCdtr\u003e\u003cPty\u003e\u003cNm\u003eAusgedachte Stadtwerke\u003c/Nm\u003e\u003c/Pty\u003e\u003c/Cdtr\u003e\u003c/RltdPties\u003e\n\u003cRmtInf\u003e\u003cUstrd\u003eAbschlag Strom Dezember\u003c/Ustrd\u003e\u003c/RmtInf\u003e\u003c/TxDtls\u003e\u003c/NtryDtls\u003e\u003c/Ntry\u003e\n\u003cNtry\u003e\u003cAmt Ccy=\"EUR\"\u003e45.00\u003c/Amt\u003e\u003cCdtDbtInd\u003eDBIT\u003c/CdtDbtInd\u003e\u003cSts\u003e\u003cCd\u003eBOOK\u003c/Cd\u003e\u003c/Sts\u003e\n\u003cBookgDt\u003e\u003cDt\u003e2026-12-22\u003c/Dt\u003e\u003c/BookgDt\u003e\u003cValDt\u003e\u003cDt\u003e2026-12-22\u003c/Dt\u003e\u003c/ValDt\u003e\n\u003cNtryDtls\u003e\u003cTxDtls\u003e\u003cRefs\u003e\u003cEndToEndId\u003eB-7781\u003c/EndToEndId\u003e\u003c/Refs\u003e\n\u003cRltdPties\u003e\u003cCdtr\u003e\u003cPty\u003e\u003cNm\u003eErfundener Buchladen\u003c/Nm\u003e\u003c/Pty\u003e\u003c/Cdtr\u003e\u003c/RltdPties\u003e\n\u003cRmtInf\u003e\u003cUstrd\u003eBestellung 7781\u003c/Ustrd\u003e\u003c/RmtInf\u003e\u003c/TxDtls\u003e\u003c/NtryDtls\u003e\u003c/Ntry\u003e\n\u003c/Stmt\u003e\u003c/BkToCstmrStmt\u003e\n\u003c/Document\u003e\n", "sampleName": "beispiel-sparkasse-camt053.xml", "slug": "sparkasse-camt053-excel", "status": {"BOOKED": "gebucht", "PENDING": "vorgemerkt"}};
 (function (root) {
   'use strict';
 
@@ -567,7 +572,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
   // Result building
   // ---------------------------------------------------------------------------------------------
   function newContext() {
-    const context = { statements: [], warnings: [], unlisted: 0, sourceTransactions: 0, droppedTransactions: 0 };
+    const context = { statements: [], warnings: [], unlisted: 0, sourceTransactions: 0, droppedTransactions: 0, batchEntries: 0, splitRows: 0, askedPerPayment: false };
     // "key" and "values" let the page say the same thing in its own languages.
     // Warnings with the same "kind" are shown as one line with a count (see mergeWarnings).
     context.warn = function (line, message, key, values, kind) {
@@ -777,13 +782,14 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     if (context.unlisted) context.warnings.push({ line: 0, message: context.unlisted + ' more warnings are not listed.' });
     let table = 0;
     for (const statement of context.statements) table += statement.transactions.length;
-    if (table + context.droppedTransactions !== context.sourceTransactions) {
+    // A split entry makes several rows; the source counts it once.
+    if (table - context.splitRows + context.droppedTransactions !== context.sourceTransactions) {
       context.warnings.push({
         line: 0,
         message: 'The source holds ' + context.sourceTransactions + ' transaction records, the table ' + table + '.'
       });
     }
-    return {
+    const result = {
       format: format,
       statements: context.statements,
       warnings: context.warnings,
@@ -791,6 +797,11 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       sourceTransactions: context.sourceTransactions,
       droppedTransactions: context.droppedTransactions
     };
+    // For the switch of the page. Not enumerable, so that no download differs because of it.
+    if (context.batchEntries) {
+      Object.defineProperty(result, 'batches', { value: { entries: context.batchEntries, perPayment: context.askedPerPayment } });
+    }
+    return result;
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -1334,7 +1345,61 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     return textAt(parties, role + '/Nm') || textAt(parties, role + '/Pty/Nm') || textAt(parties, role + '/Agt/FinInstnId/Nm');
   }
 
-  function camtEntry(entry, statement, context) {
+  function entryDetails(entry) {
+    let details = [];
+    for (const group of children(entry, 'NtryDtls')) details = details.concat(children(group, 'TxDtls'));
+    return details.concat(children(entry, 'TxDtls'));
+  }
+
+  // Name, text and end-to-end reference of one payment (TxDtls). "mark" is CRDT or DBIT of this payment.
+  function paymentWords(detail, mark, reversal) {
+    const incoming = (mark === 'CRDT') !== reversal;
+    const parties = at(detail, 'RltdPties');
+    const name = incoming
+      ? partyName(parties, 'Dbtr') || partyName(parties, 'UltmtDbtr')
+      : partyName(parties, 'Cdtr') || partyName(parties, 'UltmtCdtr');
+    const texts = [];
+    for (const remittance of children(detail, 'RmtInf')) {
+      for (const part of children(remittance, 'Ustrd')) texts.push(part.text.trim());
+      for (const part of children(remittance, 'Strd')) {
+        const creditorReference = textAt(part, 'CdtrRefInf/Ref');
+        if (creditorReference) texts.push(creditorReference);
+        for (const info of children(part, 'AddtlRmtInf')) texts.push(info.text.trim());
+      }
+    }
+    const additional = textAt(detail, 'AddtlTxInf');
+    if (additional) texts.push(additional);
+    const endToEnd = textAt(detail, 'Refs/EndToEndId');
+    return { name: name, texts: texts, endToEnd: endToEnd === 'NOTPROVIDED' ? '' : endToEnd };
+  }
+
+  // The amounts of the payments of one entry, or why the entry cannot be split. Nothing is computed or rounded:
+  // Swiss Implementation Guidelines, section 3.3, allow a payment in the currency of its order, not of the account.
+  // ISO 20022 has TxDtls/Amt since version 04 of the messages; older files state TxDtls/AmtDtls/TxAmt/Amt only.
+  function splitPayments(details, signed, entryMark) {
+    const payments = [];
+    let sum = { units: 0n, scale: 0 };
+    for (const detail of details) {
+      const amountNode = at(detail, 'Amt') || at(detail, 'AmtDtls/TxAmt/Amt');
+      const value = amountNode ? readDecimal(amountNode.text.trim(), '.') : null;
+      const mark = at(detail, 'CdtDbtInd') ? textAt(detail, 'CdtDbtInd') : entryMark;
+      if (!value || value.units < 0n || (mark !== 'CRDT' && mark !== 'DBIT')) return { reason: 'amount' };
+      if (attribute(amountNode, 'Ccy') !== signed.currency) return { reason: 'currency' };
+      const amount = mark === 'DBIT' ? negate(value) : value;
+      sum = add(sum, amount);
+      payments.push({ detail: detail, mark: mark, amount: amount });
+    }
+    if (subtract(sum, signed.value).units !== 0n) return { reason: 'sum' };
+    return { payments: payments };
+  }
+
+  const NOT_SPLIT = {
+    amount: ['w_batchAmount', 'a payment of it states no readable amount'],
+    currency: ['w_batchCurrency', 'a payment of it is in another currency than the booking'],
+    sum: ['w_batchSum', 'its payments do not add up to the booked amount']
+  };
+
+  function camtEntry(entry, statement, context, perPayment) {
     context.sourceTransactions += 1;
     const signed = camtSigned(entry, context);
     if (!signed) {
@@ -1355,41 +1420,55 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     const reversal = /^(true|1)$/.test(textAt(entry, 'RvslInd'));
     if (reversal) transaction.reversal = true;
 
-    let details = [];
-    for (const group of children(entry, 'NtryDtls')) details = details.concat(children(group, 'TxDtls'));
-    details = details.concat(children(entry, 'TxDtls'));
-    const texts = [];
-    const names = [];
-    const references = [];
-    const incoming = (textAt(entry, 'CdtDbtInd') === 'CRDT') !== reversal;
-    for (const detail of details) {
-      const parties = at(detail, 'RltdPties');
-      const name = incoming
-        ? partyName(parties, 'Dbtr') || partyName(parties, 'UltmtDbtr')
-        : partyName(parties, 'Cdtr') || partyName(parties, 'UltmtCdtr');
-      if (name && names.indexOf(name) < 0) names.push(name);
-      for (const remittance of children(detail, 'RmtInf')) {
-        for (const part of children(remittance, 'Ustrd')) texts.push(part.text.trim());
-        for (const part of children(remittance, 'Strd')) {
-          const creditorReference = textAt(part, 'CdtrRefInf/Ref');
-          if (creditorReference) texts.push(creditorReference);
-          for (const info of children(part, 'AddtlRmtInf')) texts.push(info.text.trim());
-        }
-      }
-      const additional = textAt(detail, 'AddtlTxInf');
-      if (additional) texts.push(additional);
-      const endToEnd = textAt(detail, 'Refs/EndToEndId');
-      if (endToEnd && endToEnd !== 'NOTPROVIDED') references.push(endToEnd);
-    }
+    const details = entryDetails(entry);
+    const entryMark = textAt(entry, 'CdtDbtInd');
     const note = textAt(entry, 'AddtlNtryInf');
-    if (note) texts.push(note);
-    transaction.description = texts.join(' ');
-    transaction.counterparty = names.join('; ');
-    transaction.reference = (references.length === 1 ? references[0] : '') || textAt(entry, 'AcctSvcrRef') || textAt(entry, 'NtryRef') || references.join('; ');
+    const entryReference = textAt(entry, 'AcctSvcrRef') || textAt(entry, 'NtryRef');
     const domain = at(entry, 'BkTxCd/Domn');
     transaction.bankCode = domain
       ? [textAt(domain, 'Cd'), textAt(domain, 'Fmly/Cd'), textAt(domain, 'Fmly/SubFmlyCd')].join('-')
       : textAt(entry, 'BkTxCd/Prtry/Cd');
+
+    if (details.length > 1) {
+      context.batchEntries += 1;
+      if (perPayment) {
+        const split = splitPayments(details, signed, entryMark);
+        if (split.payments) {
+          context.splitRows += split.payments.length - 1;
+          for (const payment of split.payments) {
+            const words = paymentWords(payment.detail, payment.mark, reversal);
+            const row = Object.assign({}, transaction);
+            row.amount = payment.amount;
+            row.description = words.texts.concat(note ? [note] : []).join(' ');
+            row.counterparty = words.name;
+            row.reference = words.endToEnd || textAt(payment.detail, 'Refs/AcctSvcrRef') || entryReference;
+            // The bank reference of the booking, so that its rows can be put together again.
+            if (entryReference) row.batchReference = entryReference;
+            row.other = leaves(entry, ['TxDtls']).concat(leaves(payment.detail, [], 'NtryDtls/TxDtls'));
+            statement.transactions.push(row);
+          }
+          return;
+        }
+        const total = amountText(signed.value, signed.currency) + ' ' + signed.currency;
+        const why = NOT_SPLIT[split.reason];
+        context.warn(entry.line, 'The batch booking of ' + total + ' could not be split into payments: ' + why[1] + '. It stays one row.',
+          why[0], { total: total });
+      }
+    }
+
+    const texts = [];
+    const names = [];
+    const references = [];
+    for (const detail of details) {
+      const words = paymentWords(detail, entryMark, reversal);
+      if (words.name && names.indexOf(words.name) < 0) names.push(words.name);
+      for (const part of words.texts) texts.push(part);
+      if (words.endToEnd) references.push(words.endToEnd);
+    }
+    if (note) texts.push(note);
+    transaction.description = texts.join(' ');
+    transaction.counterparty = names.join('; ');
+    transaction.reference = (references.length === 1 ? references[0] : '') || entryReference || references.join('; ');
     if (details.length > 1) transaction.batchCount = details.length;
     transaction.other = leaves(entry, []);
     statement.transactions.push(transaction);
@@ -1468,7 +1547,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     }
   }
 
-  function parseCamt(tree, context) {
+  function parseCamt(tree, context, batchRows) {
     const kinds = { BkToCstmrStmt: ['Stmt', 'camt.053'], BkToCstmrAcctRpt: ['Rpt', 'camt.052'], BkToCstmrDbtCdtNtfctn: ['Ntfctn', 'camt.054'] };
     let format = '';
     const messages = [];
@@ -1480,6 +1559,9 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     }
     for (const pair of messages) {
       format = pair[1][1];
+      // "auto" is one row per payment for camt.054 only: camt.052 and camt.053 rows match the bank's own statement.
+      const perPayment = batchRows === 'payment' || batchRows === 'auto' && format === 'camt.054';
+      if (perPayment) context.askedPerPayment = true;
       for (const node of children(pair[0], pair[1][0])) {
         const statement = newStatement(context, node.line);
         const account = at(node, 'Acct');
@@ -1496,7 +1578,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
         }
         const seen = new Set();
         for (const entry of children(node, 'Ntry')) {
-          camtEntry(entry, statement, context);
+          camtEntry(entry, statement, context, perPayment);
           if (textAt(entry, 'AcctSvcrRef')) {
             const whole = JSON.stringify(entry, function (key, value) { return key === 'line' ? undefined : value; });
             if (seen.has(whole)) context.warn(entry.line, 'Two entries are the same in every field, bank reference included; the file may repeat one.');
@@ -2730,7 +2812,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     if (kind === 'mt') {
       format = parseMT(text, context);
     } else if (kind === 'xml') {
-      format = parseCamt(parseXML(text.replace(/^\s+/, '')), context);
+      format = parseCamt(parseXML(text.replace(/^\s+/, '')), context, (options || {}).batchRows);
     } else if (kind === 'ofx-xml' || kind === 'ofx-sgml') {
       format = parseOFX(ofxTree(text, kind, context), context, marked());
     } else if (kind === 'bai2') {
@@ -2764,10 +2846,22 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     'Description': ['text', 60, function (s, t) { return t.description; }],
     'Counterparty': ['text', 30, function (s, t) { return t.counterparty; }],
     'Reference': ['text', 24, function (s, t) { return t.reference; }],
+    'Batch reference': ['text', 24, function (s, t) { return t.batchReference || ''; }],
     'Bank code': ['text', 14, function (s, t) { return t.bankCode; }],
     'Status': ['text', 10, function (s, t) { return t.status; }],
     'Source line': ['number', 11, function (s, t) { return String(t.line); }]
   };
+
+  const BATCH_COLUMN = 'Batch reference';
+
+  // The chosen columns, with the bank reference of the booking beside "Reference" when a row is one payment of a booking.
+  function columnsFor(result, names) {
+    const chosen = (names || COLUMNS).slice();
+    const at = chosen.indexOf('Reference');
+    const split = result.statements.some(function (s) { return s.transactions.some(function (t) { return t.batchReference; }); });
+    if (split && at >= 0 && chosen.indexOf(BATCH_COLUMN) < 0) chosen.splice(at + 1, 0, BATCH_COLUMN);
+    return chosen;
+  }
 
   // The values of the chosen columns, one row for each transaction, as text.
   function rows(result, names) {
@@ -2798,7 +2892,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       if (value.indexOf(settings.separator) >= 0 || /["\r\n]|^ | $/.test(value)) return '"' + value.replace(/"/g, '""') + '"';
       return value;
     }
-    const names = settings.columns || COLUMNS;
+    const names = columnsFor(result, settings.columns);
     const lines = [names.map(quote).join(settings.separator)];
     for (const row of rows(result, names)) {
       lines.push(row.map(function (value, column) {
@@ -2931,7 +3025,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
   }
 
   function toXLSX(result, options) {
-    const names = (options && options.columns) || COLUMNS;
+    const names = columnsFor(result, options && options.columns);
     const transactions = rows(result, names).map(function (row) {
       return row.map(function (value, i) { return [COLUMN_DATA[names[i]][0], value]; });
     });
@@ -2989,7 +3083,8 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     return zip(files);
   }
 
-  const api = { parse: parse, toCSV: toCSV, toXLSX: toXLSX, toJSON: toJSON, rows: rows, zip: zip, columns: Object.keys(COLUMN_DATA), ignored: IGNORED };
+  const api = { parse: parse, toCSV: toCSV, toXLSX: toXLSX, toJSON: toJSON, rows: rows, columnsFor: columnsFor, zip: zip,
+    columns: Object.keys(COLUMN_DATA).filter(function (name) { return name !== BATCH_COLUMN; }), ignored: IGNORED };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.StatementCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -3008,9 +3103,13 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
   const STORE_KEY = 'statement-file-converter:' + PAGE.slug;
 
   const core = globalThis.StatementCore;
+  // Only the paid file holds polish_letters.js for this code; the Polish page of the site has its own.
+  // Asked when used: the paid file holds that code after this one.
+  const polishLetters = function () { return FREE ? null : globalThis.PolishLetters; };
 
   const TEXTS = {
     en: {
+      batchLabel: 'Batch bookings', batchPayment: 'One row per payment', batchBooking: 'One row per booking', lettersLabel: 'Polish letters', lettersFile: 'As the program reads it', lettersSure: 'Read as {name}.', lettersUnsure: 'The bytes do not settle the character set; read as {name}. Check the names and change it if needed.', lettersPicked: 'Chosen by you: {name}.', lettersKept: 'Read as before. For a Polish file, choose its character set here.', w_batchAmount: 'The batch booking of {total} could not be split into payments: a payment of it states no readable amount. It stays one row.', w_batchCurrency: 'The batch booking of {total} could not be split into payments: a payment of it is in another currency than the booking. It stays one row.', w_batchSum: 'The batch booking of {total} could not be split into payments: its payments do not add up to the booked amount. It stays one row.',
       title: 'Statement file converter', lead: 'Bank statement files to one table. Nothing is sent anywhere: the files stay on this computer.',
       drop: 'Drop statement files or a folder here', dropOne: 'Drop one statement file here', choose: 'Choose files', chooseOne: 'Choose a file', folder: 'Choose folder', clear: 'Remove all',
       formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. No PDF.',
@@ -3047,6 +3146,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       reading: 'Reading {name} ...', same: 'Same content as {name}; not added again.', result: 'Result', failed: 'Not converted'
     },
     de: {
+      batchLabel: 'Sammelbuchungen', batchPayment: 'Eine Zeile je Zahlung', batchBooking: 'Eine Zeile je Buchung', lettersLabel: 'Polnische Buchstaben', lettersFile: 'So wie das Programm liest', lettersSure: 'Als {name} gelesen.', lettersUnsure: 'Die Bytes legen den Zeichensatz nicht fest; als {name} gelesen. Bitte die Namen prüfen und bei Bedarf ändern.', lettersPicked: 'Von Ihnen gewählt: {name}.', lettersKept: 'Wie bisher gelesen. Bei einer polnischen Datei hier den Zeichensatz wählen.', w_batchAmount: 'Die Sammelbuchung über {total} konnte nicht in Zahlungen aufgeteilt werden: Eine Zahlung nennt keinen lesbaren Betrag. Sie bleibt eine Zeile.', w_batchCurrency: 'Die Sammelbuchung über {total} konnte nicht in Zahlungen aufgeteilt werden: Eine Zahlung lautet auf eine andere Währung als die Buchung. Sie bleibt eine Zeile.', w_batchSum: 'Die Sammelbuchung über {total} konnte nicht in Zahlungen aufgeteilt werden: Die Zahlungen ergeben zusammen nicht den gebuchten Betrag. Sie bleibt eine Zeile.',
       title: 'Kontoauszugsdateien umwandeln', lead: 'Kontoauszugsdateien in eine Tabelle. Nichts wird gesendet: die Dateien bleiben auf diesem Computer.',
       drop: 'Dateien oder einen Ordner hier ablegen', dropOne: 'Eine Datei hier ablegen', choose: 'Dateien wählen', chooseOne: 'Datei wählen', folder: 'Ordner wählen', clear: 'Alle entfernen',
       formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. Kein PDF.',
@@ -3083,6 +3183,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       reading: 'Lese {name} ...', same: 'Gleicher Inhalt wie {name}; nicht erneut hinzugefügt.', result: 'Ergebnis', failed: 'Nicht umgewandelt'
     },
     es: {
+      batchLabel: 'Apuntes agrupados', batchPayment: 'Una fila por pago', batchBooking: 'Una fila por apunte', lettersLabel: 'Letras polacas', lettersFile: 'Como lo lee el programa', lettersSure: 'Leído como {name}.', lettersUnsure: 'Los bytes no determinan el juego de caracteres; se ha leído como {name}. Compruebe los nombres y cámbielo si hace falta.', lettersPicked: 'Elegido por usted: {name}.', lettersKept: 'Leído como antes. Si el archivo es polaco, elija aquí su juego de caracteres.', w_batchAmount: 'El apunte agrupado de {total} no se pudo dividir en pagos: un pago no indica un importe legible. Queda en una fila.', w_batchCurrency: 'El apunte agrupado de {total} no se pudo dividir en pagos: un pago está en una divisa distinta de la del apunte. Queda en una fila.', w_batchSum: 'El apunte agrupado de {total} no se pudo dividir en pagos: los pagos no suman el importe asentado. Queda en una fila.',
       title: 'Convertidor de extractos bancarios', lead: 'Archivos de extracto en una sola tabla. No se envía nada: los archivos quedan en este ordenador.',
       drop: 'Suelte aquí archivos o una carpeta', dropOne: 'Suelte aquí un archivo', choose: 'Elegir archivos', chooseOne: 'Elegir un archivo', folder: 'Elegir carpeta', clear: 'Quitar todo',
       formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. Sin PDF.',
@@ -3119,6 +3220,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       reading: 'Leyendo {name} ...', same: 'Mismo contenido que {name}; no se ha añadido otra vez.', result: 'Resultado', failed: 'No convertido'
     },
     nl: {
+      batchLabel: 'Batchboekingen', batchPayment: 'Eén regel per betaling', batchBooking: 'Eén regel per boeking', lettersLabel: 'Poolse letters', lettersFile: 'Zoals het programma leest', lettersSure: 'Gelezen als {name}.', lettersUnsure: 'De bytes leggen de tekenset niet vast; gelezen als {name}. Controleer de namen en wijzig zo nodig.', lettersPicked: 'Door u gekozen: {name}.', lettersKept: 'Gelezen zoals voorheen. Kies hier de tekenset als het een Pools bestand is.', w_batchAmount: 'De batchboeking van {total} kon niet in betalingen worden gesplitst: een betaling noemt geen leesbaar bedrag. Het blijft één regel.', w_batchCurrency: 'De batchboeking van {total} kon niet in betalingen worden gesplitst: een betaling staat in een andere valuta dan de boeking. Het blijft één regel.', w_batchSum: 'De batchboeking van {total} kon niet in betalingen worden gesplitst: de betalingen tellen niet op tot het geboekte bedrag. Het blijft één regel.',
       title: 'Bankafschriftbestanden omzetten', lead: 'Afschriftbestanden in één tabel. Er wordt niets verzonden: de bestanden blijven op deze computer.',
       drop: 'Zet hier bestanden of een map neer', dropOne: 'Zet hier één bestand neer', choose: 'Bestanden kiezen', chooseOne: 'Bestand kiezen', folder: 'Map kiezen', clear: 'Alles verwijderen',
       formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. Geen PDF.',
@@ -3155,6 +3257,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       reading: '{name} wordt gelezen ...', same: 'Zelfde inhoud als {name}; niet opnieuw toegevoegd.', result: 'Resultaat', failed: 'Niet omgezet'
     },
     fr: {
+      batchLabel: 'Écritures groupées', batchPayment: 'Une ligne par paiement', batchBooking: 'Une ligne par écriture', lettersLabel: 'Lettres polonaises', lettersFile: 'Comme le programme le lit', lettersSure: 'Lu en {name}.', lettersUnsure: 'Les octets ne fixent pas le jeu de caractères ; lu en {name}. Vérifiez les noms et changez-le au besoin.', lettersPicked: 'Choisi par vous : {name}.', lettersKept: 'Lu comme auparavant. Pour un fichier polonais, choisissez ici son jeu de caractères.', w_batchAmount: 'L’écriture groupée de {total} n’a pas pu être divisée en paiements : un paiement n’indique pas de montant lisible. Elle reste sur une ligne.', w_batchCurrency: 'L’écriture groupée de {total} n’a pas pu être divisée en paiements : un paiement est dans une autre devise que l’écriture. Elle reste sur une ligne.', w_batchSum: 'L’écriture groupée de {total} n’a pas pu être divisée en paiements : les paiements ne font pas le montant comptabilisé. Elle reste sur une ligne.',
       title: 'Convertisseur de relevés bancaires', lead: 'Des fichiers de relevé vers un seul tableau. Rien n’est envoyé : les fichiers restent sur cet ordinateur.',
       drop: 'Déposez ici des fichiers ou un dossier', dropOne: 'Déposez ici un fichier', choose: 'Choisir des fichiers', chooseOne: 'Choisir un fichier', folder: 'Choisir un dossier', clear: 'Tout retirer',
       formats: 'MT940, MT942, camt.052/.053/.054, BAI2, OFX, QFX, QBO, Norma 43, CODA, QIF. Pas de PDF.',
@@ -3250,6 +3353,9 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
   const loaded = [];
   let sortColumn = '';
   let sortDirection = 1;
+  // '' is the default of each file. Not stored: a choice made for one file must not change a later statement unseen.
+  let batchChoice = '';
+  let lettersChoice = '';
 
   function make(tag, content, className) {
     const node = document.createElement(tag);
@@ -3301,14 +3407,19 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
   }
 
   function readOptions() {
-    return { dateOrder: chosen.qifDate || '', decimalMark: chosen.qifMark || '' };
+    return { dateOrder: chosen.qifDate || '', decimalMark: chosen.qifMark || '', batchRows: batchChoice || 'auto' };
   }
 
   function read(entry) {
     delete entry.result;
     delete entry.error;
     try {
-      entry.result = core.parse(entry.bytes, entry.name, readOptions());
+      let bytes = entry.bytes;
+      if (polishLetters()) {
+        entry.letters = polishLetters().paid(entry.bytes, lettersChoice);
+        bytes = entry.letters.bytes;
+      }
+      entry.result = core.parse(bytes, entry.name, readOptions());
     } catch (error) {
       entry.error = error.message;
     }
@@ -3488,8 +3599,9 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
   }
 
   function renderTable() {
-    const names = columns();
-    const all = core.rows(combined(converted()), names);
+    const everything = combined(converted());
+    const names = core.columnsFor(everything, columns());
+    const all = core.rows(everything, names);
     const wanted = element('search').value.trim().toLowerCase();
     let found = all.map(function (raw) {
       return { raw: raw, shown: raw.map(function (value, i) { return shownValue(names[i], value); }) };
@@ -3548,11 +3660,34 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     }
   }
 
+  function renderBatchChoice() {
+    const batches = converted().map(function (entry) { return entry.result.batches; }).filter(Boolean);
+    element('batch-bar').hidden = !batches.length;
+    element('batch-payment').checked = batches.length > 0 && batches.every(function (one) { return one.perPayment; });
+    element('batch-booking').checked = batches.length > 0 && batches.every(function (one) { return !one.perPayment; });
+  }
+
+  function renderLetters() {
+    if (!polishLetters()) return;
+    const entry = converted().find(function (one) { return one.letters.shown; });
+    element('letters-bar').hidden = !entry;
+    if (!entry) return;
+    const letters = entry.letters;
+    let words = 'lettersKept';
+    if (lettersChoice && lettersChoice !== 'file') words = 'lettersPicked';
+    else if (letters.charset !== 'file') words = letters.sure ? 'lettersSure' : 'lettersUnsure';
+    element('letters').value = letters.charset;
+    element('letters-note').textContent = text(words, { name: polishLetters().names[letters.charset] });
+    element('letters-note').className = letters.sure ? 'quiet' : 'bad';
+  }
+
   function render() {
     const any = loaded.length > 0;
     element('results').hidden = !any;
     element('clear').hidden = !any;
     element('qif-options').hidden = !loaded.some(function (entry) { return /\.qif$/i.test(entry.name) || (entry.result && entry.result.format === 'QIF'); });
+    renderBatchChoice();
+    renderLetters();
     renderFiles();
     renderWarnings();
     renderTable();
@@ -3685,8 +3820,22 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     });
     element('clear').addEventListener('click', function () {
       loaded.length = 0;
+      batchChoice = '';
+      lettersChoice = '';
       render();
     });
+    for (const id of ['batch-payment', 'batch-booking']) {
+      element(id).addEventListener('change', function (event) {
+        batchChoice = event.target.value;
+        reread();
+      });
+    }
+    if (!FREE) {
+      element('letters').addEventListener('change', function (event) {
+        lettersChoice = event.target.value;
+        reread();
+      });
+    }
     choose('language', 'language', function () { translate(); render(); });
     choose('date-form', 'date', render);
     choose('decimal-mark', 'decimal', render);
