@@ -5,12 +5,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qoj7iOcrdZzlbE2aPA+ZAd42hiWJl471RxnbHjDpbk0=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fichier CODA (relevé bancaire belge) vers Excel : ouvrir et lire, gratuit</title>
-<meta name="description" content="Lire un fichier CODA d&#x27;une banque belge et l&#x27;exporter en CSV pour Excel, dans le navigateur, sans envoi du fichier.">
+<meta name="description" content="Lire un fichier CODA (KBC, Belfius) et l&#x27;exporter en CSV pour Excel, dans le navigateur, sans envoi du fichier.">
 <link rel="canonical" href="https://plainkitbin.com/coda-vers-excel.html">
 <link rel="alternate" hreflang="nl" href="https://plainkitbin.com/coda-naar-excel.html">
 <link rel="alternate" hreflang="fr" href="https://plainkitbin.com/coda-vers-excel.html">
 <link rel="icon" href="data:,">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "Lire un fichier CODA d'une banque belge et l'exporter en CSV pour Excel, dans le navigateur, sans envoi du fichier.", "inLanguage": "fr", "name": "Ouvrir un fichier CODA (relev\u00e9 bancaire belge) dans Excel", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/coda-vers-excel.html"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "Lire un fichier CODA (KBC, Belfius) et l'exporter en CSV pour Excel, dans le navigateur, sans envoi du fichier.", "inLanguage": "fr", "name": "Ouvrir un fichier CODA (relev\u00e9 bancaire belge) dans Excel", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/coda-vers-excel.html"}</script>
 <style>
 :root {
   color-scheme: light dark;
@@ -225,6 +225,25 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <table id="transactions"><thead><tr id="head-row"></tr></thead><tbody id="rows"></tbody></table>
 </div>
 </div>
+</section>
+<section id="banks">
+<h2>Ouvrir un fichier CODA KBC ou Belfius dans Excel</h2>
+<p>Récupérez le fichier CODA auprès de votre banque, choisissez-le dans le cadre ci-dessus et enregistrez le tableau en CSV pour Excel. Voici ce que les banques indiquent elles-mêmes.</p>
+<h3>KBC</h3>
+<ul>
+<li>Pour qui: comptes professionnels</li>
+<li>Où obtenir le fichier: KBC livre des fichiers CODA chaque jour ouvrable bancaire, notamment par KBC-Online for Business ou KBC@Isabel. Le CODA se télécharge aussi dans KBC Reach.</li>
+<li>Historique: dans KBC Reach, les infocomptes sont disponibles pendant 24 mois</li>
+<li>Coût: la fourniture des fichiers CODA est facturée par trimestre</li>
+<li>Source: <a href="https://www.kbc.be/entreprendre/fr/produits/payer-et-etre-paye/infocomptes/coda.html">page de KBC</a>, <a href="https://www.kbc.be/commercial-banking/fr/produit/services-paiements/faq.html">questions fréquentes de KBC</a></li>
+</ul>
+<h3>Belfius</h3>
+<ul>
+<li>Pour qui: les professionnels</li>
+<li>Où obtenir le fichier: Les extraits de compte codifiés CODA, via Belfius Direct Net pour les professionnels, Belfius Secure EDI ou Isabel.</li>
+<li>Coût: forfait mensuel de 8 EUR (hors TVA) par compte de paiement ; gratuit pour les comptes d’épargne et certains types de compte spécifiques</li>
+<li>Source: <a href="https://www.belfius.be/professional/fr/banque-par-vous-meme/services/reporting-coda/index.aspx">page de Belfius</a></li>
+</ul>
 </section>
 <h2>Vérifiez que votre fichier CODA ne part nulle part</h2>
 <p>Une fois la page chargée, coupez internet puis choisissez le fichier : le tableau apparaît quand même. L&#x27;onglet Réseau des outils de développement ne montre aucune nouvelle requête.</p>
