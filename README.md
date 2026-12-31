@@ -19,6 +19,7 @@ The French CFONB 120 page has a reader of its own: it checks the balances and ex
 | Norma 43 | [Norma 43 a Excel](https://plainkitbin.com/norma-43-a-excel.html?d=github) | [Norma 43 codes (Spanish)](https://plainkitbin.com/norma-43-conceptos.html?d=github) | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 | CODA | [CODA naar Excel](https://plainkitbin.com/coda-naar-excel.html?d=github) | [CODA codes (Dutch)](https://plainkitbin.com/coda-transactiecodes.html?d=github) · [CODA codes (French)](https://plainkitbin.com/coda-codes-operations.html?d=github) | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 | CFONB 120 | [Relevé CFONB 120 vers Excel](https://plainkitbin.com/cfonb-120-en-excel.html?d=github) | none | [button on the page](https://plainkitbin.com/cfonb-120-en-excel.html?d=github) |
+| Zengin (全銀) | [全銀フォーマットをExcelに変換](https://plainkitbin.com/zengin-excel-henkan.html?d=github) | none | [button on the page](https://plainkitbin.com/zengin-excel-henkan.html?d=github) |
 | camt.054 | [camt.054 in Excel](https://plainkitbin.com/camt054-in-excel-umwandeln.html?d=github) | none | [button on the page](https://plainkitbin.com/camt054-in-excel-umwandeln.html?d=github) |
 | MT940 (Polish) | [MT940 do Excela](https://plainkitbin.com/mt940-do-excela.html?d=github) | [MT940 codes](https://plainkitbin.com/mt940-transaction-codes.html?d=github) | [button on the page](https://plainkitbin.com/mt940-do-excela.html?d=github) |
 

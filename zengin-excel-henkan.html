@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zOiyqlsklmVJcrvi3oSH/M7SrqtLI0kGXV0hsm0jsfI=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-OfCmmZuNEbKUVR2yMDBzaZmeePrphTXFD3LzbX5c83A='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全銀フォーマット（全銀協規定形式）をExcel・CSVに変換｜入出金取引明細・振込入金通知</title>
+<meta name="description" content="全銀協規定形式の入出金取引明細と振込入金通知を、ブラウザの中で表にしてCSVに変換します。ファイルは送信されません。無料です。">
+<link rel="canonical" href="https://plainkitbin.com/zengin-excel-henkan.html">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "\u5168\u9280\u5354\u898f\u5b9a\u5f62\u5f0f\u306e\u5165\u51fa\u91d1\u53d6\u5f15\u660e\u7d30\u3068\u632f\u8fbc\u5165\u91d1\u901a\u77e5\u3092\u3001\u30d6\u30e9\u30a6\u30b6\u306e\u4e2d\u3067\u8868\u306b\u3057\u3066CSV\u306b\u5909\u63db\u3057\u307e\u3059\u3002\u30d5\u30a1\u30a4\u30eb\u306f\u9001\u4fe1\u3055\u308c\u307e\u305b\u3093\u3002\u7121\u6599\u3067\u3059\u3002", "inLanguage": "ja", "name": "\u5168\u9280\u30d5\u30a9\u30fc\u30de\u30c3\u30c8\u306e\u30d5\u30a1\u30a4\u30eb\u3092Excel\u3067\u958b\u304f", "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/zengin-excel-henkan.html"}</script>
+<style>
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: 1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.drop {
+  border: 2px dashed currentColor;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0.75rem 0;
+}
+
+.drop .bar {
+  justify-content: center;
+}
+
+button,
+select,
+input[type="search"] {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+}
+
+:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #8888;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+td {
+  min-width: 4rem;
+}
+
+/* A browser may break a line after a hyphen, inside a date or a file name. So the tables of the tool stay on one
+   line per row and scroll sideways in their own frame. */
+#files th,
+#files td,
+#transactions td {
+  white-space: nowrap;
+}
+
+/* On a narrow screen the list scrolls in its own frame, so the file name at the start of a line stays whole. */
+#warning-list li {
+  min-width: 34rem;
+}
+
+th button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.good::before {
+  content: "\2713\00a0";
+}
+
+.bad {
+  font-weight: bold;
+}
+
+.bad::before {
+  content: "\26a0\00a0";
+}
+
+#warning-list {
+  overflow-x: auto;
+  padding-left: 1.25rem;
+}
+
+/* A list that scrolls keeps its margins even when it is empty. */
+#warning-list:empty {
+  display: none;
+}
+
+#column-choice label {
+  white-space: nowrap;
+}
+
+.quiet {
+  opacity: 0.8;
+}
+
+h1 { line-height: 1.15; }
+main > section, main > p, main > ul, main > h2, main > h3, main > nav { max-width: 60rem; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.compare > div { min-width: 0; }
+pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8rem; }
+#tool { max-width: none; }
+#files th, #files td { min-width: 6rem; }
+#files td:last-child { min-width: 12rem; }
+.compare th, .compare td { white-space: nowrap; }
+.sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
+@media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+
+#drop { border: 2px dashed #8888; border-radius: 0.5rem; padding: 1rem; }
+#drop.over { border-color: #075985; }
+#rows-table { max-height: 30rem; }
+#rows-table th, #rows-table td { white-space: nowrap; }
+#problems code { white-space: pre-wrap; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+<h1>全銀フォーマットのファイルをExcelで開く</h1>
+<p>銀行からダウンロードした全銀協規定形式のファイルは、そのままExcelで開くと読みにくい形になります。下にファイルを置くと、入出金取引明細や振込入金通知を表にして、Excelで開けるCSVに変換できます。</p>
+<section id="tool" aria-label="全銀フォーマットのファイルをExcelで開く">
+<div id="drop">
+<p><label for="pick">全銀フォーマットのファイルを選ぶ</label> <input type="file" id="pick"></p>
+<p>この枠の中にファイルをドラッグしても開けます。</p>
+<div class="bar"><button type="button" id="sample">架空のサンプルで試す</button></div>
+</div>
+<p id="status" role="status"></p>
+<div class="bar" id="calendar-bar" hidden>
+<label>日付の年の読み方 <select id="calendar"><option value="">自動</option><option value="wareki">和暦（令和・平成）</option><option value="seireki">西暦</option></select></label>
+<span id="calendar-note" role="status"></span>
+</div>
+<ul id="statements"></ul>
+<h2 id="problems-title" hidden>確認が必要な行</h2>
+<ul id="problems"></ul>
+<div class="bar"><button type="button" id="download" hidden>Excel用のCSVをダウンロード</button></div>
+<div class="scroll" tabindex="0" id="rows-table" hidden><table id="rows"></table></div>
+</section>
+<h2>ファイルはお使いのコンピューターから外に出ません</h2>
+<p>ファイルはブラウザの中で読み取り、どこにも送りません。ページを開いたあとにインターネットの接続を切ってからファイルを選んでも、変換できます。</p>
+<h2>架空のサンプルで見る</h2>
+<p>架空の口座の12月分です。振込の入金が2件と、電気料金の出金が1件あります。上が元のファイル、下（または右）が表にしたものです。</p>
+<div class="compare"><div><pre tabindex="0">10300812250812010812259999ﾐﾎﾝｷﾞﾝｺｳ       999ﾚｲﾀﾞｲｼﾃﾝ       00010000000000ｻﾝﾌﾟﾙｼﾖｳﾃﾝ(ｶ                            1100000000500000                                                                       
+200000001081204081204111000000120000000000000000                                 ﾃｽﾄｼﾖｳｼﾞ(ｶ                                                                                                             
+200000002081210081210218000000033000000000000000                                                                                                               ﾃﾞﾝｷﾘﾖｳｷﾝ                                
+200000003081218081218111000000045000000000000000                                 ｶｸｳｺｳｷﾞﾖｳ(ｶ                                                                                                            
+8000002000000016500000000100000000330001000000006320000000003                                                                                                                                           
+9000000000600001                                                                                                                                                                                        
+</pre></div><div>
+<div class="scroll" tabindex="0"><table><thead><tr>
+<th>勘定日</th>
+<th>入払区分</th>
+<th>取引区分</th>
+<th>入金額</th>
+<th>出金額</th>
+<th>残高（計算）</th>
+<th>振込依頼人名・契約者番号</th>
+<th>摘要</th>
+</tr></thead><tbody>
+<tr><td>2026-12-04</td><td>入金</td><td>振込</td><td>120000</td><td></td><td>620000</td><td>ﾃｽﾄｼﾖｳｼﾞ(ｶ</td><td></td></tr>
+<tr><td>2026-12-10</td><td>出金</td><td>その他</td><td></td><td>33000</td><td>587000</td><td></td><td>ﾃﾞﾝｷﾘﾖｳｷﾝ</td></tr>
+<tr><td>2026-12-18</td><td>入金</td><td>振込</td><td>45000</td><td></td><td>632000</td><td>ｶｸｳｺｳｷﾞﾖｳ(ｶ</td><td></td></tr>
+</tbody></table></div>
+</div></div>
+<p>取引前残高500,000円に、入金120,000円と45,000円を足し、出金33,000円を引くと、取引後残高の632,000円になります。</p>
+<h2>レコードの種類（行の最初の1文字）</h2>
+<div class="scroll" tabindex="0"><table><thead><tr><th>最初の1文字</th><th>内容</th></tr></thead><tbody>
+<tr><td><code>1</code></td><td>ヘッダ。ファイルの種類、作成日、銀行と口座を書いた行です。入出金取引明細では取引前残高もあります。</td></tr>
+<tr><td><code>2</code></td><td>データ。取引1件、または振込入金1件ごとの行です。</td></tr>
+<tr><td><code>8</code></td><td>トレーラ。件数と合計金額の行です。入出金取引明細では取引後残高もあります。</td></tr>
+<tr><td><code>9</code></td><td>エンド。ファイルの終わりを示す行です。</td></tr>
+</tbody></table></div>
+<h2>Excelで1つのセルにまとまってしまう理由</h2>
+<h3>区切りの記号がありません</h3>
+<p>全銀フォーマットは、カンマやタブで区切るのではなく、何文字目から何文字目までが日付、金額、という形で位置が決まっています。そのためExcelは項目に分けられず、1行が丸ごと1つのセルに入ります。</p>
+<h3>改行がないファイルもあります</h3>
+<p>改行のないファイルは、200バイトごとに区切って読みます。</p>
+<h3>カタカナが文字化けすることがあります</h3>
+<p>このページは半角カタカナをShift_JIS（JIS）として読みます。CSVには、日本語版のExcelが文字コードを判別するための印を付けます。</p>
+<h3>年が2桁しかありません</h3>
+<p>日付の年は2桁です。和暦か西暦かを画面に表示し、切り替えられるようにしています。</p>
+<h2>残高と合計の確認</h2>
+<p>入出金取引明細では、取引前残高に入出金を足し引きして、取引後残高と一致するかを確かめます。振込入金通知では、件数と合計金額がトレーラと一致するかを確かめます。合わないときや、読めない行があるときは、行の番号と一緒に表示します。</p>
+<h2>このページでできないこと</h2>
+<ul>
+<li>総合振込、給与振込、賞与振込、口座振替の依頼ファイルは変換しません。</li>
+<li>種別コードが03（入出金取引明細）と01（振込入金通知）以外のファイルは読みません。</li>
+<li>1行が200バイトではない銀行独自の形式、EBCDICコード、切り替え記号のあるJISコードは読みません。</li>
+<li>出力はCSVです。.xlsxファイルは作りません。</li>
+<li>CSVをExcelで開くと、口座番号などの先頭の0が消えることがあります。</li>
+<li>会計ソフトへの登録はしません。</li>
+</ul>
+<h2>形式の説明を公開している銀行の例</h2>
+<ul>
+<li><strong>山梨中央銀行</strong>：データ伝送サービスの入出金明細の資料に「全銀協規定フォーマット」の「ヘッダレコード（200バイト）」が示されています。 <a href="https://www.yamanashibank.co.jp/files/Biz_format_09.pdf">資料（山梨中央銀行）</a></li>
+<li><strong>三井住友銀行</strong>：SMBCマルチバンク資金移動の資料に「入出金明細照会結果ファイル(全銀形式)」が示されています。 <a href="https://www.smbc.co.jp/hojin/eb/multiaccount/manual/resources/pdf/format.pdf">資料（三井住友銀行）</a></li>
+</ul>
+<p>銀行やサービスによって中身が少し違うことがあります。ご利用の銀行の資料もご確認ください。PlainKitBinはこれらの銀行と関係ありません。</p>
+<nav class="sisters" aria-label="ほかの変換ページ">
+<a href="cfonb-120-en-excel.html">CFONB 120（フランス語）</a>
+<a href="camt053-to-excel.html">camt.053（英語）</a>
+<a href="mt940-to-excel.html">MT940（英語）</a>
+<a href="bank-statement-sample-files.html">サンプルファイル（英語）</a>
+<a href="index.html">PlainKitBin</a>
+</nav>
+<p>このページはAIの支援を受けて作成し、人の監督のもとで公開しています。</p>
+<p class="visit-note">このページはCookieを使わずに訪問数を数えています（GoatCounter）。 開いたファイルは送信されません。</p>
+</main>
+<script>
+const PAGE = {"sample": "10300812250812010812259999\u00d0\u00ce\u00dd\u00b7\u00de\u00dd\u00ba\u00b3       999\u00da\u00b2\u00c0\u00de\u00b2\u00bc\u00c3\u00dd       00010000000000\u00bb\u00dd\u00cc\u00df\u00d9\u00bc\u00d6\u00b3\u00c3\u00dd(\u00b6                            1100000000500000                                                                       \r\n200000001081204081204111000000120000000000000000                                 \u00c3\u00bd\u00c4\u00bc\u00d6\u00b3\u00bc\u00de(\u00b6                                                                                                             \r\n200000002081210081210218000000033000000000000000                                                                                                               \u00c3\u00de\u00dd\u00b7\u00d8\u00d6\u00b3\u00b7\u00dd                                \r\n200000003081218081218111000000045000000000000000                                 \u00b6\u00b8\u00b3\u00ba\u00b3\u00b7\u00de\u00d6\u00b3(\u00b6                                                                                                            \r\n8000002000000016500000000100000000330001000000006320000000003                                                                                                                                           \r\n9000000000600001                                                                                                                                                                                        \r\n", "sampleName": "sample-zengin.txt"};
+(function (root) {
+  'use strict';
+
+  var RECORD_LENGTH = 200;
+  var END_OF_FILE_BYTE = 0x1a;
+  var CARRIAGE_RETURN = 0x0d;
+  var LINE_FEED = 0x0a;
+  // Switching marks of 7 bit JIS (ESC, shift out, shift in). Their bytes would move every position.
+  var SWITCH_BYTES = [0x1b, 0x0e, 0x0f];
+  var EBCDIC_DIGIT_ONE = 0xf1;
+  // 令和 1 is 2019 and starts on 1 May; 平成 1 is 1989.
+  var REIWA_BASE = 2018;
+  var HEISEI_BASE = 1988;
+  var REIWA_FIRST_DAY = '2019-05-01';
+  var WESTERN_BASE = 2000;
+
+  var STATEMENT_KIND = '03';
+  var NOTICE_KIND = '01';
+  var PAYMENT_KINDS = { '11': '給与振込', '12': '賞与振込', '21': '総合振込', '71': '給与振込', '72': '賞与振込', '91': '預金口座振替' };
+  var KIND_NAMES = { '01': '振込入金通知', '03': '入出金取引明細' };
+  var ACCOUNT_TYPES = { '1': '普通', '2': '当座', '4': '貯蓄', '9': 'その他' };
+  var TRANSACTION_KINDS = {
+    '10': '現金', '11': '振込', '12': '他店券入金', '13': '交換', '14': '振替', '18': 'その他', '19': '訂正'
+  };
+  var CORRECTION_KIND = '19';
+  var BILL_KINDS = { '1': '小切手', '2': '約束手形', '3': '為替手形' };
+
+  var STATEMENT_COLUMNS = ['口座番号', '預金種目', '口座名', '勘定日', '預入・払出日', '入払区分', '取引区分', '入金額', '出金額',
+    '残高（計算）', 'うち他店券金額', '振込依頼人名・契約者番号', '仕向銀行名', '仕向店名', '摘要', 'EDI情報', '照会番号',
+    '手形・小切手', '手形・小切手番号', '交換呈示日', '不渡返還日', '僚店番号', '振込依頼人コード', 'レコード番号', '注意'];
+  var NOTICE_COLUMNS = ['口座番号', '預金種目', '口座名', '勘定日', '起算日', '金額', 'うち他店券金額', '取消', '振込依頼人名',
+    '仕向銀行名', '仕向店名', 'EDI情報', '振込依頼人コード', '照会番号', 'レコード番号', '注意'];
+  var NUMBER_COLUMNS = ['入金額', '出金額', '残高（計算）', 'うち他店券金額', '金額'];
+
+  // ---------------------------------------------------------------- bytes
+
+  function ascii(bytes, first, end) {
+    var text = '';
+    var i;
+    for (i = first; i < end && i < bytes.length; i += 1) text += String.fromCharCode(bytes[i]);
+    return text;
+  }
+
+  function words(bytes, first, end) {
+    var text = new TextDecoder('shift_jis').decode(bytes.subarray(first, end));
+    return text.replace(/\u0000/g, '').replace(/[ \u3000]+$/, '').replace(/^ +/, '');
+  }
+
+  function isUtf8WithKana(bytes) {
+    try {
+      return /[^\u0000-\u007f]/.test(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+    } catch (error) {
+      return false;
+    }
+  }
+
+  /* A file with line breaks is cut at the breaks; a file without them every 200 bytes. */
+  function records(bytes) {
+    var end = bytes.length;
+    while (end > 0 && bytes[end - 1] === END_OF_FILE_BYTE) end -= 1;
+    var data = bytes.subarray(0, end);
+    var found = [];
+    var broken = data.indexOf(LINE_FEED) >= 0 || data.indexOf(CARRIAGE_RETURN) >= 0;
+    var start = 0;
+    var line = 0;
+    var i;
+    if (!broken) {
+      for (start = 0; start < data.length; start += RECORD_LENGTH) {
+        line += 1;
+        found.push({ line: line, bytes: data.subarray(start, start + RECORD_LENGTH) });
+      }
+      return found;
+    }
+    for (i = 0; i <= data.length; i += 1) {
+      if (i === data.length || data[i] === LINE_FEED || data[i] === CARRIAGE_RETURN) {
+        line += 1;
+        if (i > start) found.push({ line: line, bytes: data.subarray(start, i) });
+        if (data[i] === CARRIAGE_RETURN && data[i + 1] === LINE_FEED) i += 1;
+        start = i + 1;
+      }
+    }
+    return found;
+  }
+
+  /* One plain sentence when this is not a file the page reads, else an empty string. */
+  function refusal(bytes) {
+    if (bytes.length === 0) return 'ファイルが空です。';
+    var head = ascii(bytes, 0, 3);
+    var start = ascii(bytes, 0, RECORD_LENGTH);
+    if (head.slice(0, 2) === 'PK') return 'これはExcelやZIPのファイルです。銀行からダウンロードしたテキストのままのファイルを選んでください。';
+    if (head === '{1:' || /(^|\n):20:/.test(start)) {
+      return 'これはMT940のファイルです。全銀フォーマットではないので、このページでは変換しません。';
+    }
+    var firstLine = start.split(/\r|\n/)[0];
+    if (/^01/.test(firstLine) && (firstLine.length === 120 || (bytes.length % 120 === 0 && firstLine.length > 120))) {
+      return 'これはCFONB 120のファイルのようです。全銀フォーマットではないので、このページでは変換しません。';
+    }
+    if (bytes[0] === EBCDIC_DIGIT_ONE) return 'EBCDICコードのファイルには対応していません。JISコードで出力してください。';
+    var i;
+    for (i = 0; i < SWITCH_BYTES.length; i += 1) {
+      if (bytes.indexOf(SWITCH_BYTES[i]) >= 0) {
+        return '切り替え記号のあるJISコードには対応していません。Shift_JIS（8ビットの半角カナ）で出力してください。';
+      }
+    }
+    if (head.charAt(0) !== '1') return '全銀フォーマットのファイルではないようです。1行目がヘッダ（1で始まる行）ではありません。';
+    var kind = head.slice(1, 3);
+    if (PAYMENT_KINDS[kind]) {
+      return 'これは' + PAYMENT_KINDS[kind] + 'の依頼ファイルです。このページは銀行から受け取る明細と通知だけを変換します。';
+    }
+    if (!KIND_NAMES[kind]) {
+      return '種別コード「' + kind + '」のファイルには対応していません。対応は03（入出金取引明細）と01（振込入金通知）です。';
+    }
+    var list = records(bytes);
+    var fits = list.length > 0 && list[0].bytes.length === RECORD_LENGTH;
+    if (!fits && isUtf8WithKana(bytes)) {
+      return 'UTF-8で保存し直されたファイルのようです。銀行からダウンロードしたままのファイルを選んでください。';
+    }
+    if (!fits) {
+      return '1行目が200バイトではありません（' + (list.length ? list[0].bytes.length : 0)
+        + 'バイト）。このページは200バイトの全銀フォーマットだけを読みます。';
+    }
+    var mixed = list.some(function (record) {
+      var other = ascii(record.bytes, 1, 3);
+      return record.bytes[0] === 0x31 && other !== kind;
+    });
+    if (mixed) return '1つのファイルに種類の違うヘッダが混ざっています。種類ごとのファイルにしてください。';
+    return '';
+  }
+
+  // ---------------------------------------------------------------- dates
+
+  function iso(year, month, day) {
+    var date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return '';
+    return date.toISOString().slice(0, 10);
+  }
+
+  /* 和暦: 令和 when that day exists in 令和 and is not later than next year, else 平成.
+     A clearing day or a value day may lie a little ahead, so next year is still allowed. */
+  function japaneseDate(year, month, day, today) {
+    var reiwa = iso(REIWA_BASE + year, month, day);
+    if (year > 0 && reiwa >= REIWA_FIRST_DAY && REIWA_BASE + year <= Number(today.slice(0, 4)) + 1) return reiwa;
+    return iso(HEISEI_BASE + year, month, day);
+  }
+
+  function readDate(digits, calendar, today) {
+    if (!/^[0-9]{6}$/.test(digits)) return '';
+    var year = Number(digits.slice(0, 2));
+    var month = Number(digits.slice(2, 4));
+    var day = Number(digits.slice(4, 6));
+    if (calendar === 'seireki') return iso(WESTERN_BASE + year, month, day);
+    return japaneseDate(year, month, day, today);
+  }
+
+  /* The later of the two readings that is not after today. The banks' documents say 和暦, so it wins a tie. */
+  function chooseCalendar(digits, forced, today) {
+    var japanese = readDate(digits, 'wareki', today);
+    var western = readDate(digits, 'seireki', today);
+    var japaneseFits = japanese !== '' && japanese <= today;
+    var westernFits = western !== '' && western <= today;
+    var calendar = 'wareki';
+    var reason;
+    if (!japaneseFits && westernFits) calendar = 'seireki';
+    else if (japaneseFits && westernFits && western > japanese) calendar = 'seireki';
+    if (forced === 'wareki' || forced === 'seireki') {
+      return { calendar: forced, reason: '選んでいただいた読み方です。', forced: true, digits: digits };
+    }
+    if (!japanese && !western) {
+      reason = 'ファイルの作成日が読めないため、銀行の資料にある和暦で読みました。違うときは切り替えてください。';
+    } else if (calendar === 'seireki') {
+      reason = '和暦で読むと未来や遠い過去の日付になるため、西暦で読みました。違うときは切り替えてください。';
+    } else if (japaneseFits && westernFits) {
+      reason = '和暦でも西暦でも過去の日付になり、ファイルだけでは決まりません。銀行の資料にある和暦で読みました。違うときは切り替えてください。';
+    } else {
+      reason = '西暦で読むと未来の日付になるため、和暦で読みました。違うときは切り替えてください。';
+    }
+    return { calendar: calendar, reason: reason, forced: false, digits: digits };
+  }
+
+  // ---------------------------------------------------------------- reading
+
+  function todayText() {
+    var now = new Date();
+    return iso(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  }
+
+  function firstHeaderDate(list) {
+    var i;
+    for (i = 0; i < list.length; i += 1) {
+      var digits = ascii(list[i].bytes, 4, 10);
+      if (list[i].bytes[0] === 0x31 && /^[0-9]{6}$/.test(digits) && digits !== '000000') return digits;
+    }
+    return '';
+  }
+
+  function parse(bytes, options) {
+    var settings = options || {};
+    var today = settings.today || todayText();
+    var result = { refusal: refusal(bytes), kind: '', statements: [], problems: [], notes: [], era: null };
+    if (result.refusal) return result;
+    var list = records(bytes);
+    result.kind = ascii(list[0].bytes, 1, 3);
+    result.era = chooseCalendar(firstHeaderDate(list), settings.calendar, today);
+    var calendar = result.era.calendar;
+    var current = null;
+    var since = { records: 0, headers: 0 };
+    var ended = false;
+
+    function problem(line, message, text) {
+      result.problems.push({ line: line, message: message, text: text || '' });
+    }
+
+    function doubt() {
+      if (current) current.complete = false;
+      else result.broken = true;
+    }
+
+    function amount(record, first, end, label, notes) {
+      var text = ascii(record.bytes, first, end);
+      if (/^ *[0-9]+$/.test(text)) return Number(text);
+      if (/^ *$/.test(text)) return null;
+      problem(record.line, label + 'が数字として読めません。', text);
+      if (notes) notes.push(label + 'が読めません');
+      return NaN;
+    }
+
+    function date(record, first, end, label, notes) {
+      var text = ascii(record.bytes, first, end);
+      if (/^ *$/.test(text) || text === '000000') return '';
+      var read = readDate(text, calendar, today);
+      if (read) return read;
+      problem(record.line, label + 'が日付として読めません。', text);
+      notes.push(label + 'が読めません');
+      return text;
+    }
+
+    function text(record, first, end) {
+      var read = words(record.bytes, first, end);
+      if (read.indexOf('\ufffd') >= 0) {
+        problem(record.line, '読めない文字があります。', read);
+        doubt();
+      }
+      return read;
+    }
+
+    function signed(record, sign, value, label) {
+      if (value === null || isNaN(value)) return value;
+      var flag = ascii(record.bytes, sign, sign + 1);
+      if (flag === '2') return -value;
+      if (flag === '1' || value === 0) return value;
+      problem(record.line, label + 'のプラス・マイナスの区分が読めません。', flag);
+      return NaN;
+    }
+
+    function header(record) {
+      if (current && !current.trailer) problem(current.line, 'この口座のトレーラ（8の行）がありません。');
+      current = {
+        line: record.line, kind: result.kind, rows: [], trailer: null, complete: true,
+        created: '', from: '', to: '',
+        bankCode: ascii(record.bytes, 22, 26), bank: text(record, 26, 41),
+        branchCode: ascii(record.bytes, 41, 44), branch: text(record, 44, 59),
+        opening: null, closing: null, check: { status: 'UNKNOWN', messages: [] }
+      };
+      var notes = [];
+      current.created = date(record, 4, 10, '作成日', notes);
+      current.from = date(record, 10, 16, '勘定日（自）', notes);
+      current.to = date(record, 16, 22, '勘定日（至）', notes);
+      var type;
+      if (result.kind === STATEMENT_KIND) {
+        type = ascii(record.bytes, 62, 63);
+        current.account = ascii(record.bytes, 63, 73).trim();
+        current.name = text(record, 73, 113);
+        current.opening = signed(record, 113, amount(record, 115, 129, '取引前残高'), '取引前残高');
+      } else {
+        type = ascii(record.bytes, 59, 60);
+        current.account = ascii(record.bytes, 60, 67).trim();
+        current.name = text(record, 67, 107);
+      }
+      current.type = ACCOUNT_TYPES[type] || type.trim();
+      result.statements.push(current);
+    }
+
+    function statementData(record) {
+      var notes = [];
+      var side = ascii(record.bytes, 21, 22);
+      var code = ascii(record.bytes, 22, 24);
+      var row = {
+        line: record.line,
+        number: text(record, 1, 9),
+        booked: date(record, 9, 15, '勘定日', notes),
+        valued: date(record, 15, 21, '預入・払出日', notes),
+        side: side,
+        code: code,
+        amount: amount(record, 24, 36, '取引金額', notes),
+        otherCheck: amount(record, 36, 48, 'うち他店券金額', notes),
+        presented: date(record, 48, 54, '交換呈示日', notes),
+        returned: date(record, 54, 60, '不渡返還日', notes),
+        bill: BILL_KINDS[ascii(record.bytes, 60, 61)] || ascii(record.bytes, 60, 61).trim(),
+        billNumber: ascii(record.bytes, 61, 68).trim(),
+        otherBranch: ascii(record.bytes, 68, 71).trim(),
+        remitterCode: text(record, 71, 81),
+        remitter: text(record, 81, 129),
+        bank: text(record, 129, 144),
+        branch: text(record, 144, 159),
+        summary: text(record, 159, 179),
+        edi: text(record, 179, 199),
+        notes: notes
+      };
+      if (row.amount === null) {
+        problem(record.line, '取引金額がありません。');
+        notes.push('金額がありません');
+      }
+      if (side !== '1' && side !== '2') {
+        problem(record.line, '入払区分が1（入金）でも2（出金）でもありません。', side);
+        notes.push('入払区分が読めません');
+      }
+      if (code.trim() && !TRANSACTION_KINDS[code]) {
+        problem(record.line, '取引区分のコードがわかりません。', code);
+        notes.push('取引区分がわかりません');
+      }
+      return row;
+    }
+
+    function noticeData(record) {
+      var notes = [];
+      var cancel = ascii(record.bytes, 127, 128);
+      var row = {
+        line: record.line,
+        number: text(record, 1, 7),
+        booked: date(record, 7, 13, '勘定日', notes),
+        valued: date(record, 13, 19, '起算日', notes),
+        amount: amount(record, 19, 29, '金額', notes),
+        otherCheck: amount(record, 29, 39, 'うち他店券金額', notes),
+        remitterCode: text(record, 39, 49),
+        remitter: text(record, 49, 97),
+        bank: text(record, 97, 112),
+        branch: text(record, 112, 127),
+        cancelled: cancel === '1',
+        edi: text(record, 128, 148),
+        notes: notes
+      };
+      if (row.amount === null) {
+        problem(record.line, '金額がありません。');
+        notes.push('金額がありません');
+      }
+      // SMBC writes an amount of 11 digits or more in a second field and fills the first with zeros.
+      if (row.amount === 0 && /^[0-9]{12}$/.test(ascii(record.bytes, 128, 140)) && Number(ascii(record.bytes, 128, 140)) > 0) {
+        problem(record.line, '金額の欄が0です。11桁以上の金額を別の欄に書く形式のようで、このページは対応していません。');
+        notes.push('金額の欄が0です');
+        row.amount = NaN;
+      }
+      if (cancel !== '1' && cancel !== ' ' && cancel !== '0') {
+        problem(record.line, '取消区分がわかりません。', cancel);
+        notes.push('取消区分がわかりません');
+      }
+      return row;
+    }
+
+    function trailer(record) {
+      if (!current || current.trailer) {
+        problem(record.line, 'ヘッダのないトレーラ（8の行）があります。');
+        doubt();
+        return;
+      }
+      if (result.kind === STATEMENT_KIND) {
+        current.trailer = {
+          line: record.line,
+          depositCount: amount(record, 1, 7, '入金件数'),
+          depositTotal: amount(record, 7, 20, '入金額合計'),
+          withdrawalCount: amount(record, 20, 26, '出金件数'),
+          withdrawalTotal: amount(record, 26, 39, '出金額合計'),
+          dataCount: amount(record, 54, 61, 'データレコード件数')
+        };
+        current.closing = signed(record, 39, amount(record, 40, 54, '取引後残高'), '取引後残高');
+      } else {
+        current.trailer = {
+          line: record.line,
+          count: amount(record, 1, 7, '振込合計件数'),
+          total: amount(record, 7, 19, '振込合計金額'),
+          cancelCount: amount(record, 19, 25, '取消合計件数'),
+          cancelTotal: amount(record, 25, 37, '取消合計金額')
+        };
+      }
+    }
+
+    function endRecord(record) {
+      if (current && !current.trailer) {
+        problem(current.line, 'この口座のトレーラ（8の行）がありません。');
+      }
+      if (result.kind === STATEMENT_KIND) {
+        var total = amount(record, 1, 11, 'レコード総件数');
+        var accounts = amount(record, 11, 16, '口座数');
+        if (total !== null && total !== since.records) {
+          problem(record.line, 'レコード総件数が合いません。ファイルの記載は' + total + '、実際は' + since.records + 'です。');
+          result.broken = true;
+        }
+        if (accounts !== null && accounts !== since.headers) {
+          problem(record.line, '口座数が合いません。ファイルの記載は' + accounts + '、実際は' + since.headers + 'です。');
+          result.broken = true;
+        }
+      }
+      current = null;
+      since = { records: 0, headers: 0 };
+      ended = true;
+    }
+
+    list.forEach(function (record) {
+      var shown = words(record.bytes, 0, record.bytes.length);
+      var type = ascii(record.bytes, 0, 1);
+      since.records += 1;
+      if (record.bytes.length !== RECORD_LENGTH) {
+        problem(record.line, '長さが200バイトではないため読みません（' + record.bytes.length + 'バイト）。', shown);
+        doubt();
+        return;
+      }
+      if (type === '1') {
+        ended = false;
+        since.headers += 1;
+        header(record);
+      } else if (type === '2') {
+        if (!current || current.trailer) {
+          problem(record.line, 'ヘッダのないデータの行があります。表には入れていません。', shown);
+          result.broken = true;
+          return;
+        }
+        current.rows.push(result.kind === STATEMENT_KIND ? statementData(record) : noticeData(record));
+      } else if (type === '8') {
+        trailer(record);
+      } else if (type === '9') {
+        endRecord(record);
+      } else {
+        problem(record.line, 'レコードの種類がわからないため読みません。', shown);
+        doubt();
+      }
+    });
+
+    if (!ended) {
+      problem(list[list.length - 1].line, 'エンドレコード（9の行）がありません。ファイルが途中で切れているかもしれません。');
+      result.broken = true;
+    }
+    result.statements.forEach(function (statement) {
+      if (result.kind === STATEMENT_KIND) checkStatement(statement, problem);
+      else checkNotice(statement, problem);
+      if (statement.check.status === 'OK' && (!statement.complete || result.broken)) {
+        statement.check.status = 'UNKNOWN';
+        statement.check.messages.push('読めなかった行があるため、確認済みにはしません。');
+      }
+    });
+    return result;
+  }
+
+  // ---------------------------------------------------------------- checks
+
+  function sum(rows) {
+    return rows.reduce(function (total, row) {
+      return total + row.amount;
+    }, 0);
+  }
+
+  function readable(row) {
+    return typeof row.amount === 'number' && !isNaN(row.amount);
+  }
+
+  function known(value) {
+    return typeof value === 'number' && !isNaN(value);
+  }
+
+  /* One sentence and one problem for a total of the trailer that differs from the rows. */
+  function compare(statement, problem, stated, counted, label) {
+    if (stated === null || stated === counted) return true;
+    var message = isNaN(stated)
+      ? label + 'が読めないため照合できません。'
+      : label + 'が合いません。ファイルの記載は' + yen(stated) + '、明細の合計は' + yen(counted) + 'です。';
+    if (!isNaN(stated)) problem(statement.trailer.line, message);
+    statement.check.messages.push(message);
+    return false;
+  }
+
+  function checkStatement(statement, problem) {
+    var check = statement.check;
+    var usable = statement.rows.every(function (row) {
+      return readable(row) && (row.side === '1' || row.side === '2');
+    });
+    var balance = known(statement.opening) ? statement.opening : null;
+    statement.rows.forEach(function (row) {
+      if (balance !== null && readable(row) && (row.side === '1' || row.side === '2')) {
+        balance += row.side === '1' ? row.amount : -row.amount;
+        row.balance = balance;
+      } else {
+        balance = null;
+      }
+    });
+    if (!statement.trailer) {
+      check.messages.push('トレーラがないため、残高と件数は確認できません。');
+      return;
+    }
+    if (!usable) {
+      check.messages.push('読めない行があるため、残高と合計は確認できません。');
+      return;
+    }
+    var deposits = statement.rows.filter(function (row) { return row.side === '1'; });
+    var withdrawals = statement.rows.filter(function (row) { return row.side === '2'; });
+    var trailer = statement.trailer;
+    var same = [
+      compare(statement, problem, trailer.depositCount, deposits.length, '入金件数'),
+      compare(statement, problem, trailer.depositTotal, sum(deposits), '入金額合計'),
+      compare(statement, problem, trailer.withdrawalCount, withdrawals.length, '出金件数'),
+      compare(statement, problem, trailer.withdrawalTotal, sum(withdrawals), '出金額合計'),
+      compare(statement, problem, trailer.dataCount, statement.rows.length, 'データレコード件数')
+    ].every(Boolean);
+    if (!known(statement.opening) || !known(statement.closing)) {
+      check.status = same ? 'UNKNOWN' : 'MISMATCH';
+      check.messages.push('ファイルに取引前か取引後の残高がないため、残高は確認できません。');
+      return;
+    }
+    var computed = statement.opening + sum(deposits) - sum(withdrawals);
+    if (computed === statement.closing) {
+      check.status = same ? 'OK' : 'MISMATCH';
+      check.messages.push('取引前残高に入出金を足し引きすると、取引後残高と一致します。');
+      return;
+    }
+    check.status = 'MISMATCH';
+    var message = '残高が合いません。計算では' + yen(computed) + '、ファイルの取引後残高は' + yen(statement.closing)
+      + '、差は' + yen(computed - statement.closing) + 'です。';
+    check.messages.push(message);
+    problem(trailer.line, message);
+    var reversed = statement.rows.reduce(function (total, row) {
+      var value = row.side === '1' ? row.amount : -row.amount;
+      return total + (row.code === CORRECTION_KIND ? -value : value);
+    }, statement.opening);
+    if (reversed === statement.closing) {
+      check.messages.push('訂正の行を逆向きに数えると一致します。表は入払区分のとおりです。訂正の扱いは銀行に確認してください。');
+    }
+  }
+
+  function checkNotice(statement, problem) {
+    var check = statement.check;
+    if (!statement.trailer) {
+      check.messages.push('トレーラがないため、件数と合計金額は確認できません。');
+      return;
+    }
+    if (!statement.rows.every(readable)) {
+      check.messages.push('読めない金額があるため、件数と合計金額は確認できません。');
+      return;
+    }
+    var trailer = statement.trailer;
+    var cancelled = statement.rows.filter(function (row) { return row.cancelled; });
+    var kept = statement.rows.filter(function (row) { return !row.cancelled; });
+    if (!known(trailer.count) || !known(trailer.total)) {
+      check.messages.push('トレーラの件数か合計金額がないため、確認できません。');
+      return;
+    }
+    var all = trailer.count === statement.rows.length && trailer.total === sum(statement.rows);
+    var without = trailer.count === kept.length && trailer.total === sum(kept);
+    var same = all || without;
+    if (same) {
+      check.messages.push('件数と合計金額がトレーラと一致します。'
+        + (cancelled.length ? (all ? '（合計は取消の行を含みます。）' : '（合計は取消の行を含みません。）') : ''));
+    } else {
+      compare(statement, problem, trailer.count, statement.rows.length, '振込合計件数');
+      compare(statement, problem, trailer.total, sum(statement.rows), '振込合計金額');
+    }
+    var cancels = [
+      compare(statement, problem, trailer.cancelCount, cancelled.length, '取消合計件数'),
+      compare(statement, problem, trailer.cancelTotal, sum(cancelled), '取消合計金額')
+    ].every(Boolean);
+    if (cancelled.length) {
+      check.messages.push('取消の行が' + cancelled.length + '件あります。表の金額を合計するときは取消の行に注意してください。');
+    }
+    check.status = same && cancels ? 'OK' : 'MISMATCH';
+  }
+
+  // ---------------------------------------------------------------- table
+
+  function yen(value) {
+    if (!known(value)) return '';
+    return String(value).replace(/\B(?=([0-9]{3})+(?![0-9]))/g, ',');
+  }
+
+  function plain(value) {
+    return known(value) ? String(value) : '';
+  }
+
+  function columns(result) {
+    return result.kind === NOTICE_KIND ? NOTICE_COLUMNS : STATEMENT_COLUMNS;
+  }
+
+  function statementRow(statement, row) {
+    return [statement.account, statement.type, statement.name, row.booked, row.valued,
+      row.side === '1' ? '入金' : row.side === '2' ? '出金' : '読めません',
+      TRANSACTION_KINDS[row.code] || row.code.trim(),
+      row.side === '1' ? plain(row.amount) : '',
+      row.side === '2' ? plain(row.amount) : '',
+      plain(row.balance), plain(row.otherCheck), row.remitter, row.bank, row.branch, row.summary, row.edi, row.number,
+      row.bill, row.billNumber, row.presented, row.returned, row.otherBranch, row.remitterCode, String(row.line),
+      row.notes.join('／')];
+  }
+
+  function noticeRow(statement, row) {
+    return [statement.account, statement.type, statement.name, row.booked, row.valued, plain(row.amount),
+      plain(row.otherCheck), row.cancelled ? '取消' : '', row.remitter, row.bank, row.branch, row.edi,
+      row.remitterCode, row.number, String(row.line), row.notes.join('／')];
+  }
+
+  function rows(result) {
+    var all = [];
+    var make = result.kind === NOTICE_KIND ? noticeRow : statementRow;
+    result.statements.forEach(function (statement) {
+      statement.rows.forEach(function (row) {
+        all.push(make(statement, row));
+      });
+    });
+    return all;
+  }
+
+  function csvCell(value, numeric) {
+    var text = value;
+    // A spreadsheet runs a text cell that starts like a formula. The apostrophe makes it plain text.
+    if (!numeric && /^[=+\-@\t\r]/.test(text)) text = "'" + text;
+    return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  /* Comma separated with Japanese column heads. The page puts the UTF-8 mark in front, so Excel reads the kana. */
+  function csv(result) {
+    var names = columns(result);
+    var lines = [names.join(',')];
+    rows(result).forEach(function (values) {
+      lines.push(values.map(function (value, index) {
+        return csvCell(value, NUMBER_COLUMNS.indexOf(names[index]) >= 0);
+      }).join(','));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  var api = {
+    KIND_NAMES: KIND_NAMES,
+    NUMBER_COLUMNS: NUMBER_COLUMNS,
+    records: records,
+    parse: parse,
+    columns: columns,
+    rows: rows,
+    csv: csv,
+    yen: yen
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Zengin = api;
+})(this);
+
+(function () {
+  'use strict';
+  var reader = window.Zengin;
+  var current = null;
+  var currentName = '';
+  var currentBytes = null;
+
+  function element(id) {
+    return document.getElementById(id);
+  }
+
+  function make(tag, text) {
+    var node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function summary(statement) {
+    var parts = [reader.KIND_NAMES[statement.kind], statement.bank + ' ' + statement.branch,
+      statement.type + ' ' + statement.account, statement.name];
+    var text = parts.join('　') + '　期間 ' + (statement.from || '不明') + ' 〜 ' + (statement.to || '不明')
+      + '　明細 ' + statement.rows.length + '件。';
+    if (statement.kind === '03') {
+      text += '取引前残高 ' + (reader.yen(statement.opening) || 'なし') + '、取引後残高 '
+        + (reader.yen(statement.closing) || 'なし') + '。';
+    }
+    var verdict = { OK: '確認できました。', MISMATCH: '合わないところがあります。', UNKNOWN: '確認できていません。' };
+    return text + verdict[statement.check.status] + statement.check.messages.join('');
+  }
+
+  function fill(list, result) {
+    list.textContent = '';
+    result.statements.forEach(function (statement) {
+      var item = make('li', summary(statement));
+      item.className = statement.check.status === 'OK' ? 'good' : 'bad';
+      list.appendChild(item);
+    });
+  }
+
+  function fillProblems(result) {
+    var problems = element('problems');
+    problems.textContent = '';
+    result.problems.forEach(function (problem) {
+      var item = make('li', 'レコード' + problem.line + '：' + problem.message + ' ');
+      if (problem.text) item.appendChild(make('code', problem.text));
+      problems.appendChild(item);
+    });
+    element('problems-title').hidden = result.problems.length === 0;
+  }
+
+  function fillTable(result) {
+    var table = element('rows');
+    table.textContent = '';
+    if (result.refusal) return 0;
+    var names = reader.columns(result);
+    var values = reader.rows(result);
+    var head = make('tr');
+    names.forEach(function (name) {
+      head.appendChild(make('th', name));
+    });
+    table.appendChild(head);
+    values.forEach(function (row) {
+      var line = make('tr');
+      row.forEach(function (value, column) {
+        var numeric = reader.NUMBER_COLUMNS.indexOf(names[column]) >= 0 && value !== '';
+        line.appendChild(make('td', numeric ? reader.yen(Number(value)) : value));
+      });
+      table.appendChild(line);
+    });
+    return values.length;
+  }
+
+  function show() {
+    var result = reader.parse(currentBytes, { calendar: element('calendar').value });
+    current = result;
+    element('status').textContent = result.refusal
+      ? currentName + '：' + result.refusal
+      : currentName + '：' + reader.KIND_NAMES[result.kind] + 'として読みました。';
+    element('calendar-bar').hidden = Boolean(result.refusal);
+    element('calendar-note').textContent = '';
+    if (result.era) {
+      var used = result.era.calendar === 'seireki' ? '西暦' : '和暦';
+      element('calendar-note').textContent = used + 'で読みました。' + result.era.reason;
+    }
+    fill(element('statements'), result);
+    fillProblems(result);
+    var count = fillTable(result);
+    element('rows-table').hidden = count === 0;
+    element('download').hidden = count === 0;
+  }
+
+  function load(name, bytes) {
+    currentName = name;
+    currentBytes = bytes;
+    element('calendar').value = '';
+    show();
+  }
+
+  function readFile(file) {
+    if (!file) return;
+    file.arrayBuffer().then(function (buffer) {
+      load(file.name, new Uint8Array(buffer));
+    }, function () {
+      element('status').textContent = 'ファイルを読み込めませんでした。';
+    });
+  }
+
+  element('pick').addEventListener('change', function (event) {
+    readFile(event.target.files[0]);
+    event.target.value = '';
+  });
+  element('sample').addEventListener('click', function () {
+    load(PAGE.sampleName, Uint8Array.from(PAGE.sample, function (c) { return c.charCodeAt(0); }));
+  });
+  element('calendar').addEventListener('change', show);
+  var drop = element('drop');
+  drop.addEventListener('dragover', function (event) {
+    event.preventDefault();
+    drop.classList.add('over');
+  });
+  drop.addEventListener('dragleave', function () {
+    drop.classList.remove('over');
+  });
+  drop.addEventListener('drop', function (event) {
+    event.preventDefault();
+    drop.classList.remove('over');
+    readFile(event.dataTransfer.files[0]);
+  });
+  element('download').addEventListener('click', function () {
+    var blob = new Blob(['\ufeff' + reader.csv(current)], { type: 'text/csv;charset=utf-8' });
+    var link = make('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = currentName.replace(/\.[^.]*$/, '') + '.csv';
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+  });
+})();
+</script>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad", "pypi", "nosignups"].indexOf(door) >= 0) count("door-" + door, true);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
+</body>
+</html>
