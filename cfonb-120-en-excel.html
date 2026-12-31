@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iLt9x02oDWhD31PtVtllffNgtPpz1WxRcNB/QRUP/0w=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-OfCmmZuNEbKUVR2yMDBzaZmeePrphTXFD3LzbX5c83A='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relevé bancaire CFONB 120 : ouvrir et convertir en Excel, gratuit</title>
+<meta name="description" content="Ouvrir un fichier de relevé bancaire CFONB 120 et le convertir en CSV pour Excel, dans le navigateur. Aucun envoi du fichier.">
+<link rel="canonical" href="https://plainkitbin.com/cfonb-120-en-excel.html">
+<link rel="icon" href="data:,">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "FinanceApplication", "description": "Ouvrir un fichier de relev\u00e9 bancaire CFONB 120 et le convertir en CSV pour Excel, dans le navigateur. Aucun envoi du fichier.", "inLanguage": "fr", "name": "Ouvrir un relev\u00e9 bancaire CFONB 120 dans Excel", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "operatingSystem": "Any (web browser)", "url": "https://plainkitbin.com/cfonb-120-en-excel.html"}</script>
+<style>
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 90rem;
+  padding: 1rem;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-top: 1.5rem;
+}
+
+.drop {
+  border: 2px dashed currentColor;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 0.75rem 0;
+}
+
+.drop .bar {
+  justify-content: center;
+}
+
+button,
+select,
+input[type="search"] {
+  font: inherit;
+  padding: 0.35rem 0.6rem;
+}
+
+:focus-visible {
+  outline: 3px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+.scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #8888;
+  padding: 0.25rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+td {
+  min-width: 4rem;
+}
+
+/* A browser may break a line after a hyphen, inside a date or a file name. So the tables of the tool stay on one
+   line per row and scroll sideways in their own frame. */
+#files th,
+#files td,
+#transactions td {
+  white-space: nowrap;
+}
+
+/* On a narrow screen the list scrolls in its own frame, so the file name at the start of a line stays whole. */
+#warning-list li {
+  min-width: 34rem;
+}
+
+th button {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-weight: bold;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.good::before {
+  content: "\2713\00a0";
+}
+
+.bad {
+  font-weight: bold;
+}
+
+.bad::before {
+  content: "\26a0\00a0";
+}
+
+#warning-list {
+  overflow-x: auto;
+  padding-left: 1.25rem;
+}
+
+/* A list that scrolls keeps its margins even when it is empty. */
+#warning-list:empty {
+  display: none;
+}
+
+#column-choice label {
+  white-space: nowrap;
+}
+
+.quiet {
+  opacity: 0.8;
+}
+
+h1 { line-height: 1.15; }
+main > section, main > p, main > ul, main > h2, main > h3, main > nav { max-width: 60rem; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.compare > div { min-width: 0; }
+pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8rem; }
+#tool { max-width: none; }
+#files th, #files td { min-width: 6rem; }
+#files td:last-child { min-width: 12rem; }
+.compare th, .compare td { white-space: nowrap; }
+.sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
+@media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+
+#drop { border: 2px dashed #8888; border-radius: 0.5rem; padding: 1rem; }
+#drop.over { border-color: #075985; }
+#rows-table { max-height: 30rem; }
+#rows-table th, #rows-table td { white-space: nowrap; }
+#problems code { white-space: pre-wrap; word-break: break-all; }
+</style>
+</head>
+<body>
+<main>
+<h1>Ouvrir un relevé bancaire CFONB 120 dans Excel</h1>
+<p>Votre banque vous a remis un fichier texte fait de lignes de 120 caractères ? C&#x27;est un relevé de compte CFONB 120. Déposez-le ci-dessous pour le convertir en un tableau qu&#x27;Excel ouvre : le calcul se fait sur votre poste, rien n&#x27;est envoyé.</p>
+<section id="tool" aria-label="Ouvrir un relevé bancaire CFONB 120 dans Excel">
+<div id="drop">
+<p><label for="pick">Choisir votre fichier CFONB 120</label> <input type="file" id="pick"></p>
+<p>Vous pouvez aussi glisser le fichier dans ce cadre.</p>
+<div class="bar"><button type="button" id="sample">Essayer avec un relevé CFONB 120 inventé</button></div>
+</div>
+<p id="status" role="status"></p>
+<ul id="statements"></ul>
+<h2 id="problems-title" hidden>Lignes signalées</h2>
+<ul id="problems"></ul>
+<div class="bar"><button type="button" id="download" hidden>Télécharger le CSV pour Excel</button></div>
+<div class="scroll" tabindex="0" id="rows-table" hidden><table id="rows"></table></div>
+</section>
+<section id="banks">
+<h2>Des banques qui proposent le CFONB 120</h2>
+<ul>
+<li><strong>Société Générale</strong> : Sa brochure Sogecash Net d&#x27;avril 2014 cite le téléchargement de « Relevés de compte au format CFONB 120 ». <a href="https://static.societegenerale.fr/ASS/Repertoire_par_type_de_contenus/Fichiers_a_telecharger/sogecash_net.pdf">Source (Société Générale)</a></li>
+<li><strong>Crédit Agricole Aquitaine</strong> : Son guide Web-EDI et EBICS indique que les relevés transmis « respectent la norme CFONB » et ont des enregistrements de 120 caractères. <a href="https://www.ca-aquitaine.fr/Vitrine/ObjCommun/Fic/Aquitaine/edi/parametrage_releves_edi.pdf">Source (Crédit Agricole Aquitaine)</a></li>
+</ul>
+<p>L&#x27;offre et ses conditions peuvent avoir changé : demandez à votre banque. PlainKitBin n&#x27;a aucun lien avec ces établissements.</p>
+</section>
+<h2>Votre relevé CFONB 120 reste chez vous</h2>
+<p>Le relevé est lu par votre navigateur et n&#x27;est transmis à personne. Pour le constater, chargez la page, passez hors ligne, puis choisissez le fichier : la conversion fonctionne encore.</p>
+<h2>Un exemple CFONB 120, ligne par ligne</h2>
+<p>Un compte inventé en décembre : une facture encaissée, un prélèvement d&#x27;énergie et des frais. D&#x27;abord les lignes brutes, puis ce qu&#x27;elles contiennent.</p>
+<div class="compare"><div><pre tabindex="0">0199999    00001EUR2 00012345678  301126                                                  0000000025000{                
+0499999000000001EUR2 0001234567805041226  041226VIR RECU FACTURE 2026-118        0000001  0000000012500{                
+0599999    00001EUR2 0001234567805041226     NPYBOULANGERIE IMAGINAIRE                                                  
+0599999    00001EUR2 0001234567805041226     LCCReglement facture 2026-118                                              
+0499999000000001EUR2 00012345678B1111226  111226PRLV ENERGIE FICTIVE             0000002  0000000000899}                
+0599999    00001EUR2 00012345678B1111226     NBEENERGIE FICTIVE SA                                                      
+0599999    00001EUR2 00012345678B1111226     RUMMANDAT-0042                                                             
+0499999000000001EUR2 0001234567862181226  181226FRAIS DE TENUE DE COMPTE         0000003  0000000000125}                
+0799999    00001EUR2 00012345678  311226                                                  0000000036476{                
+</pre></div><div>
+<div class="scroll" tabindex="0"><table><thead><tr>
+<th>Date comptable</th>
+<th>Date valeur</th>
+<th>Montant</th>
+<th>Libellé</th>
+<th>Contrepartie</th>
+<th>Compléments</th>
+</tr></thead><tbody>
+<tr><td>04/12/2026</td><td>04/12/2026</td><td>1250,00</td><td>VIR RECU FACTURE 2026-118</td><td>BOULANGERIE IMAGINAIRE</td><td>NPY: BOULANGERIE IMAGINAIRE | LCC: Reglement facture 2026-118</td></tr>
+<tr><td>11/12/2026</td><td>11/12/2026</td><td>-89,90</td><td>PRLV ENERGIE FICTIVE</td><td>ENERGIE FICTIVE SA</td><td>NBE: ENERGIE FICTIVE SA | RUM: MANDAT-0042</td></tr>
+<tr><td>18/12/2026</td><td>18/12/2026</td><td>-12,50</td><td>FRAIS DE TENUE DE COMPTE</td><td></td><td></td></tr>
+</tbody></table></div>
+</div></div>
+<p>Partant de 2500,00, on ajoute 1250,00 puis on retire 89,90 et 12,50 : le relevé annonce bien 3647,60.</p>
+<h2>Que contient chaque enregistrement du CFONB 120 ?</h2>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Code</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>01</code></td><td>Solde de départ d&#x27;un compte, avec sa date.</td></tr>
+<tr><td><code>04</code></td><td>Une écriture : dates de comptabilisation et de valeur, libellé, code opération et montant.</td></tr>
+<tr><td><code>05</code></td><td>Texte ajouté à l&#x27;écriture qui précède : noms, motif, référence de mandat.</td></tr>
+<tr><td><code>07</code></td><td>Solde d&#x27;arrivée, qui doit correspondre au départ plus les écritures.</td></tr>
+</tbody></table></div>
+<h2>Pourquoi un fichier CFONB 120 est illisible tel quel</h2>
+<h3>Le montant se termine par une lettre ou une accolade</h3>
+<p>Le dernier des 14 caractères réunit le dernier chiffre et le signe : { et A à I pour un crédit, } et J à R pour un débit. Le nombre de décimales figure à part dans la ligne.</p>
+<h3>Tout le fichier tient sur une seule ligne</h3>
+<p>Certains envois n&#x27;ont aucun retour à la ligne. La page découpe alors le texte tous les 120 caractères.</p>
+<h3>Les accents sont remplacés par des signes étranges</h3>
+<p>Ces fichiers sont souvent en Latin-1 ou en CP850. La page choisit d&#x27;après les octets présents et indique l&#x27;encodage retenu.</p>
+<h3>Un enregistrement n&#x27;est pas reconnu</h3>
+<p>La ligne est signalée avec son numéro et son contenu ; elle n&#x27;est jamais écartée sans vous le dire, et le relevé concerné n&#x27;est pas déclaré vérifié.</p>
+<h2>Contrôle des soldes</h2>
+<p>Pour chaque compte et chaque journée, la page additionne le solde du 01 et les montants des 04, puis compare au solde du 07. Un écart est affiché avec sa valeur.</p>
+<h2>Limites de la page CFONB 120</h2>
+<ul>
+<li>Les virements CFONB 240 et les remises CFONB 160 sont d&#x27;autres formats, non lus ici.</li>
+<li>Le résultat est un CSV, pas un classeur .xlsx.</li>
+<li>La page n&#x27;écrit rien dans un logiciel de comptabilité.</li>
+<li>Les codes opération sont repris tels quels, sans libellé.</li>
+</ul>
+<nav class="sisters" aria-label="Autres convertisseurs">
+<a href="coda-vers-excel.html">Relevé belge CODA vers Excel</a>
+<a href="camt053-to-excel.html">camt.053 (en anglais)</a>
+<a href="mt940-to-excel.html">MT940 (en anglais)</a>
+<a href="bank-statement-sample-files.html">Fichiers d&#x27;exemple (en anglais)</a>
+<a href="index.html">PlainKitBin</a>
+</nav>
+<p>Page réalisée avec l'aide d'une IA et publiée sous contrôle humain.</p>
+<p class="visit-note">Cette page compte les visites sans cookies (GoatCounter). Le fichier que vous ouvrez n'est pas envoyé.</p>
+</main>
+<script>
+const PAGE = {"sample": "0199999    00001EUR2 00012345678  301126                                                  0000000025000{                \n0499999000000001EUR2 0001234567805041226  041226VIR RECU FACTURE 2026-118        0000001  0000000012500{                \n0599999    00001EUR2 0001234567805041226     NPYBOULANGERIE IMAGINAIRE                                                  \n0599999    00001EUR2 0001234567805041226     LCCReglement facture 2026-118                                              \n0499999000000001EUR2 00012345678B1111226  111226PRLV ENERGIE FICTIVE             0000002  0000000000899}                \n0599999    00001EUR2 00012345678B1111226     NBEENERGIE FICTIVE SA                                                      \n0599999    00001EUR2 00012345678B1111226     RUMMANDAT-0042                                                             \n0499999000000001EUR2 0001234567862181226  181226FRAIS DE TENUE DE COMPTE         0000003  0000000000125}                \n0799999    00001EUR2 00012345678  311226                                                  0000000036476{                \n", "sampleName": "exemple-cfonb120.txt"};
+/* Reader of the French bank statement file "relevé de compte CFONB 120" (order t2523).
+ *
+ * Record codes: 01 opening balance, 04 movement, 05 complement of the movement before it, 07 closing balance.
+ * Field positions were taken as facts from the CFONB note "Évolutions du relevé de compte 120 caractères"
+ * (version 2.0, March 2010, records 04 and 05) and from two public descriptions of the four records
+ * (the FORMAT.md of the cfonb library on hex.pm and silarhi.fr/structure-fichiers-cfonb).
+ * Positions below are counted from 1, as in those documents.
+ *
+ * Nothing is dropped silently: every line that cannot be used is reported with its number.
+ */
+(function (root) {
+  'use strict';
+
+  var RECORD_LENGTH = 120;
+  // The amount is 14 characters: 13 digits and one character that holds the last digit and the sign.
+  var AMOUNT_PATTERN = /^[0-9]{13}[{}A-R]$/;
+  var PLUS_CHARACTERS = '{ABCDEFGHI';
+  var MINUS_CHARACTERS = '}JKLMNOPQR';
+  // Two digit years above this belong to the 1900s (the rule of the cfonb library named above).
+  var YEAR_PIVOT = 60;
+
+  var COLUMNS = ['Date comptable', 'Date valeur', 'Montant', 'Devise', 'Libellé', 'Contrepartie',
+    'Communication', 'Référence client', 'Référence', 'Code opération', 'Motif de rejet', 'N° d’écriture',
+    'Compte', 'Banque', 'Guichet', 'Compléments'];
+  var AMOUNT_COLUMN = 2;
+  var DATE_COLUMNS = [0, 1];
+
+  function field(line, first, last) {
+    return line.slice(first - 1, last);
+  }
+
+  function clean(text) {
+    return text.replace(/\s+/g, ' ').trim();
+  }
+
+  // ---------------------------------------------------------------- characters
+
+  /* UTF-8 when the bytes are valid UTF-8, else CP850 or Latin-1, chosen by where the accented bytes are. */
+  function decode(bytes) {
+    try {
+      var utf8 = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      return { text: utf8, encoding: 'UTF-8' };
+    } catch (error) {
+      // Not UTF-8: one byte is one character below.
+    }
+    var low = 0;
+    var high = 0;
+    for (var index = 0; index < bytes.length; index++) {
+      if (bytes[index] >= 0x80 && bytes[index] < 0xA0) low++;
+      if (bytes[index] >= 0xC0) high++;
+    }
+    var cp850 = low > high;
+    var characters = [];
+    for (var position = 0; position < bytes.length; position++) {
+      var value = bytes[position];
+      if (value < 0x80) characters.push(String.fromCharCode(value));
+      else if (cp850) characters.push(CP850_HIGH.charAt(value - 0x80));
+      else characters.push(String.fromCharCode(value));
+    }
+    return { text: characters.join(''), encoding: cp850 ? 'CP850' : 'Latin-1' };
+  }
+
+  var CP850_HIGH = 'ÇüéâäàåçêëèïîìÄÅÉæÆôöòûùÿÖÜø£Ø×ƒáíóúñÑªº¿®¬½¼¡«»░▒▓│┤ÁÂÀ©╣║╗╝¢¥┐└┴┬├─┼ãÃ╚╔╩╦╠═╬¤'
+    + 'ðÐÊËÈıÍÎÏ┘┌█▄¦Ì▀ÓßÔÒõÕµþÞÚÛÙýÝ¯´\u00ad±‗¾¶§÷¸°¨·¹³²■\u00a0';
+
+  // ---------------------------------------------------------------- lines
+
+  /* The records of the text with the number of the line each one stands in. */
+  function records(text) {
+    var found = [];
+    var lines = text.split(/\r\n|\r|\n/);
+    for (var index = 0; index < lines.length; index++) {
+      var line = lines[index].replace(/[\u0000\u001a]+$/, '');
+      if (line.trim() === '') continue;
+      if (line.replace(/\s+$/, '').length <= RECORD_LENGTH) {
+        found.push({ number: index + 1, text: line, label: String(index + 1) });
+        continue;
+      }
+      // Longer than one record: the file has no line breaks. Cut it every 120 characters.
+      for (var start = 0, count = 1; start < line.length; start += RECORD_LENGTH, count++) {
+        var part = line.slice(start, start + RECORD_LENGTH);
+        if (part.trim() === '') continue;
+        found.push({ number: index + 1, text: part, label: (index + 1) + ', enregistrement ' + count });
+      }
+    }
+    return found;
+  }
+
+  // ---------------------------------------------------------------- values
+
+  /* {units, decimals} of an amount, or null when it cannot be read. */
+  function readAmount(raw, decimalsCharacter) {
+    if (!/^[0-9]$/.test(decimalsCharacter) || !AMOUNT_PATTERN.test(raw)) return null;
+    var last = raw.charAt(13);
+    var digit = PLUS_CHARACTERS.indexOf(last);
+    var negative = false;
+    if (digit < 0) {
+      digit = MINUS_CHARACTERS.indexOf(last);
+      negative = true;
+    }
+    var units = BigInt(raw.slice(0, 13) + String(digit));
+    return { units: negative ? -units : units, decimals: Number(decimalsCharacter) };
+  }
+
+  function scaled(amount, decimals) {
+    return amount.units * (BigInt(10) ** BigInt(decimals - amount.decimals));
+  }
+
+  /* '-12.30' with the number of decimals of the record. */
+  function amountText(units, decimals) {
+    var negative = units < BigInt(0);
+    var digits = String(negative ? -units : units).padStart(decimals + 1, '0');
+    var whole = digits.slice(0, digits.length - decimals);
+    var fraction = decimals ? '.' + digits.slice(digits.length - decimals) : '';
+    return (negative ? '-' : '') + whole + fraction;
+  }
+
+  /* 'YYYY-MM-DD' of a DDMMYY date, or '' when it is not a day of the calendar. */
+  function readDate(raw) {
+    if (!/^[0-9]{6}$/.test(raw)) return '';
+    var day = Number(raw.slice(0, 2));
+    var month = Number(raw.slice(2, 4));
+    var short = Number(raw.slice(4, 6));
+    var year = (short > YEAR_PIVOT ? 1900 : 2000) + short;
+    var date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return '';
+    return date.toISOString().slice(0, 10);
+  }
+
+  function accountKey(line) {
+    return [field(line, 3, 7), field(line, 12, 16), field(line, 17, 19).trim(), field(line, 22, 32).trim()].join('|');
+  }
+
+  // ---------------------------------------------------------------- reading
+
+  function parse(text) {
+    var statements = [];
+    var problems = [];
+    var open = null;
+    var movement = null;
+
+    function report(record, message) {
+      problems.push({ line: record.label, message: message, text: record.text });
+      if (open) open.doubtful = true;
+    }
+
+    function newStatement(record) {
+      var line = record.text;
+      var statement = {
+        key: accountKey(line),
+        bank: field(line, 3, 7).trim(),
+        branch: field(line, 12, 16).trim(),
+        currency: field(line, 17, 19).trim(),
+        account: field(line, 22, 32).trim(),
+        line: record.label,
+        opening: null,
+        openingDate: '',
+        closing: null,
+        closingDate: '',
+        movements: [],
+        doubtful: false,
+        check: null
+      };
+      statements.push(statement);
+      return statement;
+    }
+
+    function finishWithoutClosing() {
+      if (!open) return;
+      problems.push({
+        line: open.line,
+        message: 'Le relevé qui commence à cette ligne n’a pas de nouveau solde (enregistrement 07).',
+        text: ''
+      });
+      open.doubtful = true;
+      open = null;
+      movement = null;
+    }
+
+    function readBalance(record) {
+      var line = record.text;
+      var amount = readAmount(field(line, 91, 104), field(line, 20, 20));
+      var date = readDate(field(line, 35, 40));
+      if (!amount) report(record, 'Montant du solde illisible.');
+      if (!date) report(record, 'Date du solde illisible.');
+      return { amount: amount, date: date };
+    }
+
+    function readMovement(record) {
+      var line = record.text;
+      var amount = readAmount(field(line, 91, 104), field(line, 20, 20));
+      var bookingDate = readDate(field(line, 35, 40));
+      var valueDate = readDate(field(line, 43, 48));
+      if (!amount) report(record, 'Montant du mouvement illisible : la ligne est affichée sans montant.');
+      if (!bookingDate) report(record, 'Date comptable illisible.');
+      // A blank or zero value date is used by some banks. It is reported and does not change the balance.
+      if (!valueDate) problems.push({ line: record.label, message: 'Date de valeur absente ou illisible.', text: line });
+      return {
+        line: record.label,
+        key: accountKey(line),
+        bank: field(line, 3, 7).trim(),
+        branch: field(line, 12, 16).trim(),
+        currency: field(line, 17, 19).trim(),
+        account: field(line, 22, 32).trim(),
+        code: field(line, 33, 34).trim(),
+        bookingDate: bookingDate,
+        valueDate: valueDate,
+        reject: field(line, 41, 42).trim(),
+        label: clean(field(line, 49, 79)),
+        entry: field(line, 82, 88).trim(),
+        amount: amount,
+        reference: clean(field(line, 105, 120)),
+        complements: []
+      };
+    }
+
+    var list = records(text);
+    for (var index = 0; index < list.length; index++) {
+      var record = list[index];
+      var line = record.text;
+      var type = line.slice(0, 2);
+      if (type === '01') {
+        finishWithoutClosing();
+        open = newStatement(record);
+        var opening = readBalance(record);
+        open.opening = opening.amount;
+        open.openingDate = opening.date;
+        movement = null;
+      } else if (type === '04') {
+        var read = readMovement(record);
+        if (!open) {
+          report(record, 'Mouvement sans ancien solde (enregistrement 01) avant lui.');
+          open = newStatement(record);
+        } else if (read.key !== open.key) {
+          report(record, 'Ce mouvement porte un autre compte ou une autre devise que le relevé en cours.');
+        }
+        movement = read;
+        open.movements.push(movement);
+      } else if (type === '05') {
+        if (!movement) {
+          report(record, 'Complément (05) sans mouvement avant lui.');
+          continue;
+        }
+        if (accountKey(line) !== movement.key) {
+          report(record, 'Ce complément porte un autre compte que le mouvement qui le précède.');
+          continue;
+        }
+        movement.complements.push({ qualifier: field(line, 46, 48).trim(), text: clean(field(line, 49, 118)) });
+      } else if (type === '07') {
+        if (!open) {
+          report(record, 'Nouveau solde (07) sans ancien solde (01) avant lui.');
+          open = newStatement(record);
+        } else if (accountKey(line) !== open.key) {
+          report(record, 'Ce nouveau solde porte un autre compte ou une autre devise que le relevé en cours.');
+        }
+        var closing = readBalance(record);
+        open.closing = closing.amount;
+        open.closingDate = closing.date;
+        open = null;
+        movement = null;
+      } else {
+        report(record, 'Type d’enregistrement inconnu : « ' + type + ' ».');
+        movement = null;
+      }
+    }
+    finishWithoutClosing();
+    statements.forEach(function (statement) {
+      statement.check = checkBalance(statement);
+      if (statement.check.status === 'MISMATCH') {
+        problems.push({
+          line: statement.line,
+          message: 'Le solde ne tombe pas juste pour le relevé qui commence à cette ligne : écart de '
+            + statement.check.difference.replace('.', ',') + ' ' + statement.currency + '.',
+          text: ''
+        });
+      }
+    });
+    return { statements: statements, problems: problems };
+  }
+
+  /* OK, MISMATCH or UNKNOWN when a part is missing or a line of the statement was reported. */
+  function checkBalance(statement) {
+    var amounts = [statement.opening, statement.closing].concat(statement.movements.map(function (movement) {
+      return movement.amount;
+    }));
+    if (amounts.indexOf(null) >= 0) return { status: 'UNKNOWN', difference: '' };
+    var decimals = Math.max.apply(null, amounts.map(function (amount) { return amount.decimals; }));
+    var sum = scaled(statement.opening, decimals);
+    statement.movements.forEach(function (movement) {
+      sum += scaled(movement.amount, decimals);
+    });
+    var difference = scaled(statement.closing, decimals) - sum;
+    if (difference !== BigInt(0)) return { status: 'MISMATCH', difference: amountText(difference, decimals) };
+    return { status: statement.doubtful ? 'UNKNOWN' : 'OK', difference: '' };
+  }
+
+  // ---------------------------------------------------------------- table and CSV
+
+  function complementText(movement, qualifiers) {
+    return movement.complements.filter(function (complement) {
+      return qualifiers.indexOf(complement.qualifier) >= 0;
+    }).map(function (complement) {
+      return complement.text;
+    }).join(' ');
+  }
+
+  function counterparty(movement) {
+    var negative = movement.amount && movement.amount.units < BigInt(0);
+    // NBE names the beneficiary of money that leaves, NPY the payer of money that arrives.
+    var first = complementText(movement, [negative ? 'NBE' : 'NPY']);
+    return first || complementText(movement, [negative ? 'NPY' : 'NBE']);
+  }
+
+  function row(movement) {
+    return [
+      movement.bookingDate,
+      movement.valueDate,
+      movement.amount ? amountText(movement.amount.units, movement.amount.decimals) : '',
+      movement.currency,
+      movement.label,
+      counterparty(movement),
+      complementText(movement, ['LIB', 'LCC', 'LC2', 'LCS']),
+      complementText(movement, ['RCN']),
+      movement.reference,
+      movement.code,
+      movement.reject,
+      movement.entry,
+      movement.account,
+      movement.bank,
+      movement.branch,
+      movement.complements.map(function (complement) {
+        return complement.qualifier + ': ' + complement.text;
+      }).join(' | ')
+    ];
+  }
+
+  function rows(result) {
+    var all = [];
+    result.statements.forEach(function (statement) {
+      statement.movements.forEach(function (movement) {
+        all.push(row(movement));
+      });
+    });
+    return all;
+  }
+
+  /* The value as a French reader writes it. */
+  function localValue(value, column) {
+    if (column === AMOUNT_COLUMN) return value.replace('.', ',');
+    if (DATE_COLUMNS.indexOf(column) >= 0 && value) return value.split('-').reverse().join('/');
+    return value;
+  }
+
+  function csvCell(value, column) {
+    var text = localValue(value, column);
+    // A spreadsheet runs a text cell that starts like a formula. The apostrophe makes it plain text.
+    if (column !== AMOUNT_COLUMN && /^[=+\-@\t\r]/.test(text)) text = "'" + text;
+    return /[";\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+  }
+
+  /* Semicolon, decimal comma and day/month/year: what a French Excel opens as columns. */
+  function csv(result) {
+    var lines = [COLUMNS.join(';')];
+    rows(result).forEach(function (values) {
+      lines.push(values.map(csvCell).join(';'));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  var api = {
+    COLUMNS: COLUMNS,
+    decode: decode,
+    records: records,
+    parse: parse,
+    rows: rows,
+    csv: csv,
+    localValue: localValue,
+    amountText: amountText
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.Cfonb120 = api;
+})(this);
+
+(function () {
+  'use strict';
+  var reader = window.Cfonb120;
+  var current = null;
+  var currentName = '';
+
+  function element(id) {
+    return document.getElementById(id);
+  }
+
+  function make(tag, text) {
+    var node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function money(amount) {
+    return amount ? reader.amountText(amount.units, amount.decimals).replace('.', ',') : 'illisible';
+  }
+
+  function day(date) {
+    return date ? date.split('-').reverse().join('/') : 'date illisible';
+  }
+
+  function summary(statement) {
+    var verdict = {
+      OK: 'Solde vérifié.',
+      MISMATCH: 'Écart de ' + statement.check.difference.replace('.', ',') + ' ' + statement.currency + '.',
+      UNKNOWN: 'Solde non vérifié : voir les lignes signalées.'
+    }[statement.check.status];
+    return 'Compte ' + statement.account + ' (' + statement.currency + ') du ' + day(statement.openingDate)
+      + ' au ' + day(statement.closingDate) + ' : ancien solde ' + money(statement.opening) + ', nouveau solde '
+      + money(statement.closing) + ', ' + statement.movements.length + ' écriture(s). ' + verdict;
+  }
+
+  function show(name, bytes) {
+    var decoded = reader.decode(bytes);
+    current = reader.parse(decoded.text);
+    currentName = name;
+    var found = current.statements.length;
+    element('status').textContent = found
+      ? name + ' : ' + found + ' relevé(s), encodage ' + decoded.encoding + '.'
+      : name + ' : aucun enregistrement CFONB 120 trouvé.';
+    var statements = element('statements');
+    statements.textContent = '';
+    current.statements.forEach(function (statement) {
+      var item = make('li', summary(statement));
+      item.className = statement.check.status === 'OK' ? 'good' : 'bad';
+      statements.appendChild(item);
+    });
+    var problems = element('problems');
+    problems.textContent = '';
+    current.problems.forEach(function (problem) {
+      var item = make('li', 'Ligne ' + problem.line + ' : ' + problem.message + ' ');
+      if (problem.text) item.appendChild(make('code', problem.text));
+      problems.appendChild(item);
+    });
+    element('problems-title').hidden = current.problems.length === 0;
+    var table = element('rows');
+    table.textContent = '';
+    var head = make('tr');
+    reader.COLUMNS.forEach(function (column) {
+      head.appendChild(make('th', column));
+    });
+    table.appendChild(head);
+    reader.rows(current).forEach(function (values) {
+      var line = make('tr');
+      values.forEach(function (value, column) {
+        line.appendChild(make('td', reader.localValue(value, column)));
+      });
+      table.appendChild(line);
+    });
+    element('rows-table').hidden = found === 0;
+    element('download').hidden = reader.rows(current).length === 0;
+  }
+
+  function open(file) {
+    if (!file) return;
+    file.arrayBuffer().then(function (buffer) {
+      show(file.name, new Uint8Array(buffer));
+    }, function () {
+      element('status').textContent = 'Le fichier n’a pas pu être lu.';
+    });
+  }
+
+  element('pick').addEventListener('change', function (event) {
+    open(event.target.files[0]);
+    event.target.value = '';
+  });
+  element('sample').addEventListener('click', function () {
+    show(PAGE.sampleName, new TextEncoder().encode(PAGE.sample));
+  });
+  var drop = element('drop');
+  drop.addEventListener('dragover', function (event) {
+    event.preventDefault();
+    drop.classList.add('over');
+  });
+  drop.addEventListener('dragleave', function () {
+    drop.classList.remove('over');
+  });
+  drop.addEventListener('drop', function (event) {
+    event.preventDefault();
+    drop.classList.remove('over');
+    open(event.dataTransfer.files[0]);
+  });
+  element('download').addEventListener('click', function () {
+    var blob = new Blob(['\ufeff' + reader.csv(current)], { type: 'text/csv;charset=utf-8' });
+    var link = make('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = currentName.replace(/\.[^.]*$/, '') + '.csv';
+    link.click();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1000);
+  });
+})();
+</script>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad", "pypi", "nosignups"].indexOf(door) >= 0) count("door-" + door, true);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
+</body>
+</html>

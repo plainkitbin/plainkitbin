@@ -6,6 +6,7 @@ For MT940, camt.053, BAI2, Norma 43 and CODA the converter checks that opening b
 OFX states no opening balance, so the page says that completeness was not checked.
 A .qbo file is read as OFX and states no opening balance either, and a QIF file names no balance, so their pages say the same.
 The first 50 transactions can be downloaded as CSV.
+The French CFONB 120 page has a reader of its own: it checks the balances and exports every movement as CSV.
 
 | Format | Converter | Code lookup | Sample file |
 | --- | --- | --- | --- |
@@ -17,6 +18,7 @@ The first 50 transactions can be downloaded as CSV.
 | QBO | [QBO to CSV](https://plainkitbin.com/qbo-to-csv.html?d=github) | none | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 | Norma 43 | [Norma 43 a Excel](https://plainkitbin.com/norma-43-a-excel.html?d=github) | [Norma 43 codes (Spanish)](https://plainkitbin.com/norma-43-conceptos.html?d=github) | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
 | CODA | [CODA naar Excel](https://plainkitbin.com/coda-naar-excel.html?d=github) | [CODA codes (Dutch)](https://plainkitbin.com/coda-transactiecodes.html?d=github) · [CODA codes (French)](https://plainkitbin.com/coda-codes-operations.html?d=github) | [on the sample page](https://plainkitbin.com/bank-statement-sample-files.html?d=github) |
+| CFONB 120 | [Relevé CFONB 120 vers Excel](https://plainkitbin.com/cfonb-120-en-excel.html?d=github) | none | [button on the page](https://plainkitbin.com/cfonb-120-en-excel.html?d=github) |
 
 All data in the sample files is invented. The repository is under the MIT licence (see LICENSE).
 
