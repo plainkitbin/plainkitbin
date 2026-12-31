@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iLt9x02oDWhD31PtVtllffNgtPpz1WxRcNB/QRUP/0w=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-OfCmmZuNEbKUVR2yMDBzaZmeePrphTXFD3LzbX5c83A='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yX8awzWGB6u/NAyG6vZqbG/uYoDQANaKbrzzwo7M0RM=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-OfCmmZuNEbKUVR2yMDBzaZmeePrphTXFD3LzbX5c83A='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Relevé bancaire CFONB 120 : ouvrir et convertir en Excel, gratuit</title>
 <meta name="description" content="Ouvrir un fichier de relevé bancaire CFONB 120 et le convertir en CSV pour Excel, dans le navigateur. Aucun envoi du fichier.">
@@ -716,7 +716,7 @@ const PAGE = {"sample": "0199999    00001EUR2 00012345678  301126               
     element('download').hidden = reader.rows(current).length === 0;
   }
 
-  function open(file) {
+  function readFile(file) {
     if (!file) return;
     file.arrayBuffer().then(function (buffer) {
       show(file.name, new Uint8Array(buffer));
@@ -726,7 +726,7 @@ const PAGE = {"sample": "0199999    00001EUR2 00012345678  301126               
   }
 
   element('pick').addEventListener('change', function (event) {
-    open(event.target.files[0]);
+    readFile(event.target.files[0]);
     event.target.value = '';
   });
   element('sample').addEventListener('click', function () {
@@ -743,7 +743,7 @@ const PAGE = {"sample": "0199999    00001EUR2 00012345678  301126               
   drop.addEventListener('drop', function (event) {
     event.preventDefault();
     drop.classList.remove('over');
-    open(event.dataTransfer.files[0]);
+    readFile(event.dataTransfer.files[0]);
   });
   element('download').addEventListener('click', function () {
     var blob = new Blob(['\ufeff' + reader.csv(current)], { type: 'text/csv;charset=utf-8' });
