@@ -24,11 +24,11 @@ td:first-child { white-space: nowrap; font-family: monospace; }
 <body>
 <main>
 <h1>Codes CODA : que signifie le code d&#x27;une opération ?</h1>
-<p>Dans un fichier CODA, le code figure dans l&#x27;enregistrement de mouvement (enregistrement 2), sur huit chiffres : 1 chiffre pour le type, 2 pour la famille, 2 pour l&#x27;opération et 3 pour la rubrique. Le type dit si le montant est une écriture seule, un total ou un détail. La famille dit de quel genre d&#x27;opération il s&#x27;agit, l&#x27;opération laquelle exactement, et la rubrique de quel montant il s&#x27;agit. Les familles 01 à 39 sont nationales ou SEPA, 41 à 79 internationales et 80 à 89 les autres.</p>
+<p>Dans un fichier CODA, le code figure dans l&#x27;enregistrement de mouvement (enregistrement 2), sur huit chiffres : 1 chiffre pour le type, 2 pour la famille, 2 pour l&#x27;opération et 3 pour la rubrique. Le type dit si le montant est une écriture seule, un total ou un détail. La famille indique le genre d&#x27;opération, l&#x27;opération précise laquelle, et la rubrique le type de montant. Les familles 01 à 39 sont nationales ou SEPA, 41 à 79 internationales et 80 à 89 regroupent les autres opérations.</p>
 <p><a href="coda-transactiecodes.html" hreflang="nl" lang="nl">CODA-transactiecodes in het Nederlands</a></p>
 <p>Convertir un fichier CODA en tableau : <a href="coda-vers-excel.html">CODA vers Excel</a>. Le fichier reste dans votre navigateur.</p>
-<p>Une ligne inventée pour cette page montre la place du code, qui est surligné :</p>
-<pre>21000100000000BANKREF0000000000000001000000000125000<mark>01</mark><mark>50</mark>000</pre>
+<p>Une ligne inventée pour cette page montre le code surligné : les huit chiffres surlignés sont aux positions 54 à 61, après la date valeur.</p>
+<pre>2100010000REF0000000001        1000000000121000081226<mark>0</mark><mark>01</mark><mark>50</mark><mark>000</mark>0HUUR KANTOOR DECEMBER                                08122601201 0</pre>
 <p><label for="find">Chercher dans les codes</label><br><input id="find" type="search" placeholder="Tapez un code ou un mot, par exemple 01-50"></p>
 <p id="count"></p>
 <section class="group">

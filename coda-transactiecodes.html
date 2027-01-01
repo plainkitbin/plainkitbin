@@ -24,11 +24,11 @@ td:first-child { white-space: nowrap; font-family: monospace; }
 <body>
 <main>
 <h1>CODA-codes opzoeken: wat betekent uw transactiecode?</h1>
-<p>In een CODA-bestand staat de code in de bewegingsrecord (record 2), als acht cijfers: 1 cijfer type, 2 cijfers familie, 2 cijfers verrichting en 3 cijfers rubriek (categorie). Het type zegt of het bedrag een afzonderlijke boeking, een totaal of een detail is. De familie zegt om welke soort verrichting het gaat, de verrichting welke precies, en de rubriek wat voor bedrag het is. Families 01 tot 39 zijn nationaal of SEPA, 41 tot 79 internationaal en 80 tot 89 overige.</p>
+<p>In een CODA-bestand staat de code in het bewegingsrecord (record 2), als acht cijfers: 1 cijfer type, 2 cijfers familie, 2 cijfers verrichting en 3 cijfers rubriek (categorie). Het type zegt of het bedrag een afzonderlijke boeking, een totaal of een detail is. De familie zegt om welke soort verrichting het gaat, de verrichting welke precies, en de rubriek wat voor bedrag het is. Families 01 tot 39 zijn nationaal of SEPA, 41 tot 79 internationaal en 80 tot 89 overige.</p>
 <p><a href="coda-codes-operations.html" hreflang="fr" lang="fr">Codes opérations CODA en français</a></p>
 <p>Zet een CODA-bestand om naar een tabel: <a href="coda-naar-excel.html">CODA naar Excel</a>. Het bestand blijft in uw browser.</p>
-<p>Een verzonnen regel, gemaakt voor deze pagina, toont de plaats met de code gemarkeerd:</p>
-<pre>21000100000000BANKREF0000000000000001000000000125000<mark>01</mark><mark>50</mark>000</pre>
+<p>Een verzonnen regel, gemaakt voor deze pagina, toont de code gemarkeerd: de acht gemarkeerde cijfers staan op posities 54 tot 61, na de valutadatum.</p>
+<pre>2100010000REF0000000001        1000000000121000081226<mark>0</mark><mark>01</mark><mark>50</mark><mark>000</mark>0HUUR KANTOOR DECEMBER                                08122601201 0</pre>
 <p><label for="find">Zoek in de codes</label><br><input id="find" type="search" placeholder="Typ een code of een woord, bijvoorbeeld 01-50"></p>
 <p id="count"></p>
 <section class="group">
@@ -264,7 +264,7 @@ td:first-child { white-space: nowrap; font-family: monospace; }
 <tr id="13-07"><td><a href="#13-07">13-07</a></td><td><p>Terugbetaling van kredieten op afbetaling [<a href="#src-1">1</a>]</p></td><td>debet</td><td>verrichting</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
 <tr id="13-11"><td><a href="#13-11">13-11</a></td><td><p>Terugbetaling van een hypothecaire lening [<a href="#src-1">1</a>]</p></td><td>debet</td><td>verrichting</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
 <tr id="13-13"><td><a href="#13-13">13-13</a></td><td><p>Vereffening van bankaccepten [<a href="#src-1">1</a>]</p></td><td>debet</td><td>verrichting</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
-<tr id="13-15"><td><a href="#13-15">13-15</a></td><td><p>Terugbetaling van leasing en soortgelijke schulden [<a href="#src-1">1</a>]</p></td><td>debet</td><td>verrichting</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
+<tr id="13-15"><td><a href="#13-15">13-15</a></td><td><p>Terugbetaling van leasing en soortgelijke vorderingen [<a href="#src-1">1</a>]</p></td><td>debet</td><td>verrichting</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
 <tr id="13-19"><td><a href="#13-19">13-19</a></td><td><p>Documentaire kredieten bij invoer [<a href="#src-1">1</a>]</p></td><td>debet</td><td>verrichting</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
 <tr id="13-21"><td><a href="#13-21">13-21</a></td><td><p>Andere kredieten [<a href="#src-1">1</a>]</p></td><td>debet</td><td>verrichting</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>
 <tr id="13-37"><td><a href="#13-37">13-37</a></td><td><p>Kosten [<a href="#src-1">1</a>]</p></td><td>debet</td><td>verrichting</td><td><a href="#src-1">1</a> <a href="#src-2">2</a></td></tr>

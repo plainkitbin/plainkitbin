@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Lg0KPUzAJiiJqXqPrVeSySL3djI6dj37AGaOIKGp6z0=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ce+wc0jn1UXHI7h+NBhtFMXSQyCEwsc0ezS6iJLlMXU=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MT940 do Excela: otworzyć wyciąg bankowy z polskimi znakami</title>
 <meta name="description" content="Konwersja wyciągu bankowego MT940 do Excela w przeglądarce. Polskie litery z CP852, Windows-1250, ISO 8859-2 i UTF-8. Plik nie jest nigdzie wysyłany.">
@@ -513,6 +513,34 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
     return [0x80, 0x82, 0x84, 0x85, 0x91, 0x92, 0x93, 0x94, 0x96, 0x97, 0xA0, 0xA7, 0xB0].indexOf(byte) >= 0;
   }
 
+  /*
+   * The bytes of "\u0107", "\u0119" and "\u0144" in ISO 8859-2 and Windows-1250 are those of "\u00e6", "\u00ea" and "\u00f1" in
+   * Windows-1252, so only the spelling can tell them apart. "\u00e4 \u00f6 \u00fc \u00df \u00e9 \u00f3" and their capitals stand on the same
+   * bytes in all three, so a German name reads the same either way.
+   *   - Polish writes no "\u0107" or "\u0144" before a vowel (it writes "ci" and "ni"); Spanish writes "\u00f1" only before one.
+   *   - "i\u0119" is Polish spelling ("si\u0119", "ci\u0119cie").
+   * True when the file shows one of these signs and nothing that speaks for a Western text. "text" is the file read
+   * as ISO 8859-2, "western" the same bytes read as Latin-1.
+   */
+  function spelledPolish(text, western) {
+    let polish = false;
+    for (let i = 0; i < text.length; i++) {
+      const sign = text.charAt(i);
+      // A byte of a letter that reads differently must be one of the Polish letters here.
+      if (western.charCodeAt(i) >= 0xC0 && western.charCodeAt(i) !== EMPTY_BYTE && sign !== western.charAt(i) &&
+          !/[\u0106\u0107\u0118\u0119\u0143\u0144]/.test(sign)) return false;
+      if (/[\u0119\u0118]/.test(sign) && /[iI]/.test(text.charAt(i - 1))) polish = true;
+      if (/[\u0106\u0107\u0143\u0144]/.test(sign)) {
+        const next = text.charAt(i + 1);
+        // At the end of a line or of a subfield the next letter is not known.
+        if (next === '' || next === '\r' || next === '\n' || /^\?\d\d/.test(text.slice(i + 1, i + 4))) continue;
+        if (/[aeiouy\u0105\u0119\u00f3\u00e1\u00e9\u00ed\u00fa]/i.test(next)) return false;
+        polish = true;
+      }
+    }
+    return polish;
+  }
+
   function isUTF8(bytes) {
     try {
       new TextDecoder('utf-8', { fatal: true }).decode(bytes);
@@ -541,7 +569,14 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
     asBefore.shown = true;
     if (forced === 'file') return asBefore;
     if (forced) return { bytes: read(bytes, forced).bytes, charset: forced, sure: true, shown: true };
-    if (!polish || bytes.every(isWestern) || !ONLY_POLISH.test(new TextDecoder('utf-8').decode(found.bytes))) return asBefore;
+    if (!polish) return asBefore;
+    if (bytes.every(isWestern)) {
+      if (!spelledPolish(oneByteText(bytes, 'iso-8859-2'), head)) return asBefore;
+    } else if (!ONLY_POLISH.test(new TextDecoder('utf-8').decode(found.bytes)) &&
+        !(found.charset === 'cp852' && /[A-Za-z]\u00a2[A-Za-z]/.test(head))) {
+      // In CP852 "\u00f3" is the byte of the cent sign, which stands in no Western word.
+      return asBefore;
+    }
     return { bytes: found.bytes, charset: found.charset, sure: found.sure, shown: true };
   }
 
@@ -1011,6 +1046,9 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
       if (statement.unclear && check.status === 'OK') check.status = 'NOT_COMPARABLE';
       if (statement.unclear) check.difference = null;
       delete statement.unclear;
+      // The bank's own totals contradict the entries: "agrees" is not said, whatever the balances give.
+      if (statement.unproven && check.status === 'OK') check.status = 'UNPROVEN';
+      delete statement.unproven;
       // The arithmetic of this part agrees, but a part of the account is absent: that is not "complete".
       if (statement.gap && check.status === 'OK') check.status = 'GAP';
       delete statement.gap;
@@ -1637,6 +1675,141 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
     return { payments: payments };
   }
 
+  // The unsigned amount of an amount element in this currency, or null.
+  function amountIn(node, currency) {
+    if (!node || attribute(node, 'Ccy') !== currency) return null;
+    const value = readDecimal(node.text.trim(), '.');
+    return !value || value.units < 0n ? null : value;
+  }
+
+  function same(a, b) {
+    return subtract(a, b).units === 0n;
+  }
+
+  function absolute(value) {
+    return value.units < 0n ? negate(value) : value;
+  }
+
+  function detailAmount(detail) {
+    return at(detail, 'Amt') || at(detail, 'AmtDtls/TxAmt/Amt');
+  }
+
+  // The bank code of an entry or of one payment (TxDtls).
+  function bankCodeOf(node) {
+    const domain = at(node, 'BkTxCd/Domn');
+    return domain
+      ? [textAt(domain, 'Cd'), textAt(domain, 'Fmly/Cd'), textAt(domain, 'Fmly/SubFmlyCd')].join('-')
+      : textAt(node, 'BkTxCd/Prtry/Cd');
+  }
+
+  // A payment that only repeats the proprietary code of the booking keeps the code of the booking.
+  function paymentBankCode(entry, detail, booked) {
+    if (!at(detail, 'BkTxCd/Domn') && textAt(detail, 'BkTxCd/Prtry/Cd') === textAt(entry, 'BkTxCd/Prtry/Cd')) return booked;
+    return bankCodeOf(detail) || booked;
+  }
+
+  // One TxDtls that names no party, text or reference and no other amount than the booking's stands for the whole
+  // batch, as a total without any TxDtls does.
+  function isSummaryDetail(details, signed) {
+    if (details.length !== 1) return false;
+    const detail = details[0];
+    if (at(detail, 'RltdPties') || at(detail, 'RmtInf')) return false;
+    const endToEnd = textAt(detail, 'Refs/EndToEndId');
+    if (endToEnd && endToEnd !== 'NOTPROVIDED') return false;
+    const node = detailAmount(detail);
+    if (!node) return true;
+    const value = amountIn(node, signed.currency);
+    return value !== null && same(value, absolute(signed.value));
+  }
+
+  // The ways the payments of a batch add up (net and gross), or null when one of them cannot be added.
+  function batchTotals(details, currency, entryMark) {
+    let net = { units: 0n, scale: 0 };
+    let gross = { units: 0n, scale: 0 };
+    for (const detail of details) {
+      const value = amountIn(detailAmount(detail), currency);
+      const mark = textAt(detail, 'CdtDbtInd') || entryMark;
+      if (value === null || (mark !== 'CRDT' && mark !== 'DBIT')) return null;
+      gross = add(gross, value);
+      net = add(net, mark === 'DBIT' ? negate(value) : value);
+    }
+    return { net: absolute(net), gross: gross };
+  }
+
+  // What each batch (NtryDtls/Btch) states against its payments. True when the number of payments differs.
+  function checkBatches(entry, signed, context) {
+    const total = amountText(absolute(signed.value), signed.currency);
+    const booked = [total, signed.currency].filter(Boolean).join(' ');
+    const entryMark = textAt(entry, 'CdtDbtInd');
+    let countDiffers = false;
+    for (const group of children(entry, 'NtryDtls')) {
+      const details = children(group, 'TxDtls');
+      // A batch without any listed payment is normal: the bank gives only the total.
+      if (!at(group, 'Btch') || !details.length) continue;
+      const declared = textAt(group, 'Btch/NbOfTxs');
+      if (declared && statedNumber(declared) !== details.length && !isSummaryDetail(details, signed)) {
+        const stated = declared.slice(0, 20);
+        context.warn(entry.line, 'The batch of this booking of ' + booked + ' states ' + stated + ' payments (NbOfTxs), the file lists ' +
+          details.length + '. The two do not agree, so it stays one row.',
+          'w_batchCount', { total: booked, declared: stated, listed: details.length });
+        countDiffers = true;
+      }
+      const stated = amountIn(at(group, 'Btch/TtlAmt'), signed.currency);
+      const added = batchTotals(details, signed.currency, entryMark);
+      if (stated !== null && added !== null && !same(stated, added.net) && !same(stated, added.gross)) {
+        const values = { stated: amountText(stated, signed.currency), added: amountText(added.net, signed.currency) };
+        context.warn(entry.line, 'The batch of this booking states a total of ' + values.stated + ' (TtlAmt), its payments add up to ' +
+          values.added + '.', 'w_batchTotal', values);
+      }
+    }
+    return countDiffers;
+  }
+
+  // Every amount by which the charges (Chrgs) in these elements can explain a difference.
+  function chargeAmounts(holders, currency) {
+    const found = [];
+    function keep(value) {
+      if (value !== null) found.push(value);
+    }
+    function total(values) {
+      return values.reduce(add, { units: 0n, scale: 0 });
+    }
+    for (const holder of holders) {
+      let older = [];
+      for (const charges of children(holder, 'Chrgs')) {
+        keep(amountIn(at(charges, 'TtlChrgsAndTaxAmt'), currency));
+        const records = children(charges, 'Rcrd')
+          .map(function (record) { return amountIn(at(record, 'Amt'), currency); })
+          .filter(Boolean);
+        older = older.concat(children(charges, 'Amt').map(function (node) { return amountIn(node, currency); }));
+        records.forEach(keep);
+        keep(total(records));
+      }
+      older = older.filter(Boolean);
+      older.forEach(keep);
+      keep(total(older));
+    }
+    return found.filter(function (value) { return value.units !== 0n; });
+  }
+
+  // The only payment of a booking may not contradict the booking; the row keeps what the booking states.
+  function checkOnlyPayment(entry, detail, signed, reversal, context) {
+    const entryMark = textAt(entry, 'CdtDbtInd');
+    const mark = textAt(detail, 'CdtDbtInd');
+    if ((mark === 'CRDT' || mark === 'DBIT') && mark !== entryMark && !reversal) {
+      context.warn(entry.line, 'The only payment of this booking is marked ' + mark + ', the booking ' + entryMark +
+        ', and it is no reversal (RvslInd); the row keeps the direction of the booking.', 'w_onlyMark', { mark: mark, entry: entryMark });
+    }
+    const value = amountIn(detailAmount(detail), signed.currency);
+    const total = absolute(signed.value);
+    if (value === null || same(value, total)) return;
+    const difference = absolute(subtract(value, total));
+    if (chargeAmounts([entry, detail], signed.currency).some(function (charge) { return same(charge, difference); })) return;
+    const values = { value: amountText(value, signed.currency), total: amountText(total, signed.currency) };
+    context.warn(entry.line, 'The only payment of this booking states ' + values.value + ', the booking ' + values.total +
+      ', and no charge in the file explains the difference; the row keeps the amount of the booking.', 'w_onlyAmount', values);
+  }
+
   const NOT_SPLIT = {
     amount: ['w_batchAmount', 'a payment of it states no readable amount'],
     currency: ['w_batchCurrency', 'a payment of it is in another currency than the booking'],
@@ -1668,14 +1841,13 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
     const entryMark = textAt(entry, 'CdtDbtInd');
     const note = textAt(entry, 'AddtlNtryInf');
     const entryReference = textAt(entry, 'AcctSvcrRef') || textAt(entry, 'NtryRef');
-    const domain = at(entry, 'BkTxCd/Domn');
-    transaction.bankCode = domain
-      ? [textAt(domain, 'Cd'), textAt(domain, 'Fmly/Cd'), textAt(domain, 'Fmly/SubFmlyCd')].join('-')
-      : textAt(entry, 'BkTxCd/Prtry/Cd');
+    transaction.bankCode = bankCodeOf(entry);
+    const countDiffers = checkBatches(entry, signed, context);
+    if (details.length === 1) checkOnlyPayment(entry, details[0], signed, reversal, context);
 
     if (details.length > 1) {
       context.batchEntries += 1;
-      if (perPayment) {
+      if (perPayment && !countDiffers) {
         const split = splitPayments(details, signed, entryMark);
         if (split.payments) {
           context.splitRows += split.payments.length - 1;
@@ -1683,6 +1855,7 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
             const words = paymentWords(payment.detail, payment.mark, reversal);
             const row = Object.assign({}, transaction);
             row.amount = payment.amount;
+            row.bankCode = paymentBankCode(entry, payment.detail, transaction.bankCode);
             row.description = words.texts.concat(note ? [note] : []).join(' ');
             row.counterparty = words.name;
             row.reference = words.endToEnd || textAt(payment.detail, 'Refs/AcctSvcrRef') || entryReference;
@@ -1714,6 +1887,7 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
     transaction.counterparty = names.join('; ');
     transaction.reference = (references.length === 1 ? references[0] : '') || entryReference || references.join('; ');
     if (details.length > 1) transaction.batchCount = details.length;
+    if (details.length === 1) transaction.bankCode = paymentBankCode(entry, details[0], transaction.bankCode);
     transaction.other = leaves(entry, []);
     statement.transactions.push(transaction);
   }
@@ -1791,6 +1965,46 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
     }
   }
 
+  // The bank may state how many entries there are and what they add up to, in all and for each direction.
+  // A figure that does not fit the entries means the statement is not proved.
+  function camtSummary(node, statement, context) {
+    const entries = children(node, 'Ntry');
+    const sides = [
+      ['TtlNtries', '', '', 'w_entryCount', 'w_entryTotal'],
+      ['TtlCdtNtries', 'CRDT', ' credit', 'w_creditCount', 'w_creditTotal'],
+      ['TtlDbtNtries', 'DBIT', ' debit', 'w_debitCount', 'w_debitTotal']
+    ];
+    for (const [tag, direction, kind, countKey, totalKey] of sides) {
+      const stated = at(node, 'TxsSummry/' + tag);
+      if (!stated) continue;
+      const side = entries.filter(function (entry) { return !direction || textAt(entry, 'CdtDbtInd') === direction; });
+      const declared = textAt(stated, 'NbOfNtries');
+      if (declared && statedNumber(declared) !== side.length) {
+        context.warn(node.line, 'The bank announces ' + declared + kind + ' entries, the file holds ' + side.length + '.',
+          countKey, { declared: declared, found: side.length });
+        statement.unproven = true;
+      }
+      const total = textAt(stated, 'Sum') ? readDecimal(textAt(stated, 'Sum'), '.') : null;
+      const values = side.map(function (entry) { return readDecimal(textAt(entry, 'Amt'), '.'); });
+      if (total === null || values.indexOf(null) >= 0) continue;
+      const gross = values.reduce(add, { units: 0n, scale: 0 });
+      const fitting = [gross];
+      if (!direction) {
+        // Some banks write the net amount of credits and debits, with or without its sign.
+        const net = values.reduce(function (sum, value, i) {
+          return add(sum, textAt(side[i], 'CdtDbtInd') === 'DBIT' ? negate(value) : value);
+        }, { units: 0n, scale: 0 });
+        fitting.push(net, absolute(net));
+      }
+      if (!fitting.some(function (value) { return same(value, total); })) {
+        const words = { stated: amountText(total, statement.currency), added: amountText(gross, statement.currency) };
+        context.warn(node.line, 'The bank announces a' + kind + ' total of ' + words.stated + ', the entries add up to ' + words.added + '.',
+          totalKey, words);
+        statement.unproven = true;
+      }
+    }
+  }
+
   function parseCamt(tree, context, batchRows) {
     const kinds = { BkToCstmrStmt: ['Stmt', 'camt.053'], BkToCstmrAcctRpt: ['Rpt', 'camt.052'], BkToCstmrDbtCdtNtfctn: ['Ntfctn', 'camt.054'] };
     let format = '';
@@ -1830,10 +2044,7 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
           }
         }
         if (!statement.currency && statement.transactions.length) statement.currency = statement.transactions[0].currency;
-        const declared = textAt(node, 'TxsSummry/TtlNtries/NbOfNtries');
-        if (declared && statedNumber(declared) !== children(node, 'Ntry').length) {
-          context.warn(node.line, 'The bank announces ' + declared + ' entries, the file holds ' + children(node, 'Ntry').length + '.');
-        }
+        camtSummary(node, statement, context);
       }
     }
     camtMessagePages(messages, context);
@@ -3384,6 +3595,17 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
       w_duplicate: 'The sender marks this file as a duplicate of an earlier one.',
       w_twoAmounts: 'QIF fields "T" and "U" state different amounts; "T" was used.',
       w_times: '({times} times; the first one is shown)',
+      w_batchCount: 'The batch of this booking of {total} states {declared} payments (NbOfTxs), the file lists {listed}. The two do not agree, so it stays one row.',
+      w_batchTotal: 'The batch of this booking states a total of {stated} (TtlAmt), its payments add up to {added}.',
+      w_onlyMark: 'The only payment of this booking is marked {mark}, the booking {entry}, and it is no reversal (RvslInd); the row keeps the direction of the booking.',
+      w_onlyAmount: 'The only payment of this booking states {value}, the booking {total}, and no charge in the file explains the difference; the row keeps the amount of the booking.',
+      w_entryCount: 'The bank announces {declared} entries, the file holds {found}.',
+      w_creditCount: 'The bank announces {declared} credit entries, the file holds {found}.',
+      w_debitCount: 'The bank announces {declared} debit entries, the file holds {found}.',
+      w_entryTotal: 'The bank announces a total of {stated}, the entries add up to {added}.',
+      w_creditTotal: 'The bank announces a credit total of {stated}, the entries add up to {added}.',
+      w_debitTotal: 'The bank announces a debit total of {stated}, the entries add up to {added}.',
+      unproven: 'Not proved: the file contradicts itself (see warnings)',
       table: 'All transactions', search: 'Search', columns: 'Columns', shown: '{a} of {b} transactions shown', capped: 'The screen shows the first {a} of {b}; downloads hold all.',
       download: 'Download', allInOne: 'One file for all', perFile: 'One per source file (zip)', everything: 'Downloads hold all transactions, including those hidden by the search. JSON holds every field.',
       freeDownload: 'Download CSV (first {n} transactions)', paid: 'The paid edition adds: many files at once, Excel (XLSX) and JSON, all transactions.',
@@ -3421,6 +3643,17 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
       w_duplicate: 'Der Absender kennzeichnet diese Datei als Duplikat einer früheren.',
       w_twoAmounts: 'Die QIF-Felder "T" und "U" nennen verschiedene Beträge; "T" wurde verwendet.',
       w_times: '({times}-mal; gezeigt wird das erste)',
+      w_batchCount: 'Das Sammel-Detail dieser Buchung über {total} nennt {declared} Zahlungen (NbOfTxs), die Datei führt {listed} auf. Beides passt nicht zusammen, daher bleibt sie eine Zeile.',
+      w_batchTotal: 'Das Sammel-Detail dieser Buchung nennt eine Summe von {stated} (TtlAmt), die Zahlungen ergeben zusammen {added}.',
+      w_onlyMark: 'Die einzige Zahlung dieser Buchung ist mit {mark} gekennzeichnet, die Buchung mit {entry}, und es ist keine Stornierung (RvslInd); die Zeile behält die Richtung der Buchung.',
+      w_onlyAmount: 'Die einzige Zahlung dieser Buchung nennt {value}, die Buchung {total}, und keine Gebühr in der Datei erklärt den Unterschied; die Zeile behält den Betrag der Buchung.',
+      w_entryCount: 'Die Bank kündigt {declared} Buchungen an, die Datei enthält {found}.',
+      w_creditCount: 'Die Bank kündigt {declared} Gutschriften an, die Datei enthält {found}.',
+      w_debitCount: 'Die Bank kündigt {declared} Belastungen an, die Datei enthält {found}.',
+      w_entryTotal: 'Die Bank kündigt eine Summe von {stated} an, die Buchungen ergeben {added}.',
+      w_creditTotal: 'Die Bank kündigt eine Summe der Gutschriften von {stated} an, die Buchungen ergeben {added}.',
+      w_debitTotal: 'Die Bank kündigt eine Summe der Belastungen von {stated} an, die Buchungen ergeben {added}.',
+      unproven: 'Nicht bewiesen: Die Datei widerspricht sich selbst (siehe Hinweise)',
       table: 'Alle Umsätze', search: 'Suchen', columns: 'Spalten', shown: '{a} von {b} Umsätzen', capped: 'Angezeigt werden die ersten {a} von {b}; Downloads enthalten alle.',
       download: 'Herunterladen', allInOne: 'Eine Datei für alle', perFile: 'Eine je Quelldatei (zip)', everything: 'Downloads enthalten alle Umsätze, auch von der Suche ausgeblendete. JSON enthält alle Felder.',
       freeDownload: 'CSV herunterladen (erste {n} Umsätze)', paid: 'Die Bezahlversion ergänzt: viele Dateien auf einmal, Excel (XLSX) und JSON, alle Umsätze.',
@@ -3458,6 +3691,17 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
       w_duplicate: 'El remitente marca este archivo como duplicado de uno anterior.',
       w_twoAmounts: 'Los campos QIF "T" y "U" indican importes distintos; se ha usado "T".',
       w_times: '({times} veces; se muestra la primera)',
+      w_batchCount: 'El lote de este apunte de {total} indica {declared} pagos (NbOfTxs) y el archivo enumera {listed}. No coinciden, así que queda en una fila.',
+      w_batchTotal: 'El lote de este apunte indica un total de {stated} (TtlAmt) y sus pagos suman {added}.',
+      w_onlyMark: 'El único pago de este apunte está marcado {mark}, el apunte {entry}, y no es una anulación (RvslInd); la fila conserva el sentido del apunte.',
+      w_onlyAmount: 'El único pago de este apunte indica {value}, el apunte {total}, y ningún gasto del archivo explica la diferencia; la fila conserva el importe del apunte.',
+      w_entryCount: 'El banco anuncia {declared} apuntes y el archivo contiene {found}.',
+      w_creditCount: 'El banco anuncia {declared} abonos y el archivo contiene {found}.',
+      w_debitCount: 'El banco anuncia {declared} cargos y el archivo contiene {found}.',
+      w_entryTotal: 'El banco anuncia un total de {stated} y los apuntes suman {added}.',
+      w_creditTotal: 'El banco anuncia un total de abonos de {stated} y los apuntes suman {added}.',
+      w_debitTotal: 'El banco anuncia un total de cargos de {stated} y los apuntes suman {added}.',
+      unproven: 'No demostrado: el archivo se contradice (vea los avisos)',
       table: 'Todos los movimientos', search: 'Buscar', columns: 'Columnas', shown: '{a} de {b} movimientos', capped: 'En pantalla los primeros {a} de {b}; las descargas los incluyen todos.',
       download: 'Descargar', allInOne: 'Un archivo para todo', perFile: 'Uno por archivo de origen (zip)', everything: 'Las descargas incluyen todos los movimientos, también los que oculta la búsqueda. JSON incluye todos los campos.',
       freeDownload: 'Descargar CSV (primeros {n} movimientos)', paid: 'La edición de pago añade: muchos archivos a la vez, Excel (XLSX) y JSON, todos los movimientos.',
@@ -3495,6 +3739,17 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
       w_duplicate: 'De afzender markeert dit bestand als duplicaat van een eerder bestand.',
       w_twoAmounts: 'De QIF-velden "T" en "U" noemen verschillende bedragen; "T" is gebruikt.',
       w_times: '({times} keer; de eerste wordt getoond)',
+      w_batchCount: 'De batch van deze boeking van {total} noemt {declared} betalingen (NbOfTxs), het bestand vermeldt er {listed}. Dat klopt niet met elkaar, daarom blijft het één regel.',
+      w_batchTotal: 'De batch van deze boeking noemt een totaal van {stated} (TtlAmt), de betalingen tellen op tot {added}.',
+      w_onlyMark: 'De enige betaling van deze boeking is gemarkeerd als {mark}, de boeking als {entry}, en het is geen terugboeking (RvslInd); de regel houdt de richting van de boeking.',
+      w_onlyAmount: 'De enige betaling van deze boeking noemt {value}, de boeking {total}, en geen kosten in het bestand verklaren het verschil; de regel houdt het bedrag van de boeking.',
+      w_entryCount: 'De bank kondigt {declared} boekingen aan, het bestand bevat er {found}.',
+      w_creditCount: 'De bank kondigt {declared} bijschrijvingen aan, het bestand bevat er {found}.',
+      w_debitCount: 'De bank kondigt {declared} afschrijvingen aan, het bestand bevat er {found}.',
+      w_entryTotal: 'De bank kondigt een totaal van {stated} aan, de boekingen tellen op tot {added}.',
+      w_creditTotal: 'De bank kondigt een totaal aan bijschrijvingen van {stated} aan, de boekingen tellen op tot {added}.',
+      w_debitTotal: 'De bank kondigt een totaal aan afschrijvingen van {stated} aan, de boekingen tellen op tot {added}.',
+      unproven: 'Niet bewezen: het bestand spreekt zichzelf tegen (zie waarschuwingen)',
       table: 'Alle transacties', search: 'Zoeken', columns: 'Kolommen', shown: '{a} van {b} transacties', capped: 'Op het scherm de eerste {a} van {b}; downloads bevatten alles.',
       download: 'Downloaden', allInOne: 'Eén bestand voor alles', perFile: 'Eén per bronbestand (zip)', everything: 'Downloads bevatten alle transacties, ook die de zoekfunctie verbergt. JSON bevat alle velden.',
       freeDownload: 'CSV downloaden (eerste {n} transacties)', paid: 'De betaalde versie voegt toe: veel bestanden tegelijk, Excel (XLSX) en JSON, alle transacties.',
@@ -3532,6 +3787,17 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
       w_duplicate: 'L’expéditeur signale ce fichier comme doublon d’un fichier antérieur.',
       w_twoAmounts: 'Les champs QIF "T" et "U" indiquent des montants différents ; "T" a été utilisé.',
       w_times: '({times} fois ; la première est affichée)',
+      w_batchCount: 'Le lot de cette écriture de {total} indique {declared} paiements (NbOfTxs), le fichier en énumère {listed}. Les deux ne concordent pas : elle reste sur une ligne.',
+      w_batchTotal: 'Le lot de cette écriture indique un total de {stated} (TtlAmt), ses paiements font {added}.',
+      w_onlyMark: 'Le seul paiement de cette écriture est marqué {mark}, l’écriture {entry}, et ce n’est pas une extourne (RvslInd) ; la ligne garde le sens de l’écriture.',
+      w_onlyAmount: 'Le seul paiement de cette écriture indique {value}, l’écriture {total}, et aucuns frais du fichier n’expliquent l’écart ; la ligne garde le montant de l’écriture.',
+      w_entryCount: 'La banque annonce {declared} écritures, le fichier en contient {found}.',
+      w_creditCount: 'La banque annonce {declared} écritures au crédit, le fichier en contient {found}.',
+      w_debitCount: 'La banque annonce {declared} écritures au débit, le fichier en contient {found}.',
+      w_entryTotal: 'La banque annonce un total de {stated}, les écritures font {added}.',
+      w_creditTotal: 'La banque annonce un total au crédit de {stated}, les écritures font {added}.',
+      w_debitTotal: 'La banque annonce un total au débit de {stated}, les écritures font {added}.',
+      unproven: 'Non prouvé : le fichier se contredit (voir les avertissements)',
       table: 'Toutes les opérations', search: 'Rechercher', columns: 'Colonnes', shown: '{a} opérations sur {b}', capped: 'L’écran montre les {a} premières sur {b} ; les téléchargements contiennent tout.',
       download: 'Télécharger', allInOne: 'Un seul fichier', perFile: 'Un par fichier source (zip)', everything: 'Les téléchargements contiennent toutes les opérations, même masquées par la recherche. Le JSON contient tous les champs.',
       freeDownload: 'Télécharger en CSV ({n} premières opérations)', paid: 'L’édition payante ajoute : plusieurs fichiers à la fois, Excel (XLSX) et JSON, toutes les opérations.',
@@ -3601,8 +3867,10 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
   let sortColumn = '';
   let sortDirection = 1;
   // '' is the default of each file. Not stored: a choice made for one file must not change a later statement unseen.
+  // The character set chosen for one file stands in that file's entry (entry.lettersChoice).
   let batchChoice = '';
-  let lettersChoice = '';
+  // The empty row of the character set choice; one copy of it is shown for each file that has a choice.
+  let lettersRow = null;
 
   function make(tag, content, className) {
     const node = document.createElement(tag);
@@ -3663,7 +3931,7 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
     try {
       let bytes = entry.bytes;
       if (polishLetters()) {
-        entry.letters = polishLetters().paid(entry.bytes, lettersChoice);
+        entry.letters = polishLetters().paid(entry.bytes, entry.lettersChoice || '');
         bytes = entry.letters.bytes;
       }
       entry.result = core.parse(bytes, entry.name, readOptions());
@@ -3795,6 +4063,7 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
         const n = countedTransactions(statement);
         if (status === 'OK') lines.push({ kind: 'good', words: who + text('ok', { n: n }) });
         else if (status === 'GAP') lines.push({ kind: 'bad', words: who + text('gap', { n: n }) });
+        else if (status === 'UNPROVEN') lines.push({ kind: 'bad', words: who + text('unproven', {}) });
         else if (status === 'NOT_COMPARABLE' || status === 'DIFFERENCE' && statement.check.difference === null) lines.push({ kind: 'bad', words: who + text('notComparable', {}) });
         else if (status === 'DIFFERENCE') lines.push({ kind: 'bad', words: who + text('difference', { n: n, d: showAmount(statement.check.difference) + ' ' + statement.currency }) });
         else lines.push({ kind: 'unknown', words: who + text('noBalance', {}) });
@@ -3933,18 +4202,51 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
     element('batch-booking').checked = batches.length > 0 && batches.every(function (one) { return !one.perPayment; });
   }
 
+  // One row for each file that has a choice: its name, its character set and what was done with it.
   function renderLetters() {
     if (!polishLetters()) return;
-    const entry = converted().find(function (one) { return one.letters.shown; });
-    element('letters-bar').hidden = !entry;
-    if (!entry) return;
-    const letters = entry.letters;
-    let words = 'lettersKept';
-    if (lettersChoice && lettersChoice !== 'file') words = 'lettersPicked';
-    else if (letters.charset !== 'file') words = letters.sure ? 'lettersSure' : 'lettersUnsure';
-    element('letters').value = letters.charset;
-    element('letters-note').textContent = text(words, { name: polishLetters().names[letters.charset] });
-    element('letters-note').className = letters.sure ? 'quiet' : 'bad';
+    const bar = element('letters-bar');
+    if (!lettersRow) {
+      // Styled here and not in app.css, which other pages of the site also hold.
+      Object.assign(bar.style, { flexDirection: 'column', alignItems: 'flex-start', maxHeight: '12rem', overflow: 'auto' });
+      lettersRow = make('div', undefined, 'letters-row');
+      Object.assign(lettersRow.style, { display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center' });
+      while (bar.firstChild) lettersRow.appendChild(bar.firstChild);
+      lettersRow.querySelector('label').insertBefore(make('strong', '', 'letters-file'), lettersRow.querySelector('select'));
+    }
+    const focused = bar.contains(document.activeElement) ? document.activeElement.dataset.index : undefined;
+    bar.textContent = '';
+    let rows = 0;
+    loaded.forEach(function (entry, index) {
+      if (!entry.result || !entry.letters.shown) return;
+      const letters = entry.letters;
+      let words = 'lettersKept';
+      if (entry.lettersChoice && entry.lettersChoice !== 'file') words = 'lettersPicked';
+      else if (letters.charset !== 'file') words = letters.sure ? 'lettersSure' : 'lettersUnsure';
+      const row = lettersRow.cloneNode(true);
+      const select = row.querySelector('select');
+      const note = row.querySelector('[role="status"]');
+      // The first row keeps the ids of the page.
+      if (rows) {
+        select.removeAttribute('id');
+        note.removeAttribute('id');
+      }
+      rows += 1;
+      for (const node of row.querySelectorAll('[data-t]')) node.textContent = text(node.getAttribute('data-t'), {});
+      row.querySelector('.letters-file').textContent = entry.name + ': ';
+      select.dataset.index = String(index);
+      select.value = letters.charset;
+      select.addEventListener('change', function () {
+        entry.lettersChoice = select.value;
+        read(entry);
+        render();
+      });
+      note.textContent = text(words, { name: polishLetters().names[letters.charset] });
+      note.className = letters.sure ? 'quiet' : 'bad';
+      bar.appendChild(row);
+      if (focused === select.dataset.index) setTimeout(function () { select.focus(); }, 0);
+    });
+    bar.hidden = !rows;
   }
 
   function render() {
@@ -4088,18 +4390,11 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
     element('clear').addEventListener('click', function () {
       loaded.length = 0;
       batchChoice = '';
-      lettersChoice = '';
       render();
     });
     for (const id of ['batch-payment', 'batch-booking']) {
       element(id).addEventListener('change', function (event) {
         batchChoice = event.target.value;
-        reread();
-      });
-    }
-    if (!FREE) {
-      element('letters').addEventListener('change', function (event) {
-        lettersChoice = event.target.value;
         reread();
       });
     }
