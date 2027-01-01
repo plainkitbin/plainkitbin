@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7c3UVoaxEUL4Xah3piPRdKhAIstpDbE4ZJU0LDaDE/0=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LwQTSOJX8vxIfkskHFZcycZAZXRUNP7uNknzdlRjPt0=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sparkasse: camt.053 in Excel öffnen, auch alte MT940-Dateien</title>
 <meta name="description" content="Ab wann die Sparkasse Freiburg MT940 abschaltete und was folgt, wie der CSV-Export geht und wie Sie eine camt.053- oder MT940-Datei im Browser für Excel öffnen.">
@@ -743,6 +743,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
   function finish(context, format) {
     linkStatements(context, format);
     context.statements.forEach(function (statement, index) {
+      if (format.indexOf('camt.') === 0) checkOneCurrency(statement, context);
       let sum = { units: 0n, scale: 0 };
       for (const transaction of statement.transactions) {
         const value = transaction.amount;
@@ -767,6 +768,9 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       if (statement.unclear && check.status === 'OK') check.status = 'NOT_COMPARABLE';
       if (statement.unclear) check.difference = null;
       delete statement.unclear;
+      // Balances in different currencies are not compared, so no difference is printed for them.
+      if (statement.mixed) check = { statement: index, status: 'UNPROVEN', difference: null };
+      delete statement.mixed;
       // The bank's own totals contradict the entries: "agrees" is not said, whatever the balances give.
       if (statement.unproven && check.status === 'OK') check.status = 'UNPROVEN';
       delete statement.unproven;
@@ -1443,10 +1447,63 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     return value !== null && same(value, absolute(signed.value));
   }
 
-  // The ways the payments of a batch add up (net and gross), or null when one of them cannot be added.
+  // ISO 20022 allows each of these elements once; the reader takes the first, so a second one must be named.
+  function camtOnce(node, paths, statement, context) {
+    for (const path of paths) {
+      const cut = path.lastIndexOf('/');
+      const parent = cut < 0 ? node : at(node, path.slice(0, cut));
+      const name = path.slice(cut + 1);
+      const count = children(parent, name).length;
+      if (count > 1) {
+        context.warn(parent.line, 'The element ' + name + ' stands ' + count + ' times in one ' + parent.name +
+          '; it is allowed once and only the first one was read.', 'w_elementTwice',
+        { name: name, count: count, parent: parent.name });
+        statement.unproven = true;
+      }
+    }
+  }
+
+  // The elements that the reader takes a figure, a sign, a currency or a date from.
+  const CAMT_ENTRY_ONCE = ['Amt', 'CdtDbtInd', 'BookgDt', 'ValDt', 'BookgDt/Dt', 'BookgDt/DtTm', 'ValDt/Dt', 'ValDt/DtTm'];
+  const CAMT_BALANCE_ONCE = ['Amt', 'CdtDbtInd', 'Dt', 'Dt/Dt', 'Dt/DtTm'];
+  const CAMT_STATEMENT_ONCE = ['Acct/Ccy', 'TxsSummry/TtlNtries', 'TxsSummry/TtlCdtNtries', 'TxsSummry/TtlDbtNtries',
+    'TxsSummry/TtlNtries/NbOfNtries', 'TxsSummry/TtlNtries/Sum',
+    'TxsSummry/TtlNtries/TtlNetNtry', 'TxsSummry/TtlNtries/TtlNetNtry/Amt',
+    'TxsSummry/TtlNtries/TtlNetNtry/CdtDbtInd', 'TxsSummry/TtlNtries/TtlNetNtryAmt',
+    'TxsSummry/TtlNtries/CdtDbtInd', 'TxsSummry/TtlNetNtry', 'TxsSummry/TtlNetNtry/Amt',
+    'TxsSummry/TtlNetNtry/CdtDbtInd',
+    'TxsSummry/TtlCdtNtries/NbOfNtries', 'TxsSummry/TtlCdtNtries/Sum',
+    'TxsSummry/TtlDbtNtries/NbOfNtries', 'TxsSummry/TtlDbtNtries/Sum'];
+  const CAMT_BATCH_ONCE = ['Btch', 'Btch/NbOfTxs', 'Btch/TtlAmt', 'Btch/CdtDbtInd'];
+  const CAMT_PAYMENT_ONCE = ['Amt', 'CdtDbtInd'];
+
+  // Blank is zero, digits are a number, anything else is null.
+  function wholeNumber(text) {
+    const trimmed = text.trim();
+    if (!trimmed) return 0;
+    return /^[+-]?[0-9]{1,36}$/.test(trimmed) ? Number(trimmed) : null;
+  }
+
+  // True when an amount element stands in the file and holds no number of zero or more.
+  function unreadableAmount(node) {
+    if (!node) return false;
+    const value = readDecimal(node.text.trim(), '.');
+    return !value || value.units < 0n;
+  }
+
+  function money(value, currency) {
+    return [amountText(value, currency), currency].filter(Boolean).join(' ');
+  }
+
+  function zero() {
+    return { units: 0n, scale: 0 };
+  }
+
+  // The ways the payments of a batch add up (net, money in counted as positive, and gross); null when one of them
+  // cannot be added.
   function batchTotals(details, currency, entryMark) {
-    let net = { units: 0n, scale: 0 };
-    let gross = { units: 0n, scale: 0 };
+    let net = zero();
+    let gross = zero();
     for (const detail of details) {
       const value = amountIn(detailAmount(detail), currency);
       const mark = textAt(detail, 'CdtDbtInd') || entryMark;
@@ -1454,81 +1511,203 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       gross = add(gross, value);
       net = add(net, mark === 'DBIT' ? negate(value) : value);
     }
-    return { net: absolute(net), gross: gross };
+    return { net: net, gross: gross };
   }
 
-  // What each batch (NtryDtls/Btch) states against its payments. True when the number of payments differs.
-  function checkBatches(entry, signed, context) {
-    const total = amountText(absolute(signed.value), signed.currency);
-    const booked = [total, signed.currency].filter(Boolean).join(' ');
-    const entryMark = textAt(entry, 'CdtDbtInd');
-    let countDiffers = false;
-    for (const group of children(entry, 'NtryDtls')) {
-      const details = children(group, 'TxDtls');
-      // A batch without any listed payment is normal: the bank gives only the total.
-      if (!at(group, 'Btch') || !details.length) continue;
-      const declared = textAt(group, 'Btch/NbOfTxs');
-      if (declared && statedNumber(declared) !== details.length && !isSummaryDetail(details, signed)) {
-        const stated = declared.slice(0, 20);
-        context.warn(entry.line, 'The batch of this booking of ' + booked + ' states ' + stated + ' payments (NbOfTxs), the file lists ' +
-          details.length + '. The two do not agree, so it stays one row.',
-          'w_batchCount', { total: booked, declared: stated, listed: details.length });
-        countDiffers = true;
-      }
-      const stated = amountIn(at(group, 'Btch/TtlAmt'), signed.currency);
-      const added = batchTotals(details, signed.currency, entryMark);
-      if (stated !== null && added !== null && !same(stated, added.net) && !same(stated, added.gross)) {
-        const values = { stated: amountText(stated, signed.currency), added: amountText(added.net, signed.currency) };
-        context.warn(entry.line, 'The batch of this booking states a total of ' + values.stated + ' (TtlAmt), its payments add up to ' +
-          values.added + '.', 'w_batchTotal', values);
-      }
-    }
-    return countDiffers;
-  }
-
-  // Every amount by which the charges (Chrgs) in these elements can explain a difference.
+  // Every amount by which the charges (Chrgs) in these elements can explain a difference: each figure alone, the
+  // figures of one Chrgs element together, and those of several Chrgs elements together.
   function chargeAmounts(holders, currency) {
     const found = [];
-    function keep(value) {
-      if (value !== null) found.push(value);
-    }
-    function total(values) {
-      return values.reduce(add, { units: 0n, scale: 0 });
-    }
+    let everyTotal = zero();
     for (const holder of holders) {
-      let older = [];
+      let holderTotal = zero();
       for (const charges of children(holder, 'Chrgs')) {
-        keep(amountIn(at(charges, 'TtlChrgsAndTaxAmt'), currency));
-        const records = children(charges, 'Rcrd')
-          .map(function (record) { return amountIn(at(record, 'Amt'), currency); })
-          .filter(Boolean);
-        older = older.concat(children(charges, 'Amt').map(function (node) { return amountIn(node, currency); }));
-        records.forEach(keep);
-        keep(total(records));
+        const stated = amountIn(at(charges, 'TtlChrgsAndTaxAmt'), currency);
+        const records = children(charges, 'Rcrd').map(function (record) { return amountIn(at(record, 'Amt'), currency); });
+        const older = children(charges, 'Amt').map(function (node) { return amountIn(node, currency); });
+        const listed = records.concat(older).filter(function (value) { return value !== null; });
+        const added = listed.reduce(add, zero());
+        found.push(stated, added);
+        for (const value of listed) found.push(value);
+        holderTotal = add(holderTotal, stated === null ? added : stated);
       }
-      older = older.filter(Boolean);
-      older.forEach(keep);
-      keep(total(older));
+      found.push(holderTotal);
+      everyTotal = add(everyTotal, holderTotal);
     }
-    return found.filter(function (value) { return value.units !== 0n; });
+    found.push(everyTotal);
+    return found.filter(function (value) { return value !== null && value.units !== 0n; });
   }
 
-  // The only payment of a booking may not contradict the booking; the row keeps what the booking states.
-  function checkOnlyPayment(entry, detail, signed, reversal, context) {
+  function explainedByCharge(holders, currency, difference) {
+    return chargeAmounts(holders, currency).some(function (charge) { return same(charge, difference); });
+  }
+
+  // Compares what one booking states about its amount, direction and batches with its payments (TxDtls).
+  function checkEntry(entry, signed, reversal, statement, context) {
+    const total = signed.value;
+    const currency = signed.currency;
     const entryMark = textAt(entry, 'CdtDbtInd');
-    const mark = textAt(detail, 'CdtDbtInd');
-    if ((mark === 'CRDT' || mark === 'DBIT') && mark !== entryMark && !reversal) {
-      context.warn(entry.line, 'The only payment of this booking is marked ' + mark + ', the booking ' + entryMark +
-        ', and it is no reversal (RvslInd); the row keeps the direction of the booking.', 'w_onlyMark', { mark: mark, entry: entryMark });
+    const booked = money(absolute(total), currency);
+    // The payments of each NtryDtls group; a TxDtls directly in the booking belongs to no group.
+    const groups = children(entry, 'NtryDtls').map(function (group) {
+      return { group: group, listed: children(group, 'TxDtls') };
+    });
+    groups.push({ group: null, listed: children(entry, 'TxDtls') });
+    const details = entryDetails(entry);
+    // Whether a TxDtls only sums up the booking is decided over all groups together.
+    const summary = isSummaryDetail(details, signed);
+    const batchesWithoutList = groups.filter(function (one) { return !one.listed.length && at(one.group, 'Btch'); });
+    const state = {
+      details: details,
+      contradicted: false,
+      countDiffers: false,
+      // Whether the one TxDtls of the booking is the only payment of it.
+      onlyPayment: details.length === 1 && !batchesWithoutList.length
+    };
+
+    function contradiction(message, key, values) {
+      context.warn(entry.line, message, key, values);
+      state.contradicted = true;
     }
-    const value = amountIn(detailAmount(detail), signed.currency);
-    const total = absolute(signed.value);
-    if (value === null || same(value, total)) return;
-    const difference = absolute(subtract(value, total));
-    if (chargeAmounts([entry, detail], signed.currency).some(function (charge) { return same(charge, difference); })) return;
-    const values = { value: amountText(value, signed.currency), total: amountText(total, signed.currency) };
-    context.warn(entry.line, 'The only payment of this booking states ' + values.value + ', the booking ' + values.total +
-      ', and no charge in the file explains the difference; the row keeps the amount of the booking.', 'w_onlyAmount', values);
+
+    function checkPayment(detail) {
+      camtOnce(detail, CAMT_PAYMENT_ONCE, statement, context);
+      if (unreadableAmount(detailAmount(detail))) {
+        contradiction('A payment of this booking of ' + booked + ' states an amount that cannot be read.',
+          'w_payAmountText', { total: booked });
+      }
+      const mark = textAt(detail, 'CdtDbtInd');
+      if (mark && mark !== 'CRDT' && mark !== 'DBIT') {
+        contradiction('A payment of this booking of ' + booked + ' states a direction that is neither CRDT nor DBIT.',
+          'w_payMarkText', { total: booked });
+      }
+    }
+
+    function checkBatch(group, listed) {
+      camtOnce(group, CAMT_BATCH_ONCE, statement, context);
+      const declared = textAt(group, 'Btch/NbOfTxs');
+      // A batch without any listed payment is normal: the bank gives only the total.
+      if (declared && listed.length && wholeNumber(declared) !== listed.length && !summary) {
+        const count = declared.slice(0, 20);
+        contradiction('The batch of this booking of ' + booked + ' states ' + count + ' payments (NbOfTxs), the file lists ' +
+          listed.length + '. The two do not agree, so it stays one row.',
+        'w_batchCount', { total: booked, declared: count, listed: listed.length });
+        state.countDiffers = true;
+      } else if (declared && wholeNumber(declared) === null) {
+        contradiction('The batch of this booking of ' + booked + ' states a number of payments (NbOfTxs) that is no number.',
+          'w_batchCountText', { total: booked });
+      }
+      const totalNode = at(group, 'Btch/TtlAmt');
+      if (unreadableAmount(totalNode)) {
+        contradiction('The batch of this booking of ' + booked + ' states a total (TtlAmt) that cannot be read.',
+          'w_batchTotalText', { total: booked });
+        return;
+      }
+      const mark = textAt(group, 'Btch/CdtDbtInd');
+      if (!listed.length) {
+        const alone = children(entry, 'NtryDtls').length === 1;
+        if (alone && mark && mark !== entryMark && !reversal) {
+          contradiction('The batch of this booking is marked ' + mark + ', the booking ' + entryMark +
+            ', and it is no reversal (RvslInd).', 'w_batchAloneMark', { mark: mark, entry: entryMark });
+        }
+        return;
+      }
+      // The total is compared in the currency it states, with the payments that state that currency.
+      const statedCurrency = totalNode ? attribute(totalNode, 'Ccy') : currency;
+      // Payments in a foreign currency that are not those the bank counted say nothing more about the batch.
+      if (state.countDiffers && statedCurrency !== currency) return;
+      const added = batchTotals(listed, statedCurrency, entryMark);
+      if (added === null) return;
+      const net = added.net;
+      const stated = amountIn(totalNode, statedCurrency);
+      if (stated !== null && !same(stated, absolute(net)) && !same(stated, added.gross)) {
+        const values = { stated: amountText(stated, statedCurrency), added: amountText(absolute(net), statedCurrency) };
+        contradiction('The batch of this booking states a total of ' + values.stated + ' (TtlAmt), its payments add up to ' +
+          values.added + '.', 'w_batchTotal', values);
+      }
+      // No exchange rate turns nothing into the booked amount.
+      if (net.units === 0n && added.gross.units !== 0n && total.units !== 0n && listed.length === details.length &&
+          statedCurrency !== currency) {
+        contradiction('The payments of the batch of this booking of ' + booked + ' cancel each other out.',
+          'w_batchCancel', { total: booked });
+      }
+      if (mark && net.units !== 0n && !reversal && !state.countDiffers && mark !== (net.units > 0n ? 'CRDT' : 'DBIT')) {
+        const short = mark.slice(0, 4);
+        contradiction('The batch of this booking is marked ' + short + ', its payments add up to the other direction.',
+          'w_batchMark', { mark: short });
+      }
+    }
+
+    // Payments that all go the other way than the booking contradict it, whatever their amounts.
+    function checkDirections() {
+      const other = { CRDT: 'DBIT', DBIT: 'CRDT' }[entryMark];
+      const all = details.every(function (detail) { return textAt(detail, 'CdtDbtInd') === other; });
+      if (details.length > 1 && other && all && !reversal) {
+        contradiction('All payments of this booking are marked ' + other + ', the booking ' + entryMark +
+          ', and it is no reversal (RvslInd).', 'w_allOpposite', { mark: other, entry: entryMark });
+      }
+    }
+
+    // The only payment of a booking may not contradict the booking; the row keeps what the booking states.
+    function checkOnlyPayment(detail) {
+      const mark = textAt(detail, 'CdtDbtInd');
+      if ((mark === 'CRDT' || mark === 'DBIT') && mark !== entryMark && !reversal) {
+        contradiction('The only payment of this booking is marked ' + mark + ', the booking ' + entryMark +
+          ', and it is no reversal (RvslInd); the row keeps the direction of the booking.',
+        'w_onlyMark', { mark: mark, entry: entryMark });
+      }
+      const value = amountIn(detailAmount(detail), currency);
+      if (value === null || same(value, absolute(total))) return;
+      if (explainedByCharge([entry, detail], currency, absolute(subtract(value, absolute(total))))) return;
+      const values = { value: amountText(value, currency), total: amountText(absolute(total), currency) };
+      contradiction('The only payment of this booking states ' + values.value + ', the booking ' + values.total +
+        ', and no charge in the file explains the difference; the row keeps the amount of the booking.', 'w_onlyAmount', values);
+    }
+
+    // What one group adds to the booking, positive in the direction of the booking; null when not stated.
+    function groupTotal(group, listed) {
+      const batchMark = textAt(group, 'Btch/CdtDbtInd');
+      const stated = amountIn(at(group, 'Btch/TtlAmt'), currency);
+      const added = listed.length ? batchTotals(listed, currency, entryMark) : null;
+      if (added !== null) {
+        const relative = entryMark === 'DBIT' ? negate(added.net) : added.net;
+        if (stated === null || same(stated, absolute(added.net)) || same(stated, added.gross)) return relative;
+        return relative.units < 0n ? negate(stated) : stated;
+      }
+      if (stated !== null) return batchMark !== '' && batchMark !== entryMark ? negate(stated) : stated;
+      if (listed.length && summary) return absolute(total);
+      return null;
+    }
+
+    // The totals of all groups together are the amount of the booking, or charges explain the difference.
+    function checkWholeEntry() {
+      const parts = groups.filter(function (one) { return one.listed.length || at(one.group, 'Btch'); })
+        .map(function (one) { return groupTotal(one.group, one.listed); });
+      if (!parts.length || parts.indexOf(null) >= 0) return;
+      const added = parts.reduce(add, zero());
+      // A reversal may list the payments in the direction of the booking that it undoes.
+      const compared = reversal ? absolute(added) : added;
+      const difference = absolute(subtract(compared, absolute(total)));
+      if (difference.units === 0n) return;
+      if (compared.units > 0n && explainedByCharge([entry].concat(details), currency, difference)) return;
+      const opposite = compared.units < 0n;
+      const values = { added: money(absolute(added), currency), total: booked };
+      contradiction('The payments and batch totals of this booking add up to ' + values.added +
+        (opposite ? ' in the other direction' : '') + ', the booking states ' + values.total +
+        ', and no charge in the file explains the difference.', opposite ? 'w_wholeOpposite' : 'w_wholeSum', values);
+      // The amount of the booking itself is in doubt, so the balances are not reported as agreeing.
+      statement.unproven = true;
+    }
+
+    for (const detail of details) checkPayment(detail);
+    for (const one of groups) {
+      if (at(one.group, 'Btch')) checkBatch(one.group, one.listed);
+    }
+    if (!state.contradicted) checkDirections();
+    if (state.onlyPayment) checkOnlyPayment(details[0]);
+    // One contradiction that is already named says what the comparison of the whole booking would say again.
+    if (!state.contradicted) checkWholeEntry();
+    return state;
   }
 
   const NOT_SPLIT = {
@@ -1539,6 +1718,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
 
   function camtEntry(entry, statement, context, perPayment) {
     context.sourceTransactions += 1;
+    camtOnce(entry, CAMT_ENTRY_ONCE, statement, context);
     const signed = camtSigned(entry, context);
     if (!signed) {
       context.drop(entry.line, 'entry without a readable amount and CRDT/DBIT mark.');
@@ -1558,19 +1738,19 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     const reversal = /^(true|1)$/.test(textAt(entry, 'RvslInd'));
     if (reversal) transaction.reversal = true;
 
-    const details = entryDetails(entry);
     const entryMark = textAt(entry, 'CdtDbtInd');
     const note = textAt(entry, 'AddtlNtryInf');
     const entryReference = textAt(entry, 'AcctSvcrRef') || textAt(entry, 'NtryRef');
     transaction.bankCode = bankCodeOf(entry);
-    const countDiffers = checkBatches(entry, signed, context);
-    if (details.length === 1) checkOnlyPayment(entry, details[0], signed, reversal, context);
+    const check = checkEntry(entry, signed, reversal, statement, context);
+    const details = check.details;
 
     if (details.length > 1) {
       context.batchEntries += 1;
-      if (perPayment && !countDiffers) {
+      if (perPayment) {
         const split = splitPayments(details, signed, entryMark);
-        if (split.payments) {
+        // A booking that contradicts itself is not split.
+        if (split.payments && !check.contradicted) {
           context.splitRows += split.payments.length - 1;
           for (const payment of split.payments) {
             const words = paymentWords(payment.detail, payment.mark, reversal);
@@ -1587,10 +1767,13 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
           }
           return;
         }
-        const total = amountText(signed.value, signed.currency) + ' ' + signed.currency;
-        const why = NOT_SPLIT[split.reason];
-        context.warn(entry.line, 'The batch booking of ' + total + ' could not be split into payments: ' + why[1] + '. It stays one row.',
-          why[0], { total: total });
+        // The warning about the number of payments has already said that the booking stays one row.
+        if (split.reason && !check.countDiffers) {
+          const total = money(signed.value, signed.currency);
+          const why = NOT_SPLIT[split.reason];
+          context.warn(entry.line, 'The batch booking of ' + total + ' could not be split into payments: ' + why[1] + '. It stays one row.',
+            why[0], { total: total });
+        }
       }
     }
 
@@ -1608,7 +1791,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     transaction.counterparty = names.join('; ');
     transaction.reference = (references.length === 1 ? references[0] : '') || entryReference || references.join('; ');
     if (details.length > 1) transaction.batchCount = details.length;
-    if (details.length === 1) transaction.bankCode = paymentBankCode(entry, details[0], transaction.bankCode);
+    if (check.onlyPayment) transaction.bankCode = paymentBankCode(entry, details[0], transaction.bankCode);
     transaction.other = leaves(entry, []);
     statement.transactions.push(transaction);
   }
@@ -1618,6 +1801,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     for (const balance of children(node, 'Bal')) {
       const code = textAt(balance, 'Tp/CdOrPrtry/Cd') || textAt(balance, 'Tp/Cd');
       if (['OPBD', 'PRCD', 'CLBD', 'ITBD'].indexOf(code) < 0) continue;
+      camtOnce(balance, CAMT_BALANCE_ONCE, statement, context);
       const signed = camtSigned(balance, context);
       if (!signed) {
         context.warn(balance.line, 'Balance ' + code + ' cannot be read.');
@@ -1646,7 +1830,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
         statement.unclear = true;
       }
     }
-    const interim = (found.ITBD || []).map(function (balance) { return { value: balance.value, date: balance.date, part: true }; });
+    const interim = (found.ITBD || []).map(function (balance) { return { value: balance.value, date: balance.date, part: true, currency: balance.currency }; });
     let opening = (found.OPBD || [])[0] || (found.PRCD || [])[0] || null;
     let closing = (found.CLBD || [])[0] || null;
     // Split statements carry interim booked balances in place of the opening or closing one.
@@ -1654,15 +1838,21 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     // A single interim balance with no opening one is not a closing balance.
     if (!closing && interim.length && opening) closing = interim.pop();
     else if (!closing && interim.length) context.warn(node.line, 'The only balance is an interim one (ITBD); it is not shown as a closing balance.');
-    for (const balance of [opening, closing]) {
-      if (balance && balance.currency && statement.currency && balance.currency !== statement.currency) {
-        context.warn(balance.line, 'A balance is in ' + balance.currency + ' and the account is in ' + statement.currency + '; the balances cannot be compared.',
-          'w_currencyMix', { found: balance.currency, account: statement.currency });
-        statement.unclear = true;
-      }
-    }
     statement.opening = opening;
     statement.closing = closing;
+  }
+
+  // The names of the currencies of a camt statement and its balances; more than one cannot be compared.
+  function checkOneCurrency(statement, context) {
+    const names = [statement.currency];
+    for (const balance of [statement.opening, statement.closing]) {
+      if (balance) names.push(balance.currency);
+    }
+    const found = Array.from(new Set(names.filter(Boolean))).sort();
+    if (found.length < 2) return;
+    context.warn(statement.line, 'The account and its balances are not in one currency (' + found.join(', ') +
+      '); the balance check is not made.', 'w_currencies', { names: found.join(', ') });
+    statement.mixed = true;
   }
 
   // An interim balance only means "goes on" in an end of day statement; reports of the day use it for "so far".
@@ -1686,42 +1876,146 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     }
   }
 
-  // The bank may state how many entries there are and what they add up to, in all and for each direction.
-  // A figure that does not fit the entries means the statement is not proved.
+  // What the entries add up to, money in counted as positive; null when one states no readable amount.
+  function entriesNet(entries) {
+    let net = zero();
+    for (const entry of entries) {
+      const value = readDecimal(textAt(entry, 'Amt'), '.');
+      if (value === null) return null;
+      net = add(net, textAt(entry, 'CdtDbtInd') === 'DBIT' ? negate(value) : value);
+    }
+    return net;
+  }
+
+  // "where" names the block of the summary that is compared: the words of the English message (kind), the name of
+  // the element (block) and the translation keys of this block.
+  function summaryDoubt(where, message, key, values) {
+    where.context.warn(where.line, message, key, Object.assign({ kind: where.kind, block: where.block }, values));
+    where.statement.unproven = true;
+  }
+
+  function checkEntryCount(stated, side, where) {
+    const node = at(stated, 'NbOfNtries');
+    if (!node) return;
+    const declared = node.text.trim();
+    // An empty element states no number; it is not a zero.
+    if (!declared || wholeNumber(declared) !== side.length) {
+      const shown = declared.slice(0, 20) || '(no number)';
+      summaryDoubt(where, 'The bank announces ' + shown + ' ' + where.kind + 'entries, the file holds ' + side.length + '.',
+        where.countKey, { declared: shown, found: side.length });
+    }
+  }
+
+  function checkEntrySum(stated, side, netAllowed, where) {
+    const node = at(stated, 'Sum');
+    if (!node) return;
+    const total = readDecimal(node.text.trim(), '.');
+    if (total === null) {
+      summaryDoubt(where, 'The bank announces a ' + where.kind + 'total that is no number.', 'w_totalText', {});
+      return;
+    }
+    const values = side.map(function (entry) { return readDecimal(textAt(entry, 'Amt'), '.'); });
+    if (values.indexOf(null) >= 0) return;
+    const gross = values.reduce(add, zero());
+    const fitting = [gross];
+    if (netAllowed) {
+      // Some banks write the net amount of credits and debits, with or without its sign.
+      const net = entriesNet(side);
+      fitting.push(net, absolute(net));
+    }
+    if (!fitting.some(function (value) { return same(value, total); })) {
+      const words = { stated: amountText(total, where.statement.currency), added: amountText(gross, where.statement.currency) };
+      summaryDoubt(where, 'The bank announces a ' + where.kind + 'total of ' + words.stated + ', the entries add up to ' +
+        words.added + '.', where.totalKey, words);
+    }
+  }
+
+  // The net amount of the entries and its direction; either element may be absent.
+  function checkNetEntry(amount, mark, side, where) {
+    const net = entriesNet(side);
+    if (net === null) return;
+    if (amount) {
+      const total = readDecimal(amount.text.trim(), '.');
+      const currencies = new Set(side.map(function (entry) { return attribute(at(entry, 'Amt'), 'Ccy'); }));
+      const statedCurrency = attribute(amount, 'Ccy');
+      if (total === null) {
+        summaryDoubt(where, 'The bank announces a ' + where.kind + 'net amount that is no number.', 'w_netText', {});
+      } else if (!same(absolute(total), absolute(net))) {
+        const words = {
+          stated: amountText(total, where.statement.currency),
+          added: amountText(absolute(net), where.statement.currency)
+        };
+        summaryDoubt(where, 'The bank announces a ' + where.kind + 'net amount of ' + words.stated + ', the entries net to ' +
+          words.added + '.', 'w_netAmount', words);
+      } else if (statedCurrency && currencies.size && !(currencies.size === 1 && currencies.has(statedCurrency))) {
+        const short = statedCurrency.slice(0, 3);
+        summaryDoubt(where, 'The bank announces the ' + where.kind + 'net amount in ' + short +
+          ', the entries are in another currency.', 'w_netCurrency', { currency: short });
+      }
+    }
+    if (mark && net.units !== 0n) {
+      const found = net.units > 0n ? 'CRDT' : 'DBIT';
+      if (mark.text.trim() !== found) {
+        const shown = mark.text.trim().slice(0, 4) || '(empty)';
+        summaryDoubt(where, 'The bank announces the ' + where.kind + 'net amount as ' + shown + ', the entries net to ' +
+          found + '.', 'w_netMark', { mark: shown, found: found });
+      }
+    }
+  }
+
+  // The count, the sum and the net amount that one block of the summary states for these entries.
+  function checkSummaryBlock(stated, side, netAllowed, where) {
+    checkEntryCount(stated, side, where);
+    checkEntrySum(stated, side, netAllowed, where);
+    // Newer versions hold the net amount in TtlNetNtry, older ones in TtlNetNtryAmt beside CdtDbtInd.
+    checkNetEntry(at(stated, 'TtlNetNtry/Amt'), at(stated, 'TtlNetNtry/CdtDbtInd'), side, where);
+    checkNetEntry(at(stated, 'TtlNetNtryAmt'), at(stated, 'CdtDbtInd'), side, where);
+  }
+
+  function sameBankCode(block, entry) {
+    if (at(block, 'BkTxCd/Domn')) {
+      return ['Cd', 'Fmly/Cd', 'Fmly/SubFmlyCd'].every(function (path) {
+        return textAt(block, 'BkTxCd/Domn/' + path) === textAt(entry, 'BkTxCd/Domn/' + path);
+      });
+    }
+    return textAt(block, 'BkTxCd/Prtry/Cd') === textAt(entry, 'BkTxCd/Prtry/Cd');
+  }
+
+  // The bank may state how many entries there are and what they add up to: in all, for each direction and for each
+  // bank code. A figure that does not fit the entries means the statement is not proved.
   function camtSummary(node, statement, context) {
     const entries = children(node, 'Ntry');
+    const summary = at(node, 'TxsSummry');
+    if (!summary) return;
+    function where(kind, block, countKey, totalKey) {
+      return { context: context, statement: statement, line: node.line, kind: kind, block: block, countKey: countKey, totalKey: totalKey };
+    }
+    function oneWay(list, direction) {
+      return list.filter(function (entry) { return textAt(entry, 'CdtDbtInd') === direction; });
+    }
     const sides = [
       ['TtlNtries', '', '', 'w_entryCount', 'w_entryTotal'],
-      ['TtlCdtNtries', 'CRDT', ' credit', 'w_creditCount', 'w_creditTotal'],
-      ['TtlDbtNtries', 'DBIT', ' debit', 'w_debitCount', 'w_debitTotal']
+      ['TtlCdtNtries', 'CRDT', 'credit ', 'w_creditCount', 'w_creditTotal'],
+      ['TtlDbtNtries', 'DBIT', 'debit ', 'w_debitCount', 'w_debitTotal']
     ];
     for (const [tag, direction, kind, countKey, totalKey] of sides) {
-      const stated = at(node, 'TxsSummry/' + tag);
+      const stated = at(summary, tag);
       if (!stated) continue;
-      const side = entries.filter(function (entry) { return !direction || textAt(entry, 'CdtDbtInd') === direction; });
-      const declared = textAt(stated, 'NbOfNtries');
-      if (declared && statedNumber(declared) !== side.length) {
-        context.warn(node.line, 'The bank announces ' + declared + kind + ' entries, the file holds ' + side.length + '.',
-          countKey, { declared: declared, found: side.length });
-        statement.unproven = true;
-      }
-      const total = textAt(stated, 'Sum') ? readDecimal(textAt(stated, 'Sum'), '.') : null;
-      const values = side.map(function (entry) { return readDecimal(textAt(entry, 'Amt'), '.'); });
-      if (total === null || values.indexOf(null) >= 0) continue;
-      const gross = values.reduce(add, { units: 0n, scale: 0 });
-      const fitting = [gross];
-      if (!direction) {
-        // Some banks write the net amount of credits and debits, with or without its sign.
-        const net = values.reduce(function (sum, value, i) {
-          return add(sum, textAt(side[i], 'CdtDbtInd') === 'DBIT' ? negate(value) : value);
-        }, { units: 0n, scale: 0 });
-        fitting.push(net, absolute(net));
-      }
-      if (!fitting.some(function (value) { return same(value, total); })) {
-        const words = { stated: amountText(total, statement.currency), added: amountText(gross, statement.currency) };
-        context.warn(node.line, 'The bank announces a' + kind + ' total of ' + words.stated + ', the entries add up to ' + words.added + '.',
-          totalKey, words);
-        statement.unproven = true;
+      const side = direction ? oneWay(entries, direction) : entries;
+      checkSummaryBlock(stated, side, !direction, where(kind, tag, countKey, totalKey));
+    }
+    checkNetEntry(at(summary, 'TtlNetNtry/Amt'), at(summary, 'TtlNetNtry/CdtDbtInd'), entries, where('', 'TtlNetNtry'));
+    for (const block of children(summary, 'TtlNtriesPerBkTxCd')) {
+      // A forecast counts entries that are still to come.
+      if (/^(true|1)$/.test(textAt(block, 'FcstInd'))) continue;
+      let side = entries.filter(function (entry) { return sameBankCode(block, entry); });
+      const day = camtDate(at(block, 'Dt'));
+      if (day) side = side.filter(function (entry) { return camtDate(at(entry, 'BookgDt')) === day; });
+      const code = where('bank code ', 'TtlNtriesPerBkTxCd', 'w_codeCount', 'w_codeTotal');
+      checkSummaryBlock(block, side, true, code);
+      for (const [tag, direction] of [['CdtNtries', 'CRDT'], ['DbtNtries', 'DBIT']]) {
+        const stated = at(block, tag);
+        if (stated) checkSummaryBlock(stated, oneWay(side, direction), false, code);
       }
     }
   }
@@ -1749,6 +2043,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
         statement.id = textAt(node, 'Id');
         camtBalances(node, statement, context);
         statement.other = leaves(node, ['Ntry']);
+        camtOnce(node, CAMT_STATEMENT_ONCE, statement, context);
         if (format !== 'camt.053') dropDayMarks(statement);
         const paging = at(node, 'StmtPgntn') || at(node, 'RptPgntn') || at(node, 'NtfctnPgntn');
         if (paging) {
@@ -3326,6 +3621,25 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       w_entryTotal: 'The bank announces a total of {stated}, the entries add up to {added}.',
       w_creditTotal: 'The bank announces a credit total of {stated}, the entries add up to {added}.',
       w_debitTotal: 'The bank announces a debit total of {stated}, the entries add up to {added}.',
+      w_batchCountText: 'The batch of this booking of {total} states a number of payments (NbOfTxs) that is no number.',
+      w_batchTotalText: 'The batch of this booking of {total} states a total (TtlAmt) that cannot be read.',
+      w_payAmountText: 'A payment of this booking of {total} states an amount that cannot be read.',
+      w_payMarkText: 'A payment of this booking of {total} states a direction that is neither CRDT nor DBIT.',
+      w_batchAloneMark: 'The batch of this booking is marked {mark}, the booking {entry}, and it is no reversal (RvslInd).',
+      w_batchCancel: 'The payments of the batch of this booking of {total} cancel each other out.',
+      w_batchMark: 'The batch of this booking is marked {mark}, its payments add up to the other direction.',
+      w_allOpposite: 'All payments of this booking are marked {mark}, the booking {entry}, and it is no reversal (RvslInd).',
+      w_wholeSum: 'The payments and batch totals of this booking add up to {added}, the booking states {total}, and no charge in the file explains the difference.',
+      w_wholeOpposite: 'The payments and batch totals of this booking add up to {added} in the other direction, the booking states {total}, and no charge in the file explains the difference.',
+      w_elementTwice: 'The element {name} stands {count} times in one {parent}; it is allowed once and only the first one was read.',
+      w_codeCount: 'The bank announces {declared} bank code entries, the file holds {found}.',
+      w_codeTotal: 'The bank announces a bank code total of {stated}, the entries add up to {added}.',
+      w_currencies: 'The account and its balances are not in one currency ({names}); the balance check is not made.',
+      w_totalText: 'The bank announces a {kind}total that is no number.',
+      w_netText: 'The bank announces a {kind}net amount that is no number.',
+      w_netAmount: 'The bank announces a {kind}net amount of {stated}, the entries net to {added}.',
+      w_netCurrency: 'The bank announces the {kind}net amount in {currency}, the entries are in another currency.',
+      w_netMark: 'The bank announces the {kind}net amount as {mark}, the entries net to {found}.',
       unproven: 'Not proved: the file contradicts itself (see warnings)',
       table: 'All transactions', search: 'Search', columns: 'Columns', shown: '{a} of {b} transactions shown', capped: 'The screen shows the first {a} of {b}; downloads hold all.',
       download: 'Download', allInOne: 'One file for all', perFile: 'One per source file (zip)', everything: 'Downloads hold all transactions, including those hidden by the search. JSON holds every field.',
@@ -3374,6 +3688,25 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       w_entryTotal: 'Die Bank kündigt eine Summe von {stated} an, die Buchungen ergeben {added}.',
       w_creditTotal: 'Die Bank kündigt eine Summe der Gutschriften von {stated} an, die Buchungen ergeben {added}.',
       w_debitTotal: 'Die Bank kündigt eine Summe der Belastungen von {stated} an, die Buchungen ergeben {added}.',
+      w_batchCountText: 'Das Sammel-Detail dieser Buchung über {total} nennt eine Anzahl der Zahlungen (NbOfTxs), die keine Zahl ist.',
+      w_batchTotalText: 'Das Sammel-Detail dieser Buchung über {total} nennt eine Summe (TtlAmt), die nicht lesbar ist.',
+      w_payAmountText: 'Eine Zahlung dieser Buchung über {total} nennt einen Betrag, der nicht lesbar ist.',
+      w_payMarkText: 'Eine Zahlung dieser Buchung über {total} nennt eine Richtung, die weder CRDT noch DBIT ist.',
+      w_batchAloneMark: 'Das Sammel-Detail dieser Buchung ist mit {mark} gekennzeichnet, die Buchung mit {entry}, und es ist keine Stornierung (RvslInd).',
+      w_batchCancel: 'Die Zahlungen des Sammel-Details dieser Buchung über {total} heben sich gegenseitig auf.',
+      w_batchMark: 'Das Sammel-Detail dieser Buchung ist mit {mark} gekennzeichnet, die Zahlungen ergeben zusammen die Gegenrichtung.',
+      w_allOpposite: 'Alle Zahlungen dieser Buchung sind mit {mark} gekennzeichnet, die Buchung mit {entry}, und es ist keine Stornierung (RvslInd).',
+      w_wholeSum: 'Die Zahlungen und Sammel-Summen dieser Buchung ergeben {added}, die Buchung nennt {total}, und keine Gebühr in der Datei erklärt den Unterschied.',
+      w_wholeOpposite: 'Die Zahlungen und Sammel-Summen dieser Buchung ergeben {added} in der Gegenrichtung, die Buchung nennt {total}, und keine Gebühr in der Datei erklärt den Unterschied.',
+      w_elementTwice: 'Das Element {name} steht {count}-mal in einem {parent}; erlaubt ist es einmal, gelesen wurde nur das erste.',
+      w_codeCount: 'Die Bank kündigt für einen Bankcode {declared} Buchungen an, die Datei enthält {found}.',
+      w_codeTotal: 'Die Bank kündigt für einen Bankcode eine Summe von {stated} an, die Buchungen ergeben {added}.',
+      w_currencies: 'Konto und Salden lauten nicht auf eine einzige Währung ({names}); der Saldo wird nicht geprüft.',
+      w_totalText: 'Die Bank kündigt in {block} eine Summe an, die keine Zahl ist.',
+      w_netText: 'Die Bank kündigt in {block} einen Nettobetrag an, der keine Zahl ist.',
+      w_netAmount: 'Die Bank kündigt in {block} einen Nettobetrag von {stated} an, die Buchungen ergeben netto {added}.',
+      w_netCurrency: 'Die Bank nennt in {block} den Nettobetrag in {currency}, die Buchungen lauten auf eine andere Währung.',
+      w_netMark: 'Die Bank kennzeichnet in {block} den Nettobetrag mit {mark}, die Buchungen ergeben netto {found}.',
       unproven: 'Nicht bewiesen: Die Datei widerspricht sich selbst (siehe Hinweise)',
       table: 'Alle Umsätze', search: 'Suchen', columns: 'Spalten', shown: '{a} von {b} Umsätzen', capped: 'Angezeigt werden die ersten {a} von {b}; Downloads enthalten alle.',
       download: 'Herunterladen', allInOne: 'Eine Datei für alle', perFile: 'Eine je Quelldatei (zip)', everything: 'Downloads enthalten alle Umsätze, auch von der Suche ausgeblendete. JSON enthält alle Felder.',
@@ -3422,6 +3755,25 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       w_entryTotal: 'El banco anuncia un total de {stated} y los apuntes suman {added}.',
       w_creditTotal: 'El banco anuncia un total de abonos de {stated} y los apuntes suman {added}.',
       w_debitTotal: 'El banco anuncia un total de cargos de {stated} y los apuntes suman {added}.',
+      w_batchCountText: 'El lote de este apunte de {total} indica un número de pagos (NbOfTxs) que no es un número.',
+      w_batchTotalText: 'El lote de este apunte de {total} indica un total (TtlAmt) que no se puede leer.',
+      w_payAmountText: 'Un pago de este apunte de {total} indica un importe que no se puede leer.',
+      w_payMarkText: 'Un pago de este apunte de {total} indica un sentido que no es CRDT ni DBIT.',
+      w_batchAloneMark: 'El lote de este apunte está marcado {mark}, el apunte {entry}, y no es una anulación (RvslInd).',
+      w_batchCancel: 'Los pagos del lote de este apunte de {total} se anulan entre sí.',
+      w_batchMark: 'El lote de este apunte está marcado {mark} y sus pagos suman en el sentido contrario.',
+      w_allOpposite: 'Todos los pagos de este apunte están marcados {mark}, el apunte {entry}, y no es una anulación (RvslInd).',
+      w_wholeSum: 'Los pagos y totales de lote de este apunte suman {added}, el apunte indica {total}, y ningún gasto del archivo explica la diferencia.',
+      w_wholeOpposite: 'Los pagos y totales de lote de este apunte suman {added} en el sentido contrario, el apunte indica {total}, y ningún gasto del archivo explica la diferencia.',
+      w_elementTwice: 'El elemento {name} aparece {count} veces en un {parent}; solo se permite una y se leyó el primero.',
+      w_codeCount: 'El banco anuncia {declared} apuntes para un código bancario y el archivo contiene {found}.',
+      w_codeTotal: 'El banco anuncia para un código bancario un total de {stated} y los apuntes suman {added}.',
+      w_currencies: 'La cuenta y sus saldos no están en una sola divisa ({names}); no se comprueba el saldo.',
+      w_totalText: 'El banco anuncia en {block} un total que no es un número.',
+      w_netText: 'El banco anuncia en {block} un importe neto que no es un número.',
+      w_netAmount: 'El banco anuncia en {block} un importe neto de {stated} y los apuntes dan un neto de {added}.',
+      w_netCurrency: 'El banco indica en {block} el importe neto en {currency} y los apuntes están en otra divisa.',
+      w_netMark: 'El banco marca en {block} el importe neto como {mark} y los apuntes dan un neto {found}.',
       unproven: 'No demostrado: el archivo se contradice (vea los avisos)',
       table: 'Todos los movimientos', search: 'Buscar', columns: 'Columnas', shown: '{a} de {b} movimientos', capped: 'En pantalla los primeros {a} de {b}; las descargas los incluyen todos.',
       download: 'Descargar', allInOne: 'Un archivo para todo', perFile: 'Uno por archivo de origen (zip)', everything: 'Las descargas incluyen todos los movimientos, también los que oculta la búsqueda. JSON incluye todos los campos.',
@@ -3470,6 +3822,25 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       w_entryTotal: 'De bank kondigt een totaal van {stated} aan, de boekingen tellen op tot {added}.',
       w_creditTotal: 'De bank kondigt een totaal aan bijschrijvingen van {stated} aan, de boekingen tellen op tot {added}.',
       w_debitTotal: 'De bank kondigt een totaal aan afschrijvingen van {stated} aan, de boekingen tellen op tot {added}.',
+      w_batchCountText: 'De batch van deze boeking van {total} noemt een aantal betalingen (NbOfTxs) dat geen getal is.',
+      w_batchTotalText: 'De batch van deze boeking van {total} noemt een totaal (TtlAmt) dat niet leesbaar is.',
+      w_payAmountText: 'Een betaling van deze boeking van {total} noemt een bedrag dat niet leesbaar is.',
+      w_payMarkText: 'Een betaling van deze boeking van {total} noemt een richting die niet CRDT en niet DBIT is.',
+      w_batchAloneMark: 'De batch van deze boeking is gemarkeerd als {mark}, de boeking als {entry}, en het is geen terugboeking (RvslInd).',
+      w_batchCancel: 'De betalingen van de batch van deze boeking van {total} heffen elkaar op.',
+      w_batchMark: 'De batch van deze boeking is gemarkeerd als {mark}, de betalingen tellen op in de andere richting.',
+      w_allOpposite: 'Alle betalingen van deze boeking zijn gemarkeerd als {mark}, de boeking als {entry}, en het is geen terugboeking (RvslInd).',
+      w_wholeSum: 'De betalingen en batchtotalen van deze boeking tellen op tot {added}, de boeking noemt {total}, en geen kosten in het bestand verklaren het verschil.',
+      w_wholeOpposite: 'De betalingen en batchtotalen van deze boeking tellen op tot {added} in de andere richting, de boeking noemt {total}, en geen kosten in het bestand verklaren het verschil.',
+      w_elementTwice: 'Het element {name} staat {count} keer in één {parent}; het mag één keer en alleen het eerste is gelezen.',
+      w_codeCount: 'De bank kondigt voor een bankcode {declared} boekingen aan, het bestand bevat er {found}.',
+      w_codeTotal: 'De bank kondigt voor een bankcode een totaal van {stated} aan, de boekingen tellen op tot {added}.',
+      w_currencies: 'De rekening en de saldi staan niet in één valuta ({names}); het saldo wordt niet gecontroleerd.',
+      w_totalText: 'De bank kondigt in {block} een totaal aan dat geen getal is.',
+      w_netText: 'De bank kondigt in {block} een nettobedrag aan dat geen getal is.',
+      w_netAmount: 'De bank kondigt in {block} een nettobedrag van {stated} aan, de boekingen komen netto uit op {added}.',
+      w_netCurrency: 'De bank noemt in {block} het nettobedrag in {currency}, de boekingen staan in een andere valuta.',
+      w_netMark: 'De bank markeert in {block} het nettobedrag als {mark}, de boekingen komen netto uit op {found}.',
       unproven: 'Niet bewezen: het bestand spreekt zichzelf tegen (zie waarschuwingen)',
       table: 'Alle transacties', search: 'Zoeken', columns: 'Kolommen', shown: '{a} van {b} transacties', capped: 'Op het scherm de eerste {a} van {b}; downloads bevatten alles.',
       download: 'Downloaden', allInOne: 'Eén bestand voor alles', perFile: 'Eén per bronbestand (zip)', everything: 'Downloads bevatten alle transacties, ook die de zoekfunctie verbergt. JSON bevat alle velden.',
@@ -3518,6 +3889,25 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
       w_entryTotal: 'La banque annonce un total de {stated}, les écritures font {added}.',
       w_creditTotal: 'La banque annonce un total au crédit de {stated}, les écritures font {added}.',
       w_debitTotal: 'La banque annonce un total au débit de {stated}, les écritures font {added}.',
+      w_batchCountText: 'Le lot de cette écriture de {total} indique un nombre de paiements (NbOfTxs) qui n’est pas un nombre.',
+      w_batchTotalText: 'Le lot de cette écriture de {total} indique un total (TtlAmt) illisible.',
+      w_payAmountText: 'Un paiement de cette écriture de {total} indique un montant illisible.',
+      w_payMarkText: 'Un paiement de cette écriture de {total} indique un sens qui n’est ni CRDT ni DBIT.',
+      w_batchAloneMark: 'Le lot de cette écriture est marqué {mark}, l’écriture {entry}, et ce n’est pas une extourne (RvslInd).',
+      w_batchCancel: 'Les paiements du lot de cette écriture de {total} s’annulent.',
+      w_batchMark: 'Le lot de cette écriture est marqué {mark}, ses paiements font un total en sens contraire.',
+      w_allOpposite: 'Tous les paiements de cette écriture sont marqués {mark}, l’écriture {entry}, et ce n’est pas une extourne (RvslInd).',
+      w_wholeSum: 'Les paiements et totaux de lot de cette écriture font {added}, l’écriture indique {total}, et aucuns frais du fichier n’expliquent l’écart.',
+      w_wholeOpposite: 'Les paiements et totaux de lot de cette écriture font {added} en sens contraire, l’écriture indique {total}, et aucuns frais du fichier n’expliquent l’écart.',
+      w_elementTwice: 'L’élément {name} figure {count} fois dans un {parent} ; il n’est permis qu’une fois et seul le premier a été lu.',
+      w_codeCount: 'La banque annonce {declared} écritures pour un code bancaire, le fichier en contient {found}.',
+      w_codeTotal: 'La banque annonce pour un code bancaire un total de {stated}, les écritures font {added}.',
+      w_currencies: 'Le compte et ses soldes ne sont pas dans une seule devise ({names}) ; le solde n’est pas vérifié.',
+      w_totalText: 'La banque annonce dans {block} un total qui n’est pas un nombre.',
+      w_netText: 'La banque annonce dans {block} un montant net qui n’est pas un nombre.',
+      w_netAmount: 'La banque annonce dans {block} un montant net de {stated}, les écritures font un net de {added}.',
+      w_netCurrency: 'La banque indique dans {block} le montant net en {currency}, les écritures sont dans une autre devise.',
+      w_netMark: 'La banque marque dans {block} le montant net {mark}, les écritures font un net {found}.',
       unproven: 'Non prouvé : le fichier se contredit (voir les avertissements)',
       table: 'Toutes les opérations', search: 'Rechercher', columns: 'Colonnes', shown: '{a} opérations sur {b}', capped: 'L’écran montre les {a} premières sur {b} ; les téléchargements contiennent tout.',
       download: 'Télécharger', allInOne: 'Un seul fichier', perFile: 'Un par fichier source (zip)', everything: 'Les téléchargements contiennent toutes les opérations, même masquées par la recherche. Le JSON contient tous les champs.',
