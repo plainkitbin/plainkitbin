@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>US Building Permits API: Seattle, Austin, SF</title>
-<meta name="description" content="Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost, ZIP and description. Pay per row.">
+<meta name="description" content="Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost and ZIP. Pay per row.">
 <link rel="canonical" href="https://plainkitbin.com/actor-pd-us-building-permits.html">
-<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost, ZIP and description. Pay per row.", "name": "US Building Permits: Seattle, Austin and SF", "offers": {"\u0040type": "Offer", "price": 0.0005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-us-building-permits", "url": "https://plainkitbin.com/actor-pd-us-building-permits.html"}</script>
+<script type="application/ld+json">{"\u0040context": "https://schema.org", "\u0040type": "SoftwareApplication", "applicationCategory": "DeveloperApplication", "description": "Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost and ZIP. Pay per row.", "name": "US Building Permits: Seattle, Austin and SF", "offers": {"\u0040type": "Offer", "price": 0.0005, "priceCurrency": "USD"}, "operatingSystem": "Cloud", "sameAs": "https://apify.com/plainkitbin/pd-us-building-permits", "url": "https://plainkitbin.com/actor-pd-us-building-permits.html"}</script>
 </head>
 <body>
 <h1>US Building Permits: Seattle, Austin and SF</h1>
-<p>Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost, ZIP and description. Pay per row.</p>
+<p>Commercial building permits from Seattle, Austin and San Francisco open data as JSON: type, status, dates, cost and ZIP. Pay per row.</p>
 <h2>Input example</h2>
 <pre>{
   &quot;cities&quot;: [
@@ -24,7 +24,7 @@
 <table>
 <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
 <tr><td><code>cities</code></td><td>array</td><td>Cities to read. Allowed values: seattle, austin, san_francisco. Leave empty for all three.</td></tr>
-<tr><td><code>permitClass</code></td><td>string</td><td>commercial (non-residential, the default), residential, or all. Descriptions are returned for commercial permits only.</td></tr>
+<tr><td><code>permitClass</code></td><td>string</td><td>commercial (non-residential, the default), residential, or all.</td></tr>
 <tr><td><code>status</code></td><td>string</td><td>Status as the city writes it, for example Issued (Seattle and San Francisco) or Active (Austin). Upper and lower case are treated the same.</td></tr>
 <tr><td><code>keyword</code></td><td>string</td><td>Part of the work description, for example tenant or solar. Upper and lower case are treated the same.</td></tr>
 <tr><td><code>zipCode</code></td><td>string</td><td>5-digit ZIP code of the project, for example 98101, 78701 or 94105.</td></tr>
