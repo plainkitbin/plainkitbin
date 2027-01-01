@@ -242,12 +242,19 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>CSVをExcelで開くと、口座番号などの先頭の0が消えることがあります。</li>
 <li>会計ソフトへの登録はしません。</li>
 </ul>
-<h2>形式の説明を公開している銀行の例</h2>
+<h2>入出金明細を全銀形式でダウンロードできると案内している銀行</h2>
 <ul>
-<li><strong>山梨中央銀行</strong>：データ伝送サービスの入出金明細の資料に「全銀協規定フォーマット」の「ヘッダレコード（200バイト）」が示されています。 <a href="https://www.yamanashibank.co.jp/files/Biz_format_09.pdf">資料（山梨中央銀行）</a></li>
-<li><strong>三井住友銀行</strong>：SMBCマルチバンク資金移動の資料に「入出金明細照会結果ファイル(全銀形式)」が示されています。 <a href="https://www.smbc.co.jp/hojin/eb/multiaccount/manual/resources/pdf/format.pdf">資料（三井住友銀行）</a></li>
+<li><strong>三菱UFJ銀行</strong>：BizSTATIONの取引通知サービス。『ダウンロード形式は、全銀フォーマットやCSV形式、XML形式（*1）が選択可能』。CSV形式とXML形式は、このページでは読めません。 <a href="https://www.bk.mufg.jp/houjin/mufgbiz/biz/option/torihikituuchi/torihikituuchi.html">資料（三菱UFJ銀行）</a></li>
+<li><strong>三菱UFJ信託銀行</strong>：MUTBビジネスダイレクト。『入出金明細を全銀協規定形式で確認することができます』。照会結果はダウンロードできます。 <a href="https://www.tr.mufg.jp/houjin/mbd/manual/bsl0802.html">資料（三菱UFJ信託銀行）</a></li>
+<li><strong>三井住友銀行</strong>：Web21＜エキスパート＞タイプ。『全銀フォーマット(csv/text)のファイル』。csvのファイルは、このページでは読めません。 <a href="https://www.smbc.co.jp/hojin/eb/web21/stanex/service/list.html">資料（三井住友銀行）</a></li>
+<li><strong>GMOあおぞらネット銀行</strong>：法人口座・個人事業主口座の入出金明細。『CSV（全銀固定長、全銀CSV、当社CSV）』から選べます。全銀CSVと当社CSVは、このページでは読めません。 <a href="https://help.gmo-aozora.com/faqs/1038">資料（GMOあおぞらネット銀行）</a></li>
+<li><strong>山梨中央銀行</strong>：山梨中銀Bizダイレクトのデータ伝送サービス。『全銀協規定フォーマット』（200バイト）。 <a href="https://www.yamanashibank.co.jp/files/Biz_format_09.pdf">資料（山梨中央銀行）</a></li>
+<li><strong>京葉銀行</strong>：アルファビジネスダイレクトのデータ伝送（入出金明細）。『全銀ファイル、CSVファイル、XMLファイル』から選びます。CSVファイルとXMLファイルは、このページでは読めません。 <a href="https://www.keiyobank.co.jp/business/eb_service/ib/guide/pdf/3-5-3gaibu_s.pdf">資料（京葉銀行）</a></li>
+<li><strong>東邦銀行</strong>：たすかる君－WEBのファイル伝送（入出金明細）。『全銀ファイル・ＣＳＶファイル・ＸＭＬファイルから選択し』て出力します。資料には全銀ファイルのデータ形式が5種類あると書かれていて、どれが読めるかは確認していません。ＣＳＶファイルとＸＭＬファイルは、このページでは読めません。 <a href="https://www.tohobank.co.jp/netbank/hojin/pdf/18.pdf">資料（東邦銀行）</a></li>
+<li><strong>大阪シティ信用金庫</strong>：法人向けインターネットバンキングのファイル伝送（入出金明細）。『「全銀ファイル」、「ＣＳＶファイル」および「ＸＭＬファイル」の形式を指定してダウンロードできます』。ＣＳＶファイルとＸＭＬファイルは、このページでは読めません。 <a href="https://www.shinkin.co.jp/osakashi/bib/pdf/manu_u10.pdf">資料（大阪シティ信用金庫）</a></li>
+<li><strong>館山信用金庫</strong>：しんきん法人インターネットバンキングの入出金明細照会。『全銀フォーマットでダウンロードします』。同じ画面のCSVとXMLは、このページでは読めません。 <a href="https://www.shinkin.co.jp/tateyama/hib/manual/pdf/m_all.pdf">資料（館山信用金庫）</a></li>
 </ul>
-<p>銀行やサービスによって中身が少し違うことがあります。ご利用の銀行の資料もご確認ください。PlainKitBinはこれらの銀行と関係ありません。</p>
+<p>このページが読むのは、1行が200バイトの全銀フォーマットだけです。1行の長さを資料で確認していない銀行もあります。案内は2027年1月1日に確認しました。契約の内容によって使えないことがあるので、ご利用の銀行の資料もご確認ください。PlainKitBinはこれらの銀行と関係ありません。</p>
 <nav class="sisters" aria-label="ほかの変換ページ">
 <a href="cfonb-120-en-excel.html">CFONB 120（フランス語）</a>
 <a href="camt053-to-excel.html">camt.053（英語）</a>
