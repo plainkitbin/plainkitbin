@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-F64tCKGVits0lC5j9uPGZg+6MJK54IUDoq8lCchfrSU=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nD5l22VnCdRYtwrnmPiDDSPj+Ia/piZilRv+KfgGTE8=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAMT.053-bestand openen: camt naar Excel, gratis</title>
 <meta name="description" content="Een camt-bestand lezen zonder boekhoudpakket: camt.053 in de browser omzetten naar CSV voor Excel.">
@@ -566,6 +566,8 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
         warn(0, 'The file names the character set ' + encoding + ', which could not be used; it was read as Windows-1252, so accented letters and currency signs may be wrong.',
           'w_charsetUnusable', { name: encoding });
       } else {
+        const chosen = layoutText(bytes, warn);
+        if (chosen !== null) return chosen;
         warn(0, 'The file names no character set and is neither ASCII nor UTF-8; it was read as Windows-1252, so names and currency signs may be wrong.',
           'w_charsetAssumed');
       }
@@ -860,8 +862,160 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     return { value: match[1] === 'D' ? negate(value) : value, date: date, currency: match[3] || '' };
   }
 
+  // ---------------------------------------------------------------------------------------------
+  // Layouts of single banks
+  // ---------------------------------------------------------------------------------------------
+  /*
+   * One row for each bank layout, taken from the bank's own specification
+   * (dump/market_research/bank_specs_east_20270102.json). The Python package holds the same table.
+   * A message gets a row when all "signs" of that row, and of no other row, stand in it. A message without a row
+   * is read as always. Codes are subfield numbers of field 86; each entry of "text" becomes one part of the
+   * description, each entry of "party" is tried until one is not empty.
+   */
+  const LAYOUTS = [
+    { name: 'millennium_pl', mark: '<', signs: ['^:20:[0-9]{7}\\s*$', '^:NS:22', '^:NS:23', '^:86:[0-9]{3}<00'],
+      party: ['27-28'], account: '38', text: ['20-26,60-63'], letters: 'pl', charsets: ['cp852', 'iso-8859-2', 'windows-1250'] },
+    { name: 'alior_pl', mark: '<', signs: ['^:NS:22', '^:86:[0-9]{3}<00', '<63REF[0-9]{3}#'],
+      party: ['32-33', '27-28'], account: '38', text: ['20-26,61-63'], letters: 'pl', charsets: ['cp852', 'iso-8859-2', 'windows-1250'] },
+    { name: 'sgb_pl', mark: '<', signs: ['^:61:[0-9]{6}[CD][0-9,]+FMSCNONREF //[0-9]', '^:86:<20'],
+      party: ['27-28'], partyJoin: ' ', account: '38', text: ['20-26,60-63'], letters: 'pl', charsets: ['iso-8859-2', 'cp852', 'windows-1250'] },
+    { name: 'pko_bp', mark: '~', signs: ['^:20:MT940\\s*$', '^:86:[0-9]{3}~00'],
+      letters: 'pl', charsets: ['cp852', 'iso-8859-2', 'windows-1250'] },
+    { name: 'bnp_pl', mark: '^', signs: ['^:28C:[0-9]+/[0-9]{4}/BPL\\s*$', '^:86:[0-9]{3}\\^00'],
+      letters: 'pl', charsets: ['windows-1250', 'iso-8859-2', 'cp852'] },
+    { name: 'mbank_pl', kind: 'semicolon', signs: ['^:61:[^\\n]*\\n([0-9]{3})-[^\\n]*\\n:86:\\1 ', ';\\s*TNR:'],
+      letters: 'pl', charsets: ['iso-8859-2', 'cp852', 'windows-1250'] },
+    { name: 'citi_pl', kind: 'pt', signs: ['^:86:/PT/[A-Z]{2}/', '^/BAI/[0-9]{3}/'],
+      letters: 'pl', charsets: ['windows-1250', 'iso-8859-2', 'cp852'] },
+    { name: 'csob_sk_swift', mark: '?', signs: ['\\{1:F01CEKOSKBX', '\\{2:O940'], empty: ['.'],
+      codes: { '115': { party: ['23'] } } },
+    { name: 'csob_sk_multicash', mark: '?', signs: ['\\{1:F01CEKOSKBX', '\\{2:I940'], empty: ['.'],
+      codes: { '111': { party: ['0'] }, '115': { party: ['32'] } } },
+    { name: 'raiffeisen_cz', mark: '?', signs: ['^:25:5500/', '^:86:0[12]0\\?'], empty: ['-'],
+      noParty: { '20': 'HOTOVOSTNÍ TRANSAKCE' }, letters: 'cs', charsets: ['cp852', 'iso-8859-2', 'windows-1250'] },
+    { name: 'kb_cz', mark: '?', signs: ['\\{1:F01KOMBCZPP', '^:86:[0-9]{3}\\?'], fee: '64',
+      codes: { '040': { party: ['32-33', '29'] }, '050': { party: ['32-33', '29'] } } },
+    { name: 'ppf_cz', mark: '?', signs: ['\\{1:F01PMBPCZPP', '^:86:[0-9]{3}\\?00'],
+      party: ['5-6'], account: '3', text: ['7-12', '20-29', '32-37', '60-63'] },
+    { name: 'otp_hu', kind: 'field61', signs: ['^:25:[0-9]{8}-[0-9]{8}(-[0-9]{8})?\\s*$', '^:61:[^\\n]*//NO REF\\s*\\n[0-9]{8}-[0-9]{8}'],
+      partyLine: '^[0-9]{8}-[0-9]{8}(?:-[0-9]{8})?\\s+(.+)$' }
+  ];
+
+  function layoutOf(message) {
+    const header = message[0].header ? message[0].header + '\n' : '';
+    const text = header + message.map(function (field) { return ':' + field.tag + ':' + field.lines.join('\n'); }).join('\n');
+    const found = LAYOUTS.filter(function (layout) {
+      return layout.signs.every(function (sign) { return new RegExp(sign, 'm').test(text); });
+    });
+    return found.length === 1 ? found[0] : null;
+  }
+
+  function codeList(ranges) {
+    const codes = [];
+    for (const range of ranges.split(',')) {
+      const ends = range.split('-');
+      for (let code = +ends[0]; code <= +ends[ends.length - 1]; code++) codes.push(code);
+    }
+    return codes;
+  }
+
+  // Upper halves (bytes 0x80 to 0xFF) from the mapping files of the Unicode Consortium, as in polish_letters.js.
+  const CENTRAL_EUROPEAN = {
+    'cp852': '\u00c7\u00fc\u00e9\u00e2\u00e4\u016f\u0107\u00e7\u0142\u00eb\u0150\u0151\u00ee\u0179\u00c4\u0106'
+      + '\u00c9\u0139\u013a\u00f4\u00f6\u013d\u013e\u015a\u015b\u00d6\u00dc\u0164\u0165\u0141\u00d7\u010d'
+      + '\u00e1\u00ed\u00f3\u00fa\u0104\u0105\u017d\u017e\u0118\u0119\u00ac\u017a\u010c\u015f\u00ab\u00bb'
+      + '\u2591\u2592\u2593\u2502\u2524\u00c1\u00c2\u011a\u015e\u2563\u2551\u2557\u255d\u017b\u017c\u2510'
+      + '\u2514\u2534\u252c\u251c\u2500\u253c\u0102\u0103\u255a\u2554\u2569\u2566\u2560\u2550\u256c\u00a4'
+      + '\u0111\u0110\u010e\u00cb\u010f\u0147\u00cd\u00ce\u011b\u2518\u250c\u2588\u2584\u0162\u016e\u2580'
+      + '\u00d3\u00df\u00d4\u0143\u0144\u0148\u0160\u0161\u0154\u00da\u0155\u0170\u00fd\u00dd\u0163\u00b4'
+      + '\u00ad\u02dd\u02db\u02c7\u02d8\u00a7\u00f7\u00b8\u00b0\u00a8\u02d9\u0171\u0158\u0159\u25a0\u00a0',
+    'iso-8859-2': '\u0080\u0081\u0082\u0083\u0084\u0085\u0086\u0087\u0088\u0089\u008a\u008b\u008c\u008d\u008e\u008f'
+      + '\u0090\u0091\u0092\u0093\u0094\u0095\u0096\u0097\u0098\u0099\u009a\u009b\u009c\u009d\u009e\u009f'
+      + '\u00a0\u0104\u02d8\u0141\u00a4\u013d\u015a\u00a7\u00a8\u0160\u015e\u0164\u0179\u00ad\u017d\u017b'
+      + '\u00b0\u0105\u02db\u0142\u00b4\u013e\u015b\u02c7\u00b8\u0161\u015f\u0165\u017a\u02dd\u017e\u017c'
+      + '\u0154\u00c1\u00c2\u0102\u00c4\u0139\u0106\u00c7\u010c\u00c9\u0118\u00cb\u011a\u00cd\u00ce\u010e'
+      + '\u0110\u0143\u0147\u00d3\u00d4\u0150\u00d6\u00d7\u0158\u016e\u00da\u0170\u00dc\u00dd\u0162\u00df'
+      + '\u0155\u00e1\u00e2\u0103\u00e4\u013a\u0107\u00e7\u010d\u00e9\u0119\u00eb\u011b\u00ed\u00ee\u010f'
+      + '\u0111\u0144\u0148\u00f3\u00f4\u0151\u00f6\u00f7\u0159\u016f\u00fa\u0171\u00fc\u00fd\u0163\u02d9',
+    'windows-1250': '\u20ac\ufffd\u201a\ufffd\u201e\u2026\u2020\u2021\ufffd\u2030\u0160\u2039\u015a\u0164\u017d\u0179'
+      + '\ufffd\u2018\u2019\u201c\u201d\u2022\u2013\u2014\ufffd\u2122\u0161\u203a\u015b\u0165\u017e\u017a'
+      + '\u00a0\u02c7\u02d8\u0141\u00a4\u0104\u00a6\u00a7\u00a8\u00a9\u015e\u00ab\u00ac\u00ad\u00ae\u017b'
+      + '\u00b0\u00b1\u02db\u0142\u00b4\u00b5\u00b6\u00b7\u00b8\u0105\u015f\u00bb\u013d\u02dd\u013e\u017c'
+      + '\u0154\u00c1\u00c2\u0102\u00c4\u0139\u0106\u00c7\u010c\u00c9\u0118\u00cb\u011a\u00cd\u00ce\u010e'
+      + '\u0110\u0143\u0147\u00d3\u00d4\u0150\u00d6\u00d7\u0158\u016e\u00da\u0170\u00dc\u00dd\u0162\u00df'
+      + '\u0155\u00e1\u00e2\u0103\u00e4\u013a\u0107\u00e7\u010d\u00e9\u0119\u00eb\u011b\u00ed\u00ee\u010f'
+      + '\u0111\u0144\u0148\u00f3\u00f4\u0151\u00f6\u00f7\u0159\u016f\u00fa\u0171\u00fc\u00fd\u0163\u02d9'
+  };
+  const CHARSET_NAMES = { 'cp852': 'CP852', 'iso-8859-2': 'ISO 8859-2', 'windows-1250': 'Windows-1250' };
+  const LETTERS = {
+    pl: 'ĄąĆćĘęŁłŃńÓóŚśŹźŻż',
+    cs: 'ÁáČčĎďÉéĚěÍíŇňÓóŘřŠšŤťÚúŮůÝýŽž'
+  };
+  // Signs that stand in bank texts and say nothing about the set.
+  const PLAIN_SIGNS = '\u00a0\u00a7\u00b0\u00ab\u00bb\u20ac\u2013\u2014\u2018\u2019\u201a\u201c\u201d\u201e\u2026';
+  // PKO BP writes the byte 0xFF into a subfield that has no value; it is read as a space.
+  const EMPTY_BYTE = 0xFF;
+
+  function centralEuropeanText(bytes, set) {
+    const signs = new Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) {
+      const byte = bytes[i];
+      if (byte < 0x80) signs[i] = String.fromCharCode(byte);
+      else if (byte === EMPTY_BYTE) signs[i] = '\u00a0';
+      else signs[i] = CENTRAL_EUROPEAN[set].charAt(byte - 0x80);
+    }
+    return signs.join('');
+  }
+
+  // A letter of the language counts for a set, any other sign against it, and so does a letter whose case does
+  // not fit the letters around it.
+  function charsetPoints(bytes, text, letters) {
+    const isUpper = function (sign) { return sign !== sign.toLowerCase(); };
+    const isLower = function (sign) { return sign !== sign.toUpperCase(); };
+    let points = 0;
+    for (let i = 0; i < bytes.length; i++) {
+      if (bytes[i] < 0x80 || bytes[i] === EMPTY_BYTE) continue;
+      const sign = text.charAt(i);
+      if (letters.indexOf(sign) < 0) {
+        if (PLAIN_SIGNS.indexOf(sign) < 0) points -= 1;
+        continue;
+      }
+      const before = text.charAt(i - 1);
+      const capitalAfterSmall = isUpper(sign) && isLower(before);
+      const smallBetweenCapitals = isLower(sign) && isUpper(before) && isUpper(text.charAt(i + 1));
+      if (!capitalAfterSmall && !smallBetweenCapitals) points += 1;
+    }
+    return points;
+  }
+
+  // The text of a file whose messages all have a row with a central European character set; null otherwise.
+  function layoutText(bytes, warn) {
+    const silent = { sourceTransactions: 0, warn: function () {} };
+    const messages = splitMessages(splitLines(decodeSingleByte(bytes, false)), silent);
+    const layouts = messages.map(layoutOf);
+    const first = layouts[0];
+    if (!first || !first.charsets) return null;
+    if (!layouts.every(function (layout) { return layout && layout.charsets && layout.letters === first.letters; })) return null;
+    const read = first.charsets.map(function (set) {
+      const text = centralEuropeanText(bytes, set);
+      return { set: set, text: text, points: charsetPoints(bytes, text, LETTERS[first.letters]) };
+    });
+    const complete = read.filter(function (one) { return one.text.indexOf('\ufffd') < 0; });
+    const left = complete.length ? complete : read;
+    const best = Math.max.apply(null, left.map(function (one) { return one.points; }));
+    // No letter of the language speaks for any of the sets.
+    if (best <= 0) return null;
+    const winners = left.filter(function (one) { return one.points === best; });
+    if (winners.some(function (one) { return one.text !== winners[0].text; })) {
+      const name = CHARSET_NAMES[winners[0].set];
+      warn(0, 'The bytes do not decide between the character sets; the file was read as ' + name + '. Check names and texts.',
+        'w_charsetTaken', { name: name });
+    }
+    return winners[0].text;
+  }
+
   // Field 86: ?nn subfields (German banks), /WORD/ subfields (Dutch and others) or free text.
-  function apply86(transaction, lines) {
+  function apply86(transaction, lines, layout) {
     const joined = lines.join('');
     // The whole text of the bank stays with the transaction (JSON), whatever the columns take from it.
     transaction.narrative = joined;
@@ -871,19 +1025,54 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       const pieces = joined.slice(structured[0].length - 1).split(new RegExp(mark + '(\\d{2})'));
       const fields = {};
       for (let i = 1; i < pieces.length; i += 2) fields[+pieces[i]] = (fields[+pieces[i]] || '') + pieces[i + 1];
-      const purpose = [];
-      for (let key = 20; key <= 63; key++) {
-        if (key <= 29 || key >= 60) purpose.push(fields[key] || '');
+      const row = layout && layout.mark === structured[2] ? layout : {};
+      const joinCodes = function (ranges) {
+        return codeList(ranges).map(function (key) { return fields[key] || ''; }).join('');
+      };
+      const text = joinCodes('20-29,60-63');
+      const parts = (row.text || ['20-29,60-63']).concat(row.fee ? [row.fee] : []).map(joinCodes);
+      transaction.description = [fields[0] || ''].concat(parts).filter(Boolean).join(' ').trim();
+      const rule = (row.codes && row.codes[structured[1]]) || row;
+      let party = '';
+      for (const ranges of rule.party || ['32-33']) {
+        const values = codeList(ranges).map(function (key) {
+          const value = fields[key] || '';
+          // Some banks fill a subfield that has no value with one sign.
+          return row.empty && row.empty.indexOf(value.trim()) >= 0 ? '' : value;
+        });
+        party = values.filter(Boolean).join(row.partyJoin || '').trim();
+        if (party) break;
       }
-      const text = purpose.join('');
-      transaction.description = [fields[0] || '', text].filter(Boolean).join(' ').trim();
-      transaction.counterparty = ((fields[32] || '') + (fields[33] || '')).trim();
-      if (fields[31]) transaction.counterpartyAccount = fields[31].trim();
+      const notAParty = Object.keys(row.noParty || {}).some(function (key) {
+        return (fields[+key] || '').indexOf(row.noParty[key]) === 0;
+      });
+      transaction.counterparty = notAParty ? '' : party;
+      const account = fields[+(row.account || '31')];
+      if (account) transaction.counterpartyAccount = account.trim();
       const marker = text.indexOf('EREF+');
       if (marker >= 0) {
         const endToEnd = text.slice(marker + 5).split(/[A-Z]{4}\+/)[0].trim();
         if (endToEnd && endToEnd !== 'NOTPROVIDED') transaction.reference = endToEnd;
       }
+      return;
+    }
+    const kind = layout ? layout.kind : '';
+    const freeText = lines.map(function (line) { return line.trim(); }).filter(Boolean).join(' ');
+    if (kind === 'pt' && /^\s*\/PT\/[A-Z]{2}\//.test(joined)) {
+      // The payment details come last and may hold any sign, so no code is looked for behind their start.
+      const start = joined.indexOf('/PY/');
+      const head = start < 0 ? joined : joined.slice(0, start);
+      const code = transaction.amount.units < 0n ? 'BE' : 'BO';
+      const party = new RegExp('/' + code + '/(.*?)(?=/[A-Z]{2}[A-Z0-9]?/|$)').exec(head);
+      transaction.counterparty = party ? party[1].trim() : '';
+      transaction.description = (start < 0 ? '' : joined.slice(start + '/PY/'.length).trim()) || freeText;
+      return;
+    }
+    if (kind === 'semicolon') {
+      // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      transaction.counterparty = party ? party[1].trim() : '';
+      transaction.description = freeText;
       return;
     }
     if (/^\s*\/[A-Z]{3,4}\//.test(joined)) {
@@ -907,18 +1096,22 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       if (words.EREF && words.EREF !== 'NOTPROVIDED') transaction.reference = words.EREF.trim();
       return;
     }
-    transaction.description = lines.map(function (line) { return line.trim(); }).filter(Boolean).join(' ');
+    transaction.description = freeText;
   }
 
-  function parseMT(text, context) {
-    const lines = splitLines(text);
+  function splitMessages(lines, context) {
     const messages = [];
     let fields = [];
     let current = null;
+    let header = '';
     function endMessage() {
-      if (fields.length) messages.push(fields);
+      if (fields.length) {
+        fields[0].header = header;
+        messages.push(fields);
+      }
       fields = [];
       current = null;
+      header = '';
     }
     for (let i = 0; i < lines.length; i++) {
       let line = lines[i];
@@ -926,6 +1119,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       if (line.indexOf('{') >= 0 && /^\s*(\u0001)?\{[1-5]:/.test(line)) {
         const start = line.indexOf('{4:');
         endMessage();
+        header = line;
         if (start < 0) continue;
         line = line.slice(start + 3);
         if (line.trim() === '') continue;
@@ -937,6 +1131,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       }
       const tag = /^:(\d{2}[A-Z]?|NS):(.*)$/.exec(line);
       if (tag) {
+        // A second :20: starts a new message; a header that stands before the first one stays with it.
         if (tag[1] === '20' && fields.length) endMessage();
         current = { tag: tag[1], lines: [tag[2]], line: number };
         fields.push(current);
@@ -949,6 +1144,12 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       }
     }
     endMessage();
+    return messages;
+  }
+
+  function parseMT(text, context) {
+    const lines = splitLines(text);
+    const messages = splitMessages(lines, context);
 
     const marked = lines.filter(function (line) { return line.indexOf(':61:') >= 0; }).length;
     if (marked > context.sourceTransactions) {
@@ -960,6 +1161,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
 
     for (const message of messages) {
       const statement = newStatement(context, message[0].line);
+      const layout = layoutOf(message);
       let pending = null;
       const totals = [];
       let closed = false;
@@ -1073,7 +1275,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
           if (pending) {
             pending.nsLines = (pending.nsLines || []).concat(field.lines);
             pending.bankDetails = pending.nsLines.join(' ').trim();
-            apply86(pending, pending.nsLines);
+            apply86(pending, pending.nsLines, layout);
           } else {
             statement.info.push(field.lines.join(' ').trim());
           }
@@ -1084,7 +1286,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
             pending.description = [pending.description, words].filter(Boolean).join(' ');
             pending.narrative = (pending.narrative || '') + field.lines.join('');
           } else if (pending) {
-            apply86(pending, field.lines);
+            apply86(pending, field.lines, layout);
             if (!pending.description) pending.description = pending.supplement || '';
             pending.has86 = true;
           } else {
@@ -1098,6 +1300,9 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       for (const transaction of statement.transactions) {
         delete transaction.has86;
         delete transaction.nsLines;
+        // Some banks name the other party on the second line of :61:.
+        const partner = layout && layout.partyLine ? new RegExp(layout.partyLine).exec(transaction.supplement || '') : null;
+        if (partner && !transaction.counterparty) transaction.counterparty = partner[1].trim();
         if (!transaction.supplement) delete transaction.supplement;
       }
       if (accountCurrency && statement.currency && accountCurrency.code !== statement.currency) {
@@ -1391,17 +1596,23 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
   // By which rules the text and the currency (Ccy) of an element were accounted for, whether a warning names it, and
   // what onceForNode has worked out about it. Kept on the element of the tree, which no output holds.
   function noted(node) {
-    if (!node.ledger) node.ledger = { text: 0, ccy: 0, named: false, memo: null };
+    if (!node.ledger) node.ledger = { text: 0, ccy: 0, named: false, noEntries: false, memo: null };
     return node.ledger;
   }
 
-  // Marks the text of an element, and unless currency is false its Ccy, as accounted for by this rule.
+  // Marks the text of an element, and unless currency is false its Ccy, as accounted for by this rule. A Ccy that the
+  // file does not state is never marked here, so that the warning about the missing currency is still given.
   function took(node, rule, currency) {
     if (!node) return;
     const state = noted(node);
     const bit = ruleBit(rule);
     state.text |= bit;
-    if (currency !== false) state.ccy |= bit;
+    if (currency !== false && attribute(node, 'Ccy')) state.ccy |= bit;
+  }
+
+  // For an element without Ccy once a warning has said so: the ledger gives that warning no second time.
+  function toldNoCurrency(node) {
+    if (node) noted(node).ccy |= ruleBit('named in a warning');
   }
 
   // A warning names this element and everything below it.
@@ -1854,7 +2065,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
   }
 
   function noEntryToCompare(figure) {
-    return !children(figure.above[0], 'Ntry').length;
+    return noted(figure.node).noEntries || !children(figure.above[0], 'Ntry').length;
   }
 
   const PAYMENT_AMOUNT = '^Ntry/(NtryDtls/)?TxDtls/(AmtDtls/TxAmt/)?Amt(@Ccy)?$';
@@ -1890,7 +2101,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     ['quantities, prices and other figures of securities', '(^|/)(RltdQties|RltdPric|FinInstrmId|CorpActn)/', null],
     ['the currency of another account or party', '(^|/)(RltdAcct|RltdPties|RltdAgts)/.*Ccy$', null],
     ['figures of `TxsSummry` marked as a forecast (`FcstInd`)', '^TxsSummry/TtlNtriesPerBkTxCd/', ofAForecast],
-    ['the currency of a net amount when the statement has no entry', '^TxsSummry/.*@Ccy$', noEntryToCompare],
+    ['the currency of a net amount when no entry belongs to it', '^TxsSummry/.*@Ccy$', noEntryToCompare],
     ['supplementary data (`SplmtryData`)', '(^|/)SplmtryData/', null]
   ].map(function (line) {
     return { words: line[0], path: new RegExp(line[1]), condition: line[2] };
@@ -1938,7 +2149,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       // Supplementary data is no part of the standard.
       if (path.indexOf('SplmtryData/') < 0) {
         if (currency) {
-          if (!hasCurrency(element) && !state.ccy) {
+          if (!attribute(element, 'Ccy') && !state.ccy) {
             broken = [path + ' states no currency (Ccy), which the standard requires.', 'w_noCurrency', { path: path }];
           }
         } else if (!state.named) {
@@ -1949,7 +2160,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
         context.warn(element.line, broken[0], broken[1], broken[2]);
         statement.unproven = true;
         took(element, 'named in a warning', false);
-        if (currency) state.ccy |= ruleBit('named in a warning');
+        if (currency) toldNoCurrency(element);
       }
       const bits = currency ? state.ccy : state.text;
       let excuse = '';
@@ -1973,7 +2184,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
           above.pop();
         } else if (isFigure(child)) {
           account(child, name, false);
-          if (hasCurrency(child) || needsCurrency(child, name)) account(child, name, true);
+          if (attribute(child, 'Ccy') || needsCurrency(child, name)) account(child, name, true);
         }
       }
     }
@@ -2261,11 +2472,12 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     const transaction = newTransaction(entry.line);
     transaction.amount = signed.value;
     transaction.currency = signed.currency;
-    took(at(entry, 'Amt'), 'a row takes it', Boolean(signed.currency));
+    took(at(entry, 'Amt'), 'a row takes it');
     took(at(entry, 'CdtDbtInd'), 'a row takes it');
     if (!signed.currency) {
       context.warn(entry.line, 'The amount of this entry states no currency (Ccy).', 'w_entryNoCurrency');
       took(at(entry, 'Amt'), 'named in a warning');
+      toldNoCurrency(at(entry, 'Amt'));
     }
     transaction.bookingDate = camtDate(at(entry, 'BookgDt'));
     transaction.valueDate = camtDate(at(entry, 'ValDt'));
@@ -2370,6 +2582,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       if (!next.currency) {
         context.warn(balance.line, 'Balance ' + code + ' states no currency (Ccy).', 'w_balanceNoCurrency', { code: code });
         took(at(balance, 'Amt'), 'named in a warning');
+        toldNoCurrency(at(balance, 'Amt'));
       }
       const earlier = found[code] = found[code] || [];
       // The page has its own note for a doubled line; it stays beside the warnings of the package.
@@ -2525,6 +2738,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       const total = readDecimal(amount.text.trim(), '.');
       const currencies = new Set(side.map(function (entry) { return attribute(at(entry, 'Amt'), 'Ccy'); }));
       const statedCurrency = attribute(amount, 'Ccy');
+      if (!side.length) noted(amount).noEntries = true;
       took(amount, 'the net amount of the summary', false);
       if (total === null) {
         summaryDoubt(where, 'The bank announces a ' + where.kind + 'net amount that is no number.', 'w_netText', {});
@@ -4160,7 +4374,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
   }
 
   const api = { parse: parse, toCSV: toCSV, toXLSX: toXLSX, toJSON: toJSON, rows: rows, columnsFor: columnsFor, zip: zip,
-    columns: Object.keys(COLUMN_DATA).filter(function (name) { return name !== BATCH_COLUMN; }), ignored: IGNORED };
+    columns: Object.keys(COLUMN_DATA).filter(function (name) { return name !== BATCH_COLUMN; }), ignored: IGNORED, layouts: LAYOUTS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.StatementCore = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
@@ -4199,6 +4413,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       warnings: 'Warnings', warningsNote: 'Some reader messages are in English. Check each one against your file.', line: 'line', none: 'No warnings.',
       notComparable: 'Not checked: the balances cannot be compared (see warnings)',
       w_ofxAmount: 'The amount {amount} can mean {whole} or {read}; it was read as {read}. Check this line.',
+      w_charsetTaken: 'The bytes do not decide between the character sets; the file was read as {name}. Check names and texts.',
       w_charsetAssumed: 'The file names no character set and is neither ASCII nor UTF-8; it was read as Windows-1252, so names and currency signs may be wrong.',
       w_charsetUnusable: 'The file names the character set {name}, which could not be used; it was read as Windows-1252, so accented letters and currency signs may be wrong.',
       w_notUtf8: 'The file says it is UTF-8 but holds bytes that are not; it was read as Windows-1252.',
@@ -4262,7 +4477,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       w_twoOpenings: 'The opening balance is stated twice with different amounts (OPBD and PRCD: {first} and {last}); the balance check is not made.',
       w_openingCurrencies: 'The opening balance is stated twice in different currencies (OPBD and PRCD); the balance check is not made.',
       w_netMarkText: 'The bank announces the {kind}net amount with a direction that is neither CRDT nor DBIT.',
-      unproven: 'Not proved: the file contradicts itself (see warnings)',
+      unproven: 'Not proved: see the warnings',
       table: 'All transactions', search: 'Search', columns: 'Columns', shown: '{a} of {b} transactions shown', capped: 'The screen shows the first {a} of {b}; downloads hold all.',
       download: 'Download', allInOne: 'One file for all', perFile: 'One per source file (zip)', everything: 'Downloads hold all transactions, including those hidden by the search. JSON holds every field.',
       freeDownload: 'Download CSV (first {n} transactions)', paid: 'The paid edition adds: many files at once, Excel (XLSX) and JSON, all transactions.',
@@ -4283,6 +4498,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       warnings: 'Hinweise', warningsNote: 'Einige Systemmeldungen sind auf Englisch. Bitte jede Meldung anhand der Datei prüfen.', line: 'Zeile', none: 'Keine Hinweise.',
       notComparable: 'Nicht geprüft: Die Salden lassen sich nicht vergleichen (siehe Hinweise)',
       w_ofxAmount: 'Der Betrag {amount} kann {whole} oder {read} bedeuten; er wurde als {read} gelesen. Bitte diese Zeile prüfen.',
+      w_charsetTaken: 'Die Bytes entscheiden nicht zwischen den Zeichensätzen; die Datei wurde als {name} gelesen. Bitte Namen und Texte prüfen.',
       w_charsetAssumed: 'Die Datei nennt keinen Zeichensatz und ist weder ASCII noch UTF-8; sie wurde als Windows-1252 gelesen. Namen und Währungszeichen können falsch sein.',
       w_charsetUnusable: 'Die Datei nennt den Zeichensatz {name}, der nicht verwendet werden konnte; sie wurde als Windows-1252 gelesen. Umlaute und Währungszeichen können falsch sein.',
       w_notUtf8: 'Die Datei gibt UTF-8 an, enthält aber andere Bytes; sie wurde als Windows-1252 gelesen.',
@@ -4346,7 +4562,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       w_twoOpenings: 'Der Anfangssaldo steht zweimal mit verschiedenen Beträgen in der Datei (OPBD und PRCD: {first} und {last}); der Saldo wird nicht geprüft.',
       w_openingCurrencies: 'Der Anfangssaldo steht zweimal in verschiedenen Währungen in der Datei (OPBD und PRCD); der Saldo wird nicht geprüft.',
       w_netMarkText: 'Die Bank nennt in {block} den Nettobetrag mit einer Richtung, die weder CRDT noch DBIT ist.',
-      unproven: 'Nicht bewiesen: Die Datei widerspricht sich selbst (siehe Hinweise)',
+      unproven: 'Nicht bewiesen: siehe Hinweise',
       table: 'Alle Umsätze', search: 'Suchen', columns: 'Spalten', shown: '{a} von {b} Umsätzen', capped: 'Angezeigt werden die ersten {a} von {b}; Downloads enthalten alle.',
       download: 'Herunterladen', allInOne: 'Eine Datei für alle', perFile: 'Eine je Quelldatei (zip)', everything: 'Downloads enthalten alle Umsätze, auch von der Suche ausgeblendete. JSON enthält alle Felder.',
       freeDownload: 'CSV herunterladen (erste {n} Umsätze)', paid: 'Die Bezahlversion ergänzt: viele Dateien auf einmal, Excel (XLSX) und JSON, alle Umsätze.',
@@ -4367,6 +4583,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       warnings: 'Avisos', warningsNote: 'Algunos mensajes del sistema están en inglés. Compruebe cada uno en su archivo.', line: 'línea', none: 'Sin avisos.',
       notComparable: 'Sin comprobar: los saldos no se pueden comparar (vea los avisos)',
       w_ofxAmount: 'El importe {amount} puede significar {whole} o {read}; se ha leído como {read}. Compruebe esta línea.',
+      w_charsetTaken: 'Los bytes no permiten decidir entre los juegos de caracteres; el archivo se ha leído como {name}. Compruebe los nombres y los textos.',
       w_charsetAssumed: 'El archivo no indica juego de caracteres y no es ASCII ni UTF-8; se ha leído como Windows-1252. Los nombres y símbolos de divisa pueden estar mal.',
       w_charsetUnusable: 'El archivo indica el juego de caracteres {name}, que no se pudo usar; se ha leído como Windows-1252. Las letras acentuadas y los símbolos de divisa pueden estar mal.',
       w_notUtf8: 'El archivo dice ser UTF-8 pero contiene bytes que no lo son; se ha leído como Windows-1252.',
@@ -4430,7 +4647,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       w_twoOpenings: 'El saldo inicial figura dos veces con importes distintos (OPBD y PRCD: {first} y {last}); no se comprueba el saldo.',
       w_openingCurrencies: 'El saldo inicial figura dos veces en divisas distintas (OPBD y PRCD); no se comprueba el saldo.',
       w_netMarkText: 'El banco indica en {block} el importe neto con un sentido que no es CRDT ni DBIT.',
-      unproven: 'No demostrado: el archivo se contradice (vea los avisos)',
+      unproven: 'No demostrado: vea los avisos',
       table: 'Todos los movimientos', search: 'Buscar', columns: 'Columnas', shown: '{a} de {b} movimientos', capped: 'En pantalla los primeros {a} de {b}; las descargas los incluyen todos.',
       download: 'Descargar', allInOne: 'Un archivo para todo', perFile: 'Uno por archivo de origen (zip)', everything: 'Las descargas incluyen todos los movimientos, también los que oculta la búsqueda. JSON incluye todos los campos.',
       freeDownload: 'Descargar CSV (primeros {n} movimientos)', paid: 'La edición de pago añade: muchos archivos a la vez, Excel (XLSX) y JSON, todos los movimientos.',
@@ -4451,6 +4668,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       warnings: 'Waarschuwingen', warningsNote: 'Sommige meldingen bij het inlezen zijn in het Engels. Controleer ze in uw bestand.', line: 'regel', none: 'Geen waarschuwingen.',
       notComparable: 'Niet gecontroleerd: de saldi kunnen niet worden vergeleken (zie waarschuwingen)',
       w_ofxAmount: 'Het bedrag {amount} kan {whole} of {read} betekenen; het is gelezen als {read}. Controleer deze regel.',
+      w_charsetTaken: 'De bytes geven geen uitsluitsel over de tekenset; het bestand is gelezen als {name}. Controleer namen en teksten.',
       w_charsetAssumed: 'Het bestand noemt geen tekenset en is geen ASCII en geen UTF-8; het is gelezen als Windows-1252. Namen en valutatekens kunnen fout zijn.',
       w_charsetUnusable: 'Het bestand noemt de tekenset {name}, die niet kon worden gebruikt; het is gelezen als Windows-1252. Letters met accenten en valutatekens kunnen fout zijn.',
       w_notUtf8: 'Het bestand zegt UTF-8 te zijn maar bevat andere bytes; het is gelezen als Windows-1252.',
@@ -4514,7 +4732,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       w_twoOpenings: 'Het beginsaldo staat twee keer met verschillende bedragen in het bestand (OPBD en PRCD: {first} en {last}); het saldo wordt niet gecontroleerd.',
       w_openingCurrencies: 'Het beginsaldo staat twee keer in verschillende valuta in het bestand (OPBD en PRCD); het saldo wordt niet gecontroleerd.',
       w_netMarkText: 'De bank noemt in {block} het nettobedrag met een richting die niet CRDT of DBIT is.',
-      unproven: 'Niet bewezen: het bestand spreekt zichzelf tegen (zie waarschuwingen)',
+      unproven: 'Niet bewezen: zie de waarschuwingen',
       table: 'Alle transacties', search: 'Zoeken', columns: 'Kolommen', shown: '{a} van {b} transacties', capped: 'Op het scherm de eerste {a} van {b}; downloads bevatten alles.',
       download: 'Downloaden', allInOne: 'Eén bestand voor alles', perFile: 'Eén per bronbestand (zip)', everything: 'Downloads bevatten alle transacties, ook die de zoekfunctie verbergt. JSON bevat alle velden.',
       freeDownload: 'CSV downloaden (eerste {n} transacties)', paid: 'De betaalde versie voegt toe: veel bestanden tegelijk, Excel (XLSX) en JSON, alle transacties.',
@@ -4535,6 +4753,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       warnings: 'Avertissements', warningsNote: 'Certains messages d’analyse sont en anglais. Vérifiez chacun d’eux dans votre fichier.', line: 'ligne', none: 'Aucun avertissement.',
       notComparable: 'Non contrôlé : les soldes ne peuvent pas être comparés (voir les avertissements)',
       w_ofxAmount: 'Le montant {amount} peut signifier {whole} ou {read} ; il a été lu comme {read}. Vérifiez cette ligne.',
+      w_charsetTaken: 'Les octets ne permettent pas de choisir entre les jeux de caractères ; le fichier a été lu en {name}. Vérifiez les noms et les textes.',
       w_charsetAssumed: 'Le fichier n’indique aucun jeu de caractères et n’est ni ASCII ni UTF-8 ; il a été lu en Windows-1252. Les noms et symboles monétaires peuvent être faux.',
       w_charsetUnusable: 'Le fichier indique le jeu de caractères {name}, qui n’a pas pu être utilisé ; il a été lu en Windows-1252. Les accents et symboles monétaires peuvent être faux.',
       w_notUtf8: 'Le fichier se dit en UTF-8 mais contient des octets qui ne le sont pas ; il a été lu en Windows-1252.',
@@ -4598,7 +4817,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
       w_twoOpenings: 'Le solde d’ouverture figure deux fois avec des montants différents (OPBD et PRCD : {first} et {last}) ; le solde n’est pas vérifié.',
       w_openingCurrencies: 'Le solde d’ouverture figure deux fois dans des devises différentes (OPBD et PRCD) ; le solde n’est pas vérifié.',
       w_netMarkText: 'La banque indique dans {block} le montant net avec un sens qui n’est ni CRDT ni DBIT.',
-      unproven: 'Non prouvé : le fichier se contredit (voir les avertissements)',
+      unproven: 'Non prouvé : voir les avertissements',
       table: 'Toutes les opérations', search: 'Rechercher', columns: 'Colonnes', shown: '{a} opérations sur {b}', capped: 'L’écran montre les {a} premières sur {b} ; les téléchargements contiennent tout.',
       download: 'Télécharger', allInOne: 'Un seul fichier', perFile: 'Un par fichier source (zip)', everything: 'Les téléchargements contiennent toutes les opérations, même masquées par la recherche. Le JSON contient tous les champs.',
       freeDownload: 'Télécharger en CSV ({n} premières opérations)', paid: 'L’édition payante ajoute : plusieurs fichiers à la fois, Excel (XLSX) et JSON, toutes les opérations.',
