@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xmuo3EU7sHQzrPk3l+OlFcRSw8HPNhRnoBamuB2tNZ0=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VYB3dC3jDT2fgJoLoSBBpS1CQf6v2DfsfS6bPXpMoLM=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>camt.053 in Excel umwandeln: XML-Datei öffnen, gratis</title>
+<title>camt.053 in Excel umwandeln: gratis, ohne Upload</title>
 <meta name="description" content="CAMT-Datei in Excel umwandeln: camt.053-XML im Browser lesen und als CSV speichern, ohne Upload.">
 <link rel="canonical" href="https://plainkitbin.com/camt053-in-excel-umwandeln.html">
 <link rel="alternate" hreflang="en" href="https://plainkitbin.com/camt053-to-excel.html">
@@ -163,6 +163,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -297,16 +298,31 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>Keine Rückwandlung von camt.053 in MT940.</li>
 <li>Keine Verbindung zu Ihrem Konto.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>Die Bezahlversion</h2>
+<p>Was die Bezahldatei kann und diese Seite nicht (camt.053 in Excel): Sie nimmt einen ganzen Ordner, speichert eine Excel-Arbeitsmappe (.xlsx), CSV oder JSON und behält alle Umsätze statt der ersten 50.</p>
+<p>Die Bezahlversion (camt.053 in Excel) ist eine einzige HTML-Datei, die Sie im Browser öffnen. Ihre README beschreibt die Prüfung der Datei unter Windows, macOS und Linux; getestet wurde sie im Browser Chromium.</p>
+<p>Was herauskommt (camt.053 in Excel), erzeugt aus unserer erfundenen Beispieldatei: eine Excel-Arbeitsmappe mit den Blättern Transactions, Checks, Warnings. Die Spaltenüberschriften der Datei sind englisch. Gezeigte Zeilen aus dem Blatt Transactions: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-13</td><td class="number">28.12.2026</td><td class="number">28.12.2026</td><td class="number">400,00</td><td>Invented order 612 two tables and four chairs delivery in January</td><td>Invented Cafe</td><td></td><td></td><td class="number">BOOKED</td><td class="number">8</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-13</td><td class="number">28.12.2026</td><td class="number">28.12.2026</td><td class="number">-25,50</td><td>Invented parcel fee</td><td>Example Courier</td><td></td><td></td><td class="number">BOOKED</td><td class="number">16</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-14</td><td class="number">29.12.2026</td><td class="number">29.12.2026</td><td class="number">-400,00</td><td>Reversal of invented order 612 payment recalled by the paying bank</td><td>Invented Cafe</td><td></td><td></td><td class="number">BOOKED</td><td class="number">27</td></tr>
+</tbody></table></div>
+<p>Saldoprüfung im Blatt Checks (camt.053 in Excel), Konto DE89370400440532013000: Anfangssaldo 1000,00, Endsaldo 1374,50, Umsätze: 2, Ergebnis: OK.</p>
+<p>Saldoprüfung im Blatt Checks (camt.053 in Excel), Konto DE89370400440532013000: Anfangssaldo 1374,50, Endsaldo 1034,50, Umsätze: 2, Ergebnis: OK.</p>
+<p>Preis: 19 USD, einmalige Zahlung.</p>
 <p>Kommen täglich camt-Dateien an? Die Bezahlversion macht aus einem ganzen Ordner eine Excel-Arbeitsmappe (.xlsx). <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Zur Bezahlversion für camt-Ordner</a></p>
+</section>
+<p class="frame">Eine Frage zu camt.053 in Excel? Schreiben Sie sie hier: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Hängen Sie dort niemals einen echten Kontoauszug an.</p>
 <p class="bank-pages">Nach Bank: <a href="sparkasse-camt053-excel.html">Sparkasse</a></p>
 <nav class="sisters" aria-label="Weitere Konverter">
 <a href="mt940-in-excel-umwandeln.html">MT940 in Excel</a>
-<a href="bai2-to-excel.html">BAI2 to Excel</a>
-<a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="coda-naar-excel.html">CODA naar Excel</a>
-<a href="qif-to-csv.html">QIF to CSV</a>
-<a href="qbo-to-csv.html">QBO to CSV</a>
+<a href="bai2-to-excel.html">BAI2 in Excel</a>
+<a href="ofx-to-excel.html">OFX in Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 in Excel</a>
+<a href="coda-naar-excel.html">CODA in Excel</a>
+<a href="qif-to-csv.html">QIF in CSV</a>
+<a href="qbo-to-csv.html">QBO in CSV</a>
 <a href="camt053-to-excel.html" hreflang="en" lang="en">camt.053 to Excel (English)</a>
 <a href="camt053-naar-excel.html" hreflang="nl" lang="nl">CAMT.053 naar Excel (Nederlands)</a>
 <a href="camt053-transaction-codes.html">CAMT.053-Buchungscodes (englisch)</a>
@@ -1070,7 +1086,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

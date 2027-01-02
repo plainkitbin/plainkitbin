@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SVlYk4RriDYpiKJ+BBuBzx8HuRG8Ws+ALg5gSKpKbVc=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TKQx/e72XZQis7AUSGwJhXPHg1r44LEr0vzFtbKDMX0='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZdC1bBGNKnrnCm4EzoY3eDjGI506bVIDsorjSLIXtQE=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TKQx/e72XZQis7AUSGwJhXPHg1r44LEr0vzFtbKDMX0='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ČSOB MultiCash MT940 do Excelu: súbor .STA z BusinessBanking</title>
 <meta name="description" content="Výpis MT940 z ČSOB MultiCash a BusinessBanking (.STA) otvorený v prehliadači a uložený ako tabuľka pre Excel.">
@@ -1026,7 +1026,7 @@ const PAGE = {"columns": {"Account": "\u00da\u010det", "Amount": "Suma", "Bank c
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-k3TfGbsp7rYYAPQkd/nacQZNCiZWBnjPQuajYLkZmNU=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Tez2UHx7n7rrNj8Rw4hx2doofyUfCI7uqeVma5okFLk=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>camt.054 öffnen: QR-Rechnung Zahlungseingänge in Excel</title>
+<title>camt.054 in Excel: QR-Zahlungseingänge, ohne Upload</title>
 <meta name="description" content="Gutschriftsanzeige (camt.054) Ihrer Bank im Browser öffnen und als CSV für Excel speichern, ohne Upload. Sammelbuchungen erscheinen mit einer Zeile je Zahlung.">
 <link rel="canonical" href="https://plainkitbin.com/camt054-in-excel-umwandeln.html">
 <link rel="icon" href="data:,">
@@ -159,6 +159,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -323,16 +324,30 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>Der Abgleich mit offenen Rechnungen findet nicht statt.</li>
 <li>Gratis sind je Vorgang eine Datei und als CSV die ersten 50 Zeilen.</li>
 </ul>
-<p>Viele Meldungen auf einmal? Die Bezahlversion liest einen ganzen Ordner mit camt.054-Dateien in eine Excel-Arbeitsmappe (.xlsx). Dort steht eine Sammelbuchung zurzeit noch als eine Zeile. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Bezahlversion für Ordner mit Anzeigen ansehen</a></p>
+<section class="frame" id="paid-edition">
+<h2>Die Bezahlversion</h2>
+<p>Was die Bezahldatei kann und diese Seite nicht (camt.054 in Excel): Sie nimmt einen ganzen Ordner, speichert eine Excel-Arbeitsmappe (.xlsx), CSV oder JSON und behält alle Umsätze statt der ersten 50.</p>
+<p>Die Bezahlversion (camt.054 in Excel) ist eine einzige HTML-Datei, die Sie im Browser öffnen. Ihre README beschreibt die Prüfung der Datei unter Windows, macOS und Linux; getestet wurde sie im Browser Chromium.</p>
+<p>Was herauskommt (camt.054 in Excel), erzeugt aus unserer erfundenen Beispieldatei: eine Excel-Arbeitsmappe mit den Blättern Transactions, Checks, Warnings. Die Spaltenüberschriften der Datei sind englisch. Gezeigte Zeilen aus dem Blatt Transactions: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">CH9300762011623852957</td><td class="number">CHF</td><td class="number">MELDUNG-12</td><td class="number">14.12.2026</td><td class="number">14.12.2026</td><td class="number">180,50</td><td class="number">210000000003139471430009017</td><td>Erfundene Velowerkstatt</td><td></td><td></td><td class="number">BOOKED</td><td class="number">7</td></tr>
+<tr><td class="number">CH9300762011623852957</td><td class="number">CHF</td><td class="number">MELDUNG-12</td><td class="number">16.12.2026</td><td class="number">16.12.2026</td><td class="number">120,00</td><td class="number">210000000003139471430009025</td><td>Ausgedachte Praxis</td><td></td><td></td><td class="number">BOOKED</td><td class="number">16</td></tr>
+<tr><td class="number">CH9300762011623852957</td><td class="number">CHF</td><td class="number">MELDUNG-12</td><td class="number">16.12.2026</td><td class="number">16.12.2026</td><td class="number">300,00</td><td class="number">210000000003139471430009033</td><td>Fiktiver Verein</td><td></td><td></td><td class="number">BOOKED</td><td class="number">16</td></tr>
+</tbody></table></div>
+<p>Saldoprüfung im Blatt Checks (camt.054 in Excel), Konto CH9300762011623852957: Die Datei nennt kein Paar aus Anfangs- und Endsaldo, Umsätze: 4, Ergebnis: NO_BALANCE.</p>
+<p>Preis: 19 USD, einmalige Zahlung.</p>
+<p>Viele Meldungen auf einmal? Die Bezahlversion liest einen ganzen Ordner mit camt.054-Dateien in eine Excel-Arbeitsmappe (.xlsx). <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Bezahlversion für Ordner mit Anzeigen ansehen</a></p>
+</section>
+<p class="frame">Eine Frage zu camt.054 in Excel? Schreiben Sie sie hier: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Hängen Sie dort niemals einen echten Kontoauszug an.</p>
 <nav class="sisters" aria-label="Weitere Konverter">
 <a href="mt940-in-excel-umwandeln.html">MT940 in Excel</a>
 <a href="camt053-in-excel-umwandeln.html">camt.053 in Excel</a>
-<a href="bai2-to-excel.html">BAI2 to Excel</a>
-<a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="coda-naar-excel.html">CODA naar Excel</a>
-<a href="qif-to-csv.html">QIF to CSV</a>
-<a href="qbo-to-csv.html">QBO to CSV</a>
+<a href="bai2-to-excel.html">BAI2 in Excel</a>
+<a href="ofx-to-excel.html">OFX in Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 in Excel</a>
+<a href="coda-naar-excel.html">CODA in Excel</a>
+<a href="qif-to-csv.html">QIF in CSV</a>
+<a href="qbo-to-csv.html">QBO in CSV</a>
 <a href="bank-statement-sample-files.html">Beispieldateien (Englisch)</a>
 <a href="index.html">PlainKitBin</a>
 </nav>
@@ -1093,7 +1108,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

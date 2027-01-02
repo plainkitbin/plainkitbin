@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-b6W4b4L6SMOyB3PpCk9aCpx5VH2/txFtM1c8JVEp2ns=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-POLZ0HeZ/CLDEkZRd40w0fgCbh5ZCBNKecTgJ3NnOGk=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BAI2 to Excel and CSV converter, free in the browser</title>
 <meta name="description" content="Read a BAI2 cash management file as a table and save CSV for Excel. The bank file is not uploaded anywhere.">
@@ -159,6 +159,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -282,14 +283,29 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>No lockbox image files and no BTRS delivery or scheduling.</li>
 <li>No bank reconciliation against your ledger.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>The paid edition</h2>
+<p>What the paid file does that this page does not, for BAI2 to Excel: it takes a whole folder of files, saves an Excel workbook (.xlsx), CSV or JSON, and keeps every booking instead of the first 50.</p>
+<p>The paid edition (BAI2 to Excel) is one HTML file that you open in the browser. Its README shows how to check the file on Windows, macOS and Linux; it was tested in the Chromium browser.</p>
+<p>What comes out (BAI2 to Excel), made from our invented sample file: an Excel workbook with the sheets Transactions, Checks, Warnings. The column headings in the file are English. From the sheet Transactions, rows shown: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">0001234567</td><td class="number">USD</td><td class="number">2026-12-28</td><td class="number">2026-12-28</td><td></td><td class="number">1200.00</td><td>Invented payment for order 77 covering two delivery runs and the deposit for the crates</td><td></td><td class="number">CUSTREF11</td><td class="number">165</td><td class="number">BOOKED</td><td class="number">4</td></tr>
+<tr><td class="number">0001234567</td><td class="number">USD</td><td class="number">2026-12-28</td><td class="number">2026-12-28</td><td></td><td class="number">-300.00</td><td>Invented check 1043 paid</td><td></td><td class="number">1043</td><td class="number">475</td><td class="number">BOOKED</td><td class="number">7</td></tr>
+<tr><td class="number">0001234567</td><td class="number">USD</td><td class="number">2026-12-29</td><td class="number">2026-12-29</td><td></td><td class="number">-1200.00</td><td>Reversal of the invented payment for order 77 received the day before</td><td></td><td class="number">CUSTREF11</td><td class="number">552</td><td class="number">BOOKED</td><td class="number">12</td></tr>
+</tbody></table></div>
+<p>Balance check in the sheet Checks (BAI2 to Excel), account 0001234567: opening balance 5000.00, closing balance 5900.00, bookings: 2, result: OK.</p>
+<p>Balance check in the sheet Checks (BAI2 to Excel), account 0001234567: opening balance 5900.00, closing balance 5150.00, bookings: 2, result: OK.</p>
+<p>Price: 19 USD, one payment.</p>
 <p>For daily BAI2 reporting across several accounts there is a paid edition with XLSX output. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Paid BAI2 edition details</a></p>
+</section>
+<p class="frame">A question about BAI2 to Excel? Write it here: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Never attach a real bank statement there.</p>
 <p class="bank-pages">By bank: <a href="east-west-bank-bai2-excel.html">East West Bank</a></p>
 <nav class="sisters" aria-label="Converters">
 <a href="mt940-to-excel.html">MT940 to Excel</a>
 <a href="camt053-to-excel.html">camt.053 to Excel</a>
 <a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="coda-naar-excel.html">CODA naar Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 to Excel</a>
+<a href="coda-naar-excel.html">CODA to Excel</a>
 <a href="qif-to-csv.html">QIF to CSV</a>
 <a href="qbo-to-csv.html">QBO to CSV</a>
 <a href="bai2-code-list.html">BAI2 code list</a>
@@ -1053,7 +1069,7 @@ const PAGE = {"language": "en", "sample": "01,EXBANK,EXCOMPANY,261231,0600,1,80,
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

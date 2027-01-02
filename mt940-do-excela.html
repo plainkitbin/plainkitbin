@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ma/aDkTJgVpI3D3mTpLhNCHYtMfV0dcHifqeNJFR6wQ=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n/6Rj+oa7vMvTl0aRhWO2kTV/vd9V/Vm6XR//z4z7rc=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MT940 do Excela: otworzyć wyciąg bankowy z polskimi znakami</title>
 <meta name="description" content="Konwersja wyciągu bankowego MT940 do Excela w przeglądarce. Polskie litery z CP852, Windows-1250, ISO 8859-2 i UTF-8. Plik nie jest nigdzie wysyłany.">
@@ -159,6 +159,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -321,17 +322,31 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>Nie tworzy skoroszytu .xlsx i nie czyta wyciągów w PDF.</li>
 <li>Nie księguje niczego w programie finansowym.</li>
 </ul>
-<p>Wiele plików naraz albo skoroszyt .xlsx? Płatna wersja (bez polskiego interfejsu) przetwarza całe foldery. Polskie litery czyta tylko z plików UTF-8. Z plików CP852, Windows-1250 i ISO 8859-2 odczyta kwoty i daty, ale nie te litery, a puste podpola PKO BP pokaże jako „ÿ”. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Zobacz płatną wersję (opis po angielsku)</a></p>
+<section class="frame" id="paid-edition">
+<h2>Płatna wersja</h2>
+<p>Co płatny plik robi, a ta strona nie (MT940 do Excela): przyjmuje cały folder, zapisuje skoroszyt Excela (.xlsx), CSV lub JSON i zachowuje wszystkie operacje zamiast pierwszych 50.</p>
+<p>Płatna wersja (MT940 do Excela) to jeden plik HTML otwierany w przeglądarce. Jej plik README opisuje, jak sprawdzić plik w systemach Windows, macOS i Linux; testowano ją w przeglądarce Chromium.</p>
+<p>Co powstaje (MT940 do Excela) z naszego zmyślonego pliku przykładowego: skoroszyt Excela z arkuszami Transactions, Checks, Warnings. Nagłówki kolumn w pliku są po angielsku. Pokazane wiersze arkusza Transactions: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">/PL00999999990000000000000001</td><td class="number">PLN</td><td class="number">12</td><td class="number">03.12.2026</td><td class="number">03.12.2026</td><td class="number">1230,50</td><td>150 Zapłata za fakturę 12/2026</td><td>Żółta Łódź Przykładowa ul. Źródlana 1, Gdańsk</td><td class="number">3370500600001400</td><td class="number">N150</td><td class="number">BOOKED</td><td class="number">6</td></tr>
+<tr><td class="number">/PL00999999990000000000000001</td><td class="number">PLN</td><td class="number">12</td><td class="number">10.12.2026</td><td class="number">10.12.2026</td><td class="number">-310,20</td><td>150 Opłata za prąd, grudzień</td><td>Zmyślona Elektrownia ul. Świętej Gęsi 8, Łęczna</td><td class="number">3370500600001400</td><td class="number">N150</td><td class="number">BOOKED</td><td class="number">22</td></tr>
+<tr><td class="number">/PL00999999990000000000000001</td><td class="number">PLN</td><td class="number">12</td><td class="number">18.12.2026</td><td class="number">18.12.2026</td><td class="number">100,00</td><td>150 Zwrot kaucji</td><td>Fikcyjny Najemca ul. Polna 3, Kraków</td><td class="number">3370500600001400</td><td class="number">N150</td><td class="number">BOOKED</td><td class="number">38</td></tr>
+</tbody></table></div>
+<p>Kontrola salda w arkuszu Checks (MT940 do Excela), rachunek /PL00999999990000000000000001: saldo początkowe 2500,00, saldo końcowe 3520,30, operacje: 3, wynik: OK.</p>
+<p>Cena: 19 USD, płatność jednorazowa.</p>
+<p>Wiele plików naraz albo skoroszyt .xlsx? Płatna wersja (bez polskiego interfejsu) przetwarza całe foldery. Czyta też polskie litery z plików CP852, Windows-1250 i ISO 8859-2 polskich banków, gdy wskazują na nie bajty lub pisownia; stronę kodową takiego pliku można zmienić. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Zobacz płatną wersję (opis po angielsku)</a></p>
+</section>
+<p class="frame">Pytanie dotyczące MT940 do Excela? Napisz tutaj: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Nigdy nie załączaj tam prawdziwego wyciągu bankowego.</p>
 <p class="bank-pages">Według banku: <a href="millennium-mt940-excel.html">Bank Millennium</a> · <a href="pko-bp-mt940-excel.html">PKO BP</a> · <a href="bnp-paribas-mt940-excel.html">BNP Paribas</a> · <a href="mbank-mt940-excel.html">mBank MT940</a> · <a href="citi-handlowy-mt940-excel.html">Citi Handlowy</a> · <a href="alior-mt940-excel.html">Alior Bank</a></p>
 <nav class="sisters" aria-label="Inne konwertery">
-<a href="mt940-to-excel.html">MT940 to Excel</a>
-<a href="camt053-to-excel.html">camt.053 to Excel</a>
-<a href="bai2-to-excel.html">BAI2 to Excel</a>
-<a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="coda-naar-excel.html">CODA naar Excel</a>
-<a href="qif-to-csv.html">QIF to CSV</a>
-<a href="qbo-to-csv.html">QBO to CSV</a>
+<a href="mt940-to-excel.html">MT940 do Excela</a>
+<a href="camt053-to-excel.html">camt.053 do Excela</a>
+<a href="bai2-to-excel.html">BAI2 do Excela</a>
+<a href="ofx-to-excel.html">OFX do Excela</a>
+<a href="norma-43-a-excel.html">Norma 43 do Excela</a>
+<a href="coda-naar-excel.html">CODA do Excela</a>
+<a href="qif-to-csv.html">QIF do CSV</a>
+<a href="qbo-to-csv.html">QBO do CSV</a>
 <a href="bank-statement-sample-files.html">Przykładowe pliki (po angielsku)</a>
 <a href="index.html">PlainKitBin</a>
 </nav>
@@ -1343,7 +1358,7 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

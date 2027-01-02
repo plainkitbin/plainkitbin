@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-S338VohZFWc3j5GR5sHPGxyrcNLEmwz8IPttcxW0F2k=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iTb0M4Ek766FxHbiYLebT4QHD23IZi8F4kc9NrZXe3g=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ING MT940-bestand openen in Excel, of meteen CSV uit Mijn ING</title>
 <meta name="description" content="ING noemt zelf een export naar Excel of CSV. Hebt u al een MT940- of CAMT.053-bestand van ING, maak er dan in de browser gratis een tabel voor Excel van.">
@@ -284,7 +284,22 @@ main a { overflow-wrap: anywhere; }
 <p>Dat kan een verzamelpost zijn. Probeer voor dezelfde dagen de CAMT.053-download.</p>
 <h3>Uw pakket weigert de CSV van deze pagina</h3>
 <p>De kolommen hier zijn voor Excel bedoeld en volgen niet de indeling van een boekhoudprogramma. Geef zo&#x27;n programma liever het oorspronkelijke bankbestand.</p>
+<section class="frame" id="paid-edition">
+<h2>De betaalde versie</h2>
+<p>Wat het betaalde bestand doet en deze pagina niet (ING MT940-bestand in Excel zetten): het neemt een hele map, bewaart een Excel-werkmap (.xlsx), CSV of JSON en houdt alle verrichtingen in plaats van de eerste 50.</p>
+<p>De betaalde versie (ING MT940-bestand in Excel zetten) is één HTML-bestand dat u in de browser opent. De README beschrijft hoe u het bestand controleert op Windows, macOS en Linux; het is getest in de browser Chromium.</p>
+<p>Wat eruit komt (ING MT940-bestand in Excel zetten), gemaakt uit ons verzonnen voorbeeldbestand: een Excel-werkmap met de bladen Transactions, Checks, Warnings. De kolomkoppen in het bestand zijn Engels. Getoonde rijen uit het blad Transactions: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">13/1</td><td class="number">02/12/2026</td><td class="number">02/12/2026</td><td class="number">750,00</td><td>Invented workshop rent for the months of November and December, paid in one amount</td><td></td><td class="number">INV-2026-020</td><td class="number">NTRF</td><td class="number">BOOKED</td><td class="number">5</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">13/1</td><td class="number">02/12/2026</td><td class="number">02/12/2026</td><td class="number">-120,40</td><td>Invented packaging supplies</td><td></td><td class="number">BANK000202</td><td class="number">NMSC</td><td class="number">BOOKED</td><td class="number">9</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">14/1</td><td class="number">03/12/2026</td><td class="number">03/12/2026</td><td class="number">-750,00</td><td>Reversal of the invented rent payment booked on 2 December, sent back by the paying bank</td><td></td><td class="number">INV-2026-020</td><td class="number">NTRF</td><td class="number">BOOKED</td><td class="number">17</td></tr>
+</tbody></table></div>
+<p>Saldocontrole op het blad Checks (ING MT940-bestand in Excel zetten), rekening DE89370400440532013000: beginsaldo 2000,00, eindsaldo 2629,60, verrichtingen: 2, uitslag: OK.</p>
+<p>Saldocontrole op het blad Checks (ING MT940-bestand in Excel zetten), rekening DE89370400440532013000: beginsaldo 2629,60, eindsaldo 1959,60, verrichtingen: 2, uitslag: OK.</p>
+<p>Prijs: 19 USD, eenmalige betaling.</p>
 <p>Liggen er MT940-bestanden van ING van een heel jaar in een map? De betaalde uitgave leest die in een werkmap samen. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Naar de betaalde uitgave voor hele mappen</a></p>
+</section>
+<p class="frame">Een vraag over ING MT940-bestand in Excel zetten? Stel ze hier: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Voeg daar nooit een echt rekeninguittreksel toe.</p>
 <nav class="sisters" aria-label="Verder op deze site">
 <a href="mt940-naar-excel.html">MT940 naar Excel</a>
 <a href="camt053-naar-excel.html">CAMT.053 naar Excel</a>
@@ -1049,7 +1064,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

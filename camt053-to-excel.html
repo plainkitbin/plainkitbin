@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UmKTEIZGDS1TjLk9FTcyGKr0z2uAeJi+/CibLqKKPLA=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gfRWMgo+QwIykhfs64Kp12UhYXYDzzUatds9PPSUZiE=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>camt.053 to Excel and CSV converter, free and offline</title>
 <meta name="description" content="Turn a camt.053 XML statement into a CSV table for Excel. Works in your browser; the XML is not uploaded.">
@@ -163,6 +163,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -297,14 +298,29 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>No validation against the XSD schema of your bank.</li>
 <li>No conversion from camt.053 back into MT940.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>The paid edition</h2>
+<p>What the paid file does that this page does not, for camt.053 to Excel: it takes a whole folder of files, saves an Excel workbook (.xlsx), CSV or JSON, and keeps every booking instead of the first 50.</p>
+<p>The paid edition (camt.053 to Excel) is one HTML file that you open in the browser. Its README shows how to check the file on Windows, macOS and Linux; it was tested in the Chromium browser.</p>
+<p>What comes out (camt.053 to Excel), made from our invented sample file: an Excel workbook with the sheets Transactions, Checks, Warnings. The column headings in the file are English. From the sheet Transactions, rows shown: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-13</td><td class="number">2026-12-28</td><td class="number">2026-12-28</td><td class="number">400.00</td><td>Invented order 612 two tables and four chairs delivery in January</td><td>Invented Cafe</td><td></td><td></td><td class="number">BOOKED</td><td class="number">8</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-13</td><td class="number">2026-12-28</td><td class="number">2026-12-28</td><td class="number">-25.50</td><td>Invented parcel fee</td><td>Example Courier</td><td></td><td></td><td class="number">BOOKED</td><td class="number">16</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-14</td><td class="number">2026-12-29</td><td class="number">2026-12-29</td><td class="number">-400.00</td><td>Reversal of invented order 612 payment recalled by the paying bank</td><td>Invented Cafe</td><td></td><td></td><td class="number">BOOKED</td><td class="number">27</td></tr>
+</tbody></table></div>
+<p>Balance check in the sheet Checks (camt.053 to Excel), account DE89370400440532013000: opening balance 1000.00, closing balance 1374.50, bookings: 2, result: OK.</p>
+<p>Balance check in the sheet Checks (camt.053 to Excel), account DE89370400440532013000: opening balance 1374.50, closing balance 1034.50, bookings: 2, result: OK.</p>
+<p>Price: 19 USD, one payment.</p>
 <p>If you receive camt files every day, the paid edition converts a whole folder into one XLSX. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">View the paid camt edition</a></p>
+</section>
+<p class="frame">A question about camt.053 to Excel? Write it here: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Never attach a real bank statement there.</p>
 <p class="bank-pages">By bank: <a href="seb-baltic-camt053-excel.html">SEB</a> · <a href="danske-bank-camt053-excel.html">Danske Bank</a> · <a href="nordea-camt053-excel.html">Nordea</a></p>
 <nav class="sisters" aria-label="Converters">
 <a href="mt940-to-excel.html">MT940 to Excel</a>
 <a href="bai2-to-excel.html">BAI2 to Excel</a>
 <a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="coda-naar-excel.html">CODA naar Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 to Excel</a>
+<a href="coda-naar-excel.html">CODA to Excel</a>
 <a href="qif-to-csv.html">QIF to CSV</a>
 <a href="qbo-to-csv.html">QBO to CSV</a>
 <a href="camt053-in-excel-umwandeln.html" hreflang="de" lang="de">camt.053 in Excel (Deutsch)</a>
@@ -1070,7 +1086,7 @@ const PAGE = {"language": "en", "sample": "\u003c?xml version=\"1.0\" encoding=\
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

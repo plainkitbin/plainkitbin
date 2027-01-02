@@ -3,7 +3,7 @@
 <head>
 <!-- EXPORT_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4QIDoQ86bIIELb3Xvc/1LnvPvaLwzYYL6eVHzPeIcic=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vH9KMJNFzsVRpn1OdEiiYXkXOt/bQ5tH9n4uQbg2hiI=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-qt/xSpl5XTKpUvMRaow01pgYS33Hyg1crXuX3911tfk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CSV to OFX converter: make an OFX bank file in your browser</title>
 <meta name="description" content="Turn a CSV to OFX without an upload: open your list of bank bookings (CSV or XLSX), check how it was read and download an OFX 1 or OFX 2 file.">
@@ -167,6 +167,7 @@ select, input { max-width: 100%; }
 #tool .scroll td { overflow-wrap: anywhere; }
 #tool li, main q, main a { overflow-wrap: anywhere; }
 #questions, #missing { border-left: 4px solid #c60; padding-left: 0.75rem; }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -208,14 +209,29 @@ select, input { max-width: 100%; }
 <p>We have not loaded a file from this page into any accounting or money program, so try it with a few rows first.</p>
 <h2>Your file stays here</h2>
 <p class="frame">The page works without a connection once it is loaded, and the file is read by the script in it.</p>
-<p>Working the other way round, from bank files to a spreadsheet? The paid edition of our statement converter reads a whole folder of MT940 and camt.053 files into one workbook; it does not write the file of this page. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">See the paid edition for folders</a></p>
+<section class="frame" id="paid-edition">
+<h2>The paid edition</h2>
+<p>What the paid file does that this page does not (CSV to OFX): it takes a whole folder of MT940 and camt.053 files, saves one Excel workbook (.xlsx) and keeps every booking. The paid file also writes QBO, QFX, OFX and QIF from CSV.</p>
+<p>The paid edition (CSV to OFX) is one HTML file that you open in the browser. Its README shows how to check the file on Windows, macOS and Linux; it was tested in the Chromium browser.</p>
+<p>What comes out (CSV to OFX), made from our invented sample file: an Excel workbook with the sheets Transactions, Checks, Warnings. The column headings in the file are English. From the sheet Transactions, rows shown: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">13/1</td><td class="number">2026-12-02</td><td class="number">2026-12-02</td><td class="number">750.00</td><td>Invented workshop rent for the months of November and December, paid in one amount</td><td></td><td class="number">INV-2026-020</td><td class="number">NTRF</td><td class="number">BOOKED</td><td class="number">5</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">13/1</td><td class="number">2026-12-02</td><td class="number">2026-12-02</td><td class="number">-120.40</td><td>Invented packaging supplies</td><td></td><td class="number">BANK000202</td><td class="number">NMSC</td><td class="number">BOOKED</td><td class="number">9</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">14/1</td><td class="number">2026-12-03</td><td class="number">2026-12-03</td><td class="number">-750.00</td><td>Reversal of the invented rent payment booked on 2 December, sent back by the paying bank</td><td></td><td class="number">INV-2026-020</td><td class="number">NTRF</td><td class="number">BOOKED</td><td class="number">17</td></tr>
+</tbody></table></div>
+<p>Balance check in the sheet Checks (CSV to OFX), account DE89370400440532013000: opening balance 2000.00, closing balance 2629.60, bookings: 2, result: OK.</p>
+<p>Balance check in the sheet Checks (CSV to OFX), account DE89370400440532013000: opening balance 2629.60, closing balance 1959.60, bookings: 2, result: OK.</p>
+<p>Price: 19 USD, one payment.</p>
+<p>The paid edition of our statement converter reads whole folders of bank files and CSV or XLSX lists of bookings, and writes QBO, QFX, OFX and QIF from CSV. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">See the paid edition for folders</a></p>
+</section>
+<p class="frame">A question about CSV to OFX? Write it here: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Never attach a real bank statement there.</p>
 <nav class="sisters" aria-label="Related pages">
 <a href="csv-to-qbo.html">CSV to QBO</a>
 <a href="csv-to-qfx.html">CSV to QFX</a>
 <a href="csv-to-qif.html">CSV to QIF</a>
 <a href="excel-to-ofx.html">Excel to OFX</a>
 <a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="lexware-office-csv-import.html">Lexware Office CSV-Import</a>
+<a href="lexware-office-csv-import.html">Lexware Office CSV import</a>
 <a href="kashflow-bank-import-csv.html">KashFlow bank import CSV</a>
 <a href="index.html">Home</a>
 </nav>
@@ -975,7 +991,7 @@ select, input { max-width: 100%; }
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

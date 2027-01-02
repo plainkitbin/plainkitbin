@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fPuWHP7LSWoj8rnlkusSDcok3HPEOAatGexzdeVGqSo=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MprK0ptbpIuHxjDHN0qy/lab1HqYOZQph+d1Yw7Sd/g=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sparkasse: camt.053 in Excel öffnen, auch alte MT940-Dateien</title>
 <meta name="description" content="Ab wann die Sparkasse Freiburg MT940 abschaltete und was folgt, wie der CSV-Export geht und wie Sie eine camt.053- oder MT940-Datei im Browser für Excel öffnen.">
@@ -293,7 +293,22 @@ main a { overflow-wrap: anywhere; }
 <p>Entpacken Sie es zuerst und wählen Sie danach die einzelne XML-Datei aus.</p>
 <h3>Die Steuerkanzlei will weiterhin eine .sta-Datei</h3>
 <p>Diese Seite schreibt CSV und kein MT940. Fragen Sie in der Kanzlei, ob camt.053 angenommen wird, oder bei Ihrer Sparkasse nach einer Umwandlung.</p>
+<section class="frame" id="paid-edition">
+<h2>Die Bezahlversion</h2>
+<p>Was die Bezahldatei kann und diese Seite nicht (Sparkasse-Umsätze in Excel: CSV-Export, camt.053 und MT940): Sie nimmt einen ganzen Ordner, speichert eine Excel-Arbeitsmappe (.xlsx), CSV oder JSON und behält alle Umsätze statt der ersten 50.</p>
+<p>Die Bezahlversion (Sparkasse-Umsätze in Excel: CSV-Export, camt.053 und MT940) ist eine einzige HTML-Datei, die Sie im Browser öffnen. Ihre README beschreibt die Prüfung der Datei unter Windows, macOS und Linux; getestet wurde sie im Browser Chromium.</p>
+<p>Was herauskommt (Sparkasse-Umsätze in Excel: CSV-Export, camt.053 und MT940), erzeugt aus unserer erfundenen Beispieldatei: eine Excel-Arbeitsmappe mit den Blättern Transactions, Checks, Warnings. Die Spaltenüberschriften der Datei sind englisch. Gezeigte Zeilen aus dem Blatt Transactions: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-13</td><td class="number">28.12.2026</td><td class="number">28.12.2026</td><td class="number">400,00</td><td>Invented order 612 two tables and four chairs delivery in January</td><td>Invented Cafe</td><td></td><td></td><td class="number">BOOKED</td><td class="number">8</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-13</td><td class="number">28.12.2026</td><td class="number">28.12.2026</td><td class="number">-25,50</td><td>Invented parcel fee</td><td>Example Courier</td><td></td><td></td><td class="number">BOOKED</td><td class="number">16</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-14</td><td class="number">29.12.2026</td><td class="number">29.12.2026</td><td class="number">-400,00</td><td>Reversal of invented order 612 payment recalled by the paying bank</td><td>Invented Cafe</td><td></td><td></td><td class="number">BOOKED</td><td class="number">27</td></tr>
+</tbody></table></div>
+<p>Saldoprüfung im Blatt Checks (Sparkasse-Umsätze in Excel: CSV-Export, camt.053 und MT940), Konto DE89370400440532013000: Anfangssaldo 1000,00, Endsaldo 1374,50, Umsätze: 2, Ergebnis: OK.</p>
+<p>Saldoprüfung im Blatt Checks (Sparkasse-Umsätze in Excel: CSV-Export, camt.053 und MT940), Konto DE89370400440532013000: Anfangssaldo 1374,50, Endsaldo 1034,50, Umsätze: 2, Ergebnis: OK.</p>
+<p>Preis: 19 USD, einmalige Zahlung.</p>
 <p>Kommen jeden Monat mehrere camt-Dateien der Sparkasse zusammen? Die Bezahlversion liest einen ganzen Ordner in eine Arbeitsmappe. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Zur Bezahlversion für Ordner</a></p>
+</section>
+<p class="frame">Eine Frage zu Sparkasse-Umsätze in Excel: CSV-Export, camt.053 und MT940? Schreiben Sie sie hier: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Hängen Sie dort niemals einen echten Kontoauszug an.</p>
 <nav class="sisters" aria-label="Mehr auf dieser Website">
 <a href="camt053-in-excel-umwandeln.html">camt.053 in Excel</a>
 <a href="mt940-in-excel-umwandeln.html">MT940 in Excel</a>
@@ -1059,7 +1074,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

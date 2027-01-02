@@ -3,7 +3,7 @@
 <head>
 <!-- EXPORT_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bgP55X41C5upAlzGh7oYj4+Fq2yjsAbm7FLHhyl9UZY=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rcai+dcZc+Xfx1LkNetUJ5EnAipsc0mS3RD+cnnlW2c=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>camt.053 to OFX: convert the bank&#x27;s XML statement locally</title>
 <meta name="description" content="camt.053 to OFX in your browser: the XML statement of your bank becomes an OFX file, and pending entries are listed instead of booked.">
@@ -206,7 +206,7 @@ select, input { max-width: 100%; }
 <p>No import of the result has been checked in the software of any vendor.</p>
 <h2>Your file stays here</h2>
 <p class="frame">The page works without a connection once it is loaded, and the file is read by the script in it.</p>
-<p>Working the other way round, from bank files to a spreadsheet? The paid edition of our statement converter reads a whole folder of MT940 and camt.053 files into one workbook; it does not write the file of this page. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">See the paid edition for folders</a></p>
+<p>The paid edition of our statement converter reads whole folders of bank files and CSV or XLSX lists of bookings, and writes QBO, QFX, OFX and QIF from CSV. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">See the paid edition for folders</a></p>
 <nav class="sisters" aria-label="Related pages">
 <a href="mt940-to-ofx.html">MT940 to OFX</a>
 <a href="csv-to-ofx.html">CSV to OFX</a>
@@ -969,7 +969,7 @@ select, input { max-width: 100%; }
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

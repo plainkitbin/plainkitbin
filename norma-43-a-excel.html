@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QX4zqW50op8klsX1wxLkAjhZxH+riaCVYgnHeKFTn8I=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MemKQb7KhDUrEZer/kxf06RkK6GaV8f1+88VV7Ctp4o=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Norma 43 (Cuaderno 43) a Excel: conversor online gratis</title>
 <meta name="description" content="Norma 43 de CaixaBank, Bankinter o BBVA a una tabla para Excel. El fichero no se sube a ningún servidor.">
@@ -159,6 +159,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -304,15 +305,29 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>No genera ficheros Norma 43 ni los envía al programa de contabilidad.</li>
 <li>No lee extractos en PDF.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>La edición de pago</h2>
+<p>Lo que hace el archivo de pago y esta página no (Norma 43 a Excel): admite una carpeta entera, guarda un libro de Excel (.xlsx), CSV o JSON y conserva todos los movimientos en lugar de los primeros 50.</p>
+<p>La edición de pago (Norma 43 a Excel) es un solo archivo HTML que se abre en el navegador. Su README explica cómo comprobar el archivo en Windows, macOS y Linux; se ha probado en el navegador Chromium.</p>
+<p>Lo que se obtiene (Norma 43 a Excel), generado a partir de nuestro fichero de ejemplo inventado: un libro de Excel con las hojas Transactions, Checks, Warnings. Los títulos de columna del archivo están en inglés. Filas mostradas de la hoja Transactions: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">9999-0001-0000012345</td><td class="number">EUR</td><td class="number">261201-261231</td><td class="number">05/12/2026</td><td class="number">05/12/2026</td><td class="number">-62,50</td><td>SUMINISTRO INVENTADO SA RECIBO LUZ</td><td></td><td>RECIBO LUZ</td><td class="number">03-001</td><td class="number">BOOKED</td><td class="number">2</td></tr>
+<tr><td class="number">9999-0001-0000012345</td><td class="number">EUR</td><td class="number">261201-261231</td><td class="number">20/12/2026</td><td class="number">20/12/2026</td><td class="number">484,00</td><td>TRANSFERENCIA DE CLIENTE FICTICIO FACTURA 2026-031</td><td></td><td>FACTURA 2026-031</td><td class="number">02-002</td><td class="number">BOOKED</td><td class="number">4</td></tr>
+<tr><td class="number">9999-0001-0000012345</td><td class="number">EUR</td><td class="number">261201-261231</td><td class="number">28/12/2026</td><td class="number">28/12/2026</td><td class="number">-30,00</td><td>AGUAS INVENTADAS SA RECIBO AGUA</td><td></td><td>RECIBO AGUA</td><td class="number">03-001</td><td class="number">BOOKED</td><td class="number">6</td></tr>
+</tbody></table></div>
+<p>Cuadre de saldo en la hoja Checks (Norma 43 a Excel), cuenta 9999-0001-0000012345: saldo inicial 1500,00, saldo final 1891,50, movimientos: 3, resultado: OK.</p>
+<p>Precio: 19 USD, un solo pago.</p>
 <p>Si trabaja con muchos ficheros del Cuaderno 43, hay una edición de pago que los reúne en un solo libro Excel. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Ver la edición de pago para Norma 43</a></p>
-<nav class="sisters" aria-label="Converters">
-<a href="mt940-to-excel.html">MT940 to Excel</a>
-<a href="camt053-to-excel.html">camt.053 to Excel</a>
-<a href="bai2-to-excel.html">BAI2 to Excel</a>
-<a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="coda-naar-excel.html">CODA naar Excel</a>
-<a href="qif-to-csv.html">QIF to CSV</a>
-<a href="qbo-to-csv.html">QBO to CSV</a>
+</section>
+<p class="frame">¿Una pregunta sobre Norma 43 a Excel? Escríbala aquí: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. No adjunte nunca allí un extracto bancario real.</p>
+<nav class="sisters" aria-label="Otros conversores">
+<a href="mt940-to-excel.html">MT940 a Excel</a>
+<a href="camt053-to-excel.html">camt.053 a Excel</a>
+<a href="bai2-to-excel.html">BAI2 a Excel</a>
+<a href="ofx-to-excel.html">OFX a Excel</a>
+<a href="coda-naar-excel.html">CODA a Excel</a>
+<a href="qif-to-csv.html">QIF a CSV</a>
+<a href="qbo-to-csv.html">QBO a CSV</a>
 <a href="norma-43-conceptos.html">Conceptos comunes de la Norma 43</a>
 <a href="bank-statement-sample-files.html">Ficheros de ejemplo</a>
 <a href="index.html">PlainKitBin</a>
@@ -1074,7 +1089,7 @@ const PAGE = {"columns": {"Account": "Cuenta", "Amount": "Importe", "Bank code":
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

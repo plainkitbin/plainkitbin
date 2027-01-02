@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2qJexGqYpIiTiYK/AEvqmBdhu5S8ud7A9gzORkd8Z/0=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TKQx/e72XZQis7AUSGwJhXPHg1r44LEr0vzFtbKDMX0='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oY7/x/NiHiseXQz4KKx/XxVabPYWSMcGl55k06dY41E=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TKQx/e72XZQis7AUSGwJhXPHg1r44LEr0vzFtbKDMX0='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PKO BP MT940 do Excela: plik z iPKO biznes z polskimi literami</title>
 <meta name="description" content="Wyciąg MT940 z PKO Bank Polski (iPKO biznes, CP852, podpola ~) otwarty w przeglądarce jako tabela dla Excela.">
@@ -265,7 +265,7 @@ main a { overflow-wrap: anywhere; }
 <p>Strona nie czyta wyciągów w PDF i nie księguje niczego w programie finansowym.</p>
 <p>Dokument banku nie ma daty; przeczytaliśmy go 2027-01-01: <a href="https://www.pkobp.pl/media_files/a5e89f72-0dba-41e4-9b49-03a880901934.pdf">opis formatu (PKO Bank Polski)</a></p>
 <p>Ta strona nie jest w żaden sposób związana z bankiem PKO Bank Polski.</p>
-<p>Wiele plików naraz albo skoroszyt .xlsx? Płatna wersja (bez polskiego interfejsu) przetwarza całe foldery; czyta układ tym samym programem, więc powyższe ograniczenia dotyczą także jej. Polskie litery czyta tylko z plików UTF-8. Z plików CP852, Windows-1250 i ISO 8859-2 odczyta kwoty i daty, ale nie te litery, a puste podpola PKO BP pokaże jako „ÿ”. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Zobacz płatną wersję (opis po angielsku)</a></p>
+<p>Wiele plików naraz albo skoroszyt .xlsx? Płatna wersja (bez polskiego interfejsu) przetwarza całe foldery; czyta układ tym samym programem, więc powyższe ograniczenia dotyczą także jej. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Zobacz płatną wersję (opis po angielsku)</a></p>
 <nav class="sisters" aria-label="Więcej na tej stronie">
 <a href="mt940-do-excela.html">Konwerter MT940 do Excela</a>
 <a href="bank-statement-sample-files.html">Przykładowe pliki (po angielsku)</a>
@@ -1279,7 +1279,7 @@ const PAGE = {"charset": {"label": "Kodowanie polskich znak\u00f3w", "picked": "
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

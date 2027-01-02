@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y61N07jTFkBvaUgVFPEgIAuar154tCLduXJp+Jrg8zY=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TKQx/e72XZQis7AUSGwJhXPHg1r44LEr0vzFtbKDMX0='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EH4h8lX+j4znjXB/Q0kmgjdmnult6ilUWLvWyp4dI3k=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TKQx/e72XZQis7AUSGwJhXPHg1r44LEr0vzFtbKDMX0='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PKO BP Slovensko: MT940 do Excelu zo súboru iPKO biznes</title>
 <meta name="description" content="Výpis MT940 slovenskej pobočky PKO BP (iPKO biznes, .txt) otvorený v prehliadači ako tabuľka pre Excel.">
@@ -1025,7 +1025,7 @@ const PAGE = {"columns": {"Account": "\u00da\u010det", "Amount": "Suma", "Bank c
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

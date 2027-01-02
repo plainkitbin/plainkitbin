@@ -3,7 +3,7 @@
 <head>
 <!-- EXPORT_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jQ1Mv+DQUAwMVXJs29FVU/qBfg79GkqjgsrS9c7wseg=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-owH080B7igxF8AtavLRv97kjqEuI2YBh4836Twqav7g=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lexware Office Import CSV: Kontoumsätze im passenden Aufbau erzeugen</title>
 <meta name="description" content="Für den Lexware Office Import CSV umstellen: Liste als CSV oder XLSX öffnen und die Spalten Datum, Verwendungszweck und Betrag herunterladen, ohne Upload.">
@@ -972,7 +972,7 @@ select, input { max-width: 100%; }
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

@@ -12,12 +12,12 @@
 - [CODA-bestand van uw Belgische bank naar Excel, gratis](https://plainkitbin.com/coda-naar-excel.html): CODA-bestand van KBC of Belfius lezen en als tabel voor Excel bewaren. Het bestand wordt niet geüpload.
 - [QIF to CSV and QIF to Excel converter, free in your browser](https://plainkitbin.com/qif-to-csv.html): Open a QIF file as a table and save it as CSV for Excel. It is read in your browser and not uploaded.
 - [QBO to CSV and QBO to Excel converter for bank download files](https://plainkitbin.com/qbo-to-csv.html): Read a .qbo bank download (Web Connect) as a table and save CSV for Excel. The file is not uploaded.
-- [MT940 in Excel umwandeln: Datei öffnen, kostenlos](https://plainkitbin.com/mt940-in-excel-umwandeln.html): MT940-Datei (.sta) in Excel öffnen: im Browser umwandeln und als CSV speichern. Die Datei wird nicht hochgeladen.
-- [camt.053 in Excel umwandeln: XML-Datei öffnen, gratis](https://plainkitbin.com/camt053-in-excel-umwandeln.html): CAMT-Datei in Excel umwandeln: camt.053-XML im Browser lesen und als CSV speichern, ohne Upload.
+- [MT940 in Excel umwandeln: kostenlos, ohne Upload](https://plainkitbin.com/mt940-in-excel-umwandeln.html): MT940-Datei (.sta) in Excel öffnen: im Browser umwandeln und als CSV speichern. Die Datei wird nicht hochgeladen.
+- [camt.053 in Excel umwandeln: gratis, ohne Upload](https://plainkitbin.com/camt053-in-excel-umwandeln.html): CAMT-Datei in Excel umwandeln: camt.053-XML im Browser lesen und als CSV speichern, ohne Upload.
 - [MT940-bestand openen in Excel: MT940 naar Excel, gratis](https://plainkitbin.com/mt940-naar-excel.html): MT940-bestand openen zonder boekhoudpakket: in de browser omzetten naar CSV voor Excel. Geen upload.
 - [CAMT.053-bestand openen: camt naar Excel, gratis](https://plainkitbin.com/camt053-naar-excel.html): Een camt-bestand lezen zonder boekhoudpakket: camt.053 in de browser omzetten naar CSV voor Excel.
 - [Fichier CODA (relevé bancaire belge) vers Excel : ouvrir et lire, gratuit](https://plainkitbin.com/coda-vers-excel.html): Lire un fichier CODA (KBC, Belfius) et l'exporter en CSV pour Excel, dans le navigateur, sans envoi du fichier.
-- [camt.054 öffnen: QR-Rechnung Zahlungseingänge in Excel](https://plainkitbin.com/camt054-in-excel-umwandeln.html): Gutschriftsanzeige (camt.054) Ihrer Bank im Browser öffnen und als CSV für Excel speichern, ohne Upload. Sammelbuchungen erscheinen mit einer Zeile je Zahlung.
+- [camt.054 in Excel: QR-Zahlungseingänge, ohne Upload](https://plainkitbin.com/camt054-in-excel-umwandeln.html): Gutschriftsanzeige (camt.054) Ihrer Bank im Browser öffnen und als CSV für Excel speichern, ohne Upload. Sammelbuchungen erscheinen mit einer Zeile je Zahlung.
 - [MT940 do Excela: otworzyć wyciąg bankowy z polskimi znakami](https://plainkitbin.com/mt940-do-excela.html): Konwersja wyciągu bankowego MT940 do Excela w przeglądarce. Polskie litery z CP852, Windows-1250, ISO 8859-2 i UTF-8. Plik nie jest nigdzie wysyłany.
 - [Relevé bancaire CFONB 120 : ouvrir et convertir en Excel, gratuit](https://plainkitbin.com/cfonb-120-en-excel.html): Ouvrir un fichier de relevé bancaire CFONB 120 et le convertir en CSV pour Excel, dans le navigateur. Aucun envoi du fichier.
 - [全銀フォーマット（全銀協規定形式）をExcel・CSVに変換｜入出金取引明細・振込入金通知](https://plainkitbin.com/zengin-excel-henkan.html): 全銀協規定形式の入出金取引明細と振込入金通知を、ブラウザの中で表にしてCSVに変換します。ファイルは送信されません。無料です。
@@ -54,6 +54,7 @@
 - [camt.053 to OFX: convert the bank's XML statement locally](https://plainkitbin.com/camt053-to-ofx.html): camt.053 to OFX in your browser: the XML statement of your bank becomes an OFX file, and pending entries are listed instead of booked.
 - [Lexware Office Import CSV: Kontoumsätze im passenden Aufbau erzeugen](https://plainkitbin.com/lexware-office-csv-import.html): Für den Lexware Office Import CSV umstellen: Liste als CSV oder XLSX öffnen und die Spalten Datum, Verwendungszweck und Betrag herunterladen, ohne Upload.
 - [KashFlow bank import: make the CSV in the layout KashFlow names](https://plainkitbin.com/kashflow-bank-import-csv.html): Prepare a KashFlow bank import file from your own CSV or XLSX: Date, Description, Money In and Money Out, split into files that stay within 1000 lines.
+- [PayPay CSVをfreee・弥生に取り込み（確定申告の無料変換）](https://plainkitbin.com/paypay-csv-freee-yayoi.html): PayPayの取引履歴CSVを、freeeや弥生会計への取り込み用インポートファイルに変換します。確定申告の準備向けで無料。ファイルはブラウザの中で処理し、送信しません。
 - [MT940 sample file download, camt.053 example XML, BAI2 sample file](https://plainkitbin.com/bank-statement-sample-files.html): MT940 sample file download, camt.053 example XML and BAI2 sample file, with OFX, Norma 43 and CODA examples. Invented data, every part explained.
 - [MT940 vs camt.053: which message replaces which and what moves](https://plainkitbin.com/mt940-vs-camt053.html): MT940 vs camt.053 explained: the camt message for each MT message, the field map tag by tag, and one invented account day in both formats.
 
@@ -88,7 +89,7 @@
 - Description: Recalls, drug data, NPI providers, bioactivity, and scholarly papers via Apify MCP.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 - Streamable HTTP MCP endpoint: https://mcp.apify.com?tools=plainkitbin/openfda-food-recalls,plainkitbin/dailymed-spl-labels,plainkitbin/rxnorm-ndc-identifiers,plainkitbin/pd-eu-recall,plainkitbin/openalex-works,plainkitbin/arxiv-papers,plainkitbin/opencitations-citations,plainkitbin/plos-one-open-articles,plainkitbin/canada-health-drug-products,plainkitbin/chembl-bioactivity-compounds,plainkitbin/crossref-works,plainkitbin/nppes-npi-provider-registry,plainkitbin/pubmed-research-articles,plainkitbin/pd-ny-nursing
-- Server: `com.plainkitbin/plainkitbin-statements` (version `1.2.0`)
+- Server: `com.plainkitbin/plainkitbin-statements` (version `1.2.1`)
 - Description: Convert bank statements (MT940, camt, BAI2, CODA, Norma 43, CFONB 120, OFX) to CSV.
 - Registry entry: https://registry.modelcontextprotocol.io/v0.1/servers?search=plainkitbin
 

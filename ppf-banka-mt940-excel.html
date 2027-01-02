@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-e/dysj/y4Pyh5NORLVNSrji4gb3M817WbtmOUe/BGpc=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TKQx/e72XZQis7AUSGwJhXPHg1r44LEr0vzFtbKDMX0='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MItK3L6u7DzhG1Bbh9XVIjUTZG13h1GoNudGRVTy5x0=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TKQx/e72XZQis7AUSGwJhXPHg1r44LEr0vzFtbKDMX0='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PPF banka MT940 do Excelu: výpis s podpolemi ?00 až ?37</title>
 <meta name="description" content="Výpis MT940 z PPF banky otevřený v prohlížeči a uložený jako tabulka pro Excel, s kódy typů pohybů.">
@@ -1027,7 +1027,7 @@ const PAGE = {"columns": {"Account": "\u00da\u010det", "Amount": "\u010c\u00e1st
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

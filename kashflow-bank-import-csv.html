@@ -3,7 +3,7 @@
 <head>
 <!-- EXPORT_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7bLtW0acMYhIc5/nUKI9O+odBJfjKyo8ZyKesn2eTPE=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BX3RFZwYjXiKyxCRfl5UftXdXWYeb48pwFV9AbzYfqE=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KashFlow bank import: make the CSV in the layout KashFlow names</title>
 <meta name="description" content="Prepare a KashFlow bank import file from your own CSV or XLSX: Date, Description, Money In and Money Out, split into files that stay within 1000 lines.">
@@ -971,7 +971,7 @@ select, input { max-width: 100%; }
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

@@ -3,7 +3,7 @@
 <head>
 <!-- EXPORT_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-6QNYKqmayKzYAsLIVYfbMyiWR3LvSWiqhMi4yfO1XOY=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sJy9/pgkWj971WcUa7PxiEZOYCZavLxTPIWkOPImMlo=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excel to OFX: convert an XLSX of bank bookings in your browser</title>
 <meta name="description" content="Excel to OFX without saving as CSV first: open the .xlsx workbook itself, check the dates and amounts that were read, and download OFX.">
@@ -208,7 +208,7 @@ select, input { max-width: 100%; }
 <p>The OFX made here has not been opened in any bookkeeping product by us.</p>
 <h2>Your file stays here</h2>
 <p class="frame">The page works without a connection once it is loaded, and the file is read by the script in it.</p>
-<p>Working the other way round, from bank files to a spreadsheet? The paid edition of our statement converter reads a whole folder of MT940 and camt.053 files into one workbook; it does not write the file of this page. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">See the paid edition for folders</a></p>
+<p>The paid edition of our statement converter reads whole folders of bank files and CSV or XLSX lists of bookings, and writes QBO, QFX, OFX and QIF from CSV. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">See the paid edition for folders</a></p>
 <nav class="sisters" aria-label="Related pages">
 <a href="csv-to-ofx.html">CSV to OFX</a>
 <a href="excel-to-qbo.html">Excel to QBO</a>
@@ -971,7 +971,7 @@ select, input { max-width: 100%; }
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

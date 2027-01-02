@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nD5l22VnCdRYtwrnmPiDDSPj+Ia/piZilRv+KfgGTE8=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bZvbkFrnjTVMqhEfYro09kKvPgT0lxosTD4OTv9rI7I=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CAMT.053-bestand openen: camt naar Excel, gratis</title>
 <meta name="description" content="Een camt-bestand lezen zonder boekhoudpakket: camt.053 in de browser omzetten naar CSV voor Excel.">
@@ -163,6 +163,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -297,16 +298,31 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>Omzetten van CAMT.053 terug naar MT940 kan niet.</li>
 <li>Er is geen koppeling met uw rekening.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>De betaalde versie</h2>
+<p>Wat het betaalde bestand doet en deze pagina niet (CAMT.053 naar Excel): het neemt een hele map, bewaart een Excel-werkmap (.xlsx), CSV of JSON en houdt alle verrichtingen in plaats van de eerste 50.</p>
+<p>De betaalde versie (CAMT.053 naar Excel) is één HTML-bestand dat u in de browser opent. De README beschrijft hoe u het bestand controleert op Windows, macOS en Linux; het is getest in de browser Chromium.</p>
+<p>Wat eruit komt (CAMT.053 naar Excel), gemaakt uit ons verzonnen voorbeeldbestand: een Excel-werkmap met de bladen Transactions, Checks, Warnings. De kolomkoppen in het bestand zijn Engels. Getoonde rijen uit het blad Transactions: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-13</td><td class="number">28/12/2026</td><td class="number">28/12/2026</td><td class="number">400,00</td><td>Invented order 612 two tables and four chairs delivery in January</td><td>Invented Cafe</td><td></td><td></td><td class="number">BOOKED</td><td class="number">8</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-13</td><td class="number">28/12/2026</td><td class="number">28/12/2026</td><td class="number">-25,50</td><td>Invented parcel fee</td><td>Example Courier</td><td></td><td></td><td class="number">BOOKED</td><td class="number">16</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">EXAMPLE-14</td><td class="number">29/12/2026</td><td class="number">29/12/2026</td><td class="number">-400,00</td><td>Reversal of invented order 612 payment recalled by the paying bank</td><td>Invented Cafe</td><td></td><td></td><td class="number">BOOKED</td><td class="number">27</td></tr>
+</tbody></table></div>
+<p>Saldocontrole op het blad Checks (CAMT.053 naar Excel), rekening DE89370400440532013000: beginsaldo 1000,00, eindsaldo 1374,50, verrichtingen: 2, uitslag: OK.</p>
+<p>Saldocontrole op het blad Checks (CAMT.053 naar Excel), rekening DE89370400440532013000: beginsaldo 1374,50, eindsaldo 1034,50, verrichtingen: 2, uitslag: OK.</p>
+<p>Prijs: 19 USD, eenmalige betaling.</p>
 <p>Krijgt u elke dag camt-bestanden? De betaalde versie zet een hele map in één XLSX. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Bekijk de betaalde camt-versie</a></p>
+</section>
+<p class="frame">Een vraag over CAMT.053 naar Excel? Stel ze hier: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Voeg daar nooit een echt rekeninguittreksel toe.</p>
 <p class="bank-pages">Per bank: <a href="ing-mt940-excel.html">ING</a> · <a href="abn-amro-mt940-excel.html">ABN AMRO</a></p>
 <nav class="sisters" aria-label="Andere omzetters">
 <a href="mt940-naar-excel.html">MT940 naar Excel</a>
-<a href="bai2-to-excel.html">BAI2 to Excel</a>
-<a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
+<a href="bai2-to-excel.html">BAI2 naar Excel</a>
+<a href="ofx-to-excel.html">OFX naar Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 naar Excel</a>
 <a href="coda-naar-excel.html">CODA naar Excel</a>
-<a href="qif-to-csv.html">QIF to CSV</a>
-<a href="qbo-to-csv.html">QBO to CSV</a>
+<a href="qif-to-csv.html">QIF naar CSV</a>
+<a href="qbo-to-csv.html">QBO naar CSV</a>
 <a href="camt053-to-excel.html" hreflang="en" lang="en">camt.053 to Excel (English)</a>
 <a href="camt053-in-excel-umwandeln.html" hreflang="de" lang="de">camt.053 in Excel (Deutsch)</a>
 <a href="camt053-transaction-codes.html">CAMT.053-transactiecodes (Engels)</a>
@@ -1070,7 +1086,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

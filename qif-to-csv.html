@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Q7wJEQLQ56FCFRR2aAma61SIAeMnqJKSL7tPdCRO6uE=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tH+uuoxfbblRn7C5uAPKQL4K3uHWuS4x2oQ4Wpdgbdc=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QIF to CSV and QIF to Excel converter, free in your browser</title>
 <meta name="description" content="Open a QIF file as a table and save it as CSV for Excel. It is read in your browser and not uploaded.">
@@ -159,6 +159,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -306,14 +307,28 @@ LUtilities
 <li>Investment entries keep the sign the file gives them and are flagged, not interpreted.</li>
 <li>It does not import anything into an accounting program.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>The paid edition</h2>
+<p>What the paid file does that this page does not, for QIF to CSV: it takes a whole folder of files, saves an Excel workbook (.xlsx), CSV or JSON, and keeps every booking instead of the first 50.</p>
+<p>The paid edition (QIF to CSV) is one HTML file that you open in the browser. Its README shows how to check the file on Windows, macOS and Linux; it was tested in the Chromium browser.</p>
+<p>What comes out (QIF to CSV), made from our invented sample file: an Excel workbook with the sheets Transactions, Checks, Warnings. The column headings in the file are English. From the sheet Transactions, rows shown: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td></td><td></td><td></td><td class="number">2026-12-03</td><td></td><td class="number">-1234.50</td><td>Tools and seeds</td><td>Invented Hardware</td><td class="number">1041</td><td class="number">Household</td><td class="number">BOOKED</td><td class="number">2</td></tr>
+<tr><td></td><td></td><td></td><td class="number">2026-12-21</td><td></td><td class="number">2500.00</td><td>Invoice 14</td><td>Example Client</td><td></td><td class="number">Sales</td><td class="number">BOOKED</td><td class="number">15</td></tr>
+<tr><td></td><td></td><td></td><td class="number">2026-12-28</td><td></td><td class="number">-60.00</td><td>Invented Water Works</td><td>Invented Water Works</td><td></td><td class="number">Utilities</td><td class="number">BOOKED</td><td class="number">21</td></tr>
+</tbody></table></div>
+<p>Balance check in the sheet Checks (QIF to CSV), account -: the file states no opening and closing pair, bookings: 3, result: NO_BALANCE.</p>
+<p>Price: 19 USD, one payment.</p>
 <p>Years of QIF exports in one folder? A paid edition converts them together and can write .xlsx. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">See the paid edition for QIF folders</a></p>
+</section>
+<p class="frame">A question about QIF to CSV? Write it here: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Never attach a real bank statement there.</p>
 <nav class="sisters" aria-label="Converters">
 <a href="mt940-to-excel.html">MT940 to Excel</a>
 <a href="camt053-to-excel.html">camt.053 to Excel</a>
 <a href="bai2-to-excel.html">BAI2 to Excel</a>
 <a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="coda-naar-excel.html">CODA naar Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 to Excel</a>
+<a href="coda-naar-excel.html">CODA to Excel</a>
 <a href="qbo-to-csv.html">QBO to CSV</a>
 <a href="bank-statement-sample-files.html">Sample bank statement files</a>
 <a href="index.html">PlainKitBin</a>
@@ -1075,7 +1090,7 @@ const PAGE = {"language": "en", "sample": "!Type:Bank\nD12/ 3'26\nT-1,234.50\nN1
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

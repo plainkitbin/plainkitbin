@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; style-src &#x27;unsafe-inline&#x27;; script-src &#x27;unsafe-inline&#x27;; img-src https://plainkitbin.goatcounter.com">
+<title>Developer tools: command line, Python packages, public-data Actors | PlainKitBin</title>
+<meta name="description" content="Offline command-line tools and Python packages, public-data Actors on Apify, and the MCP server for AI clients. Free and open source under the MIT license.">
+<link rel="canonical" href="https://plainkitbin.com/developers.html">
+<style>
+:root{color-scheme:light;--ink:#17212b;--muted:#52616b}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f5f7f4;
+font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:52rem;margin:auto;padding:4rem 1.25rem}
+header{margin-bottom:3rem}
+.brand{font-weight:700;letter-spacing:.08em}
+h1{font-size:clamp(2.4rem,8vw,5rem);line-height:1;
+margin:.8rem 0 1rem}
+h2{font-size:1.2rem;margin:2.5rem 0 .5rem}
+h3{font-size:1rem;margin:1.5rem 0 .3rem}
+p{max-width:42rem;color:var(--muted)}
+nav{display:grid;gap:.8rem;margin-top:1rem}
+a{display:inline-block;color:#075985;font-weight:650;
+padding:.7rem .9rem;border:1px solid #9db8c6;border-radius:.5rem}
+a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+footer{margin-top:3rem;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">PlainKitBin</div>
+<h1>Developer tools</h1>
+<p>Command-line tools and Python packages that run on your own computer,
+public-data Actors on Apify, and guides for MCP clients. For the bank
+statement converters, go to the <a href="index.html">home page</a>.</p>
+</header>
+<section aria-labelledby="cli">
+<h2 id="cli">Command-line tools and Python packages</h2>
+<p>Convert bank statement files (MT940, camt.053, BAI2, CODA, Norma 43,
+OFX, QBO) to CSV on your own computer, with a balance check when the file
+states both balances. This package does not read QIF; for a QIF file use
+the QIF converter on the home page.</p>
+<p>Install: <code>pip install plainkitbin-statements</code><br>
+Example: <code>plainkitbin-statements march.sta -o march.csv</code></p>
+<p>Turn a directory into Markdown, or inspect a SQLite schema locally.</p>
+<nav aria-label="Python packages">
+<a href="https://pypi.org/project/plainkitbin-statements/">Get PlainKitBin Statements on PyPI</a>
+<a href="https://pypi.org/project/plainkitbin-contextpack/">Get ContextPack on PyPI</a>
+<a href="https://pypi.org/project/plainkitbin-sqlitemd/">Get SQLiteMD on PyPI</a>
+</nav>
+<nav aria-label="Tool pages">
+<a href="contextpack.html">ContextPack details</a>
+<a href="sqlitemd.html">SQLiteMD details</a>
+<a href="csv2md.html">CSV2MD details</a>
+<a href="reqextract.html">ReqExtract details</a>
+<a href="secret-scan-cli.html">Secret Scan CLI details</a>
+<a href="dirsnapshot.html">DirSnapshot details</a>
+</nav>
+</section>
+<section aria-labelledby="actors">
+<h2 id="actors">Public-data Actors on Apify</h2>
+<p>The public-data Actors are listed on the <a href="actors.html">catalogue page</a>.</p>
+</section>
+<section aria-labelledby="guides">
+<h2 id="guides">MCP and guides</h2>
+<nav aria-label="Guides">
+<a href="mcp-public-data-guide.html">MCP setup guide for Claude Desktop and Cursor</a>
+<a href="public-data-scrapers-guide.html">Public-data scrapers guide by developer task</a>
+</nav>
+</section>
+<footer>Small, offline utilities. Free tools are MIT-licensed. <a href="LICENSE">License</a> <a href="202521a14f250a6b1452c772606ed3a1.txt">IndexNow key</a></footer>
+<p class="visit-note">This page counts visits without cookies (GoatCounter).</p>
+</main>
+<script>(function () {
+  if (navigator.webdriver || location.hostname !== "plainkitbin.com") return;
+  function count(path, event) {
+    var url = "https://plainkitbin.goatcounter.com/count?p=" + encodeURIComponent(path)
+      + "&t=" + encodeURIComponent(document.title)
+      + "&r=" + encodeURIComponent(document.referrer)
+      + "&s=" + window.screen.width
+      + "&rnd=" + Math.random().toString(36).slice(2, 7);
+    if (event) url += "&e=true";
+    new Image(1, 1).src = url;
+  }
+  count(location.pathname, false);
+  var door = new URLSearchParams(location.search).get("d");
+  if (["github", "gumroad", "pypi", "nosignups"].indexOf(door) >= 0) count("door-" + door, true);
+  var links = document.querySelectorAll('a[data-paid-link]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function () { count("paid_link", true); });
+  }
+})();</script>
+</body>
+</html>

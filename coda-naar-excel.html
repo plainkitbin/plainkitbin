@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-USmqI+42qxGwXweavr0UCr7bag30C03zOvGRfFuat+c=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-j45YOSNp+QVfAiG/X3IOhTQQE50GgWBFioPBGOaGcAY=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CODA-bestand van uw Belgische bank naar Excel, gratis</title>
 <meta name="description" content="CODA-bestand van KBC of Belfius lezen en als tabel voor Excel bewaren. Het bestand wordt niet geüpload.">
@@ -161,6 +161,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -194,7 +195,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <button type="button" id="clear" data-t="clear" hidden></button>
 </div>
 <p class="quiet" data-t="formats"></p>
-<div class="bar"><button type="button" id="sample">Verzonnen CODA-voorbeeld laden</button></div>
+<div class="bar"><button type="button" id="sample">Voorbeeld-CODA laden</button></div>
 <input type="file" id="pick-files" hidden>
 <input type="file" id="pick-folder" webkitdirectory hidden>
 </div>
@@ -270,7 +271,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <th>Bedrag</th>
 <th>Omschrijving</th>
 <th>Tegenpartij</th>
-<th>Betalingskenmerk</th>
+<th>Gestructureerde mededeling</th>
 </tr></thead><tbody>
 <tr><td>08/12/2026</td><td>08/12/2026</td><td>-121,00</td><td>HUUR KANTOOR DECEMBER</td><td>VERZONNEN VASTGOED</td><td>REF0000000001</td></tr>
 <tr><td>18/12/2026</td><td>18/12/2026</td><td>363,00</td><td>+++123/4567/89002+++</td><td>FICTIEVE KLANT NV</td><td>+++123/4567/89002+++</td></tr>
@@ -305,17 +306,31 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>Geen boeking in uw boekhouding en geen koppeling met de bank.</li>
 <li>Geen PDF-rekeninguittreksels.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>De betaalde versie</h2>
+<p>Wat het betaalde bestand doet en deze pagina niet (CODA naar Excel): het neemt een hele map, bewaart een Excel-werkmap (.xlsx), CSV of JSON en houdt alle verrichtingen in plaats van de eerste 50.</p>
+<p>De betaalde versie (CODA naar Excel) is één HTML-bestand dat u in de browser opent. De README beschrijft hoe u het bestand controleert op Windows, macOS en Linux; het is getest in de browser Chromium.</p>
+<p>Wat eruit komt (CODA naar Excel), gemaakt uit ons verzonnen voorbeeldbestand: een Excel-werkmap met de bladen Transactions, Checks, Warnings. De kolomkoppen in het bestand zijn Engels. Getoonde rijen uit het blad Transactions: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">000123456748</td><td class="number">EUR</td><td class="number">012/012</td><td class="number">08/12/2026</td><td class="number">08/12/2026</td><td class="number">-121,00</td><td>HUUR KANTOOR DECEMBER</td><td>VERZONNEN VASTGOED</td><td class="number">REF0000000001</td><td class="number">00150000</td><td class="number">BOOKED</td><td class="number">3</td></tr>
+<tr><td class="number">000123456748</td><td class="number">EUR</td><td class="number">012/012</td><td class="number">18/12/2026</td><td class="number">18/12/2026</td><td class="number">363,00</td><td class="number">+++123/4567/89002+++</td><td>FICTIEVE KLANT NV</td><td class="number">+++123/4567/89002+++</td><td class="number">00150000</td><td class="number">BOOKED</td><td class="number">5</td></tr>
+<tr><td class="number">000123456748</td><td class="number">EUR</td><td class="number">012/012</td><td class="number">28/12/2026</td><td class="number">28/12/2026</td><td class="number">-50,00</td><td>HUUR KANTOOR DECEMBER</td><td>VERZONNEN VASTGOED</td><td class="number">REF0000000003</td><td class="number">00150000</td><td class="number">BOOKED</td><td class="number">7</td></tr>
+</tbody></table></div>
+<p>Saldocontrole op het blad Checks (CODA naar Excel), rekening 000123456748: beginsaldo 2500,00, eindsaldo 2692,00, verrichtingen: 3, uitslag: OK.</p>
+<p>Prijs: 19 USD, eenmalige betaling.</p>
 <p>Veel CODA-bestanden te verwerken? Er is een betalende versie die een hele map tot één Excel samenvoegt. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Bekijk de betalende CODA-versie</a></p>
-<nav class="sisters" aria-label="Converters">
+</section>
+<p class="frame">Een vraag over CODA naar Excel? Stel ze hier: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Voeg daar nooit een echt rekeninguittreksel toe.</p>
+<nav class="sisters" aria-label="Andere omzetters">
 <a href="mt940-naar-excel.html">MT940 naar Excel</a>
-<a href="mt940-to-excel.html">MT940 to Excel</a>
+<a href="mt940-to-excel.html">MT940 naar Excel (Engels)</a>
 <a href="camt053-naar-excel.html">CAMT.053 naar Excel</a>
-<a href="camt053-to-excel.html">camt.053 to Excel</a>
-<a href="bai2-to-excel.html">BAI2 to Excel</a>
-<a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="qif-to-csv.html">QIF to CSV</a>
-<a href="qbo-to-csv.html">QBO to CSV</a>
+<a href="camt053-to-excel.html">camt.053 naar Excel (Engels)</a>
+<a href="bai2-to-excel.html">BAI2 naar Excel</a>
+<a href="ofx-to-excel.html">OFX naar Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 naar Excel</a>
+<a href="qif-to-csv.html">QIF naar CSV</a>
+<a href="qbo-to-csv.html">QBO naar CSV</a>
 <a href="coda-vers-excel.html" hreflang="fr" lang="fr">CODA vers Excel (Français)</a>
 <a href="coda-transactiecodes.html">CODA-transactiecodes</a>
 <a href="bank-statement-sample-files.html">Voorbeeldbestanden</a>
@@ -325,7 +340,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <p class="visit-note">Deze pagina telt bezoeken zonder cookies (GoatCounter). Het bestand dat u opent wordt niet verstuurd.</p>
 </main>
 <script>
-const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code": "Transactiecode", "Batch reference": "Batchreferentie", "Booking date": "Boekdatum", "Counterparty": "Tegenpartij", "Currency": "Valuta", "Description": "Omschrijving", "File": "Bestand", "Reference": "Betalingskenmerk", "Source line": "Regel in bestand", "Statement": "Afschrift", "Status": "Boekingsstatus", "Value date": "Valutadatum"}, "language": "nl", "sample": "0000031122600005                                                                                                               2\n10012000123456748 EUR                     0000000002500000011226VOORBEELD BV                                                 012\n2100010000REF0000000001        1000000000121000081226001500000HUUR KANTOOR DECEMBER                                08122601201 0\n2300010000BE00999999999999                     VERZONNEN VASTGOED                                                            0 0\n2100020000REF0000000002        0000000000363000181226001500001101123456789002                                      18122601201 0\n2300020000BE00888888888888                     FICTIEVE KLANT NV                                                             0 0\n8012000123456748                         0000000002742000311226                                                                0\n9               000006000000000121000000000000363000                                                                           2\n", "sampleName": "voorbeeld.cod", "slug": "coda-naar-excel", "status": {"BOOKED": "geboekt", "PENDING": "in behandeling"}};
+const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code": "Transactiecode", "Batch reference": "Batchreferentie", "Booking date": "Boekdatum", "Counterparty": "Tegenpartij", "Currency": "Valuta", "Description": "Omschrijving", "File": "Bestand", "Reference": "Gestructureerde mededeling", "Source line": "Regel in bestand", "Statement": "Afschrift", "Status": "Boekingsstatus", "Value date": "Valutadatum"}, "language": "nl", "sample": "0000031122600005                                                                                                               2\n10012000123456748 EUR                     0000000002500000011226VOORBEELD BV                                                 012\n2100010000REF0000000001        1000000000121000081226001500000HUUR KANTOOR DECEMBER                                08122601201 0\n2300010000BE00999999999999                     VERZONNEN VASTGOED                                                            0 0\n2100020000REF0000000002        0000000000363000181226001500001101123456789002                                      18122601201 0\n2300020000BE00888888888888                     FICTIEVE KLANT NV                                                             0 0\n8012000123456748                         0000000002742000311226                                                                0\n9               000006000000000121000000000000363000                                                                           2\n", "sampleName": "voorbeeld.cod", "slug": "coda-naar-excel", "status": {"BOOKED": "geboekt", "PENDING": "in behandeling"}};
 (function (root) {
   'use strict';
 
@@ -1078,7 +1093,7 @@ const PAGE = {"columns": {"Account": "Rekening", "Amount": "Bedrag", "Bank code"
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

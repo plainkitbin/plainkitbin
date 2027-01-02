@@ -2,9 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8T4t+Xxi2+a3ECqLhiHHNuj2TyRO2aBLxPwqxwIKUBw=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lAo7XynmScQFgpDA5z/6Qhdlm9v5hz9MD2lXRLZ5Rm4=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MT940 in Excel umwandeln: Datei öffnen, kostenlos</title>
+<title>MT940 in Excel umwandeln: kostenlos, ohne Upload</title>
 <meta name="description" content="MT940-Datei (.sta) in Excel öffnen: im Browser umwandeln und als CSV speichern. Die Datei wird nicht hochgeladen.">
 <link rel="canonical" href="https://plainkitbin.com/mt940-in-excel-umwandeln.html">
 <link rel="alternate" hreflang="en" href="https://plainkitbin.com/mt940-to-excel.html">
@@ -163,6 +163,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -290,16 +291,31 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>PDF-Auszüge und gescannte Seiten kann sie nicht lesen.</li>
 <li>Sie bucht nichts in DATEV oder ein anderes Programm.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>Die Bezahlversion</h2>
+<p>Was die Bezahldatei kann und diese Seite nicht (MT940 in Excel): Sie nimmt einen ganzen Ordner, speichert eine Excel-Arbeitsmappe (.xlsx), CSV oder JSON und behält alle Umsätze statt der ersten 50.</p>
+<p>Die Bezahlversion (MT940 in Excel) ist eine einzige HTML-Datei, die Sie im Browser öffnen. Ihre README beschreibt die Prüfung der Datei unter Windows, macOS und Linux; getestet wurde sie im Browser Chromium.</p>
+<p>Was herauskommt (MT940 in Excel), erzeugt aus unserer erfundenen Beispieldatei: eine Excel-Arbeitsmappe mit den Blättern Transactions, Checks, Warnings. Die Spaltenüberschriften der Datei sind englisch. Gezeigte Zeilen aus dem Blatt Transactions: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">13/1</td><td class="number">02.12.2026</td><td class="number">02.12.2026</td><td class="number">750,00</td><td>Invented workshop rent for the months of November and December, paid in one amount</td><td></td><td class="number">INV-2026-020</td><td class="number">NTRF</td><td class="number">BOOKED</td><td class="number">5</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">13/1</td><td class="number">02.12.2026</td><td class="number">02.12.2026</td><td class="number">-120,40</td><td>Invented packaging supplies</td><td></td><td class="number">BANK000202</td><td class="number">NMSC</td><td class="number">BOOKED</td><td class="number">9</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">14/1</td><td class="number">03.12.2026</td><td class="number">03.12.2026</td><td class="number">-750,00</td><td>Reversal of the invented rent payment booked on 2 December, sent back by the paying bank</td><td></td><td class="number">INV-2026-020</td><td class="number">NTRF</td><td class="number">BOOKED</td><td class="number">17</td></tr>
+</tbody></table></div>
+<p>Saldoprüfung im Blatt Checks (MT940 in Excel), Konto DE89370400440532013000: Anfangssaldo 2000,00, Endsaldo 2629,60, Umsätze: 2, Ergebnis: OK.</p>
+<p>Saldoprüfung im Blatt Checks (MT940 in Excel), Konto DE89370400440532013000: Anfangssaldo 2629,60, Endsaldo 1959,60, Umsätze: 2, Ergebnis: OK.</p>
+<p>Preis: 19 USD, einmalige Zahlung.</p>
 <p>Viele MT940-Dateien auf einmal oder eine Excel-Arbeitsmappe (.xlsx)? Eine Bezahlversion verarbeitet ganze Ordner und alle Umsätze. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Zur Bezahlversion für den Offline-Betrieb</a></p>
+</section>
+<p class="frame">Eine Frage zu MT940 in Excel? Schreiben Sie sie hier: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Hängen Sie dort niemals einen echten Kontoauszug an.</p>
 <p class="bank-pages">Nach Bank: <a href="sparkasse-camt053-excel.html">Sparkasse</a></p>
 <nav class="sisters" aria-label="Weitere Konverter">
 <a href="camt053-in-excel-umwandeln.html">camt.053 in Excel</a>
-<a href="bai2-to-excel.html">BAI2 to Excel</a>
-<a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="coda-naar-excel.html">CODA naar Excel</a>
-<a href="qif-to-csv.html">QIF to CSV</a>
-<a href="qbo-to-csv.html">QBO to CSV</a>
+<a href="bai2-to-excel.html">BAI2 in Excel</a>
+<a href="ofx-to-excel.html">OFX in Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 in Excel</a>
+<a href="coda-naar-excel.html">CODA in Excel</a>
+<a href="qif-to-csv.html">QIF in CSV</a>
+<a href="qbo-to-csv.html">QBO in CSV</a>
 <a href="mt940-to-excel.html" hreflang="en" lang="en">MT940 to Excel (English)</a>
 <a href="mt940-naar-excel.html" hreflang="nl" lang="nl">MT940 naar Excel (Nederlands)</a>
 <a href="mt940-transaction-codes.html">MT940-Buchungscodes (englisch)</a>
@@ -1063,7 +1079,7 @@ const PAGE = {"columns": {"Account": "Konto", "Amount": "Betrag", "Bank code": "
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

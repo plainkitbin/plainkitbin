@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-vg47Reg5MSZg67hUqXKPxPsNYV9wA8ZR7zgxjxJnRt4=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BsB9hwwi6zBfh4CrLvoMOK0Db8f/fJb7lHRNOE4sTkk=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QBO to CSV and QBO to Excel converter for bank download files</title>
 <meta name="description" content="Read a .qbo bank download (Web Connect) as a table and save CSV for Excel. The file is not uploaded.">
@@ -159,6 +159,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -305,14 +306,28 @@ NEWFILEUID:NONE
 <li>Investment trades are not converted.</li>
 <li>It cannot export anything from a QuickBooks Online company.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>The paid edition</h2>
+<p>What the paid file does that this page does not, for QBO to CSV: it takes a whole folder of files, saves an Excel workbook (.xlsx), CSV or JSON, and keeps every booking instead of the first 50.</p>
+<p>The paid edition (QBO to CSV) is one HTML file that you open in the browser. Its README shows how to check the file on Windows, macOS and Linux; it was tested in the Chromium browser.</p>
+<p>What comes out (QBO to CSV), made from our invented sample file: an Excel workbook with the sheets Transactions, Checks, Warnings. The column headings in the file are English. From the sheet Transactions, rows shown: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">000987654</td><td class="number">USD</td><td></td><td class="number">2026-12-03</td><td></td><td class="number">-42.75</td><td>Printer paper</td><td>Invented Stationer</td><td class="number">B2001</td><td class="number">DEBIT</td><td class="number">BOOKED</td><td class="number">18</td></tr>
+<tr><td class="number">000987654</td><td class="number">USD</td><td></td><td class="number">2026-12-10</td><td></td><td class="number">-150.00</td><td>Invented Cleaner</td><td>Invented Cleaner</td><td class="number">2001</td><td class="number">CHECK</td><td class="number">BOOKED</td><td class="number">19</td></tr>
+<tr><td class="number">000987654</td><td class="number">USD</td><td></td><td class="number">2026-12-19</td><td></td><td class="number">900.00</td><td>Invoice 7</td><td>Example Client LLC</td><td class="number">B2003</td><td class="number">CREDIT</td><td class="number">BOOKED</td><td class="number">20</td></tr>
+</tbody></table></div>
+<p>Balance check in the sheet Checks (QBO to CSV), account 000987654: the file states no opening and closing pair, bookings: 3, result: NO_BALANCE.</p>
+<p>Price: 19 USD, one payment.</p>
 <p>Several .qbo downloads to put together? A paid edition reads a whole folder into one .xlsx workbook. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Paid edition for .qbo folders</a></p>
+</section>
+<p class="frame">A question about QBO to CSV? Write it here: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Never attach a real bank statement there.</p>
 <nav class="sisters" aria-label="Converters">
 <a href="mt940-to-excel.html">MT940 to Excel</a>
 <a href="camt053-to-excel.html">camt.053 to Excel</a>
 <a href="bai2-to-excel.html">BAI2 to Excel</a>
 <a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="coda-naar-excel.html">CODA naar Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 to Excel</a>
+<a href="coda-naar-excel.html">CODA to Excel</a>
 <a href="qif-to-csv.html">QIF to CSV</a>
 <a href="bank-statement-sample-files.html">Sample bank statement files</a>
 <a href="index.html">PlainKitBin</a>
@@ -1074,7 +1089,7 @@ const PAGE = {"language": "en", "sample": "OFXHEADER:100\nDATA:OFXSGML\nVERSION:
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

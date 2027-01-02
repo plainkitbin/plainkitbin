@@ -3,7 +3,7 @@
 <head>
 <!-- BANK_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Mme1vD9kohBEzPMwVLuI6K8z+d+5U2NrbkzFVdXwPko=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-U7zorw5e/GoRmAgzlcbIyce48tWicgDiStU0q7wNzgU=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-hJotKtBvM/3pumzQhGvAbhisy6q9hB/FwFPBhpnMO0w='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bunq CSV export, or open a bunq MT940 file in Excel</title>
 <meta name="description" content="bunq gives CSV in its app, which Excel opens. If you already have a bunq MT940 file, turn it into a table in your browser, free.">
@@ -276,7 +276,22 @@ main a { overflow-wrap: anywhere; }
 <p>A PDF is a picture of the statement for reading. Export the same period again as CSV.</p>
 <h3>The table is for the wrong money</h3>
 <p>Look at the Account column, then repeat the export for the other Bank Account.</p>
+<section class="frame" id="paid-edition">
+<h2>The paid edition</h2>
+<p>What the paid file does that this page does not, for bunq CSV export and bunq MT940 to Excel: it takes a whole folder of files, saves an Excel workbook (.xlsx), CSV or JSON, and keeps every booking instead of the first 50.</p>
+<p>The paid edition (bunq CSV export and bunq MT940 to Excel) is one HTML file that you open in the browser. Its README shows how to check the file on Windows, macOS and Linux; it was tested in the Chromium browser.</p>
+<p>What comes out (bunq CSV export and bunq MT940 to Excel), made from our invented sample file: an Excel workbook with the sheets Transactions, Checks, Warnings. The column headings in the file are English. From the sheet Transactions, rows shown: 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">13/1</td><td class="number">2026-12-02</td><td class="number">2026-12-02</td><td class="number">750.00</td><td>Invented workshop rent for the months of November and December, paid in one amount</td><td></td><td class="number">INV-2026-020</td><td class="number">NTRF</td><td class="number">BOOKED</td><td class="number">5</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">13/1</td><td class="number">2026-12-02</td><td class="number">2026-12-02</td><td class="number">-120.40</td><td>Invented packaging supplies</td><td></td><td class="number">BANK000202</td><td class="number">NMSC</td><td class="number">BOOKED</td><td class="number">9</td></tr>
+<tr><td class="number">DE89370400440532013000</td><td class="number">EUR</td><td class="number">14/1</td><td class="number">2026-12-03</td><td class="number">2026-12-03</td><td class="number">-750.00</td><td>Reversal of the invented rent payment booked on 2 December, sent back by the paying bank</td><td></td><td class="number">INV-2026-020</td><td class="number">NTRF</td><td class="number">BOOKED</td><td class="number">17</td></tr>
+</tbody></table></div>
+<p>Balance check in the sheet Checks (bunq CSV export and bunq MT940 to Excel), account DE89370400440532013000: opening balance 2000.00, closing balance 2629.60, bookings: 2, result: OK.</p>
+<p>Balance check in the sheet Checks (bunq CSV export and bunq MT940 to Excel), account DE89370400440532013000: opening balance 2629.60, closing balance 1959.60, bookings: 2, result: OK.</p>
+<p>Price: 19 USD, one payment.</p>
 <p>Exporting several bunq accounts every month? The paid edition reads a folder of MT940 files into one workbook. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">See the paid edition for folders</a></p>
+</section>
+<p class="frame">A question about bunq CSV export and bunq MT940 to Excel? Write it here: <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. Never attach a real bank statement there.</p>
 <nav class="sisters" aria-label="More on this site">
 <a href="mt940-to-excel.html">MT940 to Excel</a>
 <a href="bank-statement-sample-files.html">Sample bank statement files</a>
@@ -1040,7 +1055,7 @@ const PAGE = {"language": "en", "sample": ":20:EXAMPLE-BUNQ\n:25:NL00BUNQ0000000
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;

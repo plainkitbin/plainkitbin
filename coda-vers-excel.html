@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lse5ICCLOj9Pc8yd7UFTtlnHejPYYbwsbM1q/cQYpUA=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-2IdM3nVBSm+n7FaRBqvBUgvIrl/PIsycLUTdl58lUyk='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pfyitfHvr4nqvOTfVe90RsonR2CbO47G6eyNM+nLEEE=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-TfAa7We53Ay3fjfk7w5xHHwuTZ8qHs0e1MYvqczJek4='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fichier CODA (relevé bancaire belge) vers Excel : ouvrir et lire, gratuit</title>
 <meta name="description" content="Lire un fichier CODA (KBC, Belfius) et l&#x27;exporter en CSV pour Excel, dans le navigateur, sans envoi du fichier.">
@@ -161,6 +161,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 .compare th, .compare td { white-space: nowrap; }
 .sisters { display: flex; flex-wrap: wrap; gap: 1rem; }
 @media (max-width: 50rem) { .compare { grid-template-columns: minmax(0, 1fr); } }
+#paid-edition:not(:has(a[target])) { display: none; }
 </style>
 </head>
 <body>
@@ -194,7 +195,7 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <button type="button" id="clear" data-t="clear" hidden></button>
 </div>
 <p class="quiet" data-t="formats"></p>
-<div class="bar"><button type="button" id="sample">Charger un exemple de CODA inventé</button></div>
+<div class="bar"><button type="button" id="sample">Charger un exemple de fichier CODA</button></div>
 <input type="file" id="pick-files" hidden>
 <input type="file" id="pick-folder" webkitdirectory hidden>
 </div>
@@ -305,15 +306,29 @@ pre { overflow: auto; border: 1px solid #8888; padding: 0.5rem; font-size: 0.8re
 <li>Aucune écriture dans votre comptabilité et aucun lien avec la banque.</li>
 <li>Aucun extrait en PDF n&#x27;est lu.</li>
 </ul>
+<section class="frame" id="paid-edition">
+<h2>La version payante</h2>
+<p>Ce que fait le fichier payant et que cette page ne fait pas (CODA vers Excel) : il prend un dossier entier, enregistre un classeur Excel (.xlsx), un CSV ou un JSON et garde toutes les opérations au lieu des 50 premières.</p>
+<p>La version payante (CODA vers Excel) est un seul fichier HTML à ouvrir dans le navigateur. Son README explique comment contrôler le fichier sous Windows, macOS et Linux ; il a été testé dans le navigateur Chromium.</p>
+<p>Ce qui en sort (CODA vers Excel), produit à partir de notre fichier d&#x27;exemple inventé : un classeur Excel avec les feuilles Transactions, Checks, Warnings. Les titres de colonnes du fichier sont en anglais. Lignes montrées de la feuille Transactions : 3.</p>
+<div class="scroll" tabindex="0"><table><thead><tr><th>Account</th><th>Currency</th><th>Statement</th><th>Booking date</th><th>Value date</th><th>Amount</th><th>Description</th><th>Counterparty</th><th>Reference</th><th>Bank code</th><th>Status</th><th>Source line</th></tr></thead><tbody>
+<tr><td class="number">096123456769</td><td class="number">EUR</td><td class="number">012/012</td><td class="number">08/12/2026</td><td class="number">08/12/2026</td><td class="number">-121,00</td><td>LOYER BUREAU DECEMBRE</td><td>IMMOBILIERE INVENTEE SA</td><td class="number">REF0000000001</td><td class="number">00150000</td><td class="number">BOOKED</td><td class="number">3</td></tr>
+<tr><td class="number">096123456769</td><td class="number">EUR</td><td class="number">012/012</td><td class="number">18/12/2026</td><td class="number">18/12/2026</td><td class="number">363,00</td><td class="number">+++123/4567/89002+++</td><td>CLIENT FICTIF SA</td><td class="number">+++123/4567/89002+++</td><td class="number">00150000</td><td class="number">BOOKED</td><td class="number">5</td></tr>
+<tr><td class="number">096123456769</td><td class="number">EUR</td><td class="number">012/012</td><td class="number">28/12/2026</td><td class="number">28/12/2026</td><td class="number">-50,00</td><td>LOYER BUREAU DECEMBRE</td><td>IMMOBILIERE INVENTEE SA</td><td class="number">REF0000000003</td><td class="number">00150000</td><td class="number">BOOKED</td><td class="number">7</td></tr>
+</tbody></table></div>
+<p>Contrôle du solde dans la feuille Checks (CODA vers Excel), compte 096123456769 : solde initial 2500,00, solde final 2692,00, opérations : 3, résultat : OK.</p>
+<p>Prix : 19 USD, un seul paiement.</p>
 <p>Beaucoup de fichiers CODA à traiter ? Une version payante réunit tout un dossier dans un seul classeur. <a href="https://plainkitbin.gumroad.com/l/owvrei" data-paid-link="1" target="_blank" rel="noopener">Voir la version payante pour le CODA</a></p>
+</section>
+<p class="frame">Une question sur CODA vers Excel ? Posez-la ici : <a href="https://github.com/plainkitbin/plainkitbin/issues">github.com/plainkitbin/plainkitbin/issues</a>. N&#x27;y joignez jamais un véritable relevé bancaire.</p>
 <nav class="sisters" aria-label="Autres convertisseurs">
-<a href="mt940-to-excel.html">MT940 to Excel</a>
-<a href="camt053-to-excel.html">camt.053 to Excel</a>
-<a href="bai2-to-excel.html">BAI2 to Excel</a>
-<a href="ofx-to-excel.html">OFX to Excel</a>
-<a href="norma-43-a-excel.html">Norma 43 a Excel</a>
-<a href="qif-to-csv.html">QIF to CSV</a>
-<a href="qbo-to-csv.html">QBO to CSV</a>
+<a href="mt940-to-excel.html">MT940 vers Excel</a>
+<a href="camt053-to-excel.html">camt.053 vers Excel</a>
+<a href="bai2-to-excel.html">BAI2 vers Excel</a>
+<a href="ofx-to-excel.html">OFX vers Excel</a>
+<a href="norma-43-a-excel.html">Norma 43 vers Excel</a>
+<a href="qif-to-csv.html">QIF vers CSV</a>
+<a href="qbo-to-csv.html">QBO vers CSV</a>
 <a href="coda-naar-excel.html" hreflang="nl" lang="nl">CODA naar Excel (Nederlands)</a>
 <a href="coda-codes-operations.html">Codes opérations CODA</a>
 <a href="bank-statement-sample-files.html">Fichiers d&#x27;exemple (en anglais)</a>
@@ -1076,7 +1091,7 @@ const PAGE = {"columns": {"Account": "Compte", "Amount": "Montant", "Bank code":
     }
     if (kind === 'semicolon') {
       // Blocks behind "TYT.:" are the payment title, which may hold a semicolon or "OD:" itself.
-      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(joined.split('TYT.:')[0]);
+      const party = /;\s*(?:OD|DLA):([^;]*)/.exec(freeText.split('TYT.:')[0]);
       transaction.counterparty = party ? party[1].trim() : '';
       transaction.description = freeText;
       return;
