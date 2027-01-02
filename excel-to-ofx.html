@@ -3,7 +3,7 @@
 <head>
 <!-- EXPORT_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KL3aalId7Ki0Q7LjfkXYJ+37qRqJAIwAcuByJDJacIc=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-53zwKOwqTDYxr5mpf/L0UMdYD307d/J2uf1/RIQRfL0=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Excel to OFX: convert an XLSX of bank bookings in your browser</title>
 <meta name="description" content="Excel to OFX without saving as CSV first: open the .xlsx workbook itself, check the dates and amounts that were read, and download OFX.">
@@ -177,8 +177,11 @@ select, input { max-width: 100%; }
 <label>Your file <input type="file" id="pick" accept=".csv,.tsv,.txt,.xlsx"></label>
 <div class="bar"><button type="button" id="sample">Load an invented sample</button></div>
 <p id="file-name" role="status"></p>
+<p id="layout" role="status"></p>
 </div>
 <div class="bar"><label>Currency of the account (three letters) <input type="text" id="currency" maxlength="3" size="4"></label><label>Dates in your table <select id="date-order"><option value="">find out from the table</option><option value="DMY">day first (31/12)</option><option value="MDY">month first (12/31)</option></select></label><label>Decimal sign in your table <select id="decimal-mark"><option value="">find out from the table</option><option value=".">point</option><option value=",">comma</option></select></label><label>Account number <input type="text" id="account-id"></label><label>Bank number: routing number, sort code or bank code (up to 9 characters) <input type="text" id="bank-id" maxlength="9"></label><label>Kind of account <select id="account-type"><option value="">please choose</option><option value="CHECKING">current or checking</option><option value="SAVINGS">savings</option><option value="MONEYMRKT">money market</option><option value="CREDITLINE">credit line</option><option value="CREDITCARD">credit card</option></select></label><label>Closing balance, if you know it (1234.56) <input type="text" id="closing-balance"></label><label>OFX version <select id="ofx-version"><option value="ofx1">OFX 1 (text form)</option><option value="ofx2">OFX 2 (XML form)</option></select></label></div>
+<div class="bar"><span id="turn-sign-box" hidden><label class="check"><input type="checkbox" id="turn-sign"> Turn every sign round</label></span></div>
+<div class="bar"><span id="word-sign-box" hidden><label>The word and the sign disagree. Take <select id="word-sign"><option value="">please choose</option><option value="amount">the sign of Amount</option><option value="word">the word DEBIT or CREDIT</option></select></label></span><span id="card-sign-box" hidden><label>A purchase in your file is written <select id="card-sign"><option value="">please choose</option><option value="minus">with a minus sign</option><option value="plus">without a minus sign</option></select></label></span></div>
 <details><summary>Columns (change if wrong)</summary><div class="bar"><label>Date <select id="col-date"></select></label><label>Amount <select id="col-amount"></select></label><label>Money out (debit) <select id="col-debit"></select></label><label>Money in (credit) <select id="col-credit"></select></label><label>Reference or memo <select id="col-reference"></select></label><label>Balance <select id="col-balance"></select></label><label>Currency <select id="col-currencycol"></select></label><label>Text (one or more) <select id="col-description" multiple></select></label><label>Rows above the first booking <input type="number" id="col-header" min="0"></label></div></details>
 <p id="error" role="alert"></p>
 <div id="questions-box" hidden><h3>Please answer first; no file is made until then:</h3><ul id="questions"></ul></div>
@@ -5738,11 +5741,134 @@ select, input { max-width: 100%; }
     return found ? found[1] : '';
   }
 
-  const api = { writeQif: writeQif, writeImportCsv: writeImportCsv, tablesFromStatements: tablesFromStatements, readStatementFile: readStatementFile, bankNumber: bankNumber };
+  // The CSV downloads of six American banks. The header lines are those of t2673; the short Chase account
+  // form is the one the parser of RyanLeber/expense-tracker expects.
+  const LAYOUTS = [
+    { id: 'chase-account', header: ['details', 'posting date', 'description', 'amount', 'type', 'balance', 'check or slip #'], date: 1, amount: 3, description: [2], balance: 5, reference: 6 },
+    { id: 'chase-account-post-date', header: ['details', 'post date', 'description', 'amount', 'type', 'balance', 'check or slip #'], date: 1, amount: 3, description: [2], balance: 5, reference: 6 },
+    { id: 'chase-account-short', header: ['type', 'post date', 'description', 'amount', 'check or slip #'], date: 1, amount: 3, description: [2], reference: 4 },
+    { id: 'chase-card', header: ['transaction date', 'post date', 'description', 'category', 'type', 'amount', 'memo'], date: 1, amount: 5, description: [2], memo: 6, card: true },
+    { id: 'bofa-account', header: ['date', 'description', 'amount', 'running bal.'], date: 0, amount: 2, description: [1], balance: 3 },
+    { id: 'bofa-card', header: ['posted date', 'reference number', 'payee', 'address', 'amount'], date: 0, amount: 4, description: [2], reference: 1, card: true, askSign: true },
+    { id: 'us-bank', header: ['date', 'transaction', 'name', 'memo', 'amount'], date: 0, amount: 4, description: [2], memo: 3, word: 1 },
+    { id: 'capital-one-card', header: ['transaction date', 'posted date', 'card no.', 'description', 'category', 'debit', 'credit'], date: 1, debit: 5, credit: 6, description: [3], card: true },
+    { id: 'apple-card', header: ['transaction date', 'clearing date', 'description', 'merchant', 'category', 'type', 'amount (usd)', 'purchased by'], date: 0, amount: 6, description: [3, 2], card: true, invert: true },
+  ];
+  const WELLS_FARGO = { id: 'wells-fargo', date: 0, amount: 1, description: [4], reference: 3, shape: true };
+
+  function headerCells(record) {
+    const cells = record.cells.map(function (cell) { return parts.cleanText(cell).toLowerCase(); });
+    while (cells.length && cells[cells.length - 1] === '') cells.pop();
+    return cells.join('\u0001');
+  }
+
+  // Wells Fargo writes no header line, so every line has to have the five shapes.
+  function hasWellsShape(records) {
+    const filled = records.filter(function (r) { return r.cells.some(function (c) { return parts.cleanText(c) !== ''; }); });
+    return filled.length > 0 && filled.every(function (r) {
+      const cells = r.cells.map(function (c) { return parts.cleanText(c); });
+      return cells.length === 5 && /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(cells[0]) && /^-?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?$/.test(cells[1])
+        && cells[2] === '*' && /^\d*$/.test(cells[3]);
+    });
+  }
+
+  // Every layout the lines fit, with the number of lines up to and including its header.
+  function matchLayouts(records) {
+    const found = [];
+    const keys = records.map(headerCells);
+    for (const layout of LAYOUTS) {
+      const index = keys.indexOf(layout.header.join('\u0001'));
+      if (index >= 0) found.push({ layout: layout, headerRows: index + 1 });
+    }
+    if (hasWellsShape(records)) found.push({ layout: WELLS_FARGO, headerRows: 0 });
+    return found;
+  }
+
+  function layoutColumns(layout, qif) {
+    const columns = {};
+    for (const name of ['date', 'amount', 'debit', 'credit', 'balance', 'reference']) {
+      if (layout[name] !== undefined) columns[name] = layout[name];
+    }
+    columns.description = layout.description.slice();
+    // QIF has a memo line of its own; the other formats have one text, so the memo joins it.
+    if (layout.memo !== undefined) {
+      if (qif) columns.reference = layout.memo;
+      else columns.description.push(layout.memo);
+    }
+    return columns;
+  }
+
+  function cellAt(byLine, line, column) {
+    const record = byLine.get(line);
+    return record ? parts.cleanText(record.cells[column] || '') : '';
+  }
+
+  // A line with a balance and no amount, such as a beginning balance, is not a booking.
+  function takeBalanceLines(table, records, columns) {
+    const byLine = new Map(records.map(function (r) { return [r.line, r]; }));
+    const decimals = parts.minorUnits(table.currency);
+    const balances = [];
+    table.rejected = table.rejected.filter(function (entry) {
+      if (entry.why !== 'no amount' || columns.balance === undefined) return true;
+      const plain = parts.plainAmount(cellAt(byLine, entry.line, columns.balance), '', '.');
+      const units = plain ? parts.toUnits(plain.plain, decimals) : null;
+      if (units === null) return true;
+      balances.push({ line: entry.line, units: 0n, balance: units });
+      table.skipped.push({ line: entry.line, why: 'balance line without an amount' });
+      return false;
+    });
+    return balances;
+  }
+
+  function followBalances(items) {
+    let running = null;
+    let checked = 0;
+    const wrong = [];
+    for (const item of items) {
+      if (running !== null) running += item.units;
+      if (item.balance === null) continue;
+      if (running !== null) {
+        checked += 1;
+        if (running !== item.balance) wrong.push({ line: item.line, expected: running, found: item.balance });
+      }
+      running = item.balance;
+    }
+    return { checked: checked, wrong: wrong };
+  }
+
+  // A download lists the oldest or the newest booking first; the direction with fewer differences is the one meant.
+  function checkBalances(rows, balanceLines) {
+    const items = rows.concat(balanceLines).sort(function (a, b) { return a.line - b.line; });
+    const down = followBalances(items);
+    const up = followBalances(items.slice().reverse());
+    return up.wrong.length < down.wrong.length ? up : down;
+  }
+
+  // Bookings whose DEBIT or CREDIT says the opposite of the sign of the amount.
+  function contradictions(rows, records, column) {
+    const byLine = new Map(records.map(function (r) { return [r.line, r]; }));
+    return rows.filter(function (row) {
+      const word = cellAt(byLine, row.line, column).toUpperCase();
+      return (word === 'DEBIT' && row.units > 0n) || (word === 'CREDIT' && row.units < 0n);
+    });
+  }
+
+  function signFromWords(rows, records, column) {
+    const byLine = new Map(records.map(function (r) { return [r.line, r]; }));
+    for (const row of rows) {
+      const word = cellAt(byLine, row.line, column).toUpperCase();
+      const size = row.units < 0n ? -row.units : row.units;
+      if (word === 'DEBIT') row.units = -size;
+      else if (word === 'CREDIT') row.units = size;
+    }
+  }
+
+  const api = { writeQif: writeQif, writeImportCsv: writeImportCsv, tablesFromStatements: tablesFromStatements, readStatementFile: readStatementFile, bankNumber: bankNumber,
+    matchLayouts: matchLayouts, layoutColumns: layoutColumns, takeBalanceLines: takeBalanceLines, checkBalances: checkBalances, contradictions: contradictions, signFromWords: signFromWords };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ExportLogic = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
-const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "table", "out": "ofx1", "preview": 5, "rows": 999, "sample": "", "sampleBase64": "UEsDBBQAAAAAAAAAIQC/7OqhsgAAALIAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+PFR5cGVzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L2NvbnRlbnQtdHlwZXMiPjxEZWZhdWx0IEV4dGVuc2lvbj0ieG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24veG1sIi8+PC9UeXBlcz5QSwMEFAAAAAAAAAAhABiSujHKAAAAygAAAA8AAAB4bC93b3JrYm9vay54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/Pjx3b3JrYm9vayB4bWxuczpyPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzIj48c2hlZXRzPjxzaGVldCBuYW1lPSJCb29raW5ncyIgc2hlZXRJZD0iMSIgcjppZD0icklkMSIvPjwvc2hlZXRzPjwvd29ya2Jvb2s+UEsDBBQAAAAAAAAAIQA+35F+fQAAAH0AAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHM8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxSZWxhdGlvbnNoaXBzPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDEiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDEueG1sIi8+PC9SZWxhdGlvbnNoaXBzPlBLAwQUAAAAAAAAACEA2SUC7XcAAAB3AAAADQAAAHhsL3N0eWxlcy54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxzdHlsZVNoZWV0PjxjZWxsWGZzPjx4ZiBudW1GbXRJZD0iMCIvPjx4ZiBudW1GbXRJZD0iMTQiLz48L2NlbGxYZnM+PC9zdHlsZVNoZWV0PlBLAwQUAAAAAAAAACEA1PCIM6UCAAClAgAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+PHdvcmtzaGVldD48c2hlZXREYXRhPjxyb3cgcj0iMSI+PGMgcj0iQTEiIHQ9ImlubGluZVN0ciI+PGlzPjx0PkRhdGU8L3Q+PC9pcz48L2M+PGMgcj0iQjEiIHQ9ImlubGluZVN0ciI+PGlzPjx0PkRlc2NyaXB0aW9uPC90PjwvaXM+PC9jPjxjIHI9IkMxIiB0PSJpbmxpbmVTdHIiPjxpcz48dD5BbW91bnQ8L3Q+PC9pcz48L2M+PC9yb3c+PHJvdyByPSIyIj48YyByPSJBMiIgcz0iMSI+PHY+NDYzNTY8L3Y+PC9jPjxjIHI9IkIyIiB0PSJpbmxpbmVTdHIiPjxpcz48dD5JbnZlbnRlZCBCYWtlcnkgTHRkPC90PjwvaXM+PC9jPjxjIHI9IkMyIj48dj4tMTguNDA8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMyI+PGMgcj0iQTMiIHM9IjEiPjx2PjQ2MzYwPC92PjwvYz48YyByPSJCMyIgdD0iaW5saW5lU3RyIj48aXM+PHQ+TWFkZSBVcCBDbGllbnQsIGludm9pY2UgMzE8L3Q+PC9pcz48L2M+PGMgcj0iQzMiPjx2PjY0MC4wMDwvdj48L2M+PC9yb3c+PHJvdyByPSI0Ij48YyByPSJBNCIgcz0iMSI+PHY+NDYzNjg8L3Y+PC9jPjxjIHI9IkI0IiB0PSJpbmxpbmVTdHIiPjxpcz48dD5JbWFnaW5hcnkgUG93ZXIgQ288L3Q+PC9pcz48L2M+PGMgcj0iQzQiPjx2Pi03Mi4xNTwvdj48L2M+PC9yb3c+PC9zaGVldERhdGE+PC93b3Jrc2hlZXQ+UEsBAhQDFAAAAAAAAAAhAL/s6qGyAAAAsgAAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAAAAAAACEAGJK6McoAAADKAAAADwAAAAAAAAAAAAAAgAHjAAAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAAAAAAhAD7fkX59AAAAfQAAABoAAAAAAAAAAAAAAIAB2gEAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAAAAAAhANklAu13AAAAdwAAAA0AAAAAAAAAAAAAAIABjwIAAHhsL3N0eWxlcy54bWxQSwECFAMUAAAAAAAAACEA1PCIM6UCAAClAgAAGAAAAAAAAAAAAAAAgAExAwAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsFBgAAAAAFAAUARwEAAAwGAAAAAA==", "sampleName": "sample-bookings.xlsx", "sampleSettings": {"account-id": "000123456", "account-type": "CHECKING", "bank-id": "000000000", "currency": "USD"}, "words": {"accountId": "Account number", "accountType": "Kind of account", "amount": "Amount", "auto": "find out from the table", "balance": "Balance", "bankId": "Bank number: routing number, sort code or bank code (up to 9 characters)", "bookings": "bookings", "checking": "current or checking", "closing": "Closing balance, if you know it (1234.56)", "column": "column", "columns": "Columns (change if wrong)", "comma": "comma", "credit": "Money in (credit)", "creditcard": "credit card", "creditline": "credit line", "currency": "Currency of the account (three letters)", "currencycol": "Currency", "cuts": "Texts that were cut or altered", "date": "Date", "dateOrder": "Dates in your table", "debit": "Money out (debit)", "decimalMark": "Decimal sign in your table", "description": "Text (one or more)", "dmy": "day first (31/12)", "download": "Download", "foundNumber": "The number was read from the file. Check it and tick the box.", "header": "Rows above the first booking", "intuBid": "INTU.BID of your bank", "line": "Line", "mdy": "month first (12/31)", "mine": "This number belongs to my own bank", "missing": "Still needed for the file:", "moneymrkt": "money market", "needAccount": "the account number", "needBankId": "the bank number (at most 9 characters)", "needMine": "your tick that the number belongs to your own bank", "needNumber": "the INTU.BID of your own bank", "needQifOrder": "the order of the dates in the QIF file", "needType": "the kind of account", "noNumber": "That file holds no INTU.BID.", "noRows": "no line of the file can be used", "none": "none", "notProven": "The new file did not read back as your table, so it is not offered.", "ofx1": "OFX 1 (text form)", "ofx2": "OFX 2 (XML form)", "oldExcel": "This is an old .xls file. Save it in Excel as .xlsx or CSV and open that.", "oldFile": "Take it from an older .qbo or .qfx file of this bank", "outDecimal": "Decimal sign in the new file", "pick": "Your file", "pickOne": "please choose", "point": "point", "preview": "The first bookings as this page understood them", "qifOrder": "Dates in the QIF file", "questions": {"columns": "Which columns hold the date and the money? Choose them under \"Columns\".", "currency": "Which currency is the account in? Fill in the currency field.", "dateOrder": "Are the dates in your table day first or month first? Choose it under \"Dates in your table\".", "decimalMark": "Which sign separates the decimals? Choose it under \"Decimal sign in your table\".", "quotes": "A quotation mark is opened and never closed, so lines may have merged. Please repair the file."}, "questionsTitle": "Please answer first; no file is made until then:", "reasons": [], "ref": "Reference", "reference": "Reference or memo", "rejected": "Lines that were rejected and are not in the file", "sample": "Load an invented sample", "savings": "savings", "semicolon": "semicolon", "separator": "Separator in the new file", "skipped": "Lines that were skipped", "sum": "sum", "text": "Text", "version": "OFX version", "warnings": "Notes"}};
+const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "table", "out": "ofx1", "preview": 5, "rows": 999, "sample": "", "sampleBase64": "UEsDBBQAAAAAAAAAIQC/7OqhsgAAALIAAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+PFR5cGVzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L2NvbnRlbnQtdHlwZXMiPjxEZWZhdWx0IEV4dGVuc2lvbj0ieG1sIiBDb250ZW50VHlwZT0iYXBwbGljYXRpb24veG1sIi8+PC9UeXBlcz5QSwMEFAAAAAAAAAAhABiSujHKAAAAygAAAA8AAAB4bC93b3JrYm9vay54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/Pjx3b3JrYm9vayB4bWxuczpyPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvb2ZmaWNlRG9jdW1lbnQvMjAwNi9yZWxhdGlvbnNoaXBzIj48c2hlZXRzPjxzaGVldCBuYW1lPSJCb29raW5ncyIgc2hlZXRJZD0iMSIgcjppZD0icklkMSIvPjwvc2hlZXRzPjwvd29ya2Jvb2s+UEsDBBQAAAAAAAAAIQA+35F+fQAAAH0AAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHM8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxSZWxhdGlvbnNoaXBzPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDEiIFRhcmdldD0id29ya3NoZWV0cy9zaGVldDEueG1sIi8+PC9SZWxhdGlvbnNoaXBzPlBLAwQUAAAAAAAAACEA2SUC7XcAAAB3AAAADQAAAHhsL3N0eWxlcy54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxzdHlsZVNoZWV0PjxjZWxsWGZzPjx4ZiBudW1GbXRJZD0iMCIvPjx4ZiBudW1GbXRJZD0iMTQiLz48L2NlbGxYZnM+PC9zdHlsZVNoZWV0PlBLAwQUAAAAAAAAACEA1PCIM6UCAAClAgAAGAAAAHhsL3dvcmtzaGVldHMvc2hlZXQxLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+PHdvcmtzaGVldD48c2hlZXREYXRhPjxyb3cgcj0iMSI+PGMgcj0iQTEiIHQ9ImlubGluZVN0ciI+PGlzPjx0PkRhdGU8L3Q+PC9pcz48L2M+PGMgcj0iQjEiIHQ9ImlubGluZVN0ciI+PGlzPjx0PkRlc2NyaXB0aW9uPC90PjwvaXM+PC9jPjxjIHI9IkMxIiB0PSJpbmxpbmVTdHIiPjxpcz48dD5BbW91bnQ8L3Q+PC9pcz48L2M+PC9yb3c+PHJvdyByPSIyIj48YyByPSJBMiIgcz0iMSI+PHY+NDYzNTY8L3Y+PC9jPjxjIHI9IkIyIiB0PSJpbmxpbmVTdHIiPjxpcz48dD5JbnZlbnRlZCBCYWtlcnkgTHRkPC90PjwvaXM+PC9jPjxjIHI9IkMyIj48dj4tMTguNDA8L3Y+PC9jPjwvcm93Pjxyb3cgcj0iMyI+PGMgcj0iQTMiIHM9IjEiPjx2PjQ2MzYwPC92PjwvYz48YyByPSJCMyIgdD0iaW5saW5lU3RyIj48aXM+PHQ+TWFkZSBVcCBDbGllbnQsIGludm9pY2UgMzE8L3Q+PC9pcz48L2M+PGMgcj0iQzMiPjx2PjY0MC4wMDwvdj48L2M+PC9yb3c+PHJvdyByPSI0Ij48YyByPSJBNCIgcz0iMSI+PHY+NDYzNjg8L3Y+PC9jPjxjIHI9IkI0IiB0PSJpbmxpbmVTdHIiPjxpcz48dD5JbWFnaW5hcnkgUG93ZXIgQ288L3Q+PC9pcz48L2M+PGMgcj0iQzQiPjx2Pi03Mi4xNTwvdj48L2M+PC9yb3c+PC9zaGVldERhdGE+PC93b3Jrc2hlZXQ+UEsBAhQDFAAAAAAAAAAhAL/s6qGyAAAAsgAAABMAAAAAAAAAAAAAAIABAAAAAFtDb250ZW50X1R5cGVzXS54bWxQSwECFAMUAAAAAAAAACEAGJK6McoAAADKAAAADwAAAAAAAAAAAAAAgAHjAAAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAAAAAAhAD7fkX59AAAAfQAAABoAAAAAAAAAAAAAAIAB2gEAAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAAAAAAhANklAu13AAAAdwAAAA0AAAAAAAAAAAAAAIABjwIAAHhsL3N0eWxlcy54bWxQSwECFAMUAAAAAAAAACEA1PCIM6UCAAClAgAAGAAAAAAAAAAAAAAAgAExAwAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsFBgAAAAAFAAUARwEAAAwGAAAAAA==", "sampleName": "sample-bookings.xlsx", "sampleSettings": {"account-id": "000123456", "account-type": "CHECKING", "bank-id": "000000000", "currency": "USD"}, "words": {"accountId": "Account number", "accountType": "Kind of account", "amount": "Amount", "auto": "find out from the table", "balance": "Balance", "balanceChecked": "Lines compared with the balance before them:", "balanceDiffer": "differences", "balanceWrong": "the balance does not follow from the line before (expected / in the file)", "bankId": "Bank number: routing number, sort code or bank code (up to 9 characters)", "bookings": "bookings", "byShape": "This file has no header line. It was recognised by the shape of its columns:", "cardSign": "A purchase in your file is written", "cardSignMinus": "with a minus sign", "cardSignPlus": "without a minus sign", "cardSignQuestion": "Is a purchase in your file written with a minus sign? Look at one purchase you know and choose.", "checking": "current or checking", "closing": "Closing balance, if you know it (1234.56)", "column": "column", "columns": "Columns (change if wrong)", "comma": "comma", "credit": "Money in (credit)", "creditcard": "credit card", "creditline": "credit line", "currency": "Currency of the account (three letters)", "currencycol": "Currency", "cuts": "Texts that were cut or altered", "date": "Date", "dateOrder": "Dates in your table", "debit": "Money out (debit)", "decimalMark": "Decimal sign in your table", "description": "Text (one or more)", "dmy": "day first (31/12)", "download": "Download", "foundNumber": "The number was read from the file. Check it and tick the box.", "header": "Rows above the first booking", "intuBid": "INTU.BID of your bank", "layouts": {"apple-card": "Apple Card export. Every sign is turned round, so that a purchase is money out in the new file.", "bofa-account": "Bank of America checking or savings download with a running balance.", "bofa-card": "Bank of America credit card download. The Address column is left out.", "capital-one-card": "Capital One credit card download. Debit is money out, Credit is money in, the Posted Date is used.", "chase-account": "Chase checking or savings download (Details, Posting Date).", "chase-account-post-date": "Chase checking or savings download (Details, Post Date).", "chase-account-short": "Chase account download, short form (Type, Post Date).", "chase-card": "Chase credit card download. The Post Date is used.", "us-bank": "US Bank download (Date, Transaction, Name, Memo, Amount).", "wells-fargo": "Wells Fargo (date, amount, *, check number, description)."}, "line": "Line", "mdy": "month first (12/31)", "mine": "This number belongs to my own bank", "missing": "Still needed for the file:", "moneymrkt": "money market", "needAccount": "the account number", "needBankId": "the bank number (at most 9 characters)", "needMine": "your tick that the number belongs to your own bank", "needNumber": "the INTU.BID of your own bank", "needQifOrder": "the order of the dates in the QIF file", "needType": "the kind of account", "noNumber": "That file holds no INTU.BID.", "noRows": "no line of the file can be used", "none": "none", "notProven": "The new file did not read back as your table, so it is not offered.", "ofx1": "OFX 1 (text form)", "ofx2": "OFX 2 (XML form)", "oldExcel": "This is an old .xls file. Save it in Excel as .xlsx or CSV and open that.", "oldFile": "Take it from an older .qbo or .qfx file of this bank", "outDecimal": "Decimal sign in the new file", "outFormat": "Make this file", "pick": "Your file", "pickOne": "please choose", "point": "point", "preview": "The first bookings as this page understood them", "qifOrder": "Dates in the QIF file", "questions": {"columns": "Which columns hold the date and the money? Choose them under \"Columns\".", "currency": "Which currency is the account in? Fill in the currency field.", "dateOrder": "Are the dates in your table day first or month first? Choose it under \"Dates in your table\".", "decimalMark": "Which sign separates the decimals? Choose it under \"Decimal sign in your table\".", "quotes": "A quotation mark is opened and never closed, so lines may have merged. Please repair the file."}, "questionsTitle": "Please answer first; no file is made until then:", "reasons": [], "recognised": "Recognised layout:", "ref": "Reference", "reference": "Reference or memo", "rejected": "Lines that were rejected and are not in the file", "sample": "Load an invented sample", "savings": "savings", "semicolon": "semicolon", "separator": "Separator in the new file", "skipped": "Lines that were skipped", "sum": "sum", "text": "Text", "turnSign": "Turn every sign round", "twoLayouts": "This file fits more than one bank layout. Choose the columns yourself under Columns:", "version": "OFX version", "warnings": "Notes", "wordSign": "The word and the sign disagree. Take", "wordSignAmount": "the sign of Amount", "wordSignQuestion": "The sign of Amount and the word DEBIT or CREDIT contradict each other. Say which is right. Lines:", "wordSignWord": "the word DEBIT or CREDIT"}};
 (function () {
   'use strict';
   const T = PAGE.words;
@@ -5754,9 +5880,13 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
   let manual = false;
   let showsSample = false;
   let turn = 0;
+  // What the recognised layout put into empty fields, so that the next file does not inherit it.
+  let filled = {};
+  let prepared = false;
 
   function el(id) { return document.getElementById(id); }
   function value(id) { const e = el(id); return e ? e.value.trim() : ''; }
+  function outFormat() { return PAGE.out === 'choose' ? value('out-format') : PAGE.out; }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
   function add(parent, tag, text) {
     const node = document.createElement(tag);
@@ -5828,7 +5958,7 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
     for (const option of el('col-description').options) option.selected = wanted.indexOf(+option.value) >= 0;
     el('col-header').value = String(guessed.headerRows);
     // A column headed memo or notes becomes the memo of a QIF booking, the other texts the payee.
-    if (PAGE.out === 'qif' && guessed.reference === undefined && wanted.length > 1) {
+    if (outFormat() === 'qif' && guessed.reference === undefined && wanted.length > 1) {
       const memo = wanted.find(function (i) { return /: *(memo|notes?|remarks?)$/i.test(names[i]); });
       if (memo !== undefined) {
         el('col-reference').value = String(memo);
@@ -5857,6 +5987,7 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
       options.columns = chosenColumns();
       options.headerRows = +value('col-header') || 0;
     }
+    if (el('turn-sign') && el('turn-sign').checked) options.invertSign = true;
     return options;
   }
 
@@ -5866,15 +5997,105 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
       return { groups: read.groups, notes: read.notes, questions: [] };
     }
     if (file.bytes[0] === 0xD0 && file.bytes[1] === 0xCF) throw new Error(T.oldExcel);
-    let table = await writer.readTable(file.bytes, file.name, readOptions());
-    if (!manual) {
-      if (fillColumns(table)) {
-        manual = true;
-        table = await writer.readTable(file.bytes, file.name, readOptions());
-      }
+    const matches = logic.matchLayouts(await recordsToRecognise());
+    const layout = matches.length === 1 ? matches[0].layout : null;
+    el('layout').textContent = layout ? (layout.shape ? T.byShape : T.recognised) + ' ' + T.layouts[layout.id] : '';
+    if (layout) prepare(layout);
+    el('turn-sign-box').hidden = false;
+    let table = layout ? await readWithLayout(matches[0]) : await writer.readTable(file.bytes, file.name, readOptions());
+    if (!manual && !layout && fillColumns(table)) {
+      manual = true;
+      table = await writer.readTable(file.bytes, file.name, readOptions());
     }
     const questions = table.questions.map(function (q) { return T.questions[q.id] || q.question; });
-    return { groups: [{ account: '', table: table }], notes: table.notes, questions: questions };
+    const notes = table.notes.slice();
+    if (matches.length > 1 && !manual) {
+      questions.push(T.twoLayouts + ' ' + matches.map(function (m) { return T.layouts[m.layout.id]; }).join('; '));
+    }
+    let records = null;
+    el('word-sign-box').hidden = true;
+    el('card-sign-box').hidden = true;
+    if (layout && !table.questions.length) {
+      records = (await writer.readRecords(file.bytes)).records;
+      const columns = manual ? chosenColumns() : logic.layoutColumns(layout, outFormat() === 'qif');
+      const balanceLines = logic.takeBalanceLines(table, records, columns);
+      if (layout.word !== undefined) {
+        const against = logic.contradictions(table.rows, records, layout.word);
+        if (against.length) {
+          el('word-sign-box').hidden = false;
+          if (!value('word-sign')) questions.push(T.wordSignQuestion + ' ' + against.map(function (row) { return row.line; }).slice(0, PAGE.preview).join(', '));
+          else if (value('word-sign') === 'word') logic.signFromWords(table.rows, records, layout.word);
+        }
+      }
+      if (layout.askSign) {
+        el('card-sign-box').hidden = false;
+        if (!value('card-sign')) questions.push(T.cardSignQuestion);
+        else if (value('card-sign') === 'plus') {
+          for (const row of table.rows) row.units = -row.units;
+        }
+      }
+      if (columns.balance !== undefined) {
+        const result = logic.checkBalances(table.rows, balanceLines);
+        const decimals = parts.minorUnits(table.currency);
+        notes.push(T.balanceChecked + ' ' + result.checked + ', ' + T.balanceDiffer + ' ' + result.wrong.length + '.');
+        for (const entry of result.wrong) {
+          notes.push(T.line + ' ' + entry.line + ': ' + T.balanceWrong + ' ' + parts.unitsText(entry.expected, decimals) + ' / ' + parts.unitsText(entry.found, decimals));
+        }
+      }
+    }
+    return { groups: [{ account: '', table: table }], notes: notes, questions: questions };
+  }
+
+  async function recordsToRecognise() {
+    if (file.bytes[0] === 0x50 && file.bytes[1] === 0x4B) return (await writer.readRecords(file.bytes)).records;
+    const head = parts.decodeText(file.bytes).text.split('\n', PAGE.headLines).join('\n');
+    return parts.parseDelimited(head, parts.findDelimiter(head).delimiter).records;
+  }
+
+  // Once for each file: the values a person may change afterwards are only suggested.
+  function prepare(layout) {
+    if (prepared) return;
+    prepared = true;
+    el('turn-sign').checked = !!layout.invert;
+    const wanted = { currency: 'USD' };
+    if (layout.card) wanted['account-type'] = 'CREDITCARD';
+    for (const id of Object.keys(wanted)) {
+      if (el(id) && !el(id).value) {
+        el(id).value = wanted[id];
+        filled[id] = wanted[id];
+      }
+    }
+  }
+
+  async function readWithLayout(match) {
+    const options = readOptions();
+    if (!manual) {
+      options.columns = logic.layoutColumns(match.layout, outFormat() === 'qif');
+      options.headerRows = match.headerRows;
+    }
+    if (!options.decimalMark) options.decimalMark = '.';
+    let table = await writer.readTable(file.bytes, file.name, options);
+    // American downloads write the month first; dates that show the other order are left to the reader.
+    if (table.questions.some(function (q) { return q.id === 'dateOrder'; })) {
+      options.dateOrder = 'MDY';
+      table = await writer.readTable(file.bytes, file.name, options);
+    }
+    if (!manual) showLayoutColumns(options.columns, match.headerRows, table);
+    return table;
+  }
+
+  function showLayoutColumns(columns, headerRows, table) {
+    const skipped = table.skipped.filter(function (s) { return s.why === 'header row'; });
+    const names = columnNames(table, { headerLine: skipped.length ? skipped[0].line : 0 });
+    for (const id of COLUMN_FIELDS.concat(['description'])) {
+      const select = el('col-' + id);
+      clear(select);
+      if (id !== 'description') add(select, 'option', T.none).value = '';
+      names.forEach(function (name, i) { add(select, 'option', name).value = String(i); });
+    }
+    for (const id of COLUMN_FIELDS) el('col-' + id).value = columns[id] === undefined ? '' : String(columns[id]);
+    for (const option of el('col-description').options) option.selected = columns.description.indexOf(+option.value) >= 0;
+    el('col-header').value = String(headerRows);
   }
 
   function accountFor(group, single) {
@@ -5891,7 +6112,8 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
 
   function missingFields(groups) {
     const missing = [];
-    const ofx = /^(ofx1|qfx|qbo)$/.test(PAGE.out);
+    const out = outFormat();
+    const ofx = /^(ofx1|qfx|qbo)$/.test(out);
     if (ofx) {
       const single = groups.length === 1;
       if (groups.some(function (g) { return !accountFor(g, single).accountId; })) missing.push(T.needAccount);
@@ -5899,20 +6121,21 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
       if (!value('account-type')) missing.push(T.needType);
       if (!card && (!value('bank-id') || value('bank-id').length > PAGE.bankIdLength)) missing.push(T.needBankId);
     }
-    if (PAGE.out === 'qfx' || PAGE.out === 'qbo') {
+    if (out === 'qfx' || out === 'qbo') {
       if (!/^\d+$/.test(value('intu-bid'))) missing.push(T.needNumber);
       else if (!el('intu-mine').checked) missing.push(T.needMine);
     }
-    if (PAGE.out === 'qif' && !value('qif-order')) missing.push(T.needQifOrder);
+    if (out === 'qif' && !value('qif-order')) missing.push(T.needQifOrder);
     return missing;
   }
 
   function filesFor(group, single, report) {
     const table = group.table;
-    if (PAGE.out === 'qif') return [logic.writeQif(table, value('qif-order'))];
-    if (PAGE.out === 'kashflow') return logic.writeImportCsv(table, 'kashflow', { rows: PAGE.rows });
-    if (PAGE.out === 'lexware') return logic.writeImportCsv(table, 'lexware', { bytes: PAGE.bytes, separator: value('separator'), decimalMark: value('out-decimal') });
-    const format = PAGE.out === 'ofx1' ? value('ofx-version') : PAGE.out;
+    const out = outFormat();
+    if (out === 'qif') return [logic.writeQif(table, value('qif-order'))];
+    if (out === 'kashflow') return logic.writeImportCsv(table, 'kashflow', { rows: PAGE.rows });
+    if (out === 'lexware') return logic.writeImportCsv(table, 'lexware', { bytes: PAGE.bytes, separator: value('separator'), decimalMark: value('out-decimal') });
+    const format = out === 'ofx1' ? value('ofx-version') || 'ofx1' : out;
     const result = writer.writeBankFile(table, format, accountFor(group, single));
     for (const change of result.changes) report.cuts.push(T.line + ' ' + change.line + ': ' + change.what);
     for (const warning of result.warnings) report.warnings.push(warning);
@@ -5955,6 +6178,7 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
     }
     clear(downloads);
     el('error').textContent = '';
+    showFormatFields();
     if (!file) return;
     let read;
     try {
@@ -5982,7 +6206,7 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
         usable.forEach(function (group, g) {
           const made = filesFor(group, usable.length === 1, report);
           made.forEach(function (bytes, part) {
-            const name = 'bookings' + (usable.length > 1 ? '-' + (g + 1) + '-' + group.table.currency : '') + (made.length > 1 ? '-part' + (part + 1) : '') + '.' + EXTENSIONS[PAGE.out];
+            const name = 'bookings' + (usable.length > 1 ? '-' + (g + 1) + '-' + group.table.currency : '') + (made.length > 1 ? '-part' + (part + 1) : '') + '.' + EXTENSIONS[outFormat()];
             const link = document.createElement('a');
             link.download = name;
             link.href = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
@@ -6006,11 +6230,30 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
     }
   }
 
+  function forgetLayout() {
+    for (const id of Object.keys(filled)) {
+      if (el(id) && el(id).value === filled[id]) el(id).value = '';
+    }
+    filled = {};
+    prepared = false;
+    for (const id of ['word-sign', 'card-sign']) {
+      if (el(id)) el(id).value = '';
+    }
+    if (el('turn-sign')) el('turn-sign').checked = false;
+  }
+
+  function showFormatFields() {
+    if (PAGE.out !== 'choose') return;
+    el('intu-box').hidden = !/^(qfx|qbo)$/.test(outFormat());
+    el('qif-box').hidden = outFormat() !== 'qif';
+  }
+
   async function open(chosen, isSample) {
     if (showsSample && !isSample) forgetSample();
     showsSample = !!isSample;
     file = { bytes: new Uint8Array(await chosen.arrayBuffer()), name: chosen.name };
     manual = false;
+    forgetLayout();
     el('file-name').textContent = chosen.name;
     await update();
   }
@@ -6044,6 +6287,7 @@ const PAGE = {"bankIdLength": 9, "bytes": 5000000, "headLines": 200, "input": "t
       update();
     });
   }
+  showFormatFields();
   for (const control of document.querySelectorAll('#tool select, #tool input:not([type=file])')) {
     control.addEventListener('change', function () {
       if (this.id.indexOf('col-') === 0) manual = true;
