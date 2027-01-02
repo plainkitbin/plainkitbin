@@ -3,7 +3,7 @@
 <head>
 <!-- EXPORT_PAGE -->
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uDsHkuDeBD97klRAcTZUFcq6EN8xyOK7c7Z91NURSqo=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RvMzBVZA14XWQpqogZ1BLqATb7ZydJJ/Rlx0DkB5//M=' 'sha256-eNvEZhwr7abhS74mvHXQ8ONk4pEjh1VfZBAVTwHQL1o='; style-src 'sha256-SphWnGHFmhiEZOpzjLJk2dW6RObLqkpZ5mqzU8X6va8='; img-src data: https://plainkitbin.goatcounter.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MT940 to OFX converter that runs in your browser</title>
 <meta name="description" content="MT940 to OFX for programs that read OFX but not SWIFT statements: open the .sta file and download OFX, without an upload.">
@@ -4780,6 +4780,41 @@ select, input { max-width: 100%; }
   }
 
   // ---------------------------------------------------------------------------------------------
+  // Which records are bookings
+  // ---------------------------------------------------------------------------------------------
+  const TOTAL_WORDS = /\b(total|totals|sum|summe|gesamt|subtotal|balance|saldo|totale)\b/i;
+
+  // An impossible day such as 31/02 is still a booking: it counts for the rules and is reported.
+  // A date cell without a digit ("Total", a repeated heading, nothing) never is one.
+  function isBooking(record, dateColumn) {
+    const dateText = record.cells[dateColumn] || '';
+    if (dateParts(dateText) !== null) return true;
+    return /\d/.test(dateText) && !TOTAL_WORDS.test(record.cells.join(' '));
+  }
+
+  function isTotalRow(record, dateColumn) {
+    const dateText = cleanText(record.cells[dateColumn] || '');
+    return TOTAL_WORDS.test(dateText === '' ? record.cells.join(' ') : dateText);
+  }
+
+  function rowKey(record) {
+    return record.cells.map(function (cell) { return cleanText(cell || '').toLowerCase(); }).join('\u0001').replace(/\u0001+$/, '');
+  }
+
+  // Without column names the columns are guessed from the cells, so totals and footers must not be among them.
+  // Lines above the first dated one stay: they can be column names in words this program does not know.
+  function recordsForGuess(records) {
+    const dated = function (record) {
+      return record.cells.some(function (cell) { return dateParts(cell || '') !== null; });
+    };
+    const start = records.findIndex(dated);
+    if (start < 0) return records;
+    return records.filter(function (record, i) {
+      return dated(record) || (i < start && !TOTAL_WORDS.test(record.cells.join(' ')));
+    });
+  }
+
+  // ---------------------------------------------------------------------------------------------
   // The table
   // ---------------------------------------------------------------------------------------------
   async function readTable(bytes, name, options) {
@@ -4832,7 +4867,7 @@ select, input { max-width: 100%; }
         first = header.index + 1;
         columns = columnsFromHeader(header.roles, records[header.index].cells, guess, ask);
       } else {
-        columns = columnsFromContent(records.filter(function (r) { return !isEmpty(r); }), guess, ask);
+        columns = columnsFromContent(recordsForGuess(records.filter(function (r) { return !isEmpty(r); })), guess, ask);
       }
     }
     for (let i = 0; i < first; i++) {
@@ -4842,9 +4877,12 @@ select, input { max-width: 100%; }
     if (!columns) return table;
 
     const data = records.slice(first);
+    // Every rule that reads a whole column asks the bookings only.
+    const bookings = data.filter(function (r) { return isBooking(r, columns.date); });
+    const heading = first > 0 ? rowKey(records[first - 1]) : null;
     function cellsOf(column) {
       if (column === undefined) return [];
-      return data.filter(function (r) { return cleanText(r.cells[column] || '') !== ''; })
+      return bookings.filter(function (r) { return cleanText(r.cells[column] || '') !== ''; })
         .map(function (r) { return { text: r.cells[column], typed: r.typed ? r.typed[column] : '' }; });
     }
 
@@ -4871,7 +4909,7 @@ select, input { max-width: 100%; }
     // How a column of debits or credits writes its figures: unsigned, signed, or both.
     function columnSigns(column) {
       const found = new Set();
-      for (const record of data) {
+      for (const record of bookings) {
         const value = read(record, column);
         if (value.units) found.add(value.units < 0n ? '-' : '+');
       }
@@ -4891,13 +4929,17 @@ select, input { max-width: 100%; }
       }
       const all = cleanText(record.cells.join(' '));
       const dateText = record.cells[columns.date] || '';
-      if (cleanText(dateText) === '' && /\b(total|totals|sum|summe|gesamt|subtotal|balance|saldo|totale)\b/i.test(all)) {
-        table.skipped.push({ line: line, why: 'total or balance row without a date: ' + all });
-        continue;
-      }
       function reject(why) {
         table.rejected.push({ line: line, why: why });
       }
+      if (!isBooking(record, columns.date)) {
+        if (rowKey(record) === heading) table.skipped.push({ line: line, why: 'header row' });
+        else if (isTotalRow(record, columns.date)) table.skipped.push({ line: line, why: 'total or balance row without a date: ' + all });
+        else reject('no readable date: ' + all);
+        continue;
+      }
+      // Noted before any refusal, because the empty cell can be the reason for it.
+      if (record.formulaWithoutValue) table.notes.push('Line ' + line + ': a formula has no stored value and was read as empty.');
       const date = toDate(dateText, order.order);
       if (!date) {
         reject('no readable date: ' + all);
@@ -4956,7 +4998,6 @@ select, input { max-width: 100%; }
         if (balance.units !== undefined) row.balance = balance.units * invert;
         else if (balance.error) table.notes.push('Line ' + line + ': the balance ' + balance.error);
       }
-      if (record.formulaWithoutValue) table.notes.push('Line ' + line + ': a formula has no stored value and was read as empty.');
       table.rows.push(row);
     }
     table.sum = unitsText(table.rows.reduce(function (sum, row) { return sum + row.units; }, 0n), decimals);
@@ -5134,7 +5175,7 @@ select, input { max-width: 100%; }
     const start = compactDate(dates[0]);
     const end = compactDate(dates[dates.length - 1]);
     const lines = [];
-    const open = function (name) { lines.push('<' + name + '>'); };
+    const openTag = function (name) { lines.push('<' + name + '>'); };
     const close = function (name) { lines.push('</' + name + '>'); };
     const value = function (name, text) {
       let body = escapeMarkup(text);
@@ -5142,7 +5183,7 @@ select, input { max-width: 100%; }
       lines.push('<' + name + '>' + body + (xml ? '</' + name + '>' : ''));
     };
     const status = function () {
-      open('STATUS');
+      openTag('STATUS');
       value('CODE', '0');
       value('SEVERITY', 'INFO');
       close('STATUS');
@@ -5159,9 +5200,9 @@ select, input { max-width: 100%; }
     } else {
       lines.push('OFXHEADER:100', 'DATA:OFXSGML', 'VERSION:102', 'SECURITY:NONE', 'ENCODING:USASCII', 'CHARSET:1252', 'COMPRESSION:NONE', 'OLDFILEUID:NONE', 'NEWFILEUID:NONE', '');
     }
-    open('OFX');
-    open('SIGNONMSGSRSV1');
-    open('SONRS');
+    openTag('OFX');
+    openTag('SIGNONMSGSRSV1');
+    openTag('SONRS');
     status();
     // The date of the last booking, not the clock: the same table gives the same file.
     value('DTSERVER', end);
@@ -5170,24 +5211,24 @@ select, input { max-width: 100%; }
     close('SONRS');
     close('SIGNONMSGSRSV1');
     const wrapper = card ? ['CREDITCARDMSGSRSV1', 'CCSTMTTRNRS', 'CCSTMTRS', 'CCACCTFROM'] : ['BANKMSGSRSV1', 'STMTTRNRS', 'STMTRS', 'BANKACCTFROM'];
-    open(wrapper[0]);
-    open(wrapper[1]);
+    openTag(wrapper[0]);
+    openTag(wrapper[1]);
     value('TRNUID', '1');
     status();
-    open(wrapper[2]);
+    openTag(wrapper[2]);
     value('CURDEF', table.currency);
-    open(wrapper[3]);
+    openTag(wrapper[3]);
     if (!card) value('BANKID', cleanText(account.bankId));
     value('ACCTID', cut(cleanText(account.accountId), OFX_ACCTID));
     if (!card) value('ACCTTYPE', account.accountType);
     close(wrapper[3]);
-    open('BANKTRANLIST');
+    openTag('BANKTRANLIST');
     value('DTSTART', start);
     value('DTEND', end);
     const written = table.rows.map(function (row, i) {
       const description = shorten(row, 'description', fullText(row), OFX_MEMO);
       const reference = shorten(row, 'reference', row.reference, OFX_REFNUM);
-      open('STMTTRN');
+      openTag('STMTTRN');
       value('TRNTYPE', row.units < 0n ? 'DEBIT' : 'CREDIT');
       value('DTPOSTED', compactDate(row.date));
       value('TRNAMT', unitsText(row.units, decimals));
@@ -5207,7 +5248,7 @@ select, input { max-width: 100%; }
       closing = 0n;
       warnings.push('The balance of the account is not known; the file states 0 because the format demands a balance.');
     }
-    open('LEDGERBAL');
+    openTag('LEDGERBAL');
     value('BALAMT', unitsText(closing, decimals));
     value('DTASOF', end);
     close('LEDGERBAL');
@@ -5347,7 +5388,7 @@ select, input { max-width: 100%; }
     const last = dates[dates.length - 1];
     const ids = transactionIds(table.rows);
     const lines = ['<?xml version="1.0" encoding="UTF-8"?>'];
-    const open = function (name) { lines.push('<' + name + '>'); };
+    const openTag = function (name) { lines.push('<' + name + '>'); };
     const close = function (name) { lines.push('</' + name + '>'); };
     const value = function (name, text) { lines.push('<' + name + '>' + escapeMarkup(text) + '</' + name + '>'); };
     const money = function (units) {
@@ -5355,14 +5396,14 @@ select, input { max-width: 100%; }
       value('CdtDbtInd', units < 0n ? 'DBIT' : 'CRDT');
     };
     const day = function (name, date) {
-      open(name);
+      openTag(name);
       value('Dt', date);
       close(name);
     };
     const balance = function (code, units, date) {
-      open('Bal');
-      open('Tp');
-      open('CdOrPrtry');
+      openTag('Bal');
+      openTag('Tp');
+      openTag('CdOrPrtry');
       value('Cd', code);
       close('CdOrPrtry');
       close('Tp');
@@ -5375,27 +5416,27 @@ select, input { max-width: 100%; }
     // The date of the last booking, not the clock: the same table gives the same file.
     const created = last + 'T00:00:00';
     lines.push('<Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.02">');
-    open('BkToCstmrStmt');
-    open('GrpHdr');
+    openTag('BkToCstmrStmt');
+    openTag('GrpHdr');
     value('MsgId', cut(id, CAMT_ID));
     value('CreDtTm', created);
     close('GrpHdr');
-    open('Stmt');
+    openTag('Stmt');
     value('Id', cut(id, CAMT_ID));
     value('ElctrncSeqNb', '1');
     value('CreDtTm', created);
-    open('FrToDt');
+    openTag('FrToDt');
     value('FrDtTm', first + 'T00:00:00');
     value('ToDtTm', last + 'T23:59:59');
     close('FrToDt');
-    open('Acct');
-    open('Id');
+    openTag('Acct');
+    openTag('Id');
     const number = cleanText(account.accountId);
     const compact = number.replace(/ /g, '').toUpperCase();
     if (isIban(compact)) {
       value('IBAN', compact);
     } else {
-      open('Othr');
+      openTag('Othr');
       value('Id', number);
       close('Othr');
     }
@@ -5415,33 +5456,33 @@ select, input { max-width: 100%; }
       const counterparty = cut(row.counterparty || '', CAMT_TEXT);
       if (counterparty !== (row.counterparty || '')) changes.push({ line: row.line, what: 'name shortened to ' + CAMT_TEXT + ' characters', full: row.counterparty });
       if (pieces.join(' ') !== row.description) changes.push({ line: row.line, what: 'a word longer than 140 characters was split by a blank', full: row.description });
-      open('Ntry');
+      openTag('Ntry');
       value('NtryRef', String(i + 1));
       money(row.units);
       value('Sts', 'BOOK');
       day('BookgDt', row.date);
       day('ValDt', row.date);
       value('AcctSvcrRef', cut(ids[i], CAMT_ID));
-      open('BkTxCd');
-      open('Prtry');
+      openTag('BkTxCd');
+      openTag('Prtry');
       value('Cd', 'NTRF');
       close('Prtry');
       close('BkTxCd');
-      open('NtryDtls');
-      open('TxDtls');
-      open('Refs');
+      openTag('NtryDtls');
+      openTag('TxDtls');
+      openTag('Refs');
       value('EndToEndId', reference);
       close('Refs');
       if (counterparty) {
         const role = row.units < 0n ? 'Cdtr' : 'Dbtr';
-        open('RltdPties');
-        open(role);
+        openTag('RltdPties');
+        openTag(role);
         value('Nm', counterparty);
         close(role);
         close('RltdPties');
       }
       if (pieces.length) {
-        open('RmtInf');
+        openTag('RmtInf');
         for (const piece of pieces) value('Ustrd', piece);
         close('RmtInf');
       }
@@ -5539,13 +5580,26 @@ select, input { max-width: 100%; }
     };
   }
 
+  // The cells of a list and the row of its column names, so that a page can name the columns to the person.
+  async function readRecords(bytes) {
+    let records;
+    if (bytes[0] === 0x50 && bytes[1] === 0x4B) {
+      records = (await readSheet(bytes)).records;
+    } else {
+      const text = decodeText(bytes).text;
+      records = parseDelimited(text, findDelimiter(text).delimiter).records;
+    }
+    const header = findHeader(records);
+    return { records: records, headerIndex: header ? header.index : -1 };
+  }
+
   // The readers of cells, shared with provider_layouts.js so that one rule exists for each.
   const parts = {
     cleanText: cleanText, decodeText: decodeText, findDelimiter: findDelimiter, parseDelimited: parseDelimited,
     minorUnits: minorUnits, toUnits: toUnits, unitsText: unitsText, decideDateOrder: decideDateOrder, toDate: toDate,
-    decideDecimal: decideDecimal, plainAmount: plainAmount
+    decideDecimal: decideDecimal, plainAmount: plainAmount, fullText: fullText
   };
-  const api = { readTable: readTable, writeBankFile: writeBankFile, formats: FORMATS, parts: parts };
+  const api = { readTable: readTable, readRecords: readRecords, writeBankFile: writeBankFile, formats: FORMATS, parts: parts };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.BankFileWriter = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
