@@ -55,6 +55,7 @@
 - [Lexware Office Import CSV: Kontoumsätze im passenden Aufbau erzeugen](https://plainkitbin.com/lexware-office-csv-import.html): Für den Lexware Office Import CSV umstellen: Liste als CSV oder XLSX öffnen und die Spalten Datum, Verwendungszweck und Betrag herunterladen, ohne Upload.
 - [KashFlow bank import: make the CSV in the layout KashFlow names](https://plainkitbin.com/kashflow-bank-import-csv.html): Prepare a KashFlow bank import file from your own CSV or XLSX: Date, Description, Money In and Money Out, split into files that stay within 1000 lines.
 - [PayPay CSVをfreee・弥生に取り込み（確定申告の無料変換）](https://plainkitbin.com/paypay-csv-freee-yayoi.html): PayPayの取引履歴CSVを、freeeや弥生会計への取り込み用インポートファイルに変換します。確定申告の準備向けで無料。ファイルはブラウザの中で処理し、送信しません。
+- [PayPal CSVをfreee・弥生にインポート（取引履歴の無料変換）](https://plainkitbin.com/paypal-csv-freee-yayoi.html): PayPalの取引履歴CSVを、手数料を分けてfreeeや弥生会計の取り込み用インポートファイルに変換します。PayPalのファイルはブラウザの中で処理し、送信しません。
 - [MT940 sample file download, camt.053 example XML, BAI2 sample file](https://plainkitbin.com/bank-statement-sample-files.html): MT940 sample file download, camt.053 example XML and BAI2 sample file, with OFX, Norma 43 and CODA examples. Invented data, every part explained.
 - [MT940 vs camt.053: which message replaces which and what moves](https://plainkitbin.com/mt940-vs-camt053.html): MT940 vs camt.053 explained: the camt message for each MT message, the field map tag by tag, and one invented account day in both formats.
 
